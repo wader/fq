@@ -329,29 +329,19 @@ func (d *D) SharedReadBuf(n int) []byte {
 }
 
 func (d *D) FillGaps(r ranges.Range, namePrefix string) {
-	makeWalkFn := func(fn func(iv *Value)) func(iv *Value, rootV *Value, depth int, rootDepth int) error {
-		return func(iv *Value, _ *Value, _ int, _ int) error {
-			switch iv.V.(type) {
-			case *Compound:
-			default:
-				fn(iv)
-			}
-			return nil
+	// one walk, value ranges are added in decode order which is mostly
+	// ordered by start so the builder merges them as they are added
+	var gb ranges.GapsBuilder
+	_ = d.Value.WalkRootPreOrder(func(iv *Value, _ *Value, _ int, _ int) error {
+		switch iv.V.(type) {
+		case *Compound:
+		default:
+			gb.Add(iv.Range)
 		}
-	}
+		return nil
+	})
 
-	// TODO: redo this, tries to get rid of slice grow
-	// TODO: pre-sorted somehow?
-	n := 0
-	_ = d.Value.WalkRootPreOrder(makeWalkFn(func(_ *Value) { n++ }))
-	valueRanges := make([]ranges.Range, n)
-	i := 0
-	_ = d.Value.WalkRootPreOrder(makeWalkFn(func(iv *Value) {
-		valueRanges[i] = iv.Range
-		i++
-	}))
-
-	gaps := ranges.Gaps(r, valueRanges)
+	gaps := gb.Gaps(r)
 	for i, gap := range gaps {
 		br, err := bitiox.Range(d.bitBuf, gap.Start, gap.Len)
 		if err != nil {
