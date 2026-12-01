@@ -1,13 +1,16 @@
-def fq_tmpl_adoc($replace_svg):
+def fq_tmpl_adoc($opts):
+	# use to expand:
 	# ```jq-eval
 	# ...
 	# ```
+	# pass along $opts to use format_sections for man/html format
+	# list differences
 	gsub(
 		"////jq-eval\n(?<expr>[\\s\\S]*?)\n////jq-eval";
-		[_eval(.expr; {})] | join("\n")
+		[eval(.expr; {variables: {opts: $opts}})] | join("\n")
 	) |
 	# image::display_decode_value_d.svg[]
-	if $replace_svg then
+	if $opts.replace_svg then
 		gsub(
 			"image::(?<image>.*?)\\[\\]";
 			( .image

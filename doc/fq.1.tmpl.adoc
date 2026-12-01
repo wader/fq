@@ -520,12 +520,7 @@ $ fq -d bytes '.[100:200] | jpeg' file
 | sort_by(.key)
 | .[]
 | . as {key: $key, value: $f}
-| [ ( _registry.files[][] | select(.name=="\($key).md").data
-    | markdown 
-    | _markdown_to_asciidoc
-    | .
-    )
-  , if .value.decode_in_arg then
+| [ if .value.decode_in_arg then
       ( ""
       , ".Options"
       , ( $f.decode_in_arg
@@ -537,17 +532,39 @@ $ fq -d bytes '.[100:200] | jpeg' file
       )
     else empty
     end
-  ] as $c
-| "`*\($key)*`::"
-, "  \(.value.description)"
-, if $c != [] then
-    ( "+"
-    , "--"
-    , $c[]
-    , "--"
-    , "+"
+  , ( _registry.files[][] | select(.name=="\($key).md").data
+    | markdown
+    | _markdown_to_asciidoc
+    | .
     )
-  else empty
+  ] as $c
+# HACK:
+# html will use sections, man defintion list
+| if $opts.format_sections then
+    ( "[[format-\($key)]]"
+    , "==== \($key)"
+    , ""
+    , $f.description
+    , if $c != [] then
+        ( ""
+        , $c[]
+        )
+      else empty
+      end
+    )
+  else
+    ( "`*\($key)*`::"
+    , "  \($f.description)"
+    , if $c != [] then
+        ( "+"
+        , "--"
+        , $c[]
+        , "--"
+        , "+"
+        )
+      else empty
+      end
+    )
   end
 , ""
 )

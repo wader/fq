@@ -979,6 +979,14 @@ References:::
 +
 --
 
+.Options
+`*-o decode_extended_chunks=true*`:::
+  Decode extended chunks
+
+`*-o decode_samples=true*`:::
+  Decode samples
+
+
 Samples:::
 
 AVI has many redundant ways to index samples so currently `.streams[].samples` will only include samples using the most "modern" method found in the file. That is in order of stream super index, movi ix index then idx1 index.
@@ -1012,14 +1020,6 @@ References:::
 - http://www.jmcgowan.com/odmlff2.pdf[OpenDML AVI File Format Extensions]
 
 //-
-
-.Options
-`*-o decode_extended_chunks=true*`:::
-  Decode extended chunks
-
-`*-o decode_samples=true*`:::
-  Decode samples
-
 --
 +
 
@@ -1127,6 +1127,11 @@ $ echo 'hello' | fq -c -d bits '[.[range(8)]]'
 +
 --
 
+.Options
+`*-o date_strings=false*`:::
+  Represent dates as RFC 3339 strings
+
+
 Show full decoding:::
 
 [source,shell]
@@ -1186,11 +1191,6 @@ References:::
 - https://opensource.apple.com/source/CF/CF-550/CFBinaryPList.c
 
 //-
-
-.Options
-`*-o date_strings=false*`:::
-  Represent dates as RFC 3339 strings
-
 --
 +
 
@@ -1282,17 +1282,17 @@ $ echo 'hello' | fq -d bytes '.[1]'
 +
 --
 
+.Options
+`*-o uncompress=true*`:::
+  Uncompress and probe files
+
+
 Authors:::
 
 
 - https://github.com/ronsor[@ronsor]
 
 //-
-
-.Options
-`*-o uncompress=true*`:::
-  Uncompress and probe files
-
 --
 +
 
@@ -1323,6 +1323,14 @@ References:::
 +
 --
 
+.Options
+`*-o comma=","*`:::
+  Separator character
+
+`*-o comment="#"*`:::
+  Comment line character
+
+
 TSV to CSV:::
 
 [source,shell]
@@ -1336,14 +1344,6 @@ Convert rows to objects based on header row:::
 ----
 $ fq -d csv '.[0] as $t | .[1:] | map(with_entries(.key = $t[.key]))' file.csv
 ----
-
-.Options
-`*-o comma=","*`:::
-  Separator character
-
-`*-o comment="#"*`:::
-  Comment line character
-
 --
 +
 
@@ -1485,6 +1485,17 @@ References:::
   HyperText Markup Language
 +
 --
+
+.Options
+`*-o array=false*`:::
+  Decode as nested arrays
+
+`*-o attribute_prefix="@"*`:::
+  Prefix for attribute keys
+
+`*-o seq=false*`:::
+  Use seq attribute to preserve element order
+
 HTML is decoded in HTML5 mode and will always include `<html>`, `<body>` and `<head>` elements.
 See xml format for more examples and how to preserve element order and how to encode to xml.
 There is no `to_html` function, see `to_xml` instead.
@@ -1545,17 +1556,6 @@ $ fq -n -d html '[inputs | {key: input_filename, value: .html.head.title?}] | fr
 # <a> href:s in file
 $ fq -r -o array=true -d html '.. | select(.[0] == "a" and .[1].href)?.[1].href' file.html
 ----
-
-.Options
-`*-o array=false*`:::
-  Decode as nested arrays
-
-`*-o attribute_prefix="@"*`:::
-  Prefix for attribute keys
-
-`*-o seq=false*`:::
-  Use seq attribute to preserve element order
-
 --
 +
 
@@ -1759,6 +1759,11 @@ $ fq -d markdown '[.. | select(.type=="heading" and .level<=2)?.children[0]]' fi
 +
 --
 
+.Options
+`*-o decode_samples=true*`:::
+  Decode samples
+
+
 Lookup element using path:::
 
 [source,shell]
@@ -1783,11 +1788,6 @@ References:::
 - https://wiki.xiph.org/MatroskaOpus
 
 //-
-
-.Options
-`*-o decode_samples=true*`:::
-  Decode samples
-
 --
 +
 
@@ -1958,6 +1958,17 @@ References:::
 +
 --
 
+.Options
+`*-o allow_truncated=false*`:::
+  Allow box to be truncated
+
+`*-o decode_samples=true*`:::
+  Decode track samples
+
+`*-o skip_samples=false*`:::
+  Skip track samples
+
+
 Speed up decoding by not decoding samples:::
 
 [source,shell]
@@ -2010,17 +2021,6 @@ References:::
 - https://developer.apple.com/standards/qtff-2001.pdf[Quicktime file format]
 
 //-
-
-.Options
-`*-o allow_truncated=false*`:::
-  Allow box to be truncated
-
-`*-o decode_samples=true*`:::
-  Decode track samples
-
-`*-o skip_samples=false*`:::
-  Skip track samples
-
 --
 +
 
@@ -2246,6 +2246,11 @@ $ fq '.tcp_connections | group_by(.client.ip) | map({key: .[0].client.ip, value:
 +
 --
 
+.Options
+`*-o page=0*`:::
+  First page number in file, default is 0
+
+
 Btree index meta page:::
 
 [source,shell]
@@ -2273,11 +2278,6 @@ References:::
 - https://www.postgresql.org/docs/current/storage-page-layout.html
 
 //-
-
-.Options
-`*-o page=0*`:::
-  First page number in file, default is 0
-
 --
 +
 
@@ -2285,6 +2285,11 @@ References:::
   PostgreSQL control file
 +
 --
+
+.Options
+`*-o flavour=""*`:::
+  PostgreSQL flavour: postgres14, pgproee14, postgres10
+
 
 Decode content of pg_control file:::
 
@@ -2313,11 +2318,6 @@ References:::
 - https://github.com/postgres/postgres/blob/REL_14_2/src/include/catalog/pg_control.h
 
 //-
-
-.Options
-`*-o flavour=""*`:::
-  PostgreSQL flavour: postgres14, pgproee14, postgres10
-
 --
 +
 
@@ -2325,6 +2325,17 @@ References:::
   PostgreSQL heap file
 +
 --
+
+.Options
+`*-o flavour="postgres14"*`:::
+  PostgreSQL flavour: postgres14, pgproee14, postgres10
+
+`*-o page=0*`:::
+  First page number in file, default is 0
+
+`*-o segment=0*`:::
+  Segment file number (16790.1 is 1), default is 0
+
 
 To see heap page's content:::
 
@@ -2367,17 +2378,6 @@ References:::
 - https://www.postgresql.org/docs/current/storage-page-layout.html
 
 //-
-
-.Options
-`*-o flavour="postgres14"*`:::
-  PostgreSQL flavour: postgres14, pgproee14, postgres10
-
-`*-o page=0*`:::
-  First page number in file, default is 0
-
-`*-o segment=0*`:::
-  Segment file number (16790.1 is 1), default is 0
-
 --
 +
 
@@ -2508,6 +2508,11 @@ References:::
   Transport layer security
 +
 --
+
+.Options
+`*-o keylog=""*`:::
+  NSS Key Log content
+
 Supports decoding of most standard records, messages and extensions. Can also decrypt most standard cipher suites in a PCAP with traffic in both directions if an NSS key log is provided.
 
 Decode and decrypt providing a PCAP and key log:::
@@ -2548,11 +2553,6 @@ References:::
 - https://www.rfc-editor.org/rfc/rfc6101[RFC 6101: The Secure Sockets Layer (SSL) Protocol Version 3.0]
 
 //-
-
-.Options
-`*-o keylog=""*`:::
-  NSS Key Log content
-
 --
 +
 
@@ -2692,6 +2692,17 @@ References:::
   Extensible Markup Language
 +
 --
+
+.Options
+`*-o array=false*`:::
+  Decode as nested arrays
+
+`*-o attribute_prefix="@"*`:::
+  Prefix for attribute keys
+
+`*-o seq=false*`:::
+  Use seq attribute to preserve element order
+
 XML can be decoded and encoded into jq values in two ways, elements as object or array. The object variant might be easier to query for a specific value but array might be easier to use to generate xml or to query after all elements of some kind etc.
 Encoding is done using the `to_xml` function and it will figure out what variant is used based on the input value. It has two optional options `indent` and `attribute_prefix`.
 
@@ -2796,17 +2807,6 @@ References:::
 - https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html[xml.com's Converting Between XML and JSON]
 
 //-
-
-.Options
-`*-o array=false*`:::
-  Decode as nested arrays
-
-`*-o attribute_prefix="@"*`:::
-  Prefix for attribute keys
-
-`*-o seq=false*`:::
-  Use seq attribute to preserve element order
-
 --
 +
 
@@ -2817,6 +2817,11 @@ References:::
   ZIP archive
 +
 --
+
+.Options
+`*-o uncompress=true*`:::
+  Uncompress and probe files
+
 Supports ZIP64.
 
 Timestamp and time zones:::
@@ -2832,11 +2837,6 @@ References:::
 - https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-dosdatetimetovarianttime
 
 //-
-
-.Options
-`*-o uncompress=true*`:::
-  Uncompress and probe files
-
 --
 +
 

@@ -58,14 +58,15 @@ doc/file.mp4: Makefile
 	ffmpeg -y -f lavfi -i sine -f lavfi -i testsrc -c:a aac -c:v h264 -f mp4 -t 20ms "$@"
 
 doc/fq.1.adoc: fq
-	cd doc && (../fq -Rrs -L . 'include "fq.1.tmpl.adoc"; fq_tmpl_adoc(true)' fq.1.tmpl.adoc > fq.1.adoc)
+	cd doc && (../fq -Rrs -L . 'include "fq.1.tmpl.adoc"; fq_tmpl_adoc({replace_svg: true, format_sections: false})' fq.1.tmpl.adoc > fq.1.adoc)
 
 doc/fq.1: doc/fq.1.adoc doc/man_compact_list.jq
 # doc/man_compact_list.jq post-processes the roff to compact lists a bit
 	asciidoctor -b manpage -o - doc/fq.1.adoc | jq -Rsr -f doc/man_compact_list.jq > doc/fq.1
 
-doc/fq.1.html: doc/fq.1.adoc
-	asciidoctor -b html5 -a webfonts! -a source-highlighter=rouge doc/fq.1.adoc > doc/fq.1.html
+doc/fq.1.html: fq
+# html gets one section per format to show up as an index in the TOC
+	cd doc && ../fq -Rrs -L . 'include "fq.1.tmpl.adoc"; fq_tmpl_adoc({replace_svg: true, format_sections: true})' fq.1.tmpl.adoc | asciidoctor -b html5 -a webfonts! -a source-highlighter=rouge -o fq.1.html -
 
 gogenerate: always
 	go generate -x ./...
