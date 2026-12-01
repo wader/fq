@@ -42,13 +42,19 @@ func camelToSnakeSlow(s string) string {
 }
 
 func ToStruct(m any, v any) error {
+	return ToStructHook(nil, m, v)
+}
+
+// ToStructHook decodes like ToStruct but with a mapstructure decode hook
+func ToStructHook(hook mapstructure.DecodeHookFunc, m any, v any) error {
 	ms, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
 		MatchName: func(mapKey, fieldName string) bool {
 			return CamelToSnake(fieldName) == mapKey
 		},
-		TagName: "mapstruct",
-		Squash:  true,
-		Result:  v,
+		TagName:    "mapstruct",
+		Squash:     true,
+		DecodeHook: hook,
+		Result:     v,
 	})
 	if err != nil {
 		return err

@@ -488,7 +488,7 @@ func (i *Interp) _readline(c any, opts readlineOpts) gojq.Iter {
 				}
 
 				// {abc: 123, abd: 123} | complete(".ab"; 3) will return {prefix: "ab", names: ["abc", "abd"]}
-				r, ok := gojqx.CastFn[completionResult](v, mapstruct.ToStruct)
+				r, ok := gojqx.CastFn[completionResult](v)
 				if !ok {
 					return nil, pos, fmt.Errorf("completion result not a map")
 				}
@@ -517,15 +517,15 @@ func (i *Interp) _readline(c any, opts readlineOpts) gojq.Iter {
 }
 
 type evalOpts struct {
-	Filename string
+	Filename  string
+	Variables map[string]any
 }
 
 func (i *Interp) _eval(c any, expr string, opts evalOpts) gojq.Iter {
-	var err error
-
 	iter, err := i.Eval(i.EvalInstance.Ctx, c, expr, EvalOpts{
-		filename: opts.Filename,
-		output:   i.EvalInstance.Output,
+		filename:  opts.Filename,
+		variables: opts.Variables,
+		output:    i.EvalInstance.Output,
 	})
 	if err != nil {
 		return gojq.NewIter(err)
@@ -779,6 +779,7 @@ type EvalOpts struct {
 	filename     string
 	output       io.Writer
 	isCompleting bool
+	variables    map[string]any
 }
 
 func (i *Interp) Eval(ctx context.Context, c any, expr string, opts EvalOpts) (gojq.Iter, error) {
@@ -802,7 +803,7 @@ func (i *Interp) Eval(ctx context.Context, c any, expr string, opts EvalOpts) (g
 
 	var variableNames []string
 	var variableValues []any
-	for k, v := range i.slurps() {
+	for k, v := range opts.variables {
 		variableNames = append(variableNames, "$"+k)
 		variableValues = append(variableValues, v)
 	}
@@ -1176,9 +1177,4 @@ func (i *Interp) includePaths() []string {
 		paths = append(paths, path)
 	}
 	return paths
-}
-
-func (i *Interp) slurps() map[string]any {
-	slurpsAny, _ := i.lookupState("slurps").(map[string]any)
-	return slurpsAny
 }

@@ -10,9 +10,36 @@ import (
 	"fmt"
 	"math"
 	"math/big"
+	"reflect"
 
+	"github.com/go-viper/mapstructure/v2"
+	"github.com/wader/fq/internal/mapstruct"
 	"github.com/wader/gojq"
 )
+
+// ToStruct decodes a gojq value into a struct. JQValue values, ex decode
+// values, decoded into interface values are kept as-is, for other types they
+// are converted to plain gojq values first.
+func ToStruct(v any, result any) error {
+	return mapstruct.ToStructHook(gojqValueDecodeHook, v, result)
+}
+
+var gojqValueDecodeHook mapstructure.DecodeHookFuncType = func(_ reflect.Type, to reflect.Type, data any) (any, error) {
+	// keep JQValue values, ex decode values, as-is when decoded into an
+	// interface value, for example inside a map[string]any field
+	if v, ok := data.(gojq.JQValue); ok && to.Kind() == reflect.Interface {
+		return v, nil
+	}
+	// values mapstructure can't decode itself or that need gojq number
+	// semantics, maps and slices are left for mapstructure to decode
+	// recursively so the hook sees each value with its target type
+	switch data.(type) {
+	case gojq.JQValue, int64, uint64, float32, json.Number, *big.Int, []byte:
+		return ToGoJQValue(data)
+	default:
+		return data, nil
+	}
+}
 
 func IsNull(x any) bool {
 	switch x := x.(type) {
