@@ -93,12 +93,16 @@ def _eval_compile_error_tostring:
   ] | join(":");
 
 def eval($expr; $opts; on_error; on_compile_error):
+  # $opts access uses as-bindings to not affect path-tracking, ex: path(eval("..."))
   ( . as $c
   | ($opts.filename // "expr") as $filename
+  | $opts.variables as $variables
   | try
       _eval(
         $expr | _eval_query_rewrite($opts);
-        {filename: $filename}
+        { filename: $filename
+        , variables: $variables
+        }
       )
     catch
       if _eval_is_compile_error then
@@ -113,4 +117,5 @@ def eval($expr; $opts; on_error; on_compile_error):
         )
       end
   );
-def eval($expr): eval($expr; {}; .error | error; .error | error);
+def eval($expr; $opts): eval($expr; {variables: _slurps} + $opts; .error | error; .error | error);
+def eval($expr): eval($expr; {});

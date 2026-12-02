@@ -2,7 +2,6 @@
 package gojqx
 
 import (
-	"github.com/wader/fq/internal/mapstruct"
 	"github.com/wader/gojq"
 )
 {{- $counts := map 0 "first" 1 "second" 2 "third"}}
@@ -13,7 +12,7 @@ import (
 		return func(env Tenv) Function {
 			f := Function{Name: name, MinArity: {{$args}}, MaxArity: {{$args}}}
 			f.{{$fn.field}} = func(c any, a []any) {{$fn.type}} {
-				cv, ok := CastFn[Tc](c, mapstruct.ToStruct)
+				cv, ok := CastFn[Tc](c)
 				if !ok {
 					{{- if eq $fn.name "Func"}}
 						return FuncTypeError{Name: name, V: c}
@@ -22,7 +21,7 @@ import (
 					{{- end}}
 				}
 				{{- range $i := xrange 0 $args}}
-					a{{$i}}, ok := CastFn[Ta{{$i}}](a[{{$i}}], mapstruct.ToStruct)
+					a{{$i}}, ok := CastFn[Ta{{$i}}](a[{{$i}}])
 					if !ok {
 						{{- if eq $fn.name "Func"}}
 							return FuncArgTypeError{Name: name, ArgName: "{{index $counts $i}}", V: a[{{$i}}]}

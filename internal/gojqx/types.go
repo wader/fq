@@ -17,7 +17,7 @@ import (
 // Cast gojq value to go value
 //
 //nolint:forcetypeassert,unconvert
-func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) {
+func CastFn[T any](v any) (T, bool) {
 	var t T
 	switch any(t).(type) {
 	case bool:
@@ -25,7 +25,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 		case bool:
 			return any(v).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -51,7 +51,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 			}
 			return any(int(math.MinInt)).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -71,7 +71,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 			}
 			return any(float64(math.Inf(v.Sign()))).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -84,7 +84,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 		case float64:
 			return any(new(big.Int).SetInt64(int64(v))).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -93,7 +93,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 		case string:
 			return any(v).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -105,7 +105,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 			// return empty instantiated map, not nil map
 			return any(map[string]any{}).(T), true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
@@ -116,23 +116,17 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 		case nil:
 			return t, true
 		case gojq.JQValue:
-			return CastFn[T](v.JQValueToGoJQ(), structFn)
+			return CastFn[T](v.JQValueToGoJQ())
 		default:
 			return t, false
 		}
 	default:
 		ft := reflect.TypeOf(&t)
 		if ft.Elem().Kind() == reflect.Struct {
-			// TODO: some way to allow decode value passthru?
-			m, err := ToGoJQValue(v)
-			if err != nil {
-				return t, false
-			}
-			if structFn == nil {
-				panic("structFn nil")
-			}
-			err = structFn(m, &t)
-			if err != nil {
+			// struct fields can be interface values, ex map[string]any,
+			// so JQValue values have to survive the decode. ToStruct keeps
+			// them for interface targets and converts them for others.
+			if err := ToStruct(v, &t); err != nil {
 				return t, false
 			}
 
@@ -153,7 +147,7 @@ func CastFn[T any](v any, structFn func(input any, result any) error) (T, bool) 
 }
 
 func Cast[T any](v any) (T, bool) {
-	return CastFn[T](v, nil)
+	return CastFn[T](v)
 }
 
 // convert to gojq compatible values and map scalars with fn

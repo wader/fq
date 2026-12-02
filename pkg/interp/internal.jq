@@ -182,6 +182,7 @@ def _path_to_expr($opts):
 def _path_to_expr: _path_to_expr(null);
 
 # TODO: don't use eval? should support '.a.b[1]."c.c"' and escapes?
+# no variables as a path expression is standalone
 def _expr_to_path:
   ( if type != "string" then error("require string argument") end
   | _eval("null | path(\(.))"; {})

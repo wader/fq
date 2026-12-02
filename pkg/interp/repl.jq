@@ -52,7 +52,7 @@ def _complete($line; $cursor_pos):
   def _is_separator: . as $c | " .;[]()|=" | contains($c);
   def _is_internal: startswith("_") or startswith("$_");
   def _query_index_or_key($q):
-    ( ([.[] | _eval($q; {}) | type]) as $n
+    ( ([.[] | _eval($q; {variables: _slurps}) | type]) as $n
     | if ($n | all(. == "object")) then "."
       elif ($n | all(. == "array")) then "[]"
       else null
@@ -80,7 +80,7 @@ def _complete($line; $cursor_pos):
             )
           else
             ( $c
-            | _eval($query; {})
+            | _eval($query; {variables: _slurps})
             | ($prefix | _is_internal) as $prefix_is_internal
             | map(
                 select(
@@ -222,7 +222,8 @@ def _repl_display:
 def _repl_eval($expr; on_error; on_compile_error):
   eval(
     $expr;
-    { slurps:
+    { variables: _slurps
+    , slurps:
         { repl: "_repl_slurp"
         , help: "_help_slurp"
         , slurp: "_slurp"
@@ -284,7 +285,7 @@ def _repl_slurp_eval($query):
   try
     [ eval(
         $query | _query_tostring;
-        {};
+        {variables: _slurps};
         _repl_on_expr_error;
         error
       )
