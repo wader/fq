@@ -264,7 +264,7 @@ $ fq -d matroska dv vorbis.mkv
 0x01a0|00 00                                          |..              |
       |                                               |                |                        vendor: "" 0x1a2-0x1a2 (0)
 0x01a0|      00 00 00 00                              |  ....          |                        user_comment_list_length: 0 0x1a2-0x1a6 (4)
-      |                                               |                |                        user_comments[0:0]: 0x1a6-0x1a6 (0)
+      |                                               |                |                        user_comments[0:0]:
 0x01a0|                  01                           |      .         |                      padding0: raw bits (all zero) 0x1a6-0x1a6.7 (0.7)
 0x01a0|                  01                           |      .         |                      frame_bit: 1 (valid) 0x1a6.7-0x1a7 (0.1)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|                    [2]{}: packet (vorbis_packet) 0x1a7-0xe56 (3247)
@@ -298,7 +298,7 @@ $ fq -d matroska dv vorbis.mkv
 0x0e60|                                    63 c0      |            c.  |                  id: "targets" (0x63c0) (Specifies which other elements the metadata represented by the tag value applies to) 0xe6c-0xe6e (2)
       |                                               |                |                  type: "master"
 0x0e60|                                          80   |              . |                  size: 0 0xe6e-0xe6f (1)
-      |                                               |                |                  elements[0:0]: 0xe6f-0xe6f (0)
+      |                                               |                |                  elements[0:0]:
       |                                               |                |                [1]{}: element 0xe6f-0xe93 (36)
 0x0e60|                                             67|               g|                  id: "simple_tag" (0x67c8) (Contains general information about the target) 0xe6f-0xe71 (2)
 0x0e70|c8                                             |.               |

@@ -14,10 +14,10 @@ $ fq -d wasm dv binary-36.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xe (1)
 0x00|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-    |                                               |                |                x[0:0]: 0xe-0xe (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xe-0x12 (4)
 0x00|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x00|                                             02|               .|      size: 2 (valid) 0xf-0x10 (1)
@@ -38,7 +38,7 @@ $ fq -d wasm dv binary-36.wasm
     |                                               |                |              code{}: 0x16-0x25 (15)
     |                                               |                |                t{}: 0x16-0x17 (1)
 0x10|                  00                           |      .         |                  n: 0 (valid) 0x16-0x17 (1)
-    |                                               |                |                  x[0:0]: 0x17-0x17 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x17-0x25 (14)
     |                                               |                |                  [0]{}: in 0x17-0x24 (13)
 0x10|                     02                        |       .        |                    opcode: "block" (0x2) 0x17-0x18 (1)
@@ -58,7 +58,7 @@ $ fq -d wasm dv binary-36.wasm
 0x10|                                             0e|               .|                            opcode: "br_table" (0xe) 0x1f-0x20 (1)
     |                                               |                |                            l{}: 0x20-0x21 (1)
 0x20|00                                             |.               |                              n: 0 (valid) 0x20-0x21 (1)
-    |                                               |                |                              x[0:0]: 0x21-0x21 (0)
+    |                                               |                |                              x[0:0]:
 0x20|   02                                          | .              |                            lN: 2 (valid) 0x21-0x22 (1)
 0x20|      0b                                       |  .             |                        end: 0xb (valid) 0x22-0x23 (1)
 0x20|         0b                                    |   .            |                    end: 0xb (valid) 0x23-0x24 (1)

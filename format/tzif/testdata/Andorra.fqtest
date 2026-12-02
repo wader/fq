@@ -258,7 +258,7 @@ $ fq -d tzif dv Andorra
 0x260|                                          43 45|              CE|      [2]: "CET" time_zone_designation 0x26e-0x272 (4)
 0x270|54 00                                          |T.              |
 0x270|      43 45 53 54 00                           |  CEST.         |      [3]: "CEST" time_zone_designation 0x272-0x277 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x277-0x277 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x277-0x27c (5)
 0x270|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x277-0x278 (1)
 0x270|                        00                     |        .       |      [1]: 0 standard_wall_indicator (valid) 0x278-0x279 (1)
@@ -584,7 +584,7 @@ $ fq -d tzif dv Andorra
 0x690|                                             43|               C|      [2]: "CET" time_zone_designation 0x69f-0x6a3 (4)
 0x6a0|45 54 00                                       |ET.             |
 0x6a0|         43 45 53 54 00                        |   CEST.        |      [3]: "CEST" time_zone_designation 0x6a3-0x6a8 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x6a8-0x6a8 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x6a8-0x6ad (5)
 0x6a0|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x6a8-0x6a9 (1)
 0x6a0|                           00                  |         .      |      [1]: 0 standard_wall_indicator (valid) 0x6a9-0x6aa (1)

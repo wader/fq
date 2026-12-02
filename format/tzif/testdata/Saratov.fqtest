@@ -189,7 +189,7 @@ $ fq -d tzif dv Saratov
 0x1a0|                                             2b|               +|      [2]: "+05" time_zone_designation 0x1af-0x1b3 (4)
 0x1b0|30 35 00                                       |05.             |
 0x1b0|         2b 30 34 00                           |   +04.         |      [3]: "+04" time_zone_designation 0x1b3-0x1b7 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1b7-0x1b7 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x1b7-0x1c0 (9)
 0x1b0|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x1b7-0x1b8 (1)
 0x1b0|                        01                     |        .       |      [1]: 1 standard_wall_indicator (valid) 0x1b8-0x1b9 (1)
@@ -432,7 +432,7 @@ $ fq -d tzif dv Saratov
 0x470|                        2b 30 33 00            |        +03.    |      [1]: "+03" time_zone_designation 0x478-0x47c (4)
 0x470|                                    2b 30 35 00|            +05.|      [2]: "+05" time_zone_designation 0x47c-0x480 (4)
 0x480|2b 30 34 00                                    |+04.            |      [3]: "+04" time_zone_designation 0x480-0x484 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x484-0x484 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x484-0x48d (9)
 0x480|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x484-0x485 (1)
 0x480|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x485-0x486 (1)

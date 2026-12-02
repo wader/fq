@@ -18,15 +18,15 @@ $ fq -d wasm dv skip-stack-guard-page-0.wasm
 0x0000|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
       |                                               |                |              rt2{}: 0xe-0xf (1)
 0x0000|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-      |                                               |                |                x[0:0]: 0xf-0xf (0)
+      |                                               |                |                x[0:0]:
       |                                               |                |            [1]{}: ft 0xf-0x12 (3)
 0x0000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
       |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x0010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-      |                                               |                |                x[0:0]: 0x11-0x11 (0)
+      |                                               |                |                x[0:0]:
       |                                               |                |              rt2{}: 0x11-0x12 (1)
 0x0010|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-      |                                               |                |                x[0:0]: 0x12-0x12 (0)
+      |                                               |                |                x[0:0]:
       |                                               |                |    [1]{}: section 0x12-0x17 (5)
 0x0010|      03                                       |  .             |      id: "function_section" (3) 0x12-0x13 (1)
 0x0010|         03                                    |   .            |      size: 3 (valid) 0x13-0x14 (1)
@@ -74,7 +74,7 @@ $ fq -d wasm dv skip-stack-guard-page-0.wasm
       |                                               |                |              code{}: 0x3c-0x50 (20)
       |                                               |                |                t{}: 0x3c-0x3d (1)
 0x0030|                                    00         |            .   |                  n: 0 (valid) 0x3c-0x3d (1)
-      |                                               |                |                  x[0:0]: 0x3d-0x3d (0)
+      |                                               |                |                  x[0:0]:
       |                                               |                |                e[0:5]: 0x3d-0x50 (19)
       |                                               |                |                  [0]{}: in 0x3d-0x3f (2)
 0x0030|                                       20      |                |                    opcode: "local.get" (0x20) 0x3d-0x3e (1)

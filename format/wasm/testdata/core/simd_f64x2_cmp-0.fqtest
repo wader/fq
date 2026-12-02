@@ -99,7 +99,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x63-0x6b (8)
     |                                               |                |                t{}: 0x63-0x64 (1)
 0x60|         00                                    |   .            |                  n: 0 (valid) 0x63-0x64 (1)
-    |                                               |                |                  x[0:0]: 0x64-0x64 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x64-0x6b (7)
     |                                               |                |                  [0]{}: in 0x64-0x66 (2)
 0x60|            20                                 |                |                    opcode: "local.get" (0x20) 0x64-0x65 (1)
@@ -117,7 +117,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x6c-0x74 (8)
     |                                               |                |                t{}: 0x6c-0x6d (1)
 0x60|                                    00         |            .   |                  n: 0 (valid) 0x6c-0x6d (1)
-    |                                               |                |                  x[0:0]: 0x6d-0x6d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x6d-0x74 (7)
     |                                               |                |                  [0]{}: in 0x6d-0x6f (2)
 0x60|                                       20      |                |                    opcode: "local.get" (0x20) 0x6d-0x6e (1)
@@ -135,7 +135,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x75-0x7d (8)
     |                                               |                |                t{}: 0x75-0x76 (1)
 0x70|               00                              |     .          |                  n: 0 (valid) 0x75-0x76 (1)
-    |                                               |                |                  x[0:0]: 0x76-0x76 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x76-0x7d (7)
     |                                               |                |                  [0]{}: in 0x76-0x78 (2)
 0x70|                  20                           |                |                    opcode: "local.get" (0x20) 0x76-0x77 (1)
@@ -153,7 +153,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x7e-0x86 (8)
     |                                               |                |                t{}: 0x7e-0x7f (1)
 0x70|                                          00   |              . |                  n: 0 (valid) 0x7e-0x7f (1)
-    |                                               |                |                  x[0:0]: 0x7f-0x7f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x7f-0x86 (7)
     |                                               |                |                  [0]{}: in 0x7f-0x81 (2)
 0x70|                                             20|                |                    opcode: "local.get" (0x20) 0x7f-0x80 (1)
@@ -171,7 +171,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x87-0x8f (8)
     |                                               |                |                t{}: 0x87-0x88 (1)
 0x80|                     00                        |       .        |                  n: 0 (valid) 0x87-0x88 (1)
-    |                                               |                |                  x[0:0]: 0x88-0x88 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x88-0x8f (7)
     |                                               |                |                  [0]{}: in 0x88-0x8a (2)
 0x80|                        20                     |                |                    opcode: "local.get" (0x20) 0x88-0x89 (1)
@@ -189,7 +189,7 @@ $ fq -d wasm dv simd_f64x2_cmp-0.wasm
     |                                               |                |              code{}: 0x90-0x98 (8)
     |                                               |                |                t{}: 0x90-0x91 (1)
 0x90|00                                             |.               |                  n: 0 (valid) 0x90-0x91 (1)
-    |                                               |                |                  x[0:0]: 0x91-0x91 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x91-0x98 (7)
     |                                               |                |                  [0]{}: in 0x91-0x93 (2)
 0x90|   20                                          |                |                    opcode: "local.get" (0x20) 0x91-0x92 (1)

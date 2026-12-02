@@ -14,7 +14,7 @@ $ fq -d wasm dv simd_load-13.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -65,7 +65,7 @@ $ fq -d wasm dv simd_load-13.wasm
     |                                               |                |              code{}: 0x2d-0x3a (13)
     |                                               |                |                t{}: 0x2d-0x2e (1)
 0x20|                                       00      |             .  |                  n: 0 (valid) 0x2d-0x2e (1)
-    |                                               |                |                  x[0:0]: 0x2e-0x2e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x2e-0x3a (12)
     |                                               |                |                  [0]{}: in 0x2e-0x39 (11)
 0x20|                                          02   |              . |                    opcode: "block" (0x2) 0x2e-0x2f (1)

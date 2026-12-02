@@ -46,9 +46,9 @@ $ fq -d tzif dv Johannesburg
     |                                               |                |    time_zone_designations[0:2]: 0x62-0x6b (9)
 0x60|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0x62-0x66 (4)
 0x60|                  53 41 53 54 00               |      SAST.     |      [1]: "SAST" time_zone_designation 0x66-0x6b (5)
-    |                                               |                |    leap_second_records[0:0]: 0x6b-0x6b (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x6b-0x6b (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x6b-0x6b (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x6b-0x97 (44)
 0x60|                                 54 5a 69 66   |           TZif |    magic: 0x545a6966 (valid) 0x6b-0x6f (4)
 0x60|                                             32|               2|    ver: "2" (0x32) (valid) 0x6f-0x70 (1)
@@ -101,9 +101,9 @@ $ fq -d tzif dv Johannesburg
     |                                               |                |    time_zone_designations[0:2]: 0xe5-0xee (9)
 0xe0|               4c 4d 54 00                     |     LMT.       |      [0]: "LMT" time_zone_designation 0xe5-0xe9 (4)
 0xe0|                           53 41 53 54 00      |         SAST.  |      [1]: "SAST" time_zone_designation 0xe9-0xee (5)
-    |                                               |                |    leap_second_records[0:0]: 0xee-0xee (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xee-0xee (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xee-0xee (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xee-0xf6 (8)
 0xe0|                                          0a   |              . |    nl1: 10 (valid) 0xee-0xef (1)
 0xe0|                                             53|               S|    tz_string: "SAST-2" 0xef-0xf5 (6)

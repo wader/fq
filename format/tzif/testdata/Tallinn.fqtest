@@ -335,7 +335,7 @@ $ fq -d tzif dv Tallinn
 0x300|      4d 53 4b 00                              |  MSK.          |      [5]: "MSK" time_zone_designation 0x302-0x306 (4)
 0x300|                  4d 53 44 00                  |      MSD.      |      [6]: "MSD" time_zone_designation 0x306-0x30a (4)
 0x300|                              45 45 53 54 00   |          EEST. |      [7]: "EEST" time_zone_designation 0x30a-0x30f (5)
-     |                                               |                |    leap_second_records[0:0]: 0x30f-0x30f (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x30f-0x31e (15)
 0x300|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x30f-0x310 (1)
 0x310|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x310-0x311 (1)
@@ -766,7 +766,7 @@ $ fq -d tzif dv Tallinn
 0x810|                                             4d|               M|      [6]: "MSD" time_zone_designation 0x81f-0x823 (4)
 0x820|53 44 00                                       |SD.             |
 0x820|         45 45 53 54 00                        |   EEST.        |      [7]: "EEST" time_zone_designation 0x823-0x828 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x828-0x828 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x828-0x837 (15)
 0x820|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x828-0x829 (1)
 0x820|                           00                  |         .      |      [1]: 0 standard_wall_indicator (valid) 0x829-0x82a (1)

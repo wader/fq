@@ -232,7 +232,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0260|         02                                    |   .            |      mode: "idlist" (2) 0x263-0x264 (1)
       |                                               |                |      idlist{}: 0x264-0x265 (1)
 0x0260|            00                                 |    .           |        num: 0 0x264-0x265 (1)
-      |                                               |                |        ids[0:0]: 0x265-0x265 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [33]{}: bound 0x265-0x269 (4)
 0x0260|               74                              |     t          |      timestamp_delta: 115 (116) 0x265-0x266 (1)
       |                                               |                |      timestamp: 460 (1970-01-01T00:07:40Z)
@@ -240,7 +240,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0260|                     02                        |       .        |      mode: "idlist" (2) 0x267-0x268 (1)
       |                                               |                |      idlist{}: 0x268-0x269 (1)
 0x0260|                        00                     |        .       |        num: 0 0x268-0x269 (1)
-      |                                               |                |        ids[0:0]: 0x269-0x269 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [34]{}: bound 0x269-0x26d (4)
 0x0260|                           74                  |         t      |      timestamp_delta: 115 (116) 0x269-0x26a (1)
       |                                               |                |      timestamp: 575 (1970-01-01T00:09:35Z)
@@ -248,7 +248,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0260|                                 02            |           .    |      mode: "idlist" (2) 0x26b-0x26c (1)
       |                                               |                |      idlist{}: 0x26c-0x26d (1)
 0x0260|                                    00         |            .   |        num: 0 0x26c-0x26d (1)
-      |                                               |                |        ids[0:0]: 0x26d-0x26d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [35]{}: bound 0x26d-0x271 (4)
 0x0260|                                       74      |             t  |      timestamp_delta: 115 (116) 0x26d-0x26e (1)
       |                                               |                |      timestamp: 690 (1970-01-01T00:11:30Z)
@@ -256,7 +256,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0260|                                             02|               .|      mode: "idlist" (2) 0x26f-0x270 (1)
       |                                               |                |      idlist{}: 0x270-0x271 (1)
 0x0270|00                                             |.               |        num: 0 0x270-0x271 (1)
-      |                                               |                |        ids[0:0]: 0x271-0x271 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [36]{}: bound 0x271-0x275 (4)
 0x0270|   74                                          | t              |      timestamp_delta: 115 (116) 0x271-0x272 (1)
       |                                               |                |      timestamp: 805 (1970-01-01T00:13:25Z)
@@ -264,7 +264,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0270|         02                                    |   .            |      mode: "idlist" (2) 0x273-0x274 (1)
       |                                               |                |      idlist{}: 0x274-0x275 (1)
 0x0270|            00                                 |    .           |        num: 0 0x274-0x275 (1)
-      |                                               |                |        ids[0:0]: 0x275-0x275 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [37]{}: bound 0x275-0x279 (4)
 0x0270|               74                              |     t          |      timestamp_delta: 115 (116) 0x275-0x276 (1)
       |                                               |                |      timestamp: 920 (1970-01-01T00:15:20Z)
@@ -272,7 +272,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0270|                     02                        |       .        |      mode: "idlist" (2) 0x277-0x278 (1)
       |                                               |                |      idlist{}: 0x278-0x279 (1)
 0x0270|                        00                     |        .       |        num: 0 0x278-0x279 (1)
-      |                                               |                |        ids[0:0]: 0x279-0x279 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [38]{}: bound 0x279-0x27d (4)
 0x0270|                           74                  |         t      |      timestamp_delta: 115 (116) 0x279-0x27a (1)
       |                                               |                |      timestamp: 1035 (1970-01-01T00:17:15Z)
@@ -280,7 +280,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0270|                                 02            |           .    |      mode: "idlist" (2) 0x27b-0x27c (1)
       |                                               |                |      idlist{}: 0x27c-0x27d (1)
 0x0270|                                    00         |            .   |        num: 0 0x27c-0x27d (1)
-      |                                               |                |        ids[0:0]: 0x27d-0x27d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [39]{}: bound 0x27d-0x281 (4)
 0x0270|                                       74      |             t  |      timestamp_delta: 115 (116) 0x27d-0x27e (1)
       |                                               |                |      timestamp: 1150 (1970-01-01T00:19:10Z)
@@ -288,7 +288,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0270|                                             02|               .|      mode: "idlist" (2) 0x27f-0x280 (1)
       |                                               |                |      idlist{}: 0x280-0x281 (1)
 0x0280|00                                             |.               |        num: 0 0x280-0x281 (1)
-      |                                               |                |        ids[0:0]: 0x281-0x281 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [40]{}: bound 0x281-0x285 (4)
 0x0280|   74                                          | t              |      timestamp_delta: 115 (116) 0x281-0x282 (1)
       |                                               |                |      timestamp: 1265 (1970-01-01T00:21:05Z)
@@ -296,7 +296,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0280|         02                                    |   .            |      mode: "idlist" (2) 0x283-0x284 (1)
       |                                               |                |      idlist{}: 0x284-0x285 (1)
 0x0280|            00                                 |    .           |        num: 0 0x284-0x285 (1)
-      |                                               |                |        ids[0:0]: 0x285-0x285 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [41]{}: bound 0x285-0x289 (4)
 0x0280|               74                              |     t          |      timestamp_delta: 115 (116) 0x285-0x286 (1)
       |                                               |                |      timestamp: 1380 (1970-01-01T00:23:00Z)
@@ -304,7 +304,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0280|                     02                        |       .        |      mode: "idlist" (2) 0x287-0x288 (1)
       |                                               |                |      idlist{}: 0x288-0x289 (1)
 0x0280|                        00                     |        .       |        num: 0 0x288-0x289 (1)
-      |                                               |                |        ids[0:0]: 0x289-0x289 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [42]{}: bound 0x289-0x28d (4)
 0x0280|                           74                  |         t      |      timestamp_delta: 115 (116) 0x289-0x28a (1)
       |                                               |                |      timestamp: 1495 (1970-01-01T00:24:55Z)
@@ -312,7 +312,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0280|                                 02            |           .    |      mode: "idlist" (2) 0x28b-0x28c (1)
       |                                               |                |      idlist{}: 0x28c-0x28d (1)
 0x0280|                                    00         |            .   |        num: 0 0x28c-0x28d (1)
-      |                                               |                |        ids[0:0]: 0x28d-0x28d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [43]{}: bound 0x28d-0x291 (4)
 0x0280|                                       74      |             t  |      timestamp_delta: 115 (116) 0x28d-0x28e (1)
       |                                               |                |      timestamp: 1610 (1970-01-01T00:26:50Z)
@@ -320,7 +320,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0280|                                             02|               .|      mode: "idlist" (2) 0x28f-0x290 (1)
       |                                               |                |      idlist{}: 0x290-0x291 (1)
 0x0290|00                                             |.               |        num: 0 0x290-0x291 (1)
-      |                                               |                |        ids[0:0]: 0x291-0x291 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [44]{}: bound 0x291-0x595 (772)
 0x0290|   73                                          | s              |      timestamp_delta: 114 (115) 0x291-0x292 (1)
       |                                               |                |      timestamp: 1724 (1970-01-01T00:28:44Z)
@@ -677,7 +677,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0900|                     02                        |       .        |      mode: "idlist" (2) 0x907-0x908 (1)
       |                                               |                |      idlist{}: 0x908-0x909 (1)
 0x0900|                        00                     |        .       |        num: 0 0x908-0x909 (1)
-      |                                               |                |        ids[0:0]: 0x909-0x909 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [82]{}: bound 0x909-0x90d (4)
 0x0900|                           1b                  |         .      |      timestamp_delta: 26 (27) 0x909-0x90a (1)
       |                                               |                |      timestamp: 3470 (1970-01-01T00:57:50Z)
@@ -685,7 +685,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0900|                                 02            |           .    |      mode: "idlist" (2) 0x90b-0x90c (1)
       |                                               |                |      idlist{}: 0x90c-0x90d (1)
 0x0900|                                    00         |            .   |        num: 0 0x90c-0x90d (1)
-      |                                               |                |        ids[0:0]: 0x90d-0x90d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [83]{}: bound 0x90d-0x911 (4)
 0x0900|                                       1b      |             .  |      timestamp_delta: 26 (27) 0x90d-0x90e (1)
       |                                               |                |      timestamp: 3496 (1970-01-01T00:58:16Z)
@@ -693,7 +693,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0900|                                             02|               .|      mode: "idlist" (2) 0x90f-0x910 (1)
       |                                               |                |      idlist{}: 0x910-0x911 (1)
 0x0910|00                                             |.               |        num: 0 0x910-0x911 (1)
-      |                                               |                |        ids[0:0]: 0x911-0x911 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [84]{}: bound 0x911-0x915 (4)
 0x0910|   1b                                          | .              |      timestamp_delta: 26 (27) 0x911-0x912 (1)
       |                                               |                |      timestamp: 3522 (1970-01-01T00:58:42Z)
@@ -701,7 +701,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0910|         02                                    |   .            |      mode: "idlist" (2) 0x913-0x914 (1)
       |                                               |                |      idlist{}: 0x914-0x915 (1)
 0x0910|            00                                 |    .           |        num: 0 0x914-0x915 (1)
-      |                                               |                |        ids[0:0]: 0x915-0x915 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [85]{}: bound 0x915-0x919 (4)
 0x0910|               1b                              |     .          |      timestamp_delta: 26 (27) 0x915-0x916 (1)
       |                                               |                |      timestamp: 3548 (1970-01-01T00:59:08Z)
@@ -709,7 +709,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0910|                     02                        |       .        |      mode: "idlist" (2) 0x917-0x918 (1)
       |                                               |                |      idlist{}: 0x918-0x919 (1)
 0x0910|                        00                     |        .       |        num: 0 0x918-0x919 (1)
-      |                                               |                |        ids[0:0]: 0x919-0x919 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [86]{}: bound 0x919-0x91d (4)
 0x0910|                           1b                  |         .      |      timestamp_delta: 26 (27) 0x919-0x91a (1)
       |                                               |                |      timestamp: 3574 (1970-01-01T00:59:34Z)
@@ -717,7 +717,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0910|                                 02            |           .    |      mode: "idlist" (2) 0x91b-0x91c (1)
       |                                               |                |      idlist{}: 0x91c-0x91d (1)
 0x0910|                                    00         |            .   |        num: 0 0x91c-0x91d (1)
-      |                                               |                |        ids[0:0]: 0x91d-0x91d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [87]{}: bound 0x91d-0x931 (20)
 0x0910|                                       9a 66   |             .f |      timestamp_delta: 3429 (3430) 0x91d-0x91f (2)
       |                                               |                |      timestamp: 7003 (1970-01-01T01:56:43Z)
@@ -953,7 +953,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b80|                  02                           |      .         |      mode: "idlist" (2) 0xb86-0xb87 (1)
       |                                               |                |      idlist{}: 0xb87-0xb88 (1)
 0x0b80|                     00                        |       .        |        num: 0 0xb87-0xb88 (1)
-      |                                               |                |        ids[0:0]: 0xb88-0xb88 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [121]{}: bound 0xb88-0xb8d (5)
 0x0b80|                        81 0b                  |        ..      |      timestamp_delta: 138 (139) 0xb88-0xb8a (2)
       |                                               |                |      timestamp: 10414 (1970-01-01T02:53:34Z)
@@ -961,7 +961,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b80|                                 02            |           .    |      mode: "idlist" (2) 0xb8b-0xb8c (1)
       |                                               |                |      idlist{}: 0xb8c-0xb8d (1)
 0x0b80|                                    00         |            .   |        num: 0 0xb8c-0xb8d (1)
-      |                                               |                |        ids[0:0]: 0xb8d-0xb8d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [122]{}: bound 0xb8d-0xb92 (5)
 0x0b80|                                       81 0b   |             .. |      timestamp_delta: 138 (139) 0xb8d-0xb8f (2)
       |                                               |                |      timestamp: 10552 (1970-01-01T02:55:52Z)
@@ -969,7 +969,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b90|02                                             |.               |      mode: "idlist" (2) 0xb90-0xb91 (1)
       |                                               |                |      idlist{}: 0xb91-0xb92 (1)
 0x0b90|   00                                          | .              |        num: 0 0xb91-0xb92 (1)
-      |                                               |                |        ids[0:0]: 0xb92-0xb92 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [123]{}: bound 0xb92-0xb97 (5)
 0x0b90|      81 0b                                    |  ..            |      timestamp_delta: 138 (139) 0xb92-0xb94 (2)
       |                                               |                |      timestamp: 10690 (1970-01-01T02:58:10Z)
@@ -977,7 +977,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b90|               02                              |     .          |      mode: "idlist" (2) 0xb95-0xb96 (1)
       |                                               |                |      idlist{}: 0xb96-0xb97 (1)
 0x0b90|                  00                           |      .         |        num: 0 0xb96-0xb97 (1)
-      |                                               |                |        ids[0:0]: 0xb97-0xb97 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [124]{}: bound 0xb97-0xb9c (5)
 0x0b90|                     81 0b                     |       ..       |      timestamp_delta: 138 (139) 0xb97-0xb99 (2)
       |                                               |                |      timestamp: 10828 (1970-01-01T03:00:28Z)
@@ -985,7 +985,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b90|                              02               |          .     |      mode: "idlist" (2) 0xb9a-0xb9b (1)
       |                                               |                |      idlist{}: 0xb9b-0xb9c (1)
 0x0b90|                                 00            |           .    |        num: 0 0xb9b-0xb9c (1)
-      |                                               |                |        ids[0:0]: 0xb9c-0xb9c (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [125]{}: bound 0xb9c-0xba1 (5)
 0x0b90|                                    81 0b      |            ..  |      timestamp_delta: 138 (139) 0xb9c-0xb9e (2)
       |                                               |                |      timestamp: 10966 (1970-01-01T03:02:46Z)
@@ -993,7 +993,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0b90|                                             02|               .|      mode: "idlist" (2) 0xb9f-0xba0 (1)
       |                                               |                |      idlist{}: 0xba0-0xba1 (1)
 0x0ba0|00                                             |.               |        num: 0 0xba0-0xba1 (1)
-      |                                               |                |        ids[0:0]: 0xba1-0xba1 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [126]{}: bound 0xba1-0xba6 (5)
 0x0ba0|   81 0b                                       | ..             |      timestamp_delta: 138 (139) 0xba1-0xba3 (2)
       |                                               |                |      timestamp: 11104 (1970-01-01T03:05:04Z)
@@ -1001,7 +1001,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0ba0|            02                                 |    .           |      mode: "idlist" (2) 0xba4-0xba5 (1)
       |                                               |                |      idlist{}: 0xba5-0xba6 (1)
 0x0ba0|               00                              |     .          |        num: 0 0xba5-0xba6 (1)
-      |                                               |                |        ids[0:0]: 0xba6-0xba6 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [127]{}: bound 0xba6-0xbab (5)
 0x0ba0|                  81 0b                        |      ..        |      timestamp_delta: 138 (139) 0xba6-0xba8 (2)
       |                                               |                |      timestamp: 11242 (1970-01-01T03:07:22Z)
@@ -1009,7 +1009,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0ba0|                           02                  |         .      |      mode: "idlist" (2) 0xba9-0xbaa (1)
       |                                               |                |      idlist{}: 0xbaa-0xbab (1)
 0x0ba0|                              00               |          .     |        num: 0 0xbaa-0xbab (1)
-      |                                               |                |        ids[0:0]: 0xbab-0xbab (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [128]{}: bound 0xbab-0xbb0 (5)
 0x0ba0|                                 81 0b         |           ..   |      timestamp_delta: 138 (139) 0xbab-0xbad (2)
       |                                               |                |      timestamp: 11380 (1970-01-01T03:09:40Z)
@@ -1017,7 +1017,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0ba0|                                          02   |              . |      mode: "idlist" (2) 0xbae-0xbaf (1)
       |                                               |                |      idlist{}: 0xbaf-0xbb0 (1)
 0x0ba0|                                             00|               .|        num: 0 0xbaf-0xbb0 (1)
-      |                                               |                |        ids[0:0]: 0xbb0-0xbb0 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [129]{}: bound 0xbb0-0xbb5 (5)
 0x0bb0|81 0a                                          |..              |      timestamp_delta: 137 (138) 0xbb0-0xbb2 (2)
       |                                               |                |      timestamp: 11517 (1970-01-01T03:11:57Z)
@@ -1025,7 +1025,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0bb0|         02                                    |   .            |      mode: "idlist" (2) 0xbb3-0xbb4 (1)
       |                                               |                |      idlist{}: 0xbb4-0xbb5 (1)
 0x0bb0|            00                                 |    .           |        num: 0 0xbb4-0xbb5 (1)
-      |                                               |                |        ids[0:0]: 0xbb5-0xbb5 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [130]{}: bound 0xbb5-0xbba (5)
 0x0bb0|               81 0a                           |     ..         |      timestamp_delta: 137 (138) 0xbb5-0xbb7 (2)
       |                                               |                |      timestamp: 11654 (1970-01-01T03:14:14Z)
@@ -1033,7 +1033,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0bb0|                        02                     |        .       |      mode: "idlist" (2) 0xbb8-0xbb9 (1)
       |                                               |                |      idlist{}: 0xbb9-0xbba (1)
 0x0bb0|                           00                  |         .      |        num: 0 0xbb9-0xbba (1)
-      |                                               |                |        ids[0:0]: 0xbba-0xbba (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [131]{}: bound 0xbba-0xbbf (5)
 0x0bb0|                              81 0a            |          ..    |      timestamp_delta: 137 (138) 0xbba-0xbbc (2)
       |                                               |                |      timestamp: 11791 (1970-01-01T03:16:31Z)
@@ -1041,7 +1041,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0bb0|                                       02      |             .  |      mode: "idlist" (2) 0xbbd-0xbbe (1)
       |                                               |                |      idlist{}: 0xbbe-0xbbf (1)
 0x0bb0|                                          00   |              . |        num: 0 0xbbe-0xbbf (1)
-      |                                               |                |        ids[0:0]: 0xbbf-0xbbf (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [132]{}: bound 0xbbf-0xbc4 (5)
 0x0bb0|                                             81|               .|      timestamp_delta: 137 (138) 0xbbf-0xbc1 (2)
 0x0bc0|0a                                             |.               |
@@ -1050,7 +1050,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0bc0|      02                                       |  .             |      mode: "idlist" (2) 0xbc2-0xbc3 (1)
       |                                               |                |      idlist{}: 0xbc3-0xbc4 (1)
 0x0bc0|         00                                    |   .            |        num: 0 0xbc3-0xbc4 (1)
-      |                                               |                |        ids[0:0]: 0xbc4-0xbc4 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [133]{}: bound 0xbc4-0xbc9 (5)
 0x0bc0|            81 0a                              |    ..          |      timestamp_delta: 137 (138) 0xbc4-0xbc6 (2)
       |                                               |                |      timestamp: 12065 (1970-01-01T03:21:05Z)
@@ -1058,7 +1058,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0bc0|                     02                        |       .        |      mode: "idlist" (2) 0xbc7-0xbc8 (1)
       |                                               |                |      idlist{}: 0xbc8-0xbc9 (1)
 0x0bc0|                        00                     |        .       |        num: 0 0xbc8-0xbc9 (1)
-      |                                               |                |        ids[0:0]: 0xbc9-0xbc9 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [134]{}: bound 0xbc9-0xd8e (453)
 0x0bc0|                           8d 56               |         .V     |      timestamp_delta: 1749 (1750) 0xbc9-0xbcb (2)
       |                                               |                |      timestamp: 13814 (1970-01-01T03:50:14Z)
@@ -1348,7 +1348,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0ff0|                           02                  |         .      |      mode: "idlist" (2) 0xff9-0xffa (1)
       |                                               |                |      idlist{}: 0xffa-0xffb (1)
 0x0ff0|                              00               |          .     |        num: 0 0xffa-0xffb (1)
-      |                                               |                |        ids[0:0]: 0xffb-0xffb (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [170]{}: bound 0xffb-0x1000 (5)
 0x0ff0|                                 82 3b         |           .;   |      timestamp_delta: 314 (315) 0xffb-0xffd (2)
       |                                               |                |      timestamp: 15825 (1970-01-01T04:23:45Z)
@@ -1356,7 +1356,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x0ff0|                                          02   |              . |      mode: "idlist" (2) 0xffe-0xfff (1)
       |                                               |                |      idlist{}: 0xfff-0x1000 (1)
 0x0ff0|                                             00|               .|        num: 0 0xfff-0x1000 (1)
-      |                                               |                |        ids[0:0]: 0x1000-0x1000 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [171]{}: bound 0x1000-0x1005 (5)
 0x1000|82 3b                                          |.;              |      timestamp_delta: 314 (315) 0x1000-0x1002 (2)
       |                                               |                |      timestamp: 16139 (1970-01-01T04:28:59Z)
@@ -1364,7 +1364,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1000|         02                                    |   .            |      mode: "idlist" (2) 0x1003-0x1004 (1)
       |                                               |                |      idlist{}: 0x1004-0x1005 (1)
 0x1000|            00                                 |    .           |        num: 0 0x1004-0x1005 (1)
-      |                                               |                |        ids[0:0]: 0x1005-0x1005 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [172]{}: bound 0x1005-0x100a (5)
 0x1000|               82 3b                           |     .;         |      timestamp_delta: 314 (315) 0x1005-0x1007 (2)
       |                                               |                |      timestamp: 16453 (1970-01-01T04:34:13Z)
@@ -1372,7 +1372,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1000|                        02                     |        .       |      mode: "idlist" (2) 0x1008-0x1009 (1)
       |                                               |                |      idlist{}: 0x1009-0x100a (1)
 0x1000|                           00                  |         .      |        num: 0 0x1009-0x100a (1)
-      |                                               |                |        ids[0:0]: 0x100a-0x100a (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [173]{}: bound 0x100a-0x100f (5)
 0x1000|                              82 3b            |          .;    |      timestamp_delta: 314 (315) 0x100a-0x100c (2)
       |                                               |                |      timestamp: 16767 (1970-01-01T04:39:27Z)
@@ -1380,7 +1380,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1000|                                       02      |             .  |      mode: "idlist" (2) 0x100d-0x100e (1)
       |                                               |                |      idlist{}: 0x100e-0x100f (1)
 0x1000|                                          00   |              . |        num: 0 0x100e-0x100f (1)
-      |                                               |                |        ids[0:0]: 0x100f-0x100f (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [174]{}: bound 0x100f-0x1014 (5)
 0x1000|                                             82|               .|      timestamp_delta: 314 (315) 0x100f-0x1011 (2)
 0x1010|3b                                             |;               |
@@ -1389,7 +1389,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1010|      02                                       |  .             |      mode: "idlist" (2) 0x1012-0x1013 (1)
       |                                               |                |      idlist{}: 0x1013-0x1014 (1)
 0x1010|         00                                    |   .            |        num: 0 0x1013-0x1014 (1)
-      |                                               |                |        ids[0:0]: 0x1014-0x1014 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [175]{}: bound 0x1014-0x1019 (5)
 0x1010|            82 3b                              |    .;          |      timestamp_delta: 314 (315) 0x1014-0x1016 (2)
       |                                               |                |      timestamp: 17395 (1970-01-01T04:49:55Z)
@@ -1397,7 +1397,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1010|                     02                        |       .        |      mode: "idlist" (2) 0x1017-0x1018 (1)
       |                                               |                |      idlist{}: 0x1018-0x1019 (1)
 0x1010|                        00                     |        .       |        num: 0 0x1018-0x1019 (1)
-      |                                               |                |        ids[0:0]: 0x1019-0x1019 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [176]{}: bound 0x1019-0x101e (5)
 0x1010|                           82 3b               |         .;     |      timestamp_delta: 314 (315) 0x1019-0x101b (2)
       |                                               |                |      timestamp: 17709 (1970-01-01T04:55:09Z)
@@ -1405,7 +1405,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1010|                                    02         |            .   |      mode: "idlist" (2) 0x101c-0x101d (1)
       |                                               |                |      idlist{}: 0x101d-0x101e (1)
 0x1010|                                       00      |             .  |        num: 0 0x101d-0x101e (1)
-      |                                               |                |        ids[0:0]: 0x101e-0x101e (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [177]{}: bound 0x101e-0x1023 (5)
 0x1010|                                          82 3a|              .:|      timestamp_delta: 313 (314) 0x101e-0x1020 (2)
       |                                               |                |      timestamp: 18022 (1970-01-01T05:00:22Z)
@@ -1413,7 +1413,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1020|   02                                          | .              |      mode: "idlist" (2) 0x1021-0x1022 (1)
       |                                               |                |      idlist{}: 0x1022-0x1023 (1)
 0x1020|      00                                       |  .             |        num: 0 0x1022-0x1023 (1)
-      |                                               |                |        ids[0:0]: 0x1023-0x1023 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [178]{}: bound 0x1023-0x1028 (5)
 0x1020|         82 3a                                 |   .:           |      timestamp_delta: 313 (314) 0x1023-0x1025 (2)
       |                                               |                |      timestamp: 18335 (1970-01-01T05:05:35Z)
@@ -1421,7 +1421,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1020|                  02                           |      .         |      mode: "idlist" (2) 0x1026-0x1027 (1)
       |                                               |                |      idlist{}: 0x1027-0x1028 (1)
 0x1020|                     00                        |       .        |        num: 0 0x1027-0x1028 (1)
-      |                                               |                |        ids[0:0]: 0x1028-0x1028 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [179]{}: bound 0x1028-0x102d (5)
 0x1020|                        82 3a                  |        .:      |      timestamp_delta: 313 (314) 0x1028-0x102a (2)
       |                                               |                |      timestamp: 18648 (1970-01-01T05:10:48Z)
@@ -1429,7 +1429,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1020|                                 02            |           .    |      mode: "idlist" (2) 0x102b-0x102c (1)
       |                                               |                |      idlist{}: 0x102c-0x102d (1)
 0x1020|                                    00         |            .   |        num: 0 0x102c-0x102d (1)
-      |                                               |                |        ids[0:0]: 0x102d-0x102d (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [180]{}: bound 0x102d-0x1032 (5)
 0x1020|                                       82 3a   |             .: |      timestamp_delta: 313 (314) 0x102d-0x102f (2)
       |                                               |                |      timestamp: 18961 (1970-01-01T05:16:01Z)
@@ -1437,7 +1437,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1030|02                                             |.               |      mode: "idlist" (2) 0x1030-0x1031 (1)
       |                                               |                |      idlist{}: 0x1031-0x1032 (1)
 0x1030|   00                                          | .              |        num: 0 0x1031-0x1032 (1)
-      |                                               |                |        ids[0:0]: 0x1032-0x1032 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [181]{}: bound 0x1032-0x1037 (5)
 0x1030|      82 3a                                    |  .:            |      timestamp_delta: 313 (314) 0x1032-0x1034 (2)
       |                                               |                |      timestamp: 19274 (1970-01-01T05:21:14Z)
@@ -1445,7 +1445,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1030|               02                              |     .          |      mode: "idlist" (2) 0x1035-0x1036 (1)
       |                                               |                |      idlist{}: 0x1036-0x1037 (1)
 0x1030|                  00                           |      .         |        num: 0 0x1036-0x1037 (1)
-      |                                               |                |        ids[0:0]: 0x1037-0x1037 (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [182]{}: bound 0x1037-0x103c (5)
 0x1030|                     82 3a                     |       .:       |      timestamp_delta: 313 (314) 0x1037-0x1039 (2)
       |                                               |                |      timestamp: 19587 (1970-01-01T05:26:27Z)
@@ -1453,7 +1453,7 @@ $ fq -d negentropy dv bigmessagewitheverything
 0x1030|                              02               |          .     |      mode: "idlist" (2) 0x103a-0x103b (1)
       |                                               |                |      idlist{}: 0x103b-0x103c (1)
 0x1030|                                 00            |           .    |        num: 0 0x103b-0x103c (1)
-      |                                               |                |        ids[0:0]: 0x103c-0x103c (0)
+      |                                               |                |        ids[0:0]:
       |                                               |                |    [183]{}: bound 0x103c-0x1050 (20)
 0x1030|                                    81 63      |            .c  |      timestamp_delta: 226 (227) 0x103c-0x103e (2)
       |                                               |                |      timestamp: 19813 (1970-01-01T05:30:13Z)

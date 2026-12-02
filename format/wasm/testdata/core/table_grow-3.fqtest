@@ -68,7 +68,7 @@ $ fq -d wasm dv table_grow-3.wasm
     |                                               |                |              code{}: 0x29-0x32 (9)
     |                                               |                |                t{}: 0x29-0x2a (1)
 0x20|                           00                  |         .      |                  n: 0 (valid) 0x29-0x2a (1)
-    |                                               |                |                  x[0:0]: 0x2a-0x2a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x2a-0x32 (8)
     |                                               |                |                  [0]{}: in 0x2a-0x2c (2)
 0x20|                              d0               |          .     |                    opcode: "ref.null" (0xd0) 0x2a-0x2b (1)

@@ -77,7 +77,7 @@ $ fq -d wasm dv imports-39.wasm
     |                                               |                |              code{}: 0x39-0x40 (7)
     |                                               |                |                t{}: 0x39-0x3a (1)
 0x30|                           00                  |         .      |                  n: 0 (valid) 0x39-0x3a (1)
-    |                                               |                |                  x[0:0]: 0x3a-0x3a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x3a-0x40 (6)
     |                                               |                |                  [0]{}: in 0x3a-0x3c (2)
 0x30|                              20               |                |                    opcode: "local.get" (0x20) 0x3a-0x3b (1)

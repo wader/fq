@@ -90,7 +90,7 @@ $ fq -d wasm dv linking-16.wasm
     |                                               |                |              code{}: 0x3e-0x45 (7)
     |                                               |                |                t{}: 0x3e-0x3f (1)
 0x30|                                          00   |              . |                  n: 0 (valid) 0x3e-0x3f (1)
-    |                                               |                |                  x[0:0]: 0x3f-0x3f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x3f-0x45 (6)
     |                                               |                |                  [0]{}: in 0x3f-0x41 (2)
 0x30|                                             20|                |                    opcode: "local.get" (0x20) 0x3f-0x40 (1)

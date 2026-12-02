@@ -279,7 +279,7 @@ $ fq -d tzif dv WET
      |                                               |                |    time_zone_designations[0:2]: 0x2a6-0x2af (9)
 0x2a0|                  57 45 53 54 00               |      WEST.     |      [0]: "WEST" time_zone_designation 0x2a6-0x2ab (5)
 0x2a0|                                 57 45 54 00   |           WET. |      [1]: "WET" time_zone_designation 0x2ab-0x2af (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2af-0x2af (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x2af-0x2b3 (4)
 0x2a0|                                             01|               .|      [0]: 1 standard_wall_indicator (valid) 0x2af-0x2b0 (1)
 0x2b0|01                                             |.               |      [1]: 1 standard_wall_indicator (valid) 0x2b0-0x2b1 (1)
@@ -633,7 +633,7 @@ $ fq -d tzif dv WET
      |                                               |                |    time_zone_designations[0:2]: 0x745-0x74e (9)
 0x740|               57 45 53 54 00                  |     WEST.      |      [0]: "WEST" time_zone_designation 0x745-0x74a (5)
 0x740|                              57 45 54 00      |          WET.  |      [1]: "WET" time_zone_designation 0x74a-0x74e (4)
-     |                                               |                |    leap_second_records[0:0]: 0x74e-0x74e (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x74e-0x752 (4)
 0x740|                                          01   |              . |      [0]: 1 standard_wall_indicator (valid) 0x74e-0x74f (1)
 0x740|                                             01|               .|      [1]: 1 standard_wall_indicator (valid) 0x74f-0x750 (1)

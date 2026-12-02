@@ -55,7 +55,7 @@ $ fq -d wasm dv float_exprs-50.wasm
     |                                               |                |              code{}: 0x2a-0x3a (16)
     |                                               |                |                t{}: 0x2a-0x2b (1)
 0x20|                              00               |          .     |                  n: 0 (valid) 0x2a-0x2b (1)
-    |                                               |                |                  x[0:0]: 0x2b-0x2b (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0x2b-0x3a (15)
     |                                               |                |                  [0]{}: in 0x2b-0x30 (5)
 0x20|                                 43            |           C    |                    opcode: "f32.const" (0x43) 0x2b-0x2c (1)

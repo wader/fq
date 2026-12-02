@@ -52,9 +52,9 @@ $ fq -d tzif dv Nairobi
 0x060|                                       45 41 54|             EAT|      [2]: "EAT" time_zone_designation 0x6d-0x71 (4)
 0x070|00                                             |.               |
 0x070|   2b 30 32 34 35 00                           | +0245.         |      [3]: "+0245" time_zone_designation 0x71-0x77 (6)
-     |                                               |                |    leap_second_records[0:0]: 0x77-0x77 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x77-0x77 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x77-0x77 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x77-0xa3 (44)
 0x070|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0x77-0x7b (4)
 0x070|                                 32            |           2    |    ver: "2" (0x32) (valid) 0x7b-0x7c (1)
@@ -111,9 +111,9 @@ $ fq -d tzif dv Nairobi
 0x0f0|                        45 41 54 00            |        EAT.    |      [2]: "EAT" time_zone_designation 0xf8-0xfc (4)
 0x0f0|                                    2b 30 32 34|            +024|      [3]: "+0245" time_zone_designation 0xfc-0x102 (6)
 0x100|35 00                                          |5.              |
-     |                                               |                |    leap_second_records[0:0]: 0x102-0x102 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x102-0x102 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x102-0x102 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x102-0x109 (7)
 0x100|      0a                                       |  .             |    nl1: 10 (valid) 0x102-0x103 (1)
 0x100|         45 41 54 2d 33                        |   EAT-3        |    tz_string: "EAT-3" 0x103-0x108 (5)

@@ -174,8 +174,8 @@ $ fq -d tzif dv Porto_Velho
      |                                               |                |      [26]{}: leap_second_record 0x1b0-0x1b8 (8)
 0x1b0|58 68 46 9a                                    |XhF.            |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x1b0-0x1b4 (4)
 0x1b0|            00 00 00 1b                        |    ....        |        corr: 27 0x1b4-0x1b8 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x1b8-0x1b8 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1b8-0x1b8 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1b8-0x1e4 (44)
 0x1b0|                        54 5a 69 66            |        TZif    |    magic: 0x545a6966 (valid) 0x1b8-0x1bc (4)
 0x1b0|                                    32         |            2   |    ver: "2" (0x32) (valid) 0x1bc-0x1bd (1)
@@ -372,8 +372,8 @@ $ fq -d tzif dv Porto_Velho
      |                                               |                |      [26]{}: leap_second_record 0x448-0x454 (12)
 0x440|                        00 00 00 00 58 68 46 9a|        ....XhF.|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x448-0x450 (8)
 0x450|00 00 00 1b                                    |....            |        corr: 27 0x450-0x454 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x454-0x454 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x454-0x454 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x454-0x456 (2)
 0x450|            0a                                 |    .           |    nl1: 10 (valid) 0x454-0x455 (1)
      |                                               |                |    tz_string: "" 0x455-0x455 (0)

@@ -35,7 +35,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
 0x010|                  60                           |      `         |              tag: 0x60 (valid) 0x16-0x17 (1)
      |                                               |                |              rt1{}: 0x17-0x18 (1)
 0x010|                     00                        |       .        |                n: 0 (valid) 0x17-0x18 (1)
-     |                                               |                |                x[0:0]: 0x18-0x18 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x18-0x1a (2)
 0x010|                        01                     |        .       |                n: 1 (valid) 0x18-0x19 (1)
      |                                               |                |                x[0:1]: 0x19-0x1a (1)
@@ -410,7 +410,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x3da-0x3e3 (9)
      |                                               |                |                t{}: 0x3da-0x3db (1)
 0x3d0|                              00               |          .     |                  n: 0 (valid) 0x3da-0x3db (1)
-     |                                               |                |                  x[0:0]: 0x3db-0x3db (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x3db-0x3e3 (8)
      |                                               |                |                  [0]{}: in 0x3db-0x3dd (2)
 0x3d0|                                 20            |                |                    opcode: "local.get" (0x20) 0x3db-0x3dc (1)
@@ -428,7 +428,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x3e4-0x3ed (9)
      |                                               |                |                t{}: 0x3e4-0x3e5 (1)
 0x3e0|            00                                 |    .           |                  n: 0 (valid) 0x3e4-0x3e5 (1)
-     |                                               |                |                  x[0:0]: 0x3e5-0x3e5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x3e5-0x3ed (8)
      |                                               |                |                  [0]{}: in 0x3e5-0x3e7 (2)
 0x3e0|               20                              |                |                    opcode: "local.get" (0x20) 0x3e5-0x3e6 (1)
@@ -446,7 +446,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x3ee-0x3f5 (7)
      |                                               |                |                t{}: 0x3ee-0x3ef (1)
 0x3e0|                                          00   |              . |                  n: 0 (valid) 0x3ee-0x3ef (1)
-     |                                               |                |                  x[0:0]: 0x3ef-0x3ef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3ef-0x3f5 (6)
      |                                               |                |                  [0]{}: in 0x3ef-0x3f1 (2)
 0x3e0|                                             20|                |                    opcode: "local.get" (0x20) 0x3ef-0x3f0 (1)
@@ -461,7 +461,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x3f6-0x41f (41)
      |                                               |                |                t{}: 0x3f6-0x3f7 (1)
 0x3f0|                  00                           |      .         |                  n: 0 (valid) 0x3f6-0x3f7 (1)
-     |                                               |                |                  x[0:0]: 0x3f7-0x3f7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x3f7-0x41f (40)
      |                                               |                |                  [0]{}: in 0x3f7-0x409 (18)
 0x3f0|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x3f7-0x3f8 (1)
@@ -483,7 +483,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x420-0x449 (41)
      |                                               |                |                t{}: 0x420-0x421 (1)
 0x420|00                                             |.               |                  n: 0 (valid) 0x420-0x421 (1)
-     |                                               |                |                  x[0:0]: 0x421-0x421 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x421-0x449 (40)
      |                                               |                |                  [0]{}: in 0x421-0x433 (18)
 0x420|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x421-0x422 (1)
@@ -505,7 +505,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x44a-0x473 (41)
      |                                               |                |                t{}: 0x44a-0x44b (1)
 0x440|                              00               |          .     |                  n: 0 (valid) 0x44a-0x44b (1)
-     |                                               |                |                  x[0:0]: 0x44b-0x44b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x44b-0x473 (40)
      |                                               |                |                  [0]{}: in 0x44b-0x45d (18)
 0x440|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x44b-0x44c (1)
@@ -527,7 +527,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x474-0x49d (41)
      |                                               |                |                t{}: 0x474-0x475 (1)
 0x470|            00                                 |    .           |                  n: 0 (valid) 0x474-0x475 (1)
-     |                                               |                |                  x[0:0]: 0x475-0x475 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x475-0x49d (40)
      |                                               |                |                  [0]{}: in 0x475-0x487 (18)
 0x470|               fd                              |     .          |                    opcode: "vector" (0xfd) 0x475-0x476 (1)
@@ -549,7 +549,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x49e-0x4c7 (41)
      |                                               |                |                t{}: 0x49e-0x49f (1)
 0x490|                                          00   |              . |                  n: 0 (valid) 0x49e-0x49f (1)
-     |                                               |                |                  x[0:0]: 0x49f-0x49f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x49f-0x4c7 (40)
      |                                               |                |                  [0]{}: in 0x49f-0x4b1 (18)
 0x490|                                             fd|               .|                    opcode: "vector" (0xfd) 0x49f-0x4a0 (1)
@@ -571,7 +571,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x4c8-0x4f1 (41)
      |                                               |                |                t{}: 0x4c8-0x4c9 (1)
 0x4c0|                        00                     |        .       |                  n: 0 (valid) 0x4c8-0x4c9 (1)
-     |                                               |                |                  x[0:0]: 0x4c9-0x4c9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x4c9-0x4f1 (40)
      |                                               |                |                  [0]{}: in 0x4c9-0x4db (18)
 0x4c0|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x4c9-0x4ca (1)
@@ -593,7 +593,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x4f2-0x51b (41)
      |                                               |                |                t{}: 0x4f2-0x4f3 (1)
 0x4f0|      00                                       |  .             |                  n: 0 (valid) 0x4f2-0x4f3 (1)
-     |                                               |                |                  x[0:0]: 0x4f3-0x4f3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x4f3-0x51b (40)
      |                                               |                |                  [0]{}: in 0x4f3-0x505 (18)
 0x4f0|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x4f3-0x4f4 (1)
@@ -615,7 +615,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x51c-0x545 (41)
      |                                               |                |                t{}: 0x51c-0x51d (1)
 0x510|                                    00         |            .   |                  n: 0 (valid) 0x51c-0x51d (1)
-     |                                               |                |                  x[0:0]: 0x51d-0x51d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x51d-0x545 (40)
      |                                               |                |                  [0]{}: in 0x51d-0x52f (18)
 0x510|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x51d-0x51e (1)
@@ -637,7 +637,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x546-0x55f (25)
      |                                               |                |                t{}: 0x546-0x547 (1)
 0x540|                  00                           |      .         |                  n: 0 (valid) 0x546-0x547 (1)
-     |                                               |                |                  x[0:0]: 0x547-0x547 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x547-0x55f (24)
      |                                               |                |                  [0]{}: in 0x547-0x549 (2)
 0x540|                     20                        |                |                    opcode: "local.get" (0x20) 0x547-0x548 (1)
@@ -657,7 +657,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x560-0x579 (25)
      |                                               |                |                t{}: 0x560-0x561 (1)
 0x560|00                                             |.               |                  n: 0 (valid) 0x560-0x561 (1)
-     |                                               |                |                  x[0:0]: 0x561-0x561 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x561-0x579 (24)
      |                                               |                |                  [0]{}: in 0x561-0x573 (18)
 0x560|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x561-0x562 (1)
@@ -677,7 +677,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x57a-0x593 (25)
      |                                               |                |                t{}: 0x57a-0x57b (1)
 0x570|                              00               |          .     |                  n: 0 (valid) 0x57a-0x57b (1)
-     |                                               |                |                  x[0:0]: 0x57b-0x57b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x57b-0x593 (24)
      |                                               |                |                  [0]{}: in 0x57b-0x58d (18)
 0x570|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x57b-0x57c (1)
@@ -697,7 +697,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x594-0x5ad (25)
      |                                               |                |                t{}: 0x594-0x595 (1)
 0x590|            00                                 |    .           |                  n: 0 (valid) 0x594-0x595 (1)
-     |                                               |                |                  x[0:0]: 0x595-0x595 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x595-0x5ad (24)
      |                                               |                |                  [0]{}: in 0x595-0x597 (2)
 0x590|               20                              |                |                    opcode: "local.get" (0x20) 0x595-0x596 (1)
@@ -717,7 +717,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x5ae-0x5c7 (25)
      |                                               |                |                t{}: 0x5ae-0x5af (1)
 0x5a0|                                          00   |              . |                  n: 0 (valid) 0x5ae-0x5af (1)
-     |                                               |                |                  x[0:0]: 0x5af-0x5af (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5af-0x5c7 (24)
      |                                               |                |                  [0]{}: in 0x5af-0x5c1 (18)
 0x5a0|                                             fd|               .|                    opcode: "vector" (0xfd) 0x5af-0x5b0 (1)
@@ -737,7 +737,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x5c8-0x5e1 (25)
      |                                               |                |                t{}: 0x5c8-0x5c9 (1)
 0x5c0|                        00                     |        .       |                  n: 0 (valid) 0x5c8-0x5c9 (1)
-     |                                               |                |                  x[0:0]: 0x5c9-0x5c9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5c9-0x5e1 (24)
      |                                               |                |                  [0]{}: in 0x5c9-0x5db (18)
 0x5c0|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x5c9-0x5ca (1)
@@ -757,7 +757,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x5e2-0x5fb (25)
      |                                               |                |                t{}: 0x5e2-0x5e3 (1)
 0x5e0|      00                                       |  .             |                  n: 0 (valid) 0x5e2-0x5e3 (1)
-     |                                               |                |                  x[0:0]: 0x5e3-0x5e3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5e3-0x5fb (24)
      |                                               |                |                  [0]{}: in 0x5e3-0x5f5 (18)
 0x5e0|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x5e3-0x5e4 (1)
@@ -777,7 +777,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x5fc-0x615 (25)
      |                                               |                |                t{}: 0x5fc-0x5fd (1)
 0x5f0|                                    00         |            .   |                  n: 0 (valid) 0x5fc-0x5fd (1)
-     |                                               |                |                  x[0:0]: 0x5fd-0x5fd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5fd-0x615 (24)
      |                                               |                |                  [0]{}: in 0x5fd-0x60f (18)
 0x5f0|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x5fd-0x5fe (1)
@@ -797,7 +797,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x616-0x63f (41)
      |                                               |                |                t{}: 0x616-0x617 (1)
 0x610|                  00                           |      .         |                  n: 0 (valid) 0x616-0x617 (1)
-     |                                               |                |                  x[0:0]: 0x617-0x617 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x617-0x63f (40)
      |                                               |                |                  [0]{}: in 0x617-0x629 (18)
 0x610|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x617-0x618 (1)
@@ -819,7 +819,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x640-0x669 (41)
      |                                               |                |                t{}: 0x640-0x641 (1)
 0x640|00                                             |.               |                  n: 0 (valid) 0x640-0x641 (1)
-     |                                               |                |                  x[0:0]: 0x641-0x641 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x641-0x669 (40)
      |                                               |                |                  [0]{}: in 0x641-0x653 (18)
 0x640|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x641-0x642 (1)
@@ -841,7 +841,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x66a-0x693 (41)
      |                                               |                |                t{}: 0x66a-0x66b (1)
 0x660|                              00               |          .     |                  n: 0 (valid) 0x66a-0x66b (1)
-     |                                               |                |                  x[0:0]: 0x66b-0x66b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x66b-0x693 (40)
      |                                               |                |                  [0]{}: in 0x66b-0x67d (18)
 0x660|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x66b-0x66c (1)
@@ -863,7 +863,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x694-0x6bd (41)
      |                                               |                |                t{}: 0x694-0x695 (1)
 0x690|            00                                 |    .           |                  n: 0 (valid) 0x694-0x695 (1)
-     |                                               |                |                  x[0:0]: 0x695-0x695 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x695-0x6bd (40)
      |                                               |                |                  [0]{}: in 0x695-0x6a7 (18)
 0x690|               fd                              |     .          |                    opcode: "vector" (0xfd) 0x695-0x696 (1)
@@ -885,7 +885,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x6be-0x6e7 (41)
      |                                               |                |                t{}: 0x6be-0x6bf (1)
 0x6b0|                                          00   |              . |                  n: 0 (valid) 0x6be-0x6bf (1)
-     |                                               |                |                  x[0:0]: 0x6bf-0x6bf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x6bf-0x6e7 (40)
      |                                               |                |                  [0]{}: in 0x6bf-0x6d1 (18)
 0x6b0|                                             fd|               .|                    opcode: "vector" (0xfd) 0x6bf-0x6c0 (1)
@@ -907,7 +907,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x6e8-0x711 (41)
      |                                               |                |                t{}: 0x6e8-0x6e9 (1)
 0x6e0|                        00                     |        .       |                  n: 0 (valid) 0x6e8-0x6e9 (1)
-     |                                               |                |                  x[0:0]: 0x6e9-0x6e9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x6e9-0x711 (40)
      |                                               |                |                  [0]{}: in 0x6e9-0x6fb (18)
 0x6e0|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x6e9-0x6ea (1)
@@ -929,7 +929,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x712-0x73b (41)
      |                                               |                |                t{}: 0x712-0x713 (1)
 0x710|      00                                       |  .             |                  n: 0 (valid) 0x712-0x713 (1)
-     |                                               |                |                  x[0:0]: 0x713-0x713 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x713-0x73b (40)
      |                                               |                |                  [0]{}: in 0x713-0x725 (18)
 0x710|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x713-0x714 (1)
@@ -951,7 +951,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x73c-0x765 (41)
      |                                               |                |                t{}: 0x73c-0x73d (1)
 0x730|                                    00         |            .   |                  n: 0 (valid) 0x73c-0x73d (1)
-     |                                               |                |                  x[0:0]: 0x73d-0x73d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x73d-0x765 (40)
      |                                               |                |                  [0]{}: in 0x73d-0x74f (18)
 0x730|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x73d-0x73e (1)
@@ -973,7 +973,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x766-0x77f (25)
      |                                               |                |                t{}: 0x766-0x767 (1)
 0x760|                  00                           |      .         |                  n: 0 (valid) 0x766-0x767 (1)
-     |                                               |                |                  x[0:0]: 0x767-0x767 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x767-0x77f (24)
      |                                               |                |                  [0]{}: in 0x767-0x769 (2)
 0x760|                     20                        |                |                    opcode: "local.get" (0x20) 0x767-0x768 (1)
@@ -993,7 +993,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x780-0x799 (25)
      |                                               |                |                t{}: 0x780-0x781 (1)
 0x780|00                                             |.               |                  n: 0 (valid) 0x780-0x781 (1)
-     |                                               |                |                  x[0:0]: 0x781-0x781 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x781-0x799 (24)
      |                                               |                |                  [0]{}: in 0x781-0x793 (18)
 0x780|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x781-0x782 (1)
@@ -1013,7 +1013,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x79a-0x7b3 (25)
      |                                               |                |                t{}: 0x79a-0x79b (1)
 0x790|                              00               |          .     |                  n: 0 (valid) 0x79a-0x79b (1)
-     |                                               |                |                  x[0:0]: 0x79b-0x79b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x79b-0x7b3 (24)
      |                                               |                |                  [0]{}: in 0x79b-0x7ad (18)
 0x790|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x79b-0x79c (1)
@@ -1033,7 +1033,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x7b4-0x7cd (25)
      |                                               |                |                t{}: 0x7b4-0x7b5 (1)
 0x7b0|            00                                 |    .           |                  n: 0 (valid) 0x7b4-0x7b5 (1)
-     |                                               |                |                  x[0:0]: 0x7b5-0x7b5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7b5-0x7cd (24)
      |                                               |                |                  [0]{}: in 0x7b5-0x7b7 (2)
 0x7b0|               20                              |                |                    opcode: "local.get" (0x20) 0x7b5-0x7b6 (1)
@@ -1053,7 +1053,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x7ce-0x7e7 (25)
      |                                               |                |                t{}: 0x7ce-0x7cf (1)
 0x7c0|                                          00   |              . |                  n: 0 (valid) 0x7ce-0x7cf (1)
-     |                                               |                |                  x[0:0]: 0x7cf-0x7cf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7cf-0x7e7 (24)
      |                                               |                |                  [0]{}: in 0x7cf-0x7e1 (18)
 0x7c0|                                             fd|               .|                    opcode: "vector" (0xfd) 0x7cf-0x7d0 (1)
@@ -1073,7 +1073,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x7e8-0x801 (25)
      |                                               |                |                t{}: 0x7e8-0x7e9 (1)
 0x7e0|                        00                     |        .       |                  n: 0 (valid) 0x7e8-0x7e9 (1)
-     |                                               |                |                  x[0:0]: 0x7e9-0x7e9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7e9-0x801 (24)
      |                                               |                |                  [0]{}: in 0x7e9-0x7fb (18)
 0x7e0|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x7e9-0x7ea (1)
@@ -1093,7 +1093,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x802-0x81b (25)
      |                                               |                |                t{}: 0x802-0x803 (1)
 0x800|      00                                       |  .             |                  n: 0 (valid) 0x802-0x803 (1)
-     |                                               |                |                  x[0:0]: 0x803-0x803 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x803-0x81b (24)
      |                                               |                |                  [0]{}: in 0x803-0x815 (18)
 0x800|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x803-0x804 (1)
@@ -1113,7 +1113,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x81c-0x835 (25)
      |                                               |                |                t{}: 0x81c-0x81d (1)
 0x810|                                    00         |            .   |                  n: 0 (valid) 0x81c-0x81d (1)
-     |                                               |                |                  x[0:0]: 0x81d-0x81d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x81d-0x835 (24)
      |                                               |                |                  [0]{}: in 0x81d-0x82f (18)
 0x810|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x81d-0x81e (1)
@@ -1133,7 +1133,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x836-0x84d (23)
      |                                               |                |                t{}: 0x836-0x837 (1)
 0x830|                  00                           |      .         |                  n: 0 (valid) 0x836-0x837 (1)
-     |                                               |                |                  x[0:0]: 0x837-0x837 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x837-0x84d (22)
      |                                               |                |                  [0]{}: in 0x837-0x849 (18)
 0x830|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x837-0x838 (1)
@@ -1150,7 +1150,7 @@ $ fq -d wasm dv simd_f64x2-0.wasm
      |                                               |                |              code{}: 0x84e-0x865 (23)
      |                                               |                |                t{}: 0x84e-0x84f (1)
 0x840|                                          00   |              . |                  n: 0 (valid) 0x84e-0x84f (1)
-     |                                               |                |                  x[0:0]: 0x84f-0x84f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x84f-0x865 (22)
      |                                               |                |                  [0]{}: in 0x84f-0x861 (18)
 0x840|                                             fd|               .|                    opcode: "vector" (0xfd) 0x84f-0x850 (1)

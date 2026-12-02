@@ -82,7 +82,7 @@ $ fq -d wasm dv simd_f32x4_rounding-0.wasm
     |                                               |                |              code{}: 0x57-0x5d (6)
     |                                               |                |                t{}: 0x57-0x58 (1)
 0x50|                     00                        |       .        |                  n: 0 (valid) 0x57-0x58 (1)
-    |                                               |                |                  x[0:0]: 0x58-0x58 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x58-0x5d (5)
     |                                               |                |                  [0]{}: in 0x58-0x5a (2)
 0x50|                        20                     |                |                    opcode: "local.get" (0x20) 0x58-0x59 (1)
@@ -97,7 +97,7 @@ $ fq -d wasm dv simd_f32x4_rounding-0.wasm
     |                                               |                |              code{}: 0x5e-0x64 (6)
     |                                               |                |                t{}: 0x5e-0x5f (1)
 0x50|                                          00   |              . |                  n: 0 (valid) 0x5e-0x5f (1)
-    |                                               |                |                  x[0:0]: 0x5f-0x5f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x5f-0x64 (5)
     |                                               |                |                  [0]{}: in 0x5f-0x61 (2)
 0x50|                                             20|                |                    opcode: "local.get" (0x20) 0x5f-0x60 (1)
@@ -112,7 +112,7 @@ $ fq -d wasm dv simd_f32x4_rounding-0.wasm
     |                                               |                |              code{}: 0x65-0x6b (6)
     |                                               |                |                t{}: 0x65-0x66 (1)
 0x60|               00                              |     .          |                  n: 0 (valid) 0x65-0x66 (1)
-    |                                               |                |                  x[0:0]: 0x66-0x66 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x66-0x6b (5)
     |                                               |                |                  [0]{}: in 0x66-0x68 (2)
 0x60|                  20                           |                |                    opcode: "local.get" (0x20) 0x66-0x67 (1)
@@ -127,7 +127,7 @@ $ fq -d wasm dv simd_f32x4_rounding-0.wasm
     |                                               |                |              code{}: 0x6c-0x72 (6)
     |                                               |                |                t{}: 0x6c-0x6d (1)
 0x60|                                    00         |            .   |                  n: 0 (valid) 0x6c-0x6d (1)
-    |                                               |                |                  x[0:0]: 0x6d-0x6d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x6d-0x72 (5)
     |                                               |                |                  [0]{}: in 0x6d-0x6f (2)
 0x60|                                       20      |                |                    opcode: "local.get" (0x20) 0x6d-0x6e (1)

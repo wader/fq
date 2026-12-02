@@ -132,7 +132,7 @@ func dumpEx(v *decode.Value, ctx *dumpCtx, depth int, rootV *decode.Value, rootD
 	}
 
 	var desc string
-	isSynthetic := false
+	isSynthetic := v.Flags.IsSynthetic()
 
 	switch vv := v.V.(type) {
 	case *decode.Compound:
@@ -156,7 +156,6 @@ func dumpEx(v *decode.Value, ctx *dumpCtx, depth int, rootV *decode.Value, rootD
 			cfmt(colField, " (%s)", deco.ValueColor(actual).F(previewValue(actual, df, opts)))
 		}
 		desc = vv.ScalarDescription()
-		isSynthetic = v.Flags.IsSynthetic()
 	default:
 		panic(fmt.Sprintf("unreachable vv %#+v", vv))
 	}

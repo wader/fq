@@ -14,10 +14,10 @@ $ fq -d wasm dv local_set-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0xe-0x12 (4)
 0x000|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
      |                                               |                |              rt1{}: 0xf-0x11 (2)
@@ -26,7 +26,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x010|7f                                             |.               |                  [0]: "i32" (0x7f) t 0x10-0x11 (1)
      |                                               |                |              rt2{}: 0x11-0x12 (1)
 0x010|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-     |                                               |                |                x[0:0]: 0x12-0x12 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x12-0x16 (4)
 0x010|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
      |                                               |                |              rt1{}: 0x13-0x15 (2)
@@ -35,7 +35,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x010|            7e                                 |    ~           |                  [0]: "i64" (0x7e) t 0x14-0x15 (1)
      |                                               |                |              rt2{}: 0x15-0x16 (1)
 0x010|               00                              |     .          |                n: 0 (valid) 0x15-0x16 (1)
-     |                                               |                |                x[0:0]: 0x16-0x16 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [3]{}: ft 0x16-0x1a (4)
 0x010|                  60                           |      `         |              tag: 0x60 (valid) 0x16-0x17 (1)
      |                                               |                |              rt1{}: 0x17-0x19 (2)
@@ -44,7 +44,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x010|                        7d                     |        }       |                  [0]: "f32" (0x7d) t 0x18-0x19 (1)
      |                                               |                |              rt2{}: 0x19-0x1a (1)
 0x010|                           00                  |         .      |                n: 0 (valid) 0x19-0x1a (1)
-     |                                               |                |                x[0:0]: 0x1a-0x1a (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [4]{}: ft 0x1a-0x1e (4)
 0x010|                              60               |          `     |              tag: 0x60 (valid) 0x1a-0x1b (1)
      |                                               |                |              rt1{}: 0x1b-0x1d (2)
@@ -53,7 +53,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x010|                                    7c         |            |   |                  [0]: "f64" (0x7c) t 0x1c-0x1d (1)
      |                                               |                |              rt2{}: 0x1d-0x1e (1)
 0x010|                                       00      |             .  |                n: 0 (valid) 0x1d-0x1e (1)
-     |                                               |                |                x[0:0]: 0x1e-0x1e (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [5]{}: ft 0x1e-0x26 (8)
 0x010|                                          60   |              ` |              tag: 0x60 (valid) 0x1e-0x1f (1)
      |                                               |                |              rt1{}: 0x1f-0x25 (6)
@@ -66,7 +66,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x020|            7f                                 |    .           |                  [4]: "i32" (0x7f) t 0x24-0x25 (1)
      |                                               |                |              rt2{}: 0x25-0x26 (1)
 0x020|               00                              |     .          |                n: 0 (valid) 0x25-0x26 (1)
-     |                                               |                |                x[0:0]: 0x26-0x26 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [6]{}: ft 0x26-0x2f (9)
 0x020|                  60                           |      `         |              tag: 0x60 (valid) 0x26-0x27 (1)
      |                                               |                |              rt1{}: 0x27-0x2d (6)
@@ -344,7 +344,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x1af-0x1b5 (6)
      |                                               |                |                t{}: 0x1af-0x1b0 (1)
 0x1a0|                                             00|               .|                  n: 0 (valid) 0x1af-0x1b0 (1)
-     |                                               |                |                  x[0:0]: 0x1b0-0x1b0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1b0-0x1b5 (5)
      |                                               |                |                  [0]{}: in 0x1b0-0x1b2 (2)
 0x1b0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x1b0-0x1b1 (1)
@@ -359,7 +359,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x1b6-0x1bc (6)
      |                                               |                |                t{}: 0x1b6-0x1b7 (1)
 0x1b0|                  00                           |      .         |                  n: 0 (valid) 0x1b6-0x1b7 (1)
-     |                                               |                |                  x[0:0]: 0x1b7-0x1b7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1b7-0x1bc (5)
      |                                               |                |                  [0]{}: in 0x1b7-0x1b9 (2)
 0x1b0|                     42                        |       B        |                    opcode: "i64.const" (0x42) 0x1b7-0x1b8 (1)
@@ -374,7 +374,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x1bd-0x1c6 (9)
      |                                               |                |                t{}: 0x1bd-0x1be (1)
 0x1b0|                                       00      |             .  |                  n: 0 (valid) 0x1bd-0x1be (1)
-     |                                               |                |                  x[0:0]: 0x1be-0x1be (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1be-0x1c6 (8)
      |                                               |                |                  [0]{}: in 0x1be-0x1c3 (5)
 0x1b0|                                          43   |              C |                    opcode: "f32.const" (0x43) 0x1be-0x1bf (1)
@@ -390,7 +390,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x1c7-0x1d4 (13)
      |                                               |                |                t{}: 0x1c7-0x1c8 (1)
 0x1c0|                     00                        |       .        |                  n: 0 (valid) 0x1c7-0x1c8 (1)
-     |                                               |                |                  x[0:0]: 0x1c8-0x1c8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1c8-0x1d4 (12)
      |                                               |                |                  [0]{}: in 0x1c8-0x1d1 (9)
 0x1c0|                        44                     |        D       |                    opcode: "f64.const" (0x44) 0x1c8-0x1c9 (1)
@@ -594,7 +594,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x266-0x26f (9)
      |                                               |                |                t{}: 0x266-0x267 (1)
 0x260|                  00                           |      .         |                  n: 0 (valid) 0x266-0x267 (1)
-     |                                               |                |                  x[0:0]: 0x267-0x267 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x267-0x26f (8)
      |                                               |                |                  [0]{}: in 0x267-0x26e (7)
 0x260|                     02                        |       .        |                    opcode: "block" (0x2) 0x267-0x268 (1)
@@ -614,7 +614,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x270-0x279 (9)
      |                                               |                |                t{}: 0x270-0x271 (1)
 0x270|00                                             |.               |                  n: 0 (valid) 0x270-0x271 (1)
-     |                                               |                |                  x[0:0]: 0x271-0x271 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x271-0x279 (8)
      |                                               |                |                  [0]{}: in 0x271-0x278 (7)
 0x270|   03                                          | .              |                    opcode: "loop" (0x3) 0x271-0x272 (1)
@@ -634,7 +634,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x27a-0x285 (11)
      |                                               |                |                t{}: 0x27a-0x27b (1)
 0x270|                              00               |          .     |                  n: 0 (valid) 0x27a-0x27b (1)
-     |                                               |                |                  x[0:0]: 0x27b-0x27b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x27b-0x285 (10)
      |                                               |                |                  [0]{}: in 0x27b-0x284 (9)
 0x270|                                 02            |           .    |                    opcode: "block" (0x2) 0x27b-0x27c (1)
@@ -657,7 +657,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x286-0x293 (13)
      |                                               |                |                t{}: 0x286-0x287 (1)
 0x280|                  00                           |      .         |                  n: 0 (valid) 0x286-0x287 (1)
-     |                                               |                |                  x[0:0]: 0x287-0x287 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x287-0x293 (12)
      |                                               |                |                  [0]{}: in 0x287-0x292 (11)
 0x280|                     02                        |       .        |                    opcode: "block" (0x2) 0x287-0x288 (1)
@@ -683,7 +683,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x294-0x2a1 (13)
      |                                               |                |                t{}: 0x294-0x295 (1)
 0x290|            00                                 |    .           |                  n: 0 (valid) 0x294-0x295 (1)
-     |                                               |                |                  x[0:0]: 0x295-0x295 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x295-0x2a1 (12)
      |                                               |                |                  [0]{}: in 0x295-0x2a0 (11)
 0x290|               02                              |     .          |                    opcode: "block" (0x2) 0x295-0x296 (1)
@@ -709,7 +709,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x2a2-0x2b0 (14)
      |                                               |                |                t{}: 0x2a2-0x2a3 (1)
 0x2a0|      00                                       |  .             |                  n: 0 (valid) 0x2a2-0x2a3 (1)
-     |                                               |                |                  x[0:0]: 0x2a3-0x2a3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2a3-0x2b0 (13)
      |                                               |                |                  [0]{}: in 0x2a3-0x2af (12)
 0x2a0|         02                                    |   .            |                    opcode: "block" (0x2) 0x2a3-0x2a4 (1)
@@ -728,7 +728,7 @@ $ fq -d wasm dv local_set-0.wasm
 0x2a0|                                 0e            |           .    |                        opcode: "br_table" (0xe) 0x2ab-0x2ac (1)
      |                                               |                |                        l{}: 0x2ac-0x2ad (1)
 0x2a0|                                    00         |            .   |                          n: 0 (valid) 0x2ac-0x2ad (1)
-     |                                               |                |                          x[0:0]: 0x2ad-0x2ad (0)
+     |                                               |                |                          x[0:0]:
 0x2a0|                                       00      |             .  |                        lN: 0 (valid) 0x2ad-0x2ae (1)
 0x2a0|                                          0b   |              . |                    end: 0xb (valid) 0x2ae-0x2af (1)
      |                                               |                |                  [1]{}: in 0x2af-0x2b0 (1)
@@ -738,7 +738,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x2b1-0x2b8 (7)
      |                                               |                |                t{}: 0x2b1-0x2b2 (1)
 0x2b0|   00                                          | .              |                  n: 0 (valid) 0x2b1-0x2b2 (1)
-     |                                               |                |                  x[0:0]: 0x2b2-0x2b2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2b2-0x2b8 (6)
      |                                               |                |                  [0]{}: in 0x2b2-0x2b4 (2)
 0x2b0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x2b2-0x2b3 (1)
@@ -755,7 +755,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x2b9-0x2c4 (11)
      |                                               |                |                t{}: 0x2b9-0x2ba (1)
 0x2b0|                           00                  |         .      |                  n: 0 (valid) 0x2b9-0x2ba (1)
-     |                                               |                |                  x[0:0]: 0x2ba-0x2ba (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2ba-0x2c4 (10)
      |                                               |                |                  [0]{}: in 0x2ba-0x2bc (2)
 0x2b0|                              20               |                |                    opcode: "local.get" (0x20) 0x2ba-0x2bb (1)
@@ -778,7 +778,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |              code{}: 0x2c5-0x2d1 (12)
      |                                               |                |                t{}: 0x2c5-0x2c6 (1)
 0x2c0|               00                              |     .          |                  n: 0 (valid) 0x2c5-0x2c6 (1)
-     |                                               |                |                  x[0:0]: 0x2c6-0x2c6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2c6-0x2d1 (11)
      |                                               |                |                  [0]{}: in 0x2c6-0x2c8 (2)
 0x2c0|                  20                           |                |                    opcode: "local.get" (0x20) 0x2c6-0x2c7 (1)
@@ -786,7 +786,7 @@ $ fq -d wasm dv local_set-0.wasm
      |                                               |                |                  [1]{}: in 0x2c8-0x2d0 (8)
 0x2c0|                        04                     |        .       |                    opcode: "if" (0x4) 0x2c8-0x2c9 (1)
 0x2c0|                           40                  |         @      |                    bt: "ε" (64) 0x2c9-0x2ca (1)
-     |                                               |                |                    in1[0:0]: 0x2ca-0x2ca (0)
+     |                                               |                |                    in1[0:0]:
 0x2c0|                              05               |          .     |                    else: 0x5 (valid) 0x2ca-0x2cb (1)
      |                                               |                |                    in2[0:2]: 0x2cb-0x2cf (4)
      |                                               |                |                      [0]{}: instr 0x2cb-0x2cd (2)

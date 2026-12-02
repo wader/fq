@@ -107,9 +107,9 @@ $ fq -d tzif dv Apia
 0x0e0|                                             2b|               +|      [4]: "+13" time_zone_designation 0xef-0xf3 (4)
 0x0f0|31 33 00                                       |13.             |
 0x0f0|         2b 31 34 00                           |   +14.         |      [5]: "+14" time_zone_designation 0xf3-0xf7 (4)
-     |                                               |                |    leap_second_records[0:0]: 0xf7-0xf7 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0xf7-0xf7 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0xf7-0xf7 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xf7-0x123 (44)
 0x0f0|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0xf7-0xfb (4)
 0x0f0|                                 32            |           2    |    ver: "2" (0x32) (valid) 0xfb-0xfc (1)
@@ -231,9 +231,9 @@ $ fq -d tzif dv Apia
 0x250|31 00                                          |1.              |
 0x250|      2b 31 33 00                              |  +13.          |      [4]: "+13" time_zone_designation 0x252-0x256 (4)
 0x250|                  2b 31 34 00                  |      +14.      |      [5]: "+14" time_zone_designation 0x256-0x25a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x25a-0x25a (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x25a-0x25a (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x25a-0x25a (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x25a-0x264 (10)
 0x250|                              0a               |          .     |    nl1: 10 (valid) 0x25a-0x25b (1)
 0x250|                                 3c 2b 31 33 3e|           <+13>|    tz_string: "<+13>-13" 0x25b-0x263 (8)

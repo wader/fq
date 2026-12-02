@@ -288,7 +288,7 @@ $ fq -d tzif dv Belgrade
 0x2a0|                                       43 45 54|             CET|      [1]: "CET" time_zone_designation 0x2ad-0x2b1 (4)
 0x2b0|00                                             |.               |
 0x2b0|   43 45 53 54 00                              | CEST.          |      [2]: "CEST" time_zone_designation 0x2b1-0x2b6 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x2b6-0x2b6 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x2b6-0x2bd (7)
 0x2b0|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x2b6-0x2b7 (1)
 0x2b0|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x2b7-0x2b8 (1)
@@ -593,7 +593,7 @@ $ fq -d tzif dv Belgrade
 0x740|                                       43 45 54|             CET|      [1]: "CET" time_zone_designation 0x74d-0x751 (4)
 0x750|00                                             |.               |
 0x750|   43 45 53 54 00                              | CEST.          |      [2]: "CEST" time_zone_designation 0x751-0x756 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x756-0x756 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x756-0x75d (7)
 0x750|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x756-0x757 (1)
 0x750|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x757-0x758 (1)

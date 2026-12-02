@@ -63,9 +63,9 @@ $ fq -d tzif dv Kwajalein
 0x080|30 39 00                                       |09.             |
 0x080|         2d 31 32 00                           |   -12.         |      [4]: "-12" time_zone_designation 0x83-0x87 (4)
 0x080|                     2b 31 32 00               |       +12.     |      [5]: "+12" time_zone_designation 0x87-0x8b (4)
-     |                                               |                |    leap_second_records[0:0]: 0x8b-0x8b (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x8b-0x8b (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x8b-0x8b (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x8b-0xb7 (44)
 0x080|                                 54 5a 69 66   |           TZif |    magic: 0x545a6966 (valid) 0x8b-0x8f (4)
 0x080|                                             32|               2|    ver: "2" (0x32) (valid) 0x8f-0x90 (1)
@@ -133,9 +133,9 @@ $ fq -d tzif dv Kwajalein
 0x120|                              2d 31 32 00      |          -12.  |      [4]: "-12" time_zone_designation 0x12a-0x12e (4)
 0x120|                                          2b 31|              +1|      [5]: "+12" time_zone_designation 0x12e-0x132 (4)
 0x130|32 00                                          |2.              |
-     |                                               |                |    leap_second_records[0:0]: 0x132-0x132 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x132-0x132 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x132-0x132 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x132-0x13c (10)
 0x130|      0a                                       |  .             |    nl1: 10 (valid) 0x132-0x133 (1)
 0x130|         3c 2b 31 32 3e 2d 31 32               |   <+12>-12     |    tz_string: "<+12>-12" 0x133-0x13b (8)

@@ -160,7 +160,7 @@ $ fq -d elf dv libbbb.so
 0x2000|                                    01 1b 03 3b|            ...;|      data: raw bits 0x200c-0x2030 (36)
 0x2010|20 00 00 00 03 00 00 00 04 f0 ff ff 3c 00 00 00| ...........<...|
 0x2020|24 f0 ff ff 64 00 00 00 99 f1 ff ff 7c 00 00 00|$...d.......|...|
-      |                                               |                |    [8]{}: program_header 0x0-0x238 (568)
+      |                                               |                |    [8]{}: program_header 0x200-0x238 (56)
       |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x0200|51 e5 74 64                                    |Q.td            |      type: "gnu_stack" (1685382481) (GNU stack permission) 0x200-0x204 (4)
       |                                               |                |      flags{}: 0x204-0x208 (4)

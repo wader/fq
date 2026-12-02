@@ -298,7 +298,7 @@ $ fq -d tzif dv Macau
 0x2a0|                                          01   |              . |      [4]: 1 standard_wall_indicator (valid) 0x2ae-0x2af (1)
 0x2a0|                                             01|               .|      [5]: 1 standard_wall_indicator (valid) 0x2af-0x2b0 (1)
 0x2b0|00                                             |.               |      [6]: 0 standard_wall_indicator (valid) 0x2b0-0x2b1 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2b1-0x2b1 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2b1-0x2dd (44)
 0x2b0|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x2b1-0x2b5 (4)
 0x2b0|               32                              |     2          |    ver: "2" (0x32) (valid) 0x2b5-0x2b6 (1)
@@ -642,7 +642,7 @@ $ fq -d tzif dv Macau
 0x6e0|                                 01            |           .    |      [4]: 1 standard_wall_indicator (valid) 0x6eb-0x6ec (1)
 0x6e0|                                    01         |            .   |      [5]: 1 standard_wall_indicator (valid) 0x6ec-0x6ed (1)
 0x6e0|                                       00      |             .  |      [6]: 0 standard_wall_indicator (valid) 0x6ed-0x6ee (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6ee-0x6ee (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x6ee-0x6f0 (2)
 0x6e0|                                          0a   |              . |    nl1: 10 (valid) 0x6ee-0x6ef (1)
      |                                               |                |    tz_string: "" 0x6ef-0x6ef (0)

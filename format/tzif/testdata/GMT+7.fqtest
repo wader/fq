@@ -12,8 +12,8 @@ $ fq -d tzif dv GMT+7
 0x20|            00 00 00 01                        |    ....        |    typecnt: 1 0x24-0x28 (4)
 0x20|                        00 00 00 04            |        ....    |    charcnt: 4 0x28-0x2c (4)
     |                                               |                |  v1datablock{}: 0x2c-0x36 (10)
-    |                                               |                |    transition_times[0:0]: 0x2c-0x2c (0)
-    |                                               |                |    transition_types[0:0]: 0x2c-0x2c (0)
+    |                                               |                |    transition_times[0:0]:
+    |                                               |                |    transition_types[0:0]:
     |                                               |                |    local_time_type_records[0:1]: 0x2c-0x32 (6)
     |                                               |                |      [0]{}: local_time_type 0x2c-0x32 (6)
 0x20|                                    ff ff 9d 90|            ....|        utoff: -25200 (valid) 0x2c-0x30 (4)
@@ -21,9 +21,9 @@ $ fq -d tzif dv GMT+7
 0x30|   00                                          | .              |        idx: 0 (valid) 0x31-0x32 (1)
     |                                               |                |    time_zone_designations[0:1]: 0x32-0x36 (4)
 0x30|      2d 30 37 00                              |  -07.          |      [0]: "-07" time_zone_designation 0x32-0x36 (4)
-    |                                               |                |    leap_second_records[0:0]: 0x36-0x36 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x36-0x36 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x36-0x36 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x36-0x62 (44)
 0x30|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x36-0x3a (4)
 0x30|                              32               |          2     |    ver: "2" (0x32) (valid) 0x3a-0x3b (1)
@@ -38,8 +38,8 @@ $ fq -d tzif dv GMT+7
 0x50|                                          00 00|              ..|    charcnt: 4 0x5e-0x62 (4)
 0x60|00 04                                          |..              |
     |                                               |                |  v2plusdatablock{}: 0x62-0x6c (10)
-    |                                               |                |    transition_times[0:0]: 0x62-0x62 (0)
-    |                                               |                |    transition_types[0:0]: 0x62-0x62 (0)
+    |                                               |                |    transition_times[0:0]:
+    |                                               |                |    transition_types[0:0]:
     |                                               |                |    local_time_type_records[0:1]: 0x62-0x68 (6)
     |                                               |                |      [0]{}: local_time_type 0x62-0x68 (6)
 0x60|      ff ff 9d 90                              |  ....          |        utoff: -25200 (valid) 0x62-0x66 (4)
@@ -47,9 +47,9 @@ $ fq -d tzif dv GMT+7
 0x60|                     00                        |       .        |        idx: 0 (valid) 0x67-0x68 (1)
     |                                               |                |    time_zone_designations[0:1]: 0x68-0x6c (4)
 0x60|                        2d 30 37 00            |        -07.    |      [0]: "-07" time_zone_designation 0x68-0x6c (4)
-    |                                               |                |    leap_second_records[0:0]: 0x6c-0x6c (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x6c-0x6c (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x6c-0x6c (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0x6c-0x74 (8)
 0x60|                                    0a         |            .   |    nl1: 10 (valid) 0x6c-0x6d (1)
 0x60|                                       3c 2d 30|             <-0|    tz_string: "<-07>7" 0x6d-0x73 (6)

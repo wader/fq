@@ -38,9 +38,9 @@ $ fq -d tzif dv Ndjamena
 0x50|00                                             |.               |
 0x50|   57 41 54 00                                 | WAT.           |      [1]: "WAT" time_zone_designation 0x51-0x55 (4)
 0x50|               57 41 53 54 00                  |     WAST.      |      [2]: "WAST" time_zone_designation 0x55-0x5a (5)
-    |                                               |                |    leap_second_records[0:0]: 0x5a-0x5a (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x5a-0x5a (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x5a-0x5a (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x5a-0x86 (44)
 0x50|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x5a-0x5e (4)
 0x50|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x5e-0x5f (1)
@@ -82,9 +82,9 @@ $ fq -d tzif dv Ndjamena
 0xb0|         4c 4d 54 00                           |   LMT.         |      [0]: "LMT" time_zone_designation 0xb3-0xb7 (4)
 0xb0|                     57 41 54 00               |       WAT.     |      [1]: "WAT" time_zone_designation 0xb7-0xbb (4)
 0xb0|                                 57 41 53 54 00|           WAST.|      [2]: "WAST" time_zone_designation 0xbb-0xc0 (5)
-    |                                               |                |    leap_second_records[0:0]: 0xc0-0xc0 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xc0-0xc0 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xc0-0xc0 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xc0-0xc7 (7)
 0xc0|0a                                             |.               |    nl1: 10 (valid) 0xc0-0xc1 (1)
 0xc0|   57 41 54 2d 31                              | WAT-1          |    tz_string: "WAT-1" 0xc1-0xc6 (5)

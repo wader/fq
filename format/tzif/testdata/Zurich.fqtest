@@ -279,7 +279,7 @@ $ fq -d tzif dv Zurich
 0x2a0|00                                             |.               |
 0x2a0|   43 45 53 54 00                              | CEST.          |      [1]: "CEST" time_zone_designation 0x2a1-0x2a6 (5)
 0x2a0|                  43 45 54 00                  |      CET.      |      [2]: "CET" time_zone_designation 0x2a6-0x2aa (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2aa-0x2aa (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x2aa-0x2af (5)
 0x2a0|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x2aa-0x2ab (1)
 0x2a0|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x2ab-0x2ac (1)
@@ -577,7 +577,7 @@ $ fq -d tzif dv Zurich
 0x740|42 4d 54 00                                    |BMT.            |      [1]: "BMT" time_zone_designation 0x740-0x744 (4)
 0x740|            43 45 53 54 00                     |    CEST.       |      [2]: "CEST" time_zone_designation 0x744-0x749 (5)
 0x740|                           43 45 54 00         |         CET.   |      [3]: "CET" time_zone_designation 0x749-0x74d (4)
-     |                                               |                |    leap_second_records[0:0]: 0x74d-0x74d (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x74d-0x753 (6)
 0x740|                                       00      |             .  |      [0]: 0 standard_wall_indicator (valid) 0x74d-0x74e (1)
 0x740|                                          00   |              . |      [1]: 0 standard_wall_indicator (valid) 0x74e-0x74f (1)

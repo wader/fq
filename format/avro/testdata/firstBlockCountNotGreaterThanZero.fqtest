@@ -18,7 +18,7 @@ $ fq dv firstBlockCountNotGreaterThanZero.avro
 0x20|7d                                             |}               |
     |                                               |                |      [1]{}: block 0x21-0x22 (1)
 0x20|   00                                          | .              |        count: 0 0x21-0x22 (1)
-    |                                               |                |        data[0:0]: 0x22-0x22 (0)
+    |                                               |                |        data[0:0]:
 0x20|      30 31 32 33 34 35 36 37 38 39 61 62 63 64|  0123456789abcd|    sync: raw bits 0x22-0x32 (16)
 0x30|65 66                                          |ef              |
     |                                               |                |  blocks[0:1]: 0x32-0x33 (1)

@@ -46,9 +46,9 @@ $ fq -d tzif dv Galapagos
 0x60|00                                             |.               |
 0x60|   2d 30 35 00                                 | -05.           |      [1]: "-05" time_zone_designation 0x61-0x65 (4)
 0x60|               2d 30 36 00                     |     -06.       |      [2]: "-06" time_zone_designation 0x65-0x69 (4)
-    |                                               |                |    leap_second_records[0:0]: 0x69-0x69 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x69-0x69 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x69-0x69 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x69-0x95 (44)
 0x60|                           54 5a 69 66         |         TZif   |    magic: 0x545a6966 (valid) 0x69-0x6d (4)
 0x60|                                       32      |             2  |    ver: "2" (0x32) (valid) 0x6d-0x6e (1)
@@ -100,9 +100,9 @@ $ fq -d tzif dv Galapagos
 0xd0|                                          2d 30|              -0|      [1]: "-05" time_zone_designation 0xde-0xe2 (4)
 0xe0|35 00                                          |5.              |
 0xe0|      2d 30 36 00                              |  -06.          |      [2]: "-06" time_zone_designation 0xe2-0xe6 (4)
-    |                                               |                |    leap_second_records[0:0]: 0xe6-0xe6 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xe6-0xe6 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xe6-0xe6 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xe6-0xee (8)
 0xe0|                  0a                           |      .         |    nl1: 10 (valid) 0xe6-0xe7 (1)
 0xe0|                     3c 2d 30 36 3e 36         |       <-06>6   |    tz_string: "<-06>6" 0xe7-0xed (6)

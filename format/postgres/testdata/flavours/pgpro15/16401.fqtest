@@ -16,12 +16,12 @@ $ fq -d pg_heap -o flavour=pgpro15 ".[0].tuples[0,-1] | dv" 16401
 0x1fe0|                                    00 00 00 00|            ....|      ip_blkid: 0 0x1fec-0x1ff0 (4)
 0x1ff0|01 00                                          |..              |      ip_posid: 1 0x1ff0-0x1ff2 (2)
 0x1ff0|      03 00                                    |  ..            |    t_infomask2: 3 0x1ff2-0x1ff4 (2)
-      |                                               |                |    infomask2{}: 0x1ff4-0x1ff4 (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1ff0|            01 09                              |    ..          |    t_infomask: 2305 0x1ff4-0x1ff6 (2)
-      |                                               |                |    infomask{}: 0x1ff6-0x1ff6 (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: true
       |                                               |                |      heap_hasvarwidth: false
       |                                               |                |      heap_hasexternal: false
@@ -62,12 +62,12 @@ $ fq -d pg_heap -o flavour=pgpro15 ".[0].tuples[0,-1] | dv" 16401
 0x1fe0|                                    00 00 00 00|            ....|      ip_blkid: 0 0x1fec-0x1ff0 (4)
 0x1ff0|01 00                                          |..              |      ip_posid: 1 0x1ff0-0x1ff2 (2)
 0x1ff0|      03 00                                    |  ..            |    t_infomask2: 3 0x1ff2-0x1ff4 (2)
-      |                                               |                |    infomask2{}: 0x1ff4-0x1ff4 (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1ff0|            01 09                              |    ..          |    t_infomask: 2305 0x1ff4-0x1ff6 (2)
-      |                                               |                |    infomask{}: 0x1ff6-0x1ff6 (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: true
       |                                               |                |      heap_hasvarwidth: false
       |                                               |                |      heap_hasexternal: false

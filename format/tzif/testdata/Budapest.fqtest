@@ -352,7 +352,7 @@ $ fq -d tzif dv Budapest
 0x340|                                       43 45 53|             CES|      [1]: "CEST" time_zone_designation 0x34d-0x352 (5)
 0x350|54 00                                          |T.              |
 0x350|      43 45 54 00                              |  CET.          |      [2]: "CET" time_zone_designation 0x352-0x356 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x356-0x356 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x356-0x35d (7)
 0x350|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x356-0x357 (1)
 0x350|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x357-0x358 (1)
@@ -721,7 +721,7 @@ $ fq -d tzif dv Budapest
 0x900|                                       43 45 53|             CES|      [1]: "CEST" time_zone_designation 0x90d-0x912 (5)
 0x910|54 00                                          |T.              |
 0x910|      43 45 54 00                              |  CET.          |      [2]: "CET" time_zone_designation 0x912-0x916 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x916-0x916 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x916-0x91d (7)
 0x910|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x916-0x917 (1)
 0x910|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x917-0x918 (1)

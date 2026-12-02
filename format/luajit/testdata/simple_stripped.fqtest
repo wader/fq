@@ -59,7 +59,7 @@ $ fq dv simple_stripped.luac
      |                                               |                |        uvdata[0:2]: 0x29-0x2d (4)
 0x020|                           01 c0               |         ..     |          [0]: 49153 uv 0x29-0x2b (2)
 0x020|                                 02 c0         |           ..   |          [1]: 49154 uv 0x2b-0x2d (2)
-     |                                               |                |        kgc[0:0]: 0x2d-0x2d (0)
+     |                                               |                |        kgc[0:0]:
      |                                               |                |        knum[0:2]: 0x2d-0x3b (14)
 0x020|                                       d2 f9 ea|             ...|          [0]: 2973289 knum 0x2d-0x31 (4)
 0x030|02                                             |.               |
@@ -133,7 +133,7 @@ $ fq dv simple_stripped.luac
 0x070|                        4b                     |        K       |            op: "RET0" (75) 0x78-0x79 (1)
 0x070|                           00                  |         .      |            a: 0 0x79-0x7a (1)
 0x070|                              01 00            |          ..    |            d: 1 0x7a-0x7c (2)
-     |                                               |                |        uvdata[0:0]: 0x7c-0x7c (0)
+     |                                               |                |        uvdata[0:0]:
      |                                               |                |        kgc[0:7]: 0x7c-0x133 (183)
      |                                               |                |          [0]{}: kgc 0x7c-0x8a (14)
 0x070|                                    12         |            .   |            type: "str" (18) 0x7c-0x7d (1)
@@ -236,5 +236,5 @@ $ fq dv simple_stripped.luac
      |                                               |                |                value{}: 0x132-0x133 (1)
 0x130|      02                                       |  .             |                  type: "true" (2) 0x132-0x133 (1)
      |                                               |                |                  value: true
-     |                                               |                |        knum[0:0]: 0x133-0x133 (0)
+     |                                               |                |        knum[0:0]:
 0x130|         00|                                   |   .|           |  end: raw bits (valid) 0x133-0x134 (1)

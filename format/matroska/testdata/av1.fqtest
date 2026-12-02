@@ -253,7 +253,7 @@ $ fq -d matroska dv av1.mkv
 0x0170|                           00                  |         .      |                    reserved0: 0 0x179-0x179.3 (0.3)
 0x0170|                           00                  |         .      |                    initial_presentation_delay_present: false 0x179.3-0x179.4 (0.1)
 0x0170|                           00                  |         .      |                    reserved1: 0 0x179.4-0x17a (0.4)
-      |                                               |                |                    config_obus[0:0]: 0x17a-0x17a (0)
+      |                                               |                |                    config_obus[0:0]:
       |                                               |                |        [4]{}: element 0x17a-0x221 (167)
 0x0170|                              12 54 c3 67      |          .T.g  |          id: "tags" (0x1254c367) (Element containing metadata describing Tracks) 0x17a-0x17e (4)
       |                                               |                |          type: "master"
@@ -273,7 +273,7 @@ $ fq -d matroska dv av1.mkv
 0x0190|63 c0                                          |c.              |                  id: "targets" (0x63c0) (Specifies which other elements the metadata represented by the tag value applies to) 0x190-0x192 (2)
       |                                               |                |                  type: "master"
 0x0190|      80                                       |  .             |                  size: 0 0x192-0x193 (1)
-      |                                               |                |                  elements[0:0]: 0x193-0x193 (0)
+      |                                               |                |                  elements[0:0]:
       |                                               |                |                [1]{}: element 0x193-0x1b7 (36)
 0x0190|         67 c8                                 |   g.           |                  id: "simple_tag" (0x67c8) (Contains general information about the target) 0x193-0x195 (2)
       |                                               |                |                  type: "master"

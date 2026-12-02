@@ -27,7 +27,7 @@ $ fq dv twitter.avro
 0x190|         6e 75 6c 6c                           |   null         |              data: "null" 0x193-0x197 (4)
      |                                               |                |      [1]{}: block 0x197-0x198 (1)
 0x190|                     00                        |       .        |        count: 0 0x197-0x198 (1)
-     |                                               |                |        data[0:0]: 0x198-0x198 (0)
+     |                                               |                |        data[0:0]:
 0x190|                        67 c7 35 29 73 ef df 94|        g.5)s...|    sync: raw bits 0x198-0x1a8 (16)
 0x1a0|ad d3 00 7e 9e eb ff ae                        |...~....        |
      |                                               |                |  blocks[0:1]: 0x1a8-0x21f (119)

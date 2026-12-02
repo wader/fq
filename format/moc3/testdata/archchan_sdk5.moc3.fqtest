@@ -998,39 +998,39 @@ $ fq 'dv({array_truncate: 3, display_bytes: 4})' archchan_sdk5.moc3
        |                                               |                |    glue{}: 0xcf800-0xcf800 (0)
        |                                               |                |      runtime_space0: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      ids{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      keyform_binding_sources_indices{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      keyform_sources_begin_indices{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      keyform_sources_counts{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      art_mesh_indices_a{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      art_mesh_indices_b{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      glue_info_sources_begin_indices{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      glue_info_sources_counts{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |    glue_info{}: 0xcf800-0xcf800 (0)
        |                                               |                |      weights{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |      position_indices{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |    glue_keyforms{}: 0xcf800-0xcf800 (0)
        |                                               |                |      intensities{}: 0xcf800-0xcf800 (0)
-       |                                               |                |        array[0:0]: 0xcf800-0xcf800 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xcf800-0xcf800 (0)
        |                                               |                |    parameter_extensions{}: 0xcf840-0xcfa40 (512)
 0xcf840|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|      runtime_space0: raw bits 0xcf840-0xcf940 (256)
@@ -1099,100 +1099,100 @@ $ fq 'dv({array_truncate: 3, display_bytes: 4})' archchan_sdk5.moc3
        |                                               |                |          [3:407]: ...
 0xd2210|                                    00 00 00 00|            ....|        padding: raw bits 0xd221c-0xd2240 (36)
 *      |until 0xd223f.7 (36)                           |                |
-       |                                               |                |    blend_shape_parameter_bindings{}: 0xd23c0-0xd23c0 (0)
+       |                                               |                |    blend_shape_parameter_bindings{}: 0xd2240-0xd2240 (0)
        |                                               |                |      keys_sources_begin_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      keys_sources_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      base_key_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shape_keyform_bindings{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      parameter_binding_sources_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      keyform_sources_blend_shape_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      keyform_sources_blend_shape_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_constraint_index_sources_begin_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_constraint_index_sources_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shapes_warp_deformers{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      target_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_begin_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shapes_art_meshes{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      target_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_begin_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shape_constraint_indices{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_constraint_sources_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shape_constraints{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      parameter_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_constraint_value_sources_begin_indices{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      blend_shape_constraint_value_sources_counts{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |    blend_shape_constraint_values{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      keys{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
        |                                               |                |      weights{}: 0xd23c0-0xd23c0 (0)
-       |                                               |                |        array[0:0]: 0xd23c0-0xd23c0 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd23c0-0xd23c0 (0)
-       |                                               |                |    blend_shapes_parts{}: 0xd3140-0xd3140 (0)
+       |                                               |                |    blend_shapes_parts{}: 0xd23c0-0xd23c0 (0)
        |                                               |                |      target_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_begin_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_counts{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |    blend_shapes_rotation_deformers{}: 0xd3140-0xd3140 (0)
        |                                               |                |      target_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_begin_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_counts{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |    blend_shapes_glue{}: 0xd3140-0xd3140 (0)
        |                                               |                |      target_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_begin_indices{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)
        |                                               |                |      blend_shape_keyform_binding_sources_counts{}: 0xd3140-0xd3140 (0)
-       |                                               |                |        array[0:0]: 0xd3140-0xd3140 (0)
+       |                                               |                |        array[0:0]:
        |                                               |                |        padding: raw bits 0xd3140-0xd3140 (0)

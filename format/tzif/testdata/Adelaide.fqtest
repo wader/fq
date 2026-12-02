@@ -321,13 +321,13 @@ $ fq -d tzif dv Adelaide
 0x300|                                          41 43|              AC|      [1]: "ACDT" time_zone_designation 0x30e-0x313 (5)
 0x310|44 54 00                                       |DT.             |
 0x310|         41 43 53 54 00                        |   ACST.        |      [2]: "ACST" time_zone_designation 0x313-0x318 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x318-0x318 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x318-0x31c (4)
 0x310|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x318-0x319 (1)
 0x310|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0x319-0x31a (1)
 0x310|                              01               |          .     |      [2]: 1 standard_wall_indicator (valid) 0x31a-0x31b (1)
 0x310|                                 00            |           .    |      [3]: 0 standard_wall_indicator (valid) 0x31b-0x31c (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x31c-0x31c (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x31c-0x348 (44)
 0x310|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x31c-0x320 (4)
 0x320|32                                             |2               |    ver: "2" (0x32) (valid) 0x320-0x321 (1)
@@ -654,14 +654,14 @@ $ fq -d tzif dv Adelaide
 0x870|00                                             |.               |
 0x870|   41 43 53 54 00                              | ACST.          |      [1]: "ACST" time_zone_designation 0x871-0x876 (5)
 0x870|                  41 43 44 54 00               |      ACDT.     |      [2]: "ACDT" time_zone_designation 0x876-0x87b (5)
-     |                                               |                |    leap_second_records[0:0]: 0x87b-0x87b (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x87b-0x880 (5)
 0x870|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x87b-0x87c (1)
 0x870|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x87c-0x87d (1)
 0x870|                                       01      |             .  |      [2]: 1 standard_wall_indicator (valid) 0x87d-0x87e (1)
 0x870|                                          01   |              . |      [3]: 1 standard_wall_indicator (valid) 0x87e-0x87f (1)
 0x870|                                             00|               .|      [4]: 0 standard_wall_indicator (valid) 0x87f-0x880 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x880-0x880 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x880-0x8a0 (32)
 0x880|0a                                             |.               |    nl1: 10 (valid) 0x880-0x881 (1)
 0x880|   41 43 53 54 2d 39 3a 33 30 41 43 44 54 2c 4d| ACST-9:30ACDT,M|    tz_string: "ACST-9:30ACDT,M10.1.0,M4.1.0/3" 0x881-0x89f (30)

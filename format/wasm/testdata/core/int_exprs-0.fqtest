@@ -95,7 +95,7 @@ $ fq -d wasm dv int_exprs-0.wasm
     |                                               |                |              code{}: 0x91-0x9e (13)
     |                                               |                |                t{}: 0x91-0x92 (1)
 0x90|   00                                          | .              |                  n: 0 (valid) 0x91-0x92 (1)
-    |                                               |                |                  x[0:0]: 0x92-0x92 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:8]: 0x92-0x9e (12)
     |                                               |                |                  [0]{}: in 0x92-0x94 (2)
 0x90|      20                                       |                |                    opcode: "local.get" (0x20) 0x92-0x93 (1)
@@ -122,7 +122,7 @@ $ fq -d wasm dv int_exprs-0.wasm
     |                                               |                |              code{}: 0x9f-0xac (13)
     |                                               |                |                t{}: 0x9f-0xa0 (1)
 0x90|                                             00|               .|                  n: 0 (valid) 0x9f-0xa0 (1)
-    |                                               |                |                  x[0:0]: 0xa0-0xa0 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:8]: 0xa0-0xac (12)
     |                                               |                |                  [0]{}: in 0xa0-0xa2 (2)
 0xa0|20                                             |                |                    opcode: "local.get" (0x20) 0xa0-0xa1 (1)
@@ -149,7 +149,7 @@ $ fq -d wasm dv int_exprs-0.wasm
     |                                               |                |              code{}: 0xad-0xba (13)
     |                                               |                |                t{}: 0xad-0xae (1)
 0xa0|                                       00      |             .  |                  n: 0 (valid) 0xad-0xae (1)
-    |                                               |                |                  x[0:0]: 0xae-0xae (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:8]: 0xae-0xba (12)
     |                                               |                |                  [0]{}: in 0xae-0xb0 (2)
 0xa0|                                          20   |                |                    opcode: "local.get" (0x20) 0xae-0xaf (1)
@@ -176,7 +176,7 @@ $ fq -d wasm dv int_exprs-0.wasm
     |                                               |                |              code{}: 0xbb-0xc8 (13)
     |                                               |                |                t{}: 0xbb-0xbc (1)
 0xb0|                                 00            |           .    |                  n: 0 (valid) 0xbb-0xbc (1)
-    |                                               |                |                  x[0:0]: 0xbc-0xbc (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:8]: 0xbc-0xc8 (12)
     |                                               |                |                  [0]{}: in 0xbc-0xbe (2)
 0xb0|                                    20         |                |                    opcode: "local.get" (0x20) 0xbc-0xbd (1)

@@ -340,7 +340,7 @@ $ fq -d tzif dv Vilnius
 0x300|                                       4d 53 44|             MSD|      [7]: "MSD" time_zone_designation 0x30d-0x311 (4)
 0x310|00                                             |.               |
 0x310|   45 45 53 54 00                              | EEST.          |      [8]: "EEST" time_zone_designation 0x311-0x316 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x316-0x316 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:18]: 0x316-0x328 (18)
 0x310|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x316-0x317 (1)
 0x310|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x317-0x318 (1)
@@ -783,7 +783,7 @@ $ fq -d tzif dv Vilnius
 0x820|      43 45 53 54 00                           |  CEST.         |      [6]: "CEST" time_zone_designation 0x822-0x827 (5)
 0x820|                     4d 53 44 00               |       MSD.     |      [7]: "MSD" time_zone_designation 0x827-0x82b (4)
 0x820|                                 45 45 53 54 00|           EEST.|      [8]: "EEST" time_zone_designation 0x82b-0x830 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x830-0x830 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:18]: 0x830-0x842 (18)
 0x830|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x830-0x831 (1)
 0x830|   00                                          | .              |      [1]: 0 standard_wall_indicator (valid) 0x831-0x832 (1)

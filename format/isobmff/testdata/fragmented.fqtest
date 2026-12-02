@@ -287,14 +287,14 @@ $ fq -d mp4 dv fragmented.mp4
 0x0240|                        00                     |        .       |                          version: 0 0x248-0x249 (1)
 0x0240|                           00 00 00            |         ...    |                          flags: 0 0x249-0x24c (3)
 0x0240|                                    00 00 00 00|            ....|                          entry_count: 0 0x24c-0x250 (4)
-      |                                               |                |                          entries[0:0]: 0x250-0x250 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [2]{}: box 0x250-0x260 (16)
 0x0250|00 00 00 10                                    |....            |                          size: 16 0x250-0x254 (4)
 0x0250|            73 74 73 63                        |    stsc        |                          type: "stsc" (Sample-to-chunk, partial data-offset information) 0x254-0x258 (4)
 0x0250|                        00                     |        .       |                          version: 0 0x258-0x259 (1)
 0x0250|                           00 00 00            |         ...    |                          flags: 0 0x259-0x25c (3)
 0x0250|                                    00 00 00 00|            ....|                          entry_count: 0 0x25c-0x260 (4)
-      |                                               |                |                          entries[0:0]: 0x260-0x260 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [3]{}: box 0x260-0x274 (20)
 0x0260|00 00 00 14                                    |....            |                          size: 20 0x260-0x264 (4)
 0x0260|            73 74 73 7a                        |    stsz        |                          type: "stsz" (Sample sizes (framing)) 0x264-0x268 (4)
@@ -302,14 +302,14 @@ $ fq -d mp4 dv fragmented.mp4
 0x0260|                           00 00 00            |         ...    |                          flags: 0 0x269-0x26c (3)
 0x0260|                                    00 00 00 00|            ....|                          sample_size: 0 0x26c-0x270 (4)
 0x0270|00 00 00 00                                    |....            |                          entry_count: 0 0x270-0x274 (4)
-      |                                               |                |                          entries[0:0]: 0x274-0x274 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [4]{}: box 0x274-0x284 (16)
 0x0270|            00 00 00 10                        |    ....        |                          size: 16 0x274-0x278 (4)
 0x0270|                        73 74 63 6f            |        stco    |                          type: "stco" (Chunk offset, partial data-offset information) 0x278-0x27c (4)
 0x0270|                                    00         |            .   |                          version: 0 0x27c-0x27d (1)
 0x0270|                                       00 00 00|             ...|                          flags: 0 0x27d-0x280 (3)
 0x0280|00 00 00 00                                    |....            |                          entry_count: 0 0x280-0x284 (4)
-      |                                               |                |                          entries[0:0]: 0x284-0x284 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |        [2]{}: box 0x284-0x443 (447)
 0x0280|            00 00 01 bf                        |    ....        |          size: 447 0x284-0x288 (4)
 0x0280|                        74 72 61 6b            |        trak    |          type: "trak" (Container for an individual track or stream) 0x288-0x28c (4)
@@ -482,7 +482,7 @@ $ fq -d mp4 dv fragmented.mp4
 0x0400|                     00                        |       .        |                          version: 0 0x407-0x408 (1)
 0x0400|                        00 00 00               |        ...     |                          flags: 0 0x408-0x40b (3)
 0x0400|                                 00 00 00 00   |           .... |                          entry_count: 0 0x40b-0x40f (4)
-      |                                               |                |                          entries[0:0]: 0x40f-0x40f (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [2]{}: box 0x40f-0x41f (16)
 0x0400|                                             00|               .|                          size: 16 0x40f-0x413 (4)
 0x0410|00 00 10                                       |...             |
@@ -490,7 +490,7 @@ $ fq -d mp4 dv fragmented.mp4
 0x0410|                     00                        |       .        |                          version: 0 0x417-0x418 (1)
 0x0410|                        00 00 00               |        ...     |                          flags: 0 0x418-0x41b (3)
 0x0410|                                 00 00 00 00   |           .... |                          entry_count: 0 0x41b-0x41f (4)
-      |                                               |                |                          entries[0:0]: 0x41f-0x41f (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [3]{}: box 0x41f-0x433 (20)
 0x0410|                                             00|               .|                          size: 20 0x41f-0x423 (4)
 0x0420|00 00 14                                       |...             |
@@ -500,7 +500,7 @@ $ fq -d mp4 dv fragmented.mp4
 0x0420|                                 00 00 00 00   |           .... |                          sample_size: 0 0x42b-0x42f (4)
 0x0420|                                             00|               .|                          entry_count: 0 0x42f-0x433 (4)
 0x0430|00 00 00                                       |...             |
-      |                                               |                |                          entries[0:0]: 0x433-0x433 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |                        [4]{}: box 0x433-0x443 (16)
 0x0430|         00 00 00 10                           |   ....         |                          size: 16 0x433-0x437 (4)
 0x0430|                     73 74 63 6f               |       stco     |                          type: "stco" (Chunk offset, partial data-offset information) 0x437-0x43b (4)
@@ -508,7 +508,7 @@ $ fq -d mp4 dv fragmented.mp4
 0x0430|                                    00 00 00   |            ... |                          flags: 0 0x43c-0x43f (3)
 0x0430|                                             00|               .|                          entry_count: 0 0x43f-0x443 (4)
 0x0440|00 00 00                                       |...             |
-      |                                               |                |                          entries[0:0]: 0x443-0x443 (0)
+      |                                               |                |                          entries[0:0]:
       |                                               |                |        [3]{}: box 0x443-0x48b (72)
 0x0440|         00 00 00 48                           |   ...H         |          size: 72 0x443-0x447 (4)
 0x0440|                     6d 76 65 78               |       mvex     |          type: "mvex" (Movie extends box) 0x447-0x44b (4)

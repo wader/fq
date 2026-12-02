@@ -300,7 +300,7 @@ $ fq -d tzif dv Istanbul
 0x2c0|45 54 00                                       |ET.             |
 0x2c0|         2b 30 33 00                           |   +03.         |      [4]: "+03" time_zone_designation 0x2c3-0x2c7 (4)
 0x2c0|                     2b 30 34 00               |       +04.     |      [5]: "+04" time_zone_designation 0x2c7-0x2cb (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2cb-0x2cb (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x2cb-0x2d6 (11)
 0x2c0|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x2cb-0x2cc (1)
 0x2c0|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x2cc-0x2cd (1)
@@ -685,7 +685,7 @@ $ fq -d tzif dv Istanbul
 0x770|45 45 54 00                                    |EET.            |      [3]: "EET" time_zone_designation 0x770-0x774 (4)
 0x770|            2b 30 33 00                        |    +03.        |      [4]: "+03" time_zone_designation 0x774-0x778 (4)
 0x770|                        2b 30 34 00            |        +04.    |      [5]: "+04" time_zone_designation 0x778-0x77c (4)
-     |                                               |                |    leap_second_records[0:0]: 0x77c-0x77c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x77c-0x787 (11)
 0x770|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x77c-0x77d (1)
 0x770|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x77d-0x77e (1)

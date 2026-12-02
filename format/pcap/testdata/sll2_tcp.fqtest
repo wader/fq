@@ -334,7 +334,7 @@ $ fq -d pcap dv sll2_tcp.pcap
 0x1e0|17                                             |.               |
 0x1e0|   e4 67 f5 17|                                | .g..|          |                echo_reply: 3832018199 0x1e1-0x1e5 (4)
      |                                               |                |            payload: raw bits 0x1e5-0x1e5 (0)
-     |                                               |                |  ipv4_reassembled[0:0]: 0x1e5-0x1e5 (0)
+     |                                               |                |  ipv4_reassembled[0:0]:
      |                                               |                |  tcp_connections[0:1]: 0x1e5-0x1e5 (0)
      |                                               |                |    [0]{}: tcp_connection 0x1e5-0x1e5 (0)
      |                                               |                |      client{}: 0x1e5-0x1e5 (0)

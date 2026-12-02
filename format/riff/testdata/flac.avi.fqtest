@@ -207,9 +207,9 @@ $ fq dv flac.avi
 0x18c0|   00 00 00                                    | ...            |            unused2: raw bits 0x18c1-0x18c4 (3)
 0x18c0|            66 02 00 00                        |    f...        |          offset: 614 0x18c4-0x18c8 (4)
 0x18c0|                        00 00 00 00|           |        ....|   |          length: 0 0x18c8-0x18cc (4)
-      |                                               |                |  streams[0:1]: 0x1642-0x18a4 (610)
-      |                                               |                |    [0]{}: stream 0x1642-0x18a4 (610)
-      |                                               |                |      samples[0:2]: 0x1642-0x18a4 (610)
+      |                                               |                |  streams[0:1]: 0x1642-0x189c (602)
+      |                                               |                |    [0]{}: stream 0x1642-0x189c (602)
+      |                                               |                |      samples[0:2]: 0x1642-0x189c (602)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [0]{}: sample (flac_frame) 0x1642-0x189c (602)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
   0x00|7b 66|                                         |{f|             |          footer_crc_calculated: raw bits 0x0-0x2 (2)
@@ -267,4 +267,4 @@ $ fq dv flac.avi
       |                                               |                |      type: "auds"
       |                                               |                |      handler: "\x01\x00\x00\x00"
       |                                               |                |      format_tag: "flac" (61868)
-      |                                               |                |  extended_chunks[0:0]: 0x18cc-0x18cc (0)
+      |                                               |                |  extended_chunks[0:0]:

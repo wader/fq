@@ -30,9 +30,9 @@ $ fq -d tzif dv Tarawa
     |                                               |                |    time_zone_designations[0:2]: 0x42-0x4a (8)
 0x40|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0x42-0x46 (4)
 0x40|                  2b 31 32 00                  |      +12.      |      [1]: "+12" time_zone_designation 0x46-0x4a (4)
-    |                                               |                |    leap_second_records[0:0]: 0x4a-0x4a (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x4a-0x4a (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x4a-0x4a (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x4a-0x76 (44)
 0x40|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x4a-0x4e (4)
 0x40|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x4e-0x4f (1)
@@ -67,9 +67,9 @@ $ fq -d tzif dv Tarawa
     |                                               |                |    time_zone_designations[0:2]: 0x94-0x9c (8)
 0x90|            4c 4d 54 00                        |    LMT.        |      [0]: "LMT" time_zone_designation 0x94-0x98 (4)
 0x90|                        2b 31 32 00            |        +12.    |      [1]: "+12" time_zone_designation 0x98-0x9c (4)
-    |                                               |                |    leap_second_records[0:0]: 0x9c-0x9c (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x9c-0x9c (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x9c-0x9c (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0x9c-0xa6 (10)
 0x90|                                    0a         |            .   |    nl1: 10 (valid) 0x9c-0x9d (1)
 0x90|                                       3c 2b 31|             <+1|    tz_string: "<+12>-12" 0x9d-0xa5 (8)

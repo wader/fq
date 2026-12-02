@@ -378,7 +378,7 @@ $ fq -d tzif dv Chisinau
 0x360|                                 4d 53 44 00   |           MSD. |      [7]: "MSD" time_zone_designation 0x36b-0x36f (4)
 0x360|                                             4d|               M|      [8]: "MSK" time_zone_designation 0x36f-0x373 (4)
 0x370|53 4b 00                                       |SK.             |
-     |                                               |                |    leap_second_records[0:0]: 0x373-0x373 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:16]: 0x373-0x383 (16)
 0x370|         00                                    |   .            |      [0]: 0 standard_wall_indicator (valid) 0x373-0x374 (1)
 0x370|            00                                 |    .           |      [1]: 0 standard_wall_indicator (valid) 0x374-0x375 (1)
@@ -396,7 +396,7 @@ $ fq -d tzif dv Chisinau
 0x380|01                                             |.               |      [13]: 1 standard_wall_indicator (valid) 0x380-0x381 (1)
 0x380|   00                                          | .              |      [14]: 0 standard_wall_indicator (valid) 0x381-0x382 (1)
 0x380|      00                                       |  .             |      [15]: 0 standard_wall_indicator (valid) 0x382-0x383 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x383-0x383 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x383-0x3af (44)
 0x380|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0x383-0x387 (4)
 0x380|                     32                        |       2        |    ver: "2" (0x32) (valid) 0x387-0x388 (1)
@@ -843,7 +843,7 @@ $ fq -d tzif dv Chisinau
 0x920|54 00                                          |T.              |
 0x920|      4d 53 44 00                              |  MSD.          |      [7]: "MSD" time_zone_designation 0x922-0x926 (4)
 0x920|                  4d 53 4b 00                  |      MSK.      |      [8]: "MSK" time_zone_designation 0x926-0x92a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x92a-0x92a (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:16]: 0x92a-0x93a (16)
 0x920|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x92a-0x92b (1)
 0x920|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x92b-0x92c (1)
@@ -861,7 +861,7 @@ $ fq -d tzif dv Chisinau
 0x930|                     01                        |       .        |      [13]: 1 standard_wall_indicator (valid) 0x937-0x938 (1)
 0x930|                        00                     |        .       |      [14]: 0 standard_wall_indicator (valid) 0x938-0x939 (1)
 0x930|                           00                  |         .      |      [15]: 0 standard_wall_indicator (valid) 0x939-0x93a (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x93a-0x93a (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x93a-0x956 (28)
 0x930|                              0a               |          .     |    nl1: 10 (valid) 0x93a-0x93b (1)
 0x930|                                 45 45 54 2d 32|           EET-2|    tz_string: "EET-2EEST,M3.5.0,M10.5.0/3" 0x93b-0x955 (26)

@@ -67,7 +67,7 @@ $ fq -d wasm dv memory_grow-2.wasm
     |                                               |                |              code{}: 0x28-0x2e (6)
     |                                               |                |                t{}: 0x28-0x29 (1)
 0x20|                        00                     |        .       |                  n: 0 (valid) 0x28-0x29 (1)
-    |                                               |                |                  x[0:0]: 0x29-0x29 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x29-0x2e (5)
     |                                               |                |                  [0]{}: in 0x29-0x2b (2)
 0x20|                           20                  |                |                    opcode: "local.get" (0x20) 0x29-0x2a (1)

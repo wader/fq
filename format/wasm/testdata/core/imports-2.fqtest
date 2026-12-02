@@ -18,7 +18,7 @@ $ fq -d wasm dv imports-2.wasm
 0x00|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
     |                                               |                |              rt2{}: 0xe-0xf (1)
 0x00|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-    |                                               |                |                x[0:0]: 0xf-0xf (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xf-0x27 (24)
 0x00|                                             02|               .|      id: "import_section" (2) 0xf-0x10 (1)
 0x10|16                                             |.               |      size: 22 (valid) 0x10-0x11 (1)
@@ -72,7 +72,7 @@ $ fq -d wasm dv imports-2.wasm
     |                                               |                |              code{}: 0x3e-0x44 (6)
     |                                               |                |                t{}: 0x3e-0x3f (1)
 0x30|                                          00   |              . |                  n: 0 (valid) 0x3e-0x3f (1)
-    |                                               |                |                  x[0:0]: 0x3f-0x3f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x3f-0x44 (5)
     |                                               |                |                  [0]{}: in 0x3f-0x41 (2)
 0x30|                                             20|                |                    opcode: "local.get" (0x20) 0x3f-0x40 (1)

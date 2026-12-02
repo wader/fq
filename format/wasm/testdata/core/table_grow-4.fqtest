@@ -100,7 +100,7 @@ $ fq -d wasm dv table_grow-4.wasm
     |                                               |                |              code{}: 0x49-0x52 (9)
     |                                               |                |                t{}: 0x49-0x4a (1)
 0x40|                           00                  |         .      |                  n: 0 (valid) 0x49-0x4a (1)
-    |                                               |                |                  x[0:0]: 0x4a-0x4a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x4a-0x52 (8)
     |                                               |                |                  [0]{}: in 0x4a-0x4c (2)
 0x40|                              d0               |          .     |                    opcode: "ref.null" (0xd0) 0x4a-0x4b (1)

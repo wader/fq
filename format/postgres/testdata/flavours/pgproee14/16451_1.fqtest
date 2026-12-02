@@ -16,12 +16,12 @@ $ fq -d pg_heap -o flavour=pgproee14 ".[0].tuples[1,2,3] | dv" 16451
 0x1f80|            00 00 00 00                        |    ....        |      ip_blkid: 0 0x1f84-0x1f88 (4)
 0x1f80|                        02 00                  |        ..      |      ip_posid: 2 0x1f88-0x1f8a (2)
 0x1f80|                              03 00            |          ..    |    t_infomask2: 3 0x1f8a-0x1f8c (2)
-      |                                               |                |    infomask2{}: 0x1f8c-0x1f8c (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1f80|                                    02 09      |            ..  |    t_infomask: 2306 0x1f8c-0x1f8e (2)
-      |                                               |                |    infomask{}: 0x1f8e-0x1f8e (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: false
       |                                               |                |      heap_hasvarwidth: true
       |                                               |                |      heap_hasexternal: false
@@ -63,12 +63,12 @@ $ fq -d pg_heap -o flavour=pgproee14 ".[0].tuples[1,2,3] | dv" 16451
 0x1f40|                                    00 00 00 00|            ....|      ip_blkid: 0 0x1f4c-0x1f50 (4)
 0x1f50|03 00                                          |..              |      ip_posid: 3 0x1f50-0x1f52 (2)
 0x1f50|      03 00                                    |  ..            |    t_infomask2: 3 0x1f52-0x1f54 (2)
-      |                                               |                |    infomask2{}: 0x1f54-0x1f54 (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1f50|            02 09                              |    ..          |    t_infomask: 2306 0x1f54-0x1f56 (2)
-      |                                               |                |    infomask{}: 0x1f56-0x1f56 (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: false
       |                                               |                |      heap_hasvarwidth: true
       |                                               |                |      heap_hasexternal: false
@@ -111,12 +111,12 @@ $ fq -d pg_heap -o flavour=pgproee14 ".[0].tuples[1,2,3] | dv" 16451
 0x1f10|            00 00 00 00                        |    ....        |      ip_blkid: 0 0x1f14-0x1f18 (4)
 0x1f10|                        04 00                  |        ..      |      ip_posid: 4 0x1f18-0x1f1a (2)
 0x1f10|                              03 00            |          ..    |    t_infomask2: 3 0x1f1a-0x1f1c (2)
-      |                                               |                |    infomask2{}: 0x1f1c-0x1f1c (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1f10|                                    02 09      |            ..  |    t_infomask: 2306 0x1f1c-0x1f1e (2)
-      |                                               |                |    infomask{}: 0x1f1e-0x1f1e (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: false
       |                                               |                |      heap_hasvarwidth: true
       |                                               |                |      heap_hasexternal: false

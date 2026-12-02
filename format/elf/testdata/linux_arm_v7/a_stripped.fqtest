@@ -106,7 +106,7 @@ $ fq -d elf dv a_stripped
 0x0ed0|            01 00 00 00 a2 00 00 00 01 00 00 00|    ............|      data: raw bits 0xed4-0xfbc (232)
 0x0ee0|ac 00 00 00 0c 00 00 00 6c 03 00 00 0d 00 00 00|........l.......|
 *     |until 0xfbb.7 (232)                            |                |
-      |                                               |                |    [5]{}: program_header 0x0-0xf4 (244)
+      |                                               |                |    [5]{}: program_header 0xd4-0xf4 (32)
       |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x00d0|            51 e5 74 64                        |    Q.td        |      type: "gnu_stack" (1685382481) (GNU stack permission) 0xd4-0xd8 (4)
 0x00d0|                        00 00 00 00            |        ....    |      offset: 0x0 0xd8-0xdc (4)

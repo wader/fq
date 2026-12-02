@@ -34,9 +34,9 @@ $ fq -d tzif dv Pago_Pago
     |                                               |                |    time_zone_designations[0:2]: 0x48-0x50 (8)
 0x40|                        4c 4d 54 00            |        LMT.    |      [0]: "LMT" time_zone_designation 0x48-0x4c (4)
 0x40|                                    53 53 54 00|            SST.|      [1]: "SST" time_zone_designation 0x4c-0x50 (4)
-    |                                               |                |    leap_second_records[0:0]: 0x50-0x50 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x50-0x50 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x50-0x50 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x50-0x7c (44)
 0x50|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0x50-0x54 (4)
 0x50|            32                                 |    2           |    ver: "2" (0x32) (valid) 0x54-0x55 (1)
@@ -73,9 +73,9 @@ $ fq -d tzif dv Pago_Pago
     |                                               |                |    time_zone_designations[0:2]: 0xa0-0xa8 (8)
 0xa0|4c 4d 54 00                                    |LMT.            |      [0]: "LMT" time_zone_designation 0xa0-0xa4 (4)
 0xa0|            53 53 54 00                        |    SST.        |      [1]: "SST" time_zone_designation 0xa4-0xa8 (4)
-    |                                               |                |    leap_second_records[0:0]: 0xa8-0xa8 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xa8-0xa8 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xa8-0xa8 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xa8-0xaf (7)
 0xa0|                        0a                     |        .       |    nl1: 10 (valid) 0xa8-0xa9 (1)
 0xa0|                           53 53 54 31 31      |         SST11  |    tz_string: "SST11" 0xa9-0xae (5)

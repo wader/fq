@@ -18,7 +18,7 @@ $ fq -d wasm dv imports-3.wasm
 0x00|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
     |                                               |                |              rt2{}: 0xe-0xf (1)
 0x00|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-    |                                               |                |                x[0:0]: 0xf-0xf (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [1]{}: ft 0xf-0x15 (6)
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x13 (3)
@@ -82,7 +82,7 @@ $ fq -d wasm dv imports-3.wasm
     |                                               |                |              code{}: 0x44-0x4b (7)
     |                                               |                |                t{}: 0x44-0x45 (1)
 0x40|            00                                 |    .           |                  n: 0 (valid) 0x44-0x45 (1)
-    |                                               |                |                  x[0:0]: 0x45-0x45 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x45-0x4b (6)
     |                                               |                |                  [0]{}: in 0x45-0x47 (2)
 0x40|               20                              |                |                    opcode: "local.get" (0x20) 0x45-0x46 (1)

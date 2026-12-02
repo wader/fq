@@ -302,14 +302,14 @@ $ fq -d mp4 dv dash_audio_init.mp4
 0x2c0|            00                                 |    .           |                          version: 0 0x2c4-0x2c5 (1)
 0x2c0|               00 00 00                        |     ...        |                          flags: 0 0x2c5-0x2c8 (3)
 0x2c0|                        00 00 00 00            |        ....    |                          entry_count: 0 0x2c8-0x2cc (4)
-     |                                               |                |                          entries[0:0]: 0x2cc-0x2cc (0)
+     |                                               |                |                          entries[0:0]:
      |                                               |                |                        [2]{}: box 0x2cc-0x2dc (16)
 0x2c0|                                    00 00 00 10|            ....|                          size: 16 0x2cc-0x2d0 (4)
 0x2d0|73 74 73 63                                    |stsc            |                          type: "stsc" (Sample-to-chunk, partial data-offset information) 0x2d0-0x2d4 (4)
 0x2d0|            00                                 |    .           |                          version: 0 0x2d4-0x2d5 (1)
 0x2d0|               00 00 00                        |     ...        |                          flags: 0 0x2d5-0x2d8 (3)
 0x2d0|                        00 00 00 00            |        ....    |                          entry_count: 0 0x2d8-0x2dc (4)
-     |                                               |                |                          entries[0:0]: 0x2dc-0x2dc (0)
+     |                                               |                |                          entries[0:0]:
      |                                               |                |                        [3]{}: box 0x2dc-0x2f0 (20)
 0x2d0|                                    00 00 00 14|            ....|                          size: 20 0x2dc-0x2e0 (4)
 0x2e0|73 74 73 7a                                    |stsz            |                          type: "stsz" (Sample sizes (framing)) 0x2e0-0x2e4 (4)
@@ -317,14 +317,14 @@ $ fq -d mp4 dv dash_audio_init.mp4
 0x2e0|               00 00 00                        |     ...        |                          flags: 0 0x2e5-0x2e8 (3)
 0x2e0|                        00 00 00 00            |        ....    |                          sample_size: 0 0x2e8-0x2ec (4)
 0x2e0|                                    00 00 00 00|            ....|                          entry_count: 0 0x2ec-0x2f0 (4)
-     |                                               |                |                          entries[0:0]: 0x2f0-0x2f0 (0)
+     |                                               |                |                          entries[0:0]:
      |                                               |                |                        [4]{}: box 0x2f0-0x300 (16)
 0x2f0|00 00 00 10                                    |....            |                          size: 16 0x2f0-0x2f4 (4)
 0x2f0|            73 74 63 6f                        |    stco        |                          type: "stco" (Chunk offset, partial data-offset information) 0x2f4-0x2f8 (4)
 0x2f0|                        00                     |        .       |                          version: 0 0x2f8-0x2f9 (1)
 0x2f0|                           00 00 00            |         ...    |                          flags: 0 0x2f9-0x2fc (3)
 0x2f0|                                    00 00 00 00|            ....|                          entry_count: 0 0x2fc-0x300 (4)
-     |                                               |                |                          entries[0:0]: 0x300-0x300 (0)
+     |                                               |                |                          entries[0:0]:
      |                                               |                |                        [5]{}: box 0x300-0x31a (26)
 0x300|00 00 00 1a                                    |....            |                          size: 26 0x300-0x304 (4)
 0x300|            73 67 70 64                        |    sgpd        |                          type: "sgpd" (Sample group definition box) 0x304-0x308 (4)
@@ -393,11 +393,11 @@ $ fq -d mp4 dv dash_audio_init.mp4
 0x380|         00                                    |   .            |                sample_padding_value: 0 0x383.4-0x383.7 (0.3)
 0x380|         00                                    |   .            |                sample_is_non_sync_sample: 0 0x383.7-0x384 (0.1)
 0x380|            00 00|                             |    ..|         |                sample_degradation_priority: 0 0x384-0x386 (2)
-     |                                               |                |  tracks[0:1]: 0x386-0x386 (0)
-     |                                               |                |    [0]{}: track 0x386-0x386 (0)
+     |                                               |                |  tracks[0:1]:
+     |                                               |                |    [0]{}: track
      |                                               |                |      id: 1
      |                                               |                |      data_format: "mp4a" (MPEG-4 Audio)
-     |                                               |                |      samples[0:0]: 0x386-0x386 (0)
+     |                                               |                |      samples[0:0]:
 $ fq -d mp4 dv dash_audio_1.m4s
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: dash_audio_1.m4s (mp4) 0x0-0x914 (2324)
      |                                               |                |  boxes[0:8]: 0x0-0x914 (2324)
@@ -575,10 +575,10 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x160|   00                                          | .              |              version: 0 0x161-0x162 (1)
 0x160|      00 00 00                                 |  ...           |              flags: 0 0x162-0x165 (3)
 0x160|               00 00 00 03                     |     ....       |              sample_count: 3 0x165-0x169 (4)
-     |                                               |                |              samples[0:3]: 0x169-0x169 (0)
-     |                                               |                |                [0]{}: entry 0x169-0x169 (0)
-     |                                               |                |                [1]{}: entry 0x169-0x169 (0)
-     |                                               |                |                [2]{}: entry 0x169-0x169 (0)
+     |                                               |                |              samples[0:3]:
+     |                                               |                |                [0]{}: entry
+     |                                               |                |                [1]{}: entry
+     |                                               |                |                [2]{}: entry
      |                                               |                |        [2]{}: box 0x199-0x1cd (52)
 0x190|                           00 00 00 34         |         ...4   |          size: 52 0x199-0x19d (4)
 0x190|                                       70 73 73|             pss|          type: "pssh" (Protection system specific header) 0x19d-0x1a1 (4)
@@ -729,9 +729,9 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x560|               00                              |     .          |              version: 0 0x565-0x566 (1)
 0x560|                  00 00 00                     |      ...       |              flags: 0 0x566-0x569 (3)
 0x560|                           00 00 00 02         |         ....   |              sample_count: 2 0x569-0x56d (4)
-     |                                               |                |              samples[0:2]: 0x56d-0x56d (0)
-     |                                               |                |                [0]{}: entry 0x56d-0x56d (0)
-     |                                               |                |                [1]{}: entry 0x56d-0x56d (0)
+     |                                               |                |              samples[0:2]:
+     |                                               |                |                [0]{}: entry
+     |                                               |                |                [1]{}: entry
      |                                               |                |        [2]{}: box 0x58d-0x5c1 (52)
 0x580|                                       00 00 00|             ...|          size: 52 0x58d-0x591 (4)
 0x590|34                                             |4               |
@@ -890,8 +890,8 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x8b0|                                    00 00 00   |            ... |              flags: 0 0x8bc-0x8bf (3)
 0x8b0|                                             00|               .|              sample_count: 1 0x8bf-0x8c3 (4)
 0x8c0|00 00 01                                       |...             |
-     |                                               |                |              samples[0:1]: 0x8c3-0x8c3 (0)
-     |                                               |                |                [0]{}: entry 0x8c3-0x8c3 (0)
+     |                                               |                |              samples[0:1]:
+     |                                               |                |                [0]{}: entry
      |                                               |                |        [2]{}: box 0x8d3-0x907 (52)
 0x8d0|         00 00 00 34                           |   ...4         |          size: 52 0x8d3-0x8d7 (4)
 0x8d0|                     70 73 73 68               |       pssh     |          type: "pssh" (Protection system specific header) 0x8d7-0x8db (4)

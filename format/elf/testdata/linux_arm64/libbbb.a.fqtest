@@ -143,7 +143,7 @@ $ fq -d ar dv libbbb.a
 0x450|            08 00 00 00 00 00 00 00            |    ........    |            addralign: 8 0x454-0x45c (8)
 0x450|                                    18 00 00 00|            ....|            entsize: 24 0x45c-0x464 (8)
 0x460|00 00 00 00                                    |....            |
-     |                                               |                |          [3]{}: section_header 0xf4-0x4a4 (944)
+     |                                               |                |          [3]{}: section_header 0x464-0x4a4 (64)
      |                                               |                |            data: raw bits 0xf4-0xf4 (0)
 0x460|            26 00 00 00                        |    &...        |            name: ".data" (38) 0x464-0x468 (4)
 0x460|                        01 00 00 00            |        ....    |            type: "progbits" (0x1) (Information defined by the program) 0x468-0x46c (4)
@@ -260,7 +260,7 @@ $ fq -d ar dv libbbb.a
 0x550|            01 00 00 00 00 00 00 00            |    ........    |            addralign: 1 0x554-0x55c (8)
 0x550|                                    01 00 00 00|            ....|            entsize: 1 0x55c-0x564 (8)
 0x560|00 00 00 00                                    |....            |
-     |                                               |                |          [7]{}: section_header 0x131-0x5a4 (1139)
+     |                                               |                |          [7]{}: section_header 0x564-0x5a4 (64)
      |                                               |                |            data: raw bits 0x131-0x131 (0)
 0x560|            42 00 00 00                        |    B...        |            name: ".note.GNU-stack" (66) 0x564-0x568 (4)
 0x560|                        01 00 00 00            |        ....    |            type: "progbits" (0x1) (Information defined by the program) 0x568-0x56c (4)
@@ -584,4 +584,4 @@ $ fq -d ar dv libbbb.a
 0x130|   00 00 00                                    | ...            |        gap0: raw bits 0x131-0x134 (3)
 0x390|                                       00 00 00|             ...|        gap1: raw bits 0x39d-0x3a4 (7)
 0x3a0|00 00 00 00                                    |....            |
-     |                                               |                |        program_headers[0:0]: 0x6e4-0x6e4 (0)
+     |                                               |                |        program_headers[0:0]:

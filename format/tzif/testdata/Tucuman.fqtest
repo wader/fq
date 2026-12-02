@@ -256,8 +256,8 @@ $ fq -d tzif dv Tucuman
      |                                               |                |      [26]{}: leap_second_record 0x274-0x27c (8)
 0x270|            58 68 46 9a                        |    XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x274-0x278 (4)
 0x270|                        00 00 00 1b            |        ....    |        corr: 27 0x278-0x27c (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x27c-0x27c (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x27c-0x27c (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x27c-0x2a8 (44)
 0x270|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x27c-0x280 (4)
 0x280|32                                             |2               |    ver: "2" (0x32) (valid) 0x280-0x281 (1)
@@ -520,8 +520,8 @@ $ fq -d tzif dv Tucuman
      |                                               |                |      [26]{}: leap_second_record 0x658-0x664 (12)
 0x650|                        00 00 00 00 58 68 46 9a|        ....XhF.|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x658-0x660 (8)
 0x660|00 00 00 1b                                    |....            |        corr: 27 0x660-0x664 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x664-0x664 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x664-0x664 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x664-0x666 (2)
 0x660|            0a                                 |    .           |    nl1: 10 (valid) 0x664-0x665 (1)
      |                                               |                |    tz_string: "" 0x665-0x665 (0)

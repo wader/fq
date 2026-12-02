@@ -181,7 +181,7 @@ $ fq -d tzif dv Kirov
 0x1a0|2b 30 33 00                                    |+03.            |      [1]: "+03" time_zone_designation 0x1a0-0x1a4 (4)
 0x1a0|            2b 30 35 00                        |    +05.        |      [2]: "+05" time_zone_designation 0x1a4-0x1a8 (4)
 0x1a0|                        2b 30 34 00            |        +04.    |      [3]: "+04" time_zone_designation 0x1a8-0x1ac (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1ac-0x1ac (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x1ac-0x1b4 (8)
 0x1a0|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x1ac-0x1ad (1)
 0x1a0|                                       01      |             .  |      [1]: 1 standard_wall_indicator (valid) 0x1ad-0x1ae (1)
@@ -380,7 +380,7 @@ $ fq -d tzif dv Kirov
 0x450|                                    2b 30 33 00|            +03.|      [1]: "+03" time_zone_designation 0x45c-0x460 (4)
 0x460|2b 30 35 00                                    |+05.            |      [2]: "+05" time_zone_designation 0x460-0x464 (4)
 0x460|            2b 30 34 00                        |    +04.        |      [3]: "+04" time_zone_designation 0x464-0x468 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x468-0x468 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x468-0x470 (8)
 0x460|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x468-0x469 (1)
 0x460|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0x469-0x46a (1)

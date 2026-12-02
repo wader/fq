@@ -14,7 +14,7 @@ $ fq -d wasm dv table_init-28.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -38,7 +38,7 @@ $ fq -d wasm dv table_init-28.wasm
 0x010|                     7f                        |       .        |                  [1]: "i32" (0x7f) t 0x17-0x18 (1)
      |                                               |                |              rt2{}: 0x18-0x19 (1)
 0x010|                        00                     |        .       |                n: 0 (valid) 0x18-0x19 (1)
-     |                                               |                |                x[0:0]: 0x19-0x19 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0x19-0x2e (21)
 0x010|                           03                  |         .      |      id: "function_section" (3) 0x19-0x1a (1)
 0x010|                              13               |          .     |      size: 19 (valid) 0x1a-0x1b (1)
@@ -252,7 +252,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xb5-0xb9 (4)
      |                                               |                |                t{}: 0xb5-0xb6 (1)
 0x0b0|               00                              |     .          |                  n: 0 (valid) 0xb5-0xb6 (1)
-     |                                               |                |                  x[0:0]: 0xb6-0xb6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xb6-0xb9 (3)
      |                                               |                |                  [0]{}: in 0xb6-0xb8 (2)
 0x0b0|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0xb6-0xb7 (1)
@@ -264,7 +264,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xba-0xbe (4)
      |                                               |                |                t{}: 0xba-0xbb (1)
 0x0b0|                              00               |          .     |                  n: 0 (valid) 0xba-0xbb (1)
-     |                                               |                |                  x[0:0]: 0xbb-0xbb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xbb-0xbe (3)
      |                                               |                |                  [0]{}: in 0xbb-0xbd (2)
 0x0b0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0xbb-0xbc (1)
@@ -276,7 +276,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xbf-0xc3 (4)
      |                                               |                |                t{}: 0xbf-0xc0 (1)
 0x0b0|                                             00|               .|                  n: 0 (valid) 0xbf-0xc0 (1)
-     |                                               |                |                  x[0:0]: 0xc0-0xc0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xc0-0xc3 (3)
      |                                               |                |                  [0]{}: in 0xc0-0xc2 (2)
 0x0c0|41                                             |A               |                    opcode: "i32.const" (0x41) 0xc0-0xc1 (1)
@@ -288,7 +288,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xc4-0xc8 (4)
      |                                               |                |                t{}: 0xc4-0xc5 (1)
 0x0c0|            00                                 |    .           |                  n: 0 (valid) 0xc4-0xc5 (1)
-     |                                               |                |                  x[0:0]: 0xc5-0xc5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xc5-0xc8 (3)
      |                                               |                |                  [0]{}: in 0xc5-0xc7 (2)
 0x0c0|               41                              |     A          |                    opcode: "i32.const" (0x41) 0xc5-0xc6 (1)
@@ -300,7 +300,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xc9-0xcd (4)
      |                                               |                |                t{}: 0xc9-0xca (1)
 0x0c0|                           00                  |         .      |                  n: 0 (valid) 0xc9-0xca (1)
-     |                                               |                |                  x[0:0]: 0xca-0xca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xca-0xcd (3)
      |                                               |                |                  [0]{}: in 0xca-0xcc (2)
 0x0c0|                              41               |          A     |                    opcode: "i32.const" (0x41) 0xca-0xcb (1)
@@ -312,7 +312,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xce-0xd2 (4)
      |                                               |                |                t{}: 0xce-0xcf (1)
 0x0c0|                                          00   |              . |                  n: 0 (valid) 0xce-0xcf (1)
-     |                                               |                |                  x[0:0]: 0xcf-0xcf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xcf-0xd2 (3)
      |                                               |                |                  [0]{}: in 0xcf-0xd1 (2)
 0x0c0|                                             41|               A|                    opcode: "i32.const" (0x41) 0xcf-0xd0 (1)
@@ -324,7 +324,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xd3-0xd7 (4)
      |                                               |                |                t{}: 0xd3-0xd4 (1)
 0x0d0|         00                                    |   .            |                  n: 0 (valid) 0xd3-0xd4 (1)
-     |                                               |                |                  x[0:0]: 0xd4-0xd4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xd4-0xd7 (3)
      |                                               |                |                  [0]{}: in 0xd4-0xd6 (2)
 0x0d0|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0xd4-0xd5 (1)
@@ -336,7 +336,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xd8-0xdc (4)
      |                                               |                |                t{}: 0xd8-0xd9 (1)
 0x0d0|                        00                     |        .       |                  n: 0 (valid) 0xd8-0xd9 (1)
-     |                                               |                |                  x[0:0]: 0xd9-0xd9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xd9-0xdc (3)
      |                                               |                |                  [0]{}: in 0xd9-0xdb (2)
 0x0d0|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0xd9-0xda (1)
@@ -348,7 +348,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xdd-0xe1 (4)
      |                                               |                |                t{}: 0xdd-0xde (1)
 0x0d0|                                       00      |             .  |                  n: 0 (valid) 0xdd-0xde (1)
-     |                                               |                |                  x[0:0]: 0xde-0xde (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xde-0xe1 (3)
      |                                               |                |                  [0]{}: in 0xde-0xe0 (2)
 0x0d0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0xde-0xdf (1)
@@ -360,7 +360,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xe2-0xe6 (4)
      |                                               |                |                t{}: 0xe2-0xe3 (1)
 0x0e0|      00                                       |  .             |                  n: 0 (valid) 0xe2-0xe3 (1)
-     |                                               |                |                  x[0:0]: 0xe3-0xe3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xe3-0xe6 (3)
      |                                               |                |                  [0]{}: in 0xe3-0xe5 (2)
 0x0e0|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0xe3-0xe4 (1)
@@ -372,7 +372,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xe7-0xeb (4)
      |                                               |                |                t{}: 0xe7-0xe8 (1)
 0x0e0|                     00                        |       .        |                  n: 0 (valid) 0xe7-0xe8 (1)
-     |                                               |                |                  x[0:0]: 0xe8-0xe8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xe8-0xeb (3)
      |                                               |                |                  [0]{}: in 0xe8-0xea (2)
 0x0e0|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0xe8-0xe9 (1)
@@ -384,7 +384,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xec-0xf0 (4)
      |                                               |                |                t{}: 0xec-0xed (1)
 0x0e0|                                    00         |            .   |                  n: 0 (valid) 0xec-0xed (1)
-     |                                               |                |                  x[0:0]: 0xed-0xed (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xed-0xf0 (3)
      |                                               |                |                  [0]{}: in 0xed-0xef (2)
 0x0e0|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0xed-0xee (1)
@@ -396,7 +396,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xf1-0xf5 (4)
      |                                               |                |                t{}: 0xf1-0xf2 (1)
 0x0f0|   00                                          | .              |                  n: 0 (valid) 0xf1-0xf2 (1)
-     |                                               |                |                  x[0:0]: 0xf2-0xf2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xf2-0xf5 (3)
      |                                               |                |                  [0]{}: in 0xf2-0xf4 (2)
 0x0f0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0xf2-0xf3 (1)
@@ -408,7 +408,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xf6-0xfa (4)
      |                                               |                |                t{}: 0xf6-0xf7 (1)
 0x0f0|                  00                           |      .         |                  n: 0 (valid) 0xf6-0xf7 (1)
-     |                                               |                |                  x[0:0]: 0xf7-0xf7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xf7-0xfa (3)
      |                                               |                |                  [0]{}: in 0xf7-0xf9 (2)
 0x0f0|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0xf7-0xf8 (1)
@@ -420,7 +420,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0xfb-0xff (4)
      |                                               |                |                t{}: 0xfb-0xfc (1)
 0x0f0|                                 00            |           .    |                  n: 0 (valid) 0xfb-0xfc (1)
-     |                                               |                |                  x[0:0]: 0xfc-0xfc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xfc-0xff (3)
      |                                               |                |                  [0]{}: in 0xfc-0xfe (2)
 0x0f0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0xfc-0xfd (1)
@@ -432,7 +432,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0x100-0x104 (4)
      |                                               |                |                t{}: 0x100-0x101 (1)
 0x100|00                                             |.               |                  n: 0 (valid) 0x100-0x101 (1)
-     |                                               |                |                  x[0:0]: 0x101-0x101 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x101-0x104 (3)
      |                                               |                |                  [0]{}: in 0x101-0x103 (2)
 0x100|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x101-0x102 (1)
@@ -444,7 +444,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0x105-0x10c (7)
      |                                               |                |                t{}: 0x105-0x106 (1)
 0x100|               00                              |     .          |                  n: 0 (valid) 0x105-0x106 (1)
-     |                                               |                |                  x[0:0]: 0x106-0x106 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x106-0x10c (6)
      |                                               |                |                  [0]{}: in 0x106-0x108 (2)
 0x100|                  20                           |                |                    opcode: "local.get" (0x20) 0x106-0x107 (1)
@@ -460,7 +460,7 @@ $ fq -d wasm dv table_init-28.wasm
      |                                               |                |              code{}: 0x10d-0x119 (12)
      |                                               |                |                t{}: 0x10d-0x10e (1)
 0x100|                                       00      |             .  |                  n: 0 (valid) 0x10d-0x10e (1)
-     |                                               |                |                  x[0:0]: 0x10e-0x10e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x10e-0x119 (11)
      |                                               |                |                  [0]{}: in 0x10e-0x110 (2)
 0x100|                                          20   |                |                    opcode: "local.get" (0x20) 0x10e-0x10f (1)

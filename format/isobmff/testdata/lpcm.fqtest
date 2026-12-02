@@ -275,7 +275,7 @@ $ fq dv lpcm.mp4
 0x500|         55 c4                                 |   U.           |              language: "und" 0x503-0x505 (2)
 0x500|               4c 61 76 66 35 38 2e 37 36 2e 31|     Lavf58.76.1|              value: "Lavf58.76.100" 0x505-0x512 (13)
 0x510|30 30|                                         |00|             |
-     |                                               |                |  tracks[0:1]: 0x512-0x512 (0)
-     |                                               |                |    [0]{}: track 0x512-0x512 (0)
+     |                                               |                |  tracks[0:1]:
+     |                                               |                |    [0]{}: track
      |                                               |                |      id: 1
      |                                               |                |      data_format: "lpcm"

@@ -173,8 +173,8 @@ $ fq -d tzif dv Singapore
 0x170|                           58 68 46 9a         |         XhF.   |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x179-0x17d (4)
 0x170|                                       00 00 00|             ...|        corr: 27 0x17d-0x181 (4)
 0x180|1b                                             |.               |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x181-0x181 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x181-0x181 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x181-0x1ad (44)
 0x180|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x181-0x185 (4)
 0x180|               32                              |     2          |    ver: "2" (0x32) (valid) 0x185-0x186 (1)
@@ -359,8 +359,8 @@ $ fq -d tzif dv Singapore
 0x380|                  00 00 00 00 58 68 46 9a      |      ....XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x386-0x38e (8)
 0x380|                                          00 00|              ..|        corr: 27 0x38e-0x392 (4)
 0x390|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x392-0x392 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x392-0x392 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x392-0x394 (2)
 0x390|      0a                                       |  .             |    nl1: 10 (valid) 0x392-0x393 (1)
      |                                               |                |    tz_string: "" 0x393-0x393 (0)

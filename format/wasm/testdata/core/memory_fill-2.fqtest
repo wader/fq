@@ -26,10 +26,10 @@ $ fq -d wasm dv memory_fill-2.wasm
 0x10|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
     |                                               |                |              rt1{}: 0x13-0x14 (1)
 0x10|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-    |                                               |                |                x[0:0]: 0x14-0x14 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x14-0x15 (1)
 0x10|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-    |                                               |                |                x[0:0]: 0x15-0x15 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x15-0x1a (5)
 0x10|               03                              |     .          |      id: "function_section" (3) 0x15-0x16 (1)
 0x10|                  03                           |      .         |      size: 3 (valid) 0x16-0x17 (1)
@@ -84,7 +84,7 @@ $ fq -d wasm dv memory_fill-2.wasm
     |                                               |                |              code{}: 0x3b-0x62 (39)
     |                                               |                |                t{}: 0x3b-0x3c (1)
 0x30|                                 00            |           .    |                  n: 0 (valid) 0x3b-0x3c (1)
-    |                                               |                |                  x[0:0]: 0x3c-0x3c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x3c-0x62 (38)
     |                                               |                |                  [0]{}: in 0x3c-0x5e (34)
 0x30|                                    03         |            .   |                    opcode: "loop" (0x3) 0x3c-0x3d (1)
@@ -153,7 +153,7 @@ $ fq -d wasm dv memory_fill-2.wasm
     |                                               |                |              code{}: 0x63-0x71 (14)
     |                                               |                |                t{}: 0x63-0x64 (1)
 0x60|         00                                    |   .            |                  n: 0 (valid) 0x63-0x64 (1)
-    |                                               |                |                  x[0:0]: 0x64-0x64 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x64-0x71 (13)
     |                                               |                |                  [0]{}: in 0x64-0x67 (3)
 0x60|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x64-0x65 (1)

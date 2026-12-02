@@ -65,7 +65,7 @@ $ fq -d wasm dv simd_f32x4_pmin_pmax-0.wasm
     |                                               |                |              code{}: 0x37-0x40 (9)
     |                                               |                |                t{}: 0x37-0x38 (1)
 0x30|                     00                        |       .        |                  n: 0 (valid) 0x37-0x38 (1)
-    |                                               |                |                  x[0:0]: 0x38-0x38 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x38-0x40 (8)
     |                                               |                |                  [0]{}: in 0x38-0x3a (2)
 0x30|                        20                     |                |                    opcode: "local.get" (0x20) 0x38-0x39 (1)
@@ -83,7 +83,7 @@ $ fq -d wasm dv simd_f32x4_pmin_pmax-0.wasm
     |                                               |                |              code{}: 0x41-0x4a (9)
     |                                               |                |                t{}: 0x41-0x42 (1)
 0x40|   00                                          | .              |                  n: 0 (valid) 0x41-0x42 (1)
-    |                                               |                |                  x[0:0]: 0x42-0x42 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x42-0x4a (8)
     |                                               |                |                  [0]{}: in 0x42-0x44 (2)
 0x40|      20                                       |                |                    opcode: "local.get" (0x20) 0x42-0x43 (1)

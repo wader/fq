@@ -538,7 +538,7 @@ $ fq -d tzif dv London
 0x510|                                          47 4d|              GM|      [2]: "GMT" time_zone_designation 0x51e-0x522 (4)
 0x520|54 00                                          |T.              |
 0x520|      42 44 53 54 00                           |  BDST.         |      [3]: "BDST" time_zone_designation 0x522-0x527 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x527-0x527 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x527-0x52f (8)
 0x520|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x527-0x528 (1)
 0x520|                        01                     |        .       |      [1]: 1 standard_wall_indicator (valid) 0x528-0x529 (1)
@@ -1219,7 +1219,7 @@ $ fq -d tzif dv London
 0xe10|                                       47 4d 54|             GMT|      [2]: "GMT" time_zone_designation 0xe1d-0xe21 (4)
 0xe20|00                                             |.               |
 0xe20|   42 44 53 54 00                              | BDST.          |      [3]: "BDST" time_zone_designation 0xe21-0xe26 (5)
-     |                                               |                |    leap_second_records[0:0]: 0xe26-0xe26 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0xe26-0xe2e (8)
 0xe20|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0xe26-0xe27 (1)
 0xe20|                     01                        |       .        |      [1]: 1 standard_wall_indicator (valid) 0xe27-0xe28 (1)

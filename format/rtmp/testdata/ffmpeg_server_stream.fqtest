@@ -169,7 +169,7 @@ $ fq -d rtmp 'dv({array_truncate: 20})' ffmpeg_server_stream
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      command_object{}: (amf0) 0x13-0x14 (1)
   0x001|         05|                                   |   .|           |        type: "null" (5) 0x13-0x14 (1)
        |                                               |                |        value: null
-       |                                               |                |      arguments[0:0]: 0x14-0x14 (0)
+       |                                               |                |      arguments[0:0]:
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [8]{}: message 0x0-0x6 (6)
        |                                               |                |      message_stream_id: 0
        |                                               |                |      message_type_id: "user_control_message" (4)

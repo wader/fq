@@ -121,7 +121,7 @@ $ fq '.tcp_connections | dv' rtmp_sample.cap
         |                                               |                |                    value: "" 0xe0-0xe0 (0)
         |                                               |                |                  value{}: 0xe0-0xe1 (1)
     0x00|09|                                            |.|              |                    type: "object_end" (9) 0xe0-0xe1 (1)
-        |                                               |                |            arguments[0:0]: 0xe1-0xe1 (0)
+        |                                               |                |            arguments[0:0]:
         |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|          [1]{}: message 0x0-0x4 (4)
         |                                               |                |            message_stream_id: 0
         |                                               |                |            message_type_id: "window_acknowledgement_size" (5)
@@ -139,7 +139,7 @@ $ fq '.tcp_connections | dv' rtmp_sample.cap
         |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|            command_object{}: (amf0) 0x18-0x19 (1)
     0x00|                        05|                    |        .|      |              type: "null" (5) 0x18-0x19 (1)
         |                                               |                |              value: null
-        |                                               |                |            arguments[0:0]: 0x19-0x19 (0)
+        |                                               |                |            arguments[0:0]:
         |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|          [3]{}: message 0x0-0x3e (62)
         |                                               |                |            message_stream_id: 1
         |                                               |                |            message_type_id: "command_message" (20)

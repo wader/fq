@@ -14,7 +14,7 @@ $ fq -d wasm dv ref_null-0.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv ref_null-0.wasm
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x10|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
     |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -98,7 +98,7 @@ $ fq -d wasm dv ref_null-0.wasm
     |                                               |                |              code{}: 0x42-0x46 (4)
     |                                               |                |                t{}: 0x42-0x43 (1)
 0x40|      00                                       |  .             |                  n: 0 (valid) 0x42-0x43 (1)
-    |                                               |                |                  x[0:0]: 0x43-0x43 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x43-0x46 (3)
     |                                               |                |                  [0]{}: in 0x43-0x45 (2)
 0x40|         d0                                    |   .            |                    opcode: "ref.null" (0xd0) 0x43-0x44 (1)
@@ -110,7 +110,7 @@ $ fq -d wasm dv ref_null-0.wasm
     |                                               |                |              code{}: 0x47-0x4b (4)
     |                                               |                |                t{}: 0x47-0x48 (1)
 0x40|                     00                        |       .        |                  n: 0 (valid) 0x47-0x48 (1)
-    |                                               |                |                  x[0:0]: 0x48-0x48 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x48-0x4b (3)
     |                                               |                |                  [0]{}: in 0x48-0x4a (2)
 0x40|                        d0                     |        .       |                    opcode: "ref.null" (0xd0) 0x48-0x49 (1)

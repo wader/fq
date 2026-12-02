@@ -14,10 +14,10 @@ $ fq -d wasm dv simd_const-91.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xe (1)
 0x00|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-    |                                               |                |                x[0:0]: 0xe-0xe (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xe-0x12 (4)
 0x00|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x00|                                             02|               .|      size: 2 (valid) 0xf-0x10 (1)
@@ -38,7 +38,7 @@ $ fq -d wasm dv simd_const-91.wasm
     |                                               |                |              code{}: 0x16-0x2b (21)
     |                                               |                |                t{}: 0x16-0x17 (1)
 0x10|                  00                           |      .         |                  n: 0 (valid) 0x16-0x17 (1)
-    |                                               |                |                  x[0:0]: 0x17-0x17 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x17-0x2b (20)
     |                                               |                |                  [0]{}: in 0x17-0x29 (18)
 0x10|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x17-0x18 (1)

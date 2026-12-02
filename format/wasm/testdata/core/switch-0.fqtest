@@ -34,7 +34,7 @@ $ fq -d wasm dv switch-0.wasm
 0x010|               60                              |     `          |              tag: 0x60 (valid) 0x15-0x16 (1)
      |                                               |                |              rt1{}: 0x16-0x17 (1)
 0x010|                  00                           |      .         |                n: 0 (valid) 0x16-0x17 (1)
-     |                                               |                |                x[0:0]: 0x17-0x17 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x17-0x19 (2)
 0x010|                     01                        |       .        |                n: 1 (valid) 0x17-0x18 (1)
      |                                               |                |                x[0:1]: 0x18-0x19 (1)
@@ -354,7 +354,7 @@ $ fq -d wasm dv switch-0.wasm
      |                                               |                |              code{}: 0xea-0x114 (42)
      |                                               |                |                t{}: 0xea-0xeb (1)
 0x0e0|                              00               |          .     |                  n: 0 (valid) 0xea-0xeb (1)
-     |                                               |                |                  x[0:0]: 0xeb-0xeb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xeb-0x114 (41)
      |                                               |                |                  [0]{}: in 0xeb-0x112 (39)
 0x0e0|                                 02            |           .    |                    opcode: "block" (0x2) 0xeb-0xec (1)
@@ -425,7 +425,7 @@ $ fq -d wasm dv switch-0.wasm
      |                                               |                |              code{}: 0x115-0x121 (12)
      |                                               |                |                t{}: 0x115-0x116 (1)
 0x110|               00                              |     .          |                  n: 0 (valid) 0x115-0x116 (1)
-     |                                               |                |                  x[0:0]: 0x116-0x116 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x116-0x121 (11)
      |                                               |                |                  [0]{}: in 0x116-0x11e (8)
 0x110|                  02                           |      .         |                    opcode: "block" (0x2) 0x116-0x117 (1)
@@ -438,7 +438,7 @@ $ fq -d wasm dv switch-0.wasm
 0x110|                              0e               |          .     |                        opcode: "br_table" (0xe) 0x11a-0x11b (1)
      |                                               |                |                        l{}: 0x11b-0x11c (1)
 0x110|                                 00            |           .    |                          n: 0 (valid) 0x11b-0x11c (1)
-     |                                               |                |                          x[0:0]: 0x11c-0x11c (0)
+     |                                               |                |                          x[0:0]:
 0x110|                                    00         |            .   |                        lN: 0 (valid) 0x11c-0x11d (1)
 0x110|                                       0b      |             .  |                    end: 0xb (valid) 0x11d-0x11e (1)
      |                                               |                |                  [1]{}: in 0x11e-0x120 (2)

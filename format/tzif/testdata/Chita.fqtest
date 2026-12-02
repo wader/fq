@@ -309,7 +309,7 @@ $ fq -d tzif dv Chita
 0x2a0|                                       01      |             .  |      [8]: 1 standard_wall_indicator (valid) 0x2ad-0x2ae (1)
 0x2a0|                                          01   |              . |      [9]: 1 standard_wall_indicator (valid) 0x2ae-0x2af (1)
 0x2a0|                                             00|               .|      [10]: 0 standard_wall_indicator (valid) 0x2af-0x2b0 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2b0-0x2b0 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2b0-0x2dc (44)
 0x2b0|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0x2b0-0x2b4 (4)
 0x2b0|            32                                 |    2           |    ver: "2" (0x32) (valid) 0x2b4-0x2b5 (1)
@@ -660,7 +660,7 @@ $ fq -d tzif dv Chita
 0x6d0|               01                              |     .          |      [8]: 1 standard_wall_indicator (valid) 0x6d5-0x6d6 (1)
 0x6d0|                  01                           |      .         |      [9]: 1 standard_wall_indicator (valid) 0x6d6-0x6d7 (1)
 0x6d0|                     00                        |       .        |      [10]: 0 standard_wall_indicator (valid) 0x6d7-0x6d8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6d8-0x6d8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x6d8-0x6da (2)
 0x6d0|                        0a                     |        .       |    nl1: 10 (valid) 0x6d8-0x6d9 (1)
      |                                               |                |    tz_string: "" 0x6d9-0x6d9 (0)

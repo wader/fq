@@ -75,7 +75,7 @@ $ fq -d wasm dv int_exprs-9.wasm
     |                                               |                |              code{}: 0x4d-0x54 (7)
     |                                               |                |                t{}: 0x4d-0x4e (1)
 0x40|                                       00      |             .  |                  n: 0 (valid) 0x4d-0x4e (1)
-    |                                               |                |                  x[0:0]: 0x4e-0x4e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x4e-0x54 (6)
     |                                               |                |                  [0]{}: in 0x4e-0x50 (2)
 0x40|                                          20   |                |                    opcode: "local.get" (0x20) 0x4e-0x4f (1)
@@ -92,7 +92,7 @@ $ fq -d wasm dv int_exprs-9.wasm
     |                                               |                |              code{}: 0x55-0x5c (7)
     |                                               |                |                t{}: 0x55-0x56 (1)
 0x50|               00                              |     .          |                  n: 0 (valid) 0x55-0x56 (1)
-    |                                               |                |                  x[0:0]: 0x56-0x56 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x56-0x5c (6)
     |                                               |                |                  [0]{}: in 0x56-0x58 (2)
 0x50|                  20                           |                |                    opcode: "local.get" (0x20) 0x56-0x57 (1)

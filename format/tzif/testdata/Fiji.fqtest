@@ -92,9 +92,9 @@ $ fq -d tzif dv Fiji
 0x0d0|            4c 4d 54 00                        |    LMT.        |      [0]: "LMT" time_zone_designation 0xd4-0xd8 (4)
 0x0d0|                        2b 31 33 00            |        +13.    |      [1]: "+13" time_zone_designation 0xd8-0xdc (4)
 0x0d0|                                    2b 31 32 00|            +12.|      [2]: "+12" time_zone_designation 0xdc-0xe0 (4)
-     |                                               |                |    leap_second_records[0:0]: 0xe0-0xe0 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0xe0-0xe0 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0xe0-0xe0 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xe0-0x10c (44)
 0x0e0|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0xe0-0xe4 (4)
 0x0e0|            32                                 |    2           |    ver: "2" (0x32) (valid) 0xe4-0xe5 (1)
@@ -201,9 +201,9 @@ $ fq -d tzif dv Fiji
 0x220|                                    4c 4d 54 00|            LMT.|      [0]: "LMT" time_zone_designation 0x22c-0x230 (4)
 0x230|2b 31 33 00                                    |+13.            |      [1]: "+13" time_zone_designation 0x230-0x234 (4)
 0x230|            2b 31 32 00                        |    +12.        |      [2]: "+12" time_zone_designation 0x234-0x238 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x238-0x238 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x238-0x238 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x238-0x238 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x238-0x242 (10)
 0x230|                        0a                     |        .       |    nl1: 10 (valid) 0x238-0x239 (1)
 0x230|                           3c 2b 31 32 3e 2d 31|         <+12>-1|    tz_string: "<+12>-12" 0x239-0x241 (8)

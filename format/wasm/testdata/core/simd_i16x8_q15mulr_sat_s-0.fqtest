@@ -56,7 +56,7 @@ $ fq -d wasm dv simd_i16x8_q15mulr_sat_s-0.wasm
     |                                               |                |              code{}: 0x32-0x3b (9)
     |                                               |                |                t{}: 0x32-0x33 (1)
 0x30|      00                                       |  .             |                  n: 0 (valid) 0x32-0x33 (1)
-    |                                               |                |                  x[0:0]: 0x33-0x33 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x33-0x3b (8)
     |                                               |                |                  [0]{}: in 0x33-0x35 (2)
 0x30|         20                                    |                |                    opcode: "local.get" (0x20) 0x33-0x34 (1)

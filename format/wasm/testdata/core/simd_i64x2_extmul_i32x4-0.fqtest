@@ -85,7 +85,7 @@ $ fq -d wasm dv simd_i64x2_extmul_i32x4-0.wasm
     |                                               |                |              code{}: 0x8d-0x96 (9)
     |                                               |                |                t{}: 0x8d-0x8e (1)
 0x80|                                       00      |             .  |                  n: 0 (valid) 0x8d-0x8e (1)
-    |                                               |                |                  x[0:0]: 0x8e-0x8e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x8e-0x96 (8)
     |                                               |                |                  [0]{}: in 0x8e-0x90 (2)
 0x80|                                          20   |                |                    opcode: "local.get" (0x20) 0x8e-0x8f (1)
@@ -103,7 +103,7 @@ $ fq -d wasm dv simd_i64x2_extmul_i32x4-0.wasm
     |                                               |                |              code{}: 0x97-0xa0 (9)
     |                                               |                |                t{}: 0x97-0x98 (1)
 0x90|                     00                        |       .        |                  n: 0 (valid) 0x97-0x98 (1)
-    |                                               |                |                  x[0:0]: 0x98-0x98 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x98-0xa0 (8)
     |                                               |                |                  [0]{}: in 0x98-0x9a (2)
 0x90|                        20                     |                |                    opcode: "local.get" (0x20) 0x98-0x99 (1)
@@ -121,7 +121,7 @@ $ fq -d wasm dv simd_i64x2_extmul_i32x4-0.wasm
     |                                               |                |              code{}: 0xa1-0xaa (9)
     |                                               |                |                t{}: 0xa1-0xa2 (1)
 0xa0|   00                                          | .              |                  n: 0 (valid) 0xa1-0xa2 (1)
-    |                                               |                |                  x[0:0]: 0xa2-0xa2 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0xa2-0xaa (8)
     |                                               |                |                  [0]{}: in 0xa2-0xa4 (2)
 0xa0|      20                                       |                |                    opcode: "local.get" (0x20) 0xa2-0xa3 (1)
@@ -139,7 +139,7 @@ $ fq -d wasm dv simd_i64x2_extmul_i32x4-0.wasm
     |                                               |                |              code{}: 0xab-0xb4 (9)
     |                                               |                |                t{}: 0xab-0xac (1)
 0xa0|                                 00            |           .    |                  n: 0 (valid) 0xab-0xac (1)
-    |                                               |                |                  x[0:0]: 0xac-0xac (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0xac-0xb4 (8)
     |                                               |                |                  [0]{}: in 0xac-0xae (2)
 0xa0|                                    20         |                |                    opcode: "local.get" (0x20) 0xac-0xad (1)

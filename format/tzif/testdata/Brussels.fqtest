@@ -435,7 +435,7 @@ $ fq -d tzif dv Brussels
 0x410|54 00                                          |T.              |
 0x410|      43 45 53 54 00                           |  CEST.         |      [3]: "CEST" time_zone_designation 0x412-0x417 (5)
 0x410|                     57 45 53 54 00            |       WEST.    |      [4]: "WEST" time_zone_designation 0x417-0x41c (5)
-     |                                               |                |    leap_second_records[0:0]: 0x41c-0x41c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x41c-0x427 (11)
 0x410|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x41c-0x41d (1)
 0x410|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x41d-0x41e (1)
@@ -999,7 +999,7 @@ $ fq -d tzif dv Brussels
 0xb30|                     43 45 53 54 00            |       CEST.    |      [4]: "CEST" time_zone_designation 0xb37-0xb3c (5)
 0xb30|                                    57 45 53 54|            WEST|      [5]: "WEST" time_zone_designation 0xb3c-0xb41 (5)
 0xb40|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0xb41-0xb41 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:12]: 0xb41-0xb4d (12)
 0xb40|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0xb41-0xb42 (1)
 0xb40|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0xb42-0xb43 (1)

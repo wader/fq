@@ -16,12 +16,12 @@ $ fq -d pg_heap -o flavour=postgres11 ".[0].tuples[0,-1] | dv" 16406
 0x1fd0|                                    00 00 00 00|            ....|      ip_blkid: 0 0x1fdc-0x1fe0 (4)
 0x1fe0|01 00                                          |..              |      ip_posid: 1 0x1fe0-0x1fe2 (2)
 0x1fe0|      06 00                                    |  ..            |    t_infomask2: 6 0x1fe2-0x1fe4 (2)
-      |                                               |                |    infomask2{}: 0x1fe4-0x1fe4 (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: false
 0x1fe0|            01 09                              |    ..          |    t_infomask: 2305 0x1fe4-0x1fe6 (2)
-      |                                               |                |    infomask{}: 0x1fe6-0x1fe6 (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: true
       |                                               |                |      heap_hasvarwidth: false
       |                                               |                |      heap_hasexternal: false
@@ -63,12 +63,12 @@ $ fq -d pg_heap -o flavour=postgres11 ".[0].tuples[0,-1] | dv" 16406
 0x290|                                    00 00 00 00|            ....|      ip_blkid: 0 0x29c-0x2a0 (4)
 0x2a0|9d 00                                          |..              |      ip_posid: 157 0x2a0-0x2a2 (2)
 0x2a0|      06 00                                    |  ..            |    t_infomask2: 6 0x2a2-0x2a4 (2)
-     |                                               |                |    infomask2{}: 0x2a4-0x2a4 (0)
+     |                                               |                |    infomask2{}:
      |                                               |                |      heap_keys_updated: false
      |                                               |                |      heap_hot_updated: false
      |                                               |                |      heap_only_tuple: false
 0x2a0|            01 09                              |    ..          |    t_infomask: 2305 0x2a4-0x2a6 (2)
-     |                                               |                |    infomask{}: 0x2a6-0x2a6 (0)
+     |                                               |                |    infomask{}:
      |                                               |                |      heap_hasnull: true
      |                                               |                |      heap_hasvarwidth: false
      |                                               |                |      heap_hasexternal: false

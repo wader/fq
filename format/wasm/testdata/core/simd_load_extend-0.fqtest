@@ -24,7 +24,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
 0x010|60                                             |`               |              tag: 0x60 (valid) 0x10-0x11 (1)
      |                                               |                |              rt1{}: 0x11-0x12 (1)
 0x010|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-     |                                               |                |                x[0:0]: 0x12-0x12 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x12-0x14 (2)
 0x010|      01                                       |  .             |                n: 1 (valid) 0x12-0x13 (1)
      |                                               |                |                x[0:1]: 0x13-0x14 (1)
@@ -525,7 +525,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5a7-0x5af (8)
      |                                               |                |                t{}: 0x5a7-0x5a8 (1)
 0x5a0|                     00                        |       .        |                  n: 0 (valid) 0x5a7-0x5a8 (1)
-     |                                               |                |                  x[0:0]: 0x5a8-0x5a8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5a8-0x5af (7)
      |                                               |                |                  [0]{}: in 0x5a8-0x5aa (2)
 0x5a0|                        20                     |                |                    opcode: "local.get" (0x20) 0x5a8-0x5a9 (1)
@@ -543,7 +543,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5b0-0x5b8 (8)
      |                                               |                |                t{}: 0x5b0-0x5b1 (1)
 0x5b0|00                                             |.               |                  n: 0 (valid) 0x5b0-0x5b1 (1)
-     |                                               |                |                  x[0:0]: 0x5b1-0x5b1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5b1-0x5b8 (7)
      |                                               |                |                  [0]{}: in 0x5b1-0x5b3 (2)
 0x5b0|   20                                          |                |                    opcode: "local.get" (0x20) 0x5b1-0x5b2 (1)
@@ -561,7 +561,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5b9-0x5c1 (8)
      |                                               |                |                t{}: 0x5b9-0x5ba (1)
 0x5b0|                           00                  |         .      |                  n: 0 (valid) 0x5b9-0x5ba (1)
-     |                                               |                |                  x[0:0]: 0x5ba-0x5ba (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5ba-0x5c1 (7)
      |                                               |                |                  [0]{}: in 0x5ba-0x5bc (2)
 0x5b0|                              20               |                |                    opcode: "local.get" (0x20) 0x5ba-0x5bb (1)
@@ -579,7 +579,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5c2-0x5ca (8)
      |                                               |                |                t{}: 0x5c2-0x5c3 (1)
 0x5c0|      00                                       |  .             |                  n: 0 (valid) 0x5c2-0x5c3 (1)
-     |                                               |                |                  x[0:0]: 0x5c3-0x5c3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5c3-0x5ca (7)
      |                                               |                |                  [0]{}: in 0x5c3-0x5c5 (2)
 0x5c0|         20                                    |                |                    opcode: "local.get" (0x20) 0x5c3-0x5c4 (1)
@@ -597,7 +597,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5cb-0x5d3 (8)
      |                                               |                |                t{}: 0x5cb-0x5cc (1)
 0x5c0|                                 00            |           .    |                  n: 0 (valid) 0x5cb-0x5cc (1)
-     |                                               |                |                  x[0:0]: 0x5cc-0x5cc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5cc-0x5d3 (7)
      |                                               |                |                  [0]{}: in 0x5cc-0x5ce (2)
 0x5c0|                                    20         |                |                    opcode: "local.get" (0x20) 0x5cc-0x5cd (1)
@@ -615,7 +615,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5d4-0x5dc (8)
      |                                               |                |                t{}: 0x5d4-0x5d5 (1)
 0x5d0|            00                                 |    .           |                  n: 0 (valid) 0x5d4-0x5d5 (1)
-     |                                               |                |                  x[0:0]: 0x5d5-0x5d5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5d5-0x5dc (7)
      |                                               |                |                  [0]{}: in 0x5d5-0x5d7 (2)
 0x5d0|               20                              |                |                    opcode: "local.get" (0x20) 0x5d5-0x5d6 (1)
@@ -633,7 +633,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5dd-0x5e5 (8)
      |                                               |                |                t{}: 0x5dd-0x5de (1)
 0x5d0|                                       00      |             .  |                  n: 0 (valid) 0x5dd-0x5de (1)
-     |                                               |                |                  x[0:0]: 0x5de-0x5de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5de-0x5e5 (7)
      |                                               |                |                  [0]{}: in 0x5de-0x5e0 (2)
 0x5d0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x5de-0x5df (1)
@@ -651,7 +651,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5e6-0x5ee (8)
      |                                               |                |                t{}: 0x5e6-0x5e7 (1)
 0x5e0|                  00                           |      .         |                  n: 0 (valid) 0x5e6-0x5e7 (1)
-     |                                               |                |                  x[0:0]: 0x5e7-0x5e7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5e7-0x5ee (7)
      |                                               |                |                  [0]{}: in 0x5e7-0x5e9 (2)
 0x5e0|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x5e7-0x5e8 (1)
@@ -669,7 +669,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5ef-0x5f7 (8)
      |                                               |                |                t{}: 0x5ef-0x5f0 (1)
 0x5e0|                                             00|               .|                  n: 0 (valid) 0x5ef-0x5f0 (1)
-     |                                               |                |                  x[0:0]: 0x5f0-0x5f0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5f0-0x5f7 (7)
      |                                               |                |                  [0]{}: in 0x5f0-0x5f2 (2)
 0x5f0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x5f0-0x5f1 (1)
@@ -687,7 +687,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x5f8-0x600 (8)
      |                                               |                |                t{}: 0x5f8-0x5f9 (1)
 0x5f0|                        00                     |        .       |                  n: 0 (valid) 0x5f8-0x5f9 (1)
-     |                                               |                |                  x[0:0]: 0x5f9-0x5f9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5f9-0x600 (7)
      |                                               |                |                  [0]{}: in 0x5f9-0x5fb (2)
 0x5f0|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x5f9-0x5fa (1)
@@ -705,7 +705,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x601-0x60b (10)
      |                                               |                |                t{}: 0x601-0x602 (1)
 0x600|   00                                          | .              |                  n: 0 (valid) 0x601-0x602 (1)
-     |                                               |                |                  x[0:0]: 0x602-0x602 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x602-0x60b (9)
      |                                               |                |                  [0]{}: in 0x602-0x606 (4)
 0x600|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x602-0x603 (1)
@@ -723,7 +723,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x60c-0x616 (10)
      |                                               |                |                t{}: 0x60c-0x60d (1)
 0x600|                                    00         |            .   |                  n: 0 (valid) 0x60c-0x60d (1)
-     |                                               |                |                  x[0:0]: 0x60d-0x60d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x60d-0x616 (9)
      |                                               |                |                  [0]{}: in 0x60d-0x611 (4)
 0x600|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x60d-0x60e (1)
@@ -742,7 +742,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x617-0x61f (8)
      |                                               |                |                t{}: 0x617-0x618 (1)
 0x610|                     00                        |       .        |                  n: 0 (valid) 0x617-0x618 (1)
-     |                                               |                |                  x[0:0]: 0x618-0x618 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x618-0x61f (7)
      |                                               |                |                  [0]{}: in 0x618-0x61a (2)
 0x610|                        20                     |                |                    opcode: "local.get" (0x20) 0x618-0x619 (1)
@@ -760,7 +760,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x620-0x628 (8)
      |                                               |                |                t{}: 0x620-0x621 (1)
 0x620|00                                             |.               |                  n: 0 (valid) 0x620-0x621 (1)
-     |                                               |                |                  x[0:0]: 0x621-0x621 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x621-0x628 (7)
      |                                               |                |                  [0]{}: in 0x621-0x623 (2)
 0x620|   20                                          |                |                    opcode: "local.get" (0x20) 0x621-0x622 (1)
@@ -778,7 +778,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x629-0x631 (8)
      |                                               |                |                t{}: 0x629-0x62a (1)
 0x620|                           00                  |         .      |                  n: 0 (valid) 0x629-0x62a (1)
-     |                                               |                |                  x[0:0]: 0x62a-0x62a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x62a-0x631 (7)
      |                                               |                |                  [0]{}: in 0x62a-0x62c (2)
 0x620|                              20               |                |                    opcode: "local.get" (0x20) 0x62a-0x62b (1)
@@ -796,7 +796,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x632-0x63a (8)
      |                                               |                |                t{}: 0x632-0x633 (1)
 0x630|      00                                       |  .             |                  n: 0 (valid) 0x632-0x633 (1)
-     |                                               |                |                  x[0:0]: 0x633-0x633 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x633-0x63a (7)
      |                                               |                |                  [0]{}: in 0x633-0x635 (2)
 0x630|         20                                    |                |                    opcode: "local.get" (0x20) 0x633-0x634 (1)
@@ -814,7 +814,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x63b-0x643 (8)
      |                                               |                |                t{}: 0x63b-0x63c (1)
 0x630|                                 00            |           .    |                  n: 0 (valid) 0x63b-0x63c (1)
-     |                                               |                |                  x[0:0]: 0x63c-0x63c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x63c-0x643 (7)
      |                                               |                |                  [0]{}: in 0x63c-0x63e (2)
 0x630|                                    20         |                |                    opcode: "local.get" (0x20) 0x63c-0x63d (1)
@@ -832,7 +832,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x644-0x64c (8)
      |                                               |                |                t{}: 0x644-0x645 (1)
 0x640|            00                                 |    .           |                  n: 0 (valid) 0x644-0x645 (1)
-     |                                               |                |                  x[0:0]: 0x645-0x645 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x645-0x64c (7)
      |                                               |                |                  [0]{}: in 0x645-0x647 (2)
 0x640|               20                              |                |                    opcode: "local.get" (0x20) 0x645-0x646 (1)
@@ -850,7 +850,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x64d-0x655 (8)
      |                                               |                |                t{}: 0x64d-0x64e (1)
 0x640|                                       00      |             .  |                  n: 0 (valid) 0x64d-0x64e (1)
-     |                                               |                |                  x[0:0]: 0x64e-0x64e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x64e-0x655 (7)
      |                                               |                |                  [0]{}: in 0x64e-0x650 (2)
 0x640|                                          20   |                |                    opcode: "local.get" (0x20) 0x64e-0x64f (1)
@@ -868,7 +868,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x656-0x65e (8)
      |                                               |                |                t{}: 0x656-0x657 (1)
 0x650|                  00                           |      .         |                  n: 0 (valid) 0x656-0x657 (1)
-     |                                               |                |                  x[0:0]: 0x657-0x657 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x657-0x65e (7)
      |                                               |                |                  [0]{}: in 0x657-0x659 (2)
 0x650|                     20                        |                |                    opcode: "local.get" (0x20) 0x657-0x658 (1)
@@ -886,7 +886,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x65f-0x667 (8)
      |                                               |                |                t{}: 0x65f-0x660 (1)
 0x650|                                             00|               .|                  n: 0 (valid) 0x65f-0x660 (1)
-     |                                               |                |                  x[0:0]: 0x660-0x660 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x660-0x667 (7)
      |                                               |                |                  [0]{}: in 0x660-0x662 (2)
 0x660|20                                             |                |                    opcode: "local.get" (0x20) 0x660-0x661 (1)
@@ -904,7 +904,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x668-0x670 (8)
      |                                               |                |                t{}: 0x668-0x669 (1)
 0x660|                        00                     |        .       |                  n: 0 (valid) 0x668-0x669 (1)
-     |                                               |                |                  x[0:0]: 0x669-0x669 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x669-0x670 (7)
      |                                               |                |                  [0]{}: in 0x669-0x66b (2)
 0x660|                           20                  |                |                    opcode: "local.get" (0x20) 0x669-0x66a (1)
@@ -922,7 +922,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x671-0x679 (8)
      |                                               |                |                t{}: 0x671-0x672 (1)
 0x670|   00                                          | .              |                  n: 0 (valid) 0x671-0x672 (1)
-     |                                               |                |                  x[0:0]: 0x672-0x672 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x672-0x679 (7)
      |                                               |                |                  [0]{}: in 0x672-0x674 (2)
 0x670|      20                                       |                |                    opcode: "local.get" (0x20) 0x672-0x673 (1)
@@ -940,7 +940,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x67a-0x682 (8)
      |                                               |                |                t{}: 0x67a-0x67b (1)
 0x670|                              00               |          .     |                  n: 0 (valid) 0x67a-0x67b (1)
-     |                                               |                |                  x[0:0]: 0x67b-0x67b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x67b-0x682 (7)
      |                                               |                |                  [0]{}: in 0x67b-0x67d (2)
 0x670|                                 20            |                |                    opcode: "local.get" (0x20) 0x67b-0x67c (1)
@@ -958,7 +958,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x683-0x68b (8)
      |                                               |                |                t{}: 0x683-0x684 (1)
 0x680|         00                                    |   .            |                  n: 0 (valid) 0x683-0x684 (1)
-     |                                               |                |                  x[0:0]: 0x684-0x684 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x684-0x68b (7)
      |                                               |                |                  [0]{}: in 0x684-0x686 (2)
 0x680|            20                                 |                |                    opcode: "local.get" (0x20) 0x684-0x685 (1)
@@ -976,7 +976,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x68c-0x694 (8)
      |                                               |                |                t{}: 0x68c-0x68d (1)
 0x680|                                    00         |            .   |                  n: 0 (valid) 0x68c-0x68d (1)
-     |                                               |                |                  x[0:0]: 0x68d-0x68d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x68d-0x694 (7)
      |                                               |                |                  [0]{}: in 0x68d-0x68f (2)
 0x680|                                       20      |                |                    opcode: "local.get" (0x20) 0x68d-0x68e (1)
@@ -994,7 +994,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x695-0x69d (8)
      |                                               |                |                t{}: 0x695-0x696 (1)
 0x690|               00                              |     .          |                  n: 0 (valid) 0x695-0x696 (1)
-     |                                               |                |                  x[0:0]: 0x696-0x696 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x696-0x69d (7)
      |                                               |                |                  [0]{}: in 0x696-0x698 (2)
 0x690|                  20                           |                |                    opcode: "local.get" (0x20) 0x696-0x697 (1)
@@ -1012,7 +1012,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x69e-0x6a6 (8)
      |                                               |                |                t{}: 0x69e-0x69f (1)
 0x690|                                          00   |              . |                  n: 0 (valid) 0x69e-0x69f (1)
-     |                                               |                |                  x[0:0]: 0x69f-0x69f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x69f-0x6a6 (7)
      |                                               |                |                  [0]{}: in 0x69f-0x6a1 (2)
 0x690|                                             20|                |                    opcode: "local.get" (0x20) 0x69f-0x6a0 (1)
@@ -1030,7 +1030,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6a7-0x6af (8)
      |                                               |                |                t{}: 0x6a7-0x6a8 (1)
 0x6a0|                     00                        |       .        |                  n: 0 (valid) 0x6a7-0x6a8 (1)
-     |                                               |                |                  x[0:0]: 0x6a8-0x6a8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6a8-0x6af (7)
      |                                               |                |                  [0]{}: in 0x6a8-0x6aa (2)
 0x6a0|                        20                     |                |                    opcode: "local.get" (0x20) 0x6a8-0x6a9 (1)
@@ -1048,7 +1048,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6b0-0x6b8 (8)
      |                                               |                |                t{}: 0x6b0-0x6b1 (1)
 0x6b0|00                                             |.               |                  n: 0 (valid) 0x6b0-0x6b1 (1)
-     |                                               |                |                  x[0:0]: 0x6b1-0x6b1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6b1-0x6b8 (7)
      |                                               |                |                  [0]{}: in 0x6b1-0x6b3 (2)
 0x6b0|   20                                          |                |                    opcode: "local.get" (0x20) 0x6b1-0x6b2 (1)
@@ -1066,7 +1066,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6b9-0x6c1 (8)
      |                                               |                |                t{}: 0x6b9-0x6ba (1)
 0x6b0|                           00                  |         .      |                  n: 0 (valid) 0x6b9-0x6ba (1)
-     |                                               |                |                  x[0:0]: 0x6ba-0x6ba (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6ba-0x6c1 (7)
      |                                               |                |                  [0]{}: in 0x6ba-0x6bc (2)
 0x6b0|                              20               |                |                    opcode: "local.get" (0x20) 0x6ba-0x6bb (1)
@@ -1084,7 +1084,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6c2-0x6ca (8)
      |                                               |                |                t{}: 0x6c2-0x6c3 (1)
 0x6c0|      00                                       |  .             |                  n: 0 (valid) 0x6c2-0x6c3 (1)
-     |                                               |                |                  x[0:0]: 0x6c3-0x6c3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6c3-0x6ca (7)
      |                                               |                |                  [0]{}: in 0x6c3-0x6c5 (2)
 0x6c0|         20                                    |                |                    opcode: "local.get" (0x20) 0x6c3-0x6c4 (1)
@@ -1102,7 +1102,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6cb-0x6d3 (8)
      |                                               |                |                t{}: 0x6cb-0x6cc (1)
 0x6c0|                                 00            |           .    |                  n: 0 (valid) 0x6cb-0x6cc (1)
-     |                                               |                |                  x[0:0]: 0x6cc-0x6cc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6cc-0x6d3 (7)
      |                                               |                |                  [0]{}: in 0x6cc-0x6ce (2)
 0x6c0|                                    20         |                |                    opcode: "local.get" (0x20) 0x6cc-0x6cd (1)
@@ -1120,7 +1120,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6d4-0x6dc (8)
      |                                               |                |                t{}: 0x6d4-0x6d5 (1)
 0x6d0|            00                                 |    .           |                  n: 0 (valid) 0x6d4-0x6d5 (1)
-     |                                               |                |                  x[0:0]: 0x6d5-0x6d5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6d5-0x6dc (7)
      |                                               |                |                  [0]{}: in 0x6d5-0x6d7 (2)
 0x6d0|               20                              |                |                    opcode: "local.get" (0x20) 0x6d5-0x6d6 (1)
@@ -1138,7 +1138,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6dd-0x6e5 (8)
      |                                               |                |                t{}: 0x6dd-0x6de (1)
 0x6d0|                                       00      |             .  |                  n: 0 (valid) 0x6dd-0x6de (1)
-     |                                               |                |                  x[0:0]: 0x6de-0x6de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6de-0x6e5 (7)
      |                                               |                |                  [0]{}: in 0x6de-0x6e0 (2)
 0x6d0|                                          20   |                |                    opcode: "local.get" (0x20) 0x6de-0x6df (1)
@@ -1156,7 +1156,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6e6-0x6ee (8)
      |                                               |                |                t{}: 0x6e6-0x6e7 (1)
 0x6e0|                  00                           |      .         |                  n: 0 (valid) 0x6e6-0x6e7 (1)
-     |                                               |                |                  x[0:0]: 0x6e7-0x6e7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6e7-0x6ee (7)
      |                                               |                |                  [0]{}: in 0x6e7-0x6e9 (2)
 0x6e0|                     20                        |                |                    opcode: "local.get" (0x20) 0x6e7-0x6e8 (1)
@@ -1174,7 +1174,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6ef-0x6f7 (8)
      |                                               |                |                t{}: 0x6ef-0x6f0 (1)
 0x6e0|                                             00|               .|                  n: 0 (valid) 0x6ef-0x6f0 (1)
-     |                                               |                |                  x[0:0]: 0x6f0-0x6f0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6f0-0x6f7 (7)
      |                                               |                |                  [0]{}: in 0x6f0-0x6f2 (2)
 0x6f0|20                                             |                |                    opcode: "local.get" (0x20) 0x6f0-0x6f1 (1)
@@ -1192,7 +1192,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x6f8-0x700 (8)
      |                                               |                |                t{}: 0x6f8-0x6f9 (1)
 0x6f0|                        00                     |        .       |                  n: 0 (valid) 0x6f8-0x6f9 (1)
-     |                                               |                |                  x[0:0]: 0x6f9-0x6f9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6f9-0x700 (7)
      |                                               |                |                  [0]{}: in 0x6f9-0x6fb (2)
 0x6f0|                           20                  |                |                    opcode: "local.get" (0x20) 0x6f9-0x6fa (1)
@@ -1210,7 +1210,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x701-0x709 (8)
      |                                               |                |                t{}: 0x701-0x702 (1)
 0x700|   00                                          | .              |                  n: 0 (valid) 0x701-0x702 (1)
-     |                                               |                |                  x[0:0]: 0x702-0x702 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x702-0x709 (7)
      |                                               |                |                  [0]{}: in 0x702-0x704 (2)
 0x700|      20                                       |                |                    opcode: "local.get" (0x20) 0x702-0x703 (1)
@@ -1228,7 +1228,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x70a-0x712 (8)
      |                                               |                |                t{}: 0x70a-0x70b (1)
 0x700|                              00               |          .     |                  n: 0 (valid) 0x70a-0x70b (1)
-     |                                               |                |                  x[0:0]: 0x70b-0x70b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x70b-0x712 (7)
      |                                               |                |                  [0]{}: in 0x70b-0x70d (2)
 0x700|                                 20            |                |                    opcode: "local.get" (0x20) 0x70b-0x70c (1)
@@ -1246,7 +1246,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x713-0x71b (8)
      |                                               |                |                t{}: 0x713-0x714 (1)
 0x710|         00                                    |   .            |                  n: 0 (valid) 0x713-0x714 (1)
-     |                                               |                |                  x[0:0]: 0x714-0x714 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x714-0x71b (7)
      |                                               |                |                  [0]{}: in 0x714-0x716 (2)
 0x710|            20                                 |                |                    opcode: "local.get" (0x20) 0x714-0x715 (1)
@@ -1264,7 +1264,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x71c-0x724 (8)
      |                                               |                |                t{}: 0x71c-0x71d (1)
 0x710|                                    00         |            .   |                  n: 0 (valid) 0x71c-0x71d (1)
-     |                                               |                |                  x[0:0]: 0x71d-0x71d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x71d-0x724 (7)
      |                                               |                |                  [0]{}: in 0x71d-0x71f (2)
 0x710|                                       20      |                |                    opcode: "local.get" (0x20) 0x71d-0x71e (1)
@@ -1282,7 +1282,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x725-0x72d (8)
      |                                               |                |                t{}: 0x725-0x726 (1)
 0x720|               00                              |     .          |                  n: 0 (valid) 0x725-0x726 (1)
-     |                                               |                |                  x[0:0]: 0x726-0x726 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x726-0x72d (7)
      |                                               |                |                  [0]{}: in 0x726-0x728 (2)
 0x720|                  20                           |                |                    opcode: "local.get" (0x20) 0x726-0x727 (1)
@@ -1300,7 +1300,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x72e-0x736 (8)
      |                                               |                |                t{}: 0x72e-0x72f (1)
 0x720|                                          00   |              . |                  n: 0 (valid) 0x72e-0x72f (1)
-     |                                               |                |                  x[0:0]: 0x72f-0x72f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x72f-0x736 (7)
      |                                               |                |                  [0]{}: in 0x72f-0x731 (2)
 0x720|                                             20|                |                    opcode: "local.get" (0x20) 0x72f-0x730 (1)
@@ -1318,7 +1318,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x737-0x73f (8)
      |                                               |                |                t{}: 0x737-0x738 (1)
 0x730|                     00                        |       .        |                  n: 0 (valid) 0x737-0x738 (1)
-     |                                               |                |                  x[0:0]: 0x738-0x738 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x738-0x73f (7)
      |                                               |                |                  [0]{}: in 0x738-0x73a (2)
 0x730|                        20                     |                |                    opcode: "local.get" (0x20) 0x738-0x739 (1)
@@ -1336,7 +1336,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x740-0x748 (8)
      |                                               |                |                t{}: 0x740-0x741 (1)
 0x740|00                                             |.               |                  n: 0 (valid) 0x740-0x741 (1)
-     |                                               |                |                  x[0:0]: 0x741-0x741 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x741-0x748 (7)
      |                                               |                |                  [0]{}: in 0x741-0x743 (2)
 0x740|   20                                          |                |                    opcode: "local.get" (0x20) 0x741-0x742 (1)
@@ -1354,7 +1354,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x749-0x751 (8)
      |                                               |                |                t{}: 0x749-0x74a (1)
 0x740|                           00                  |         .      |                  n: 0 (valid) 0x749-0x74a (1)
-     |                                               |                |                  x[0:0]: 0x74a-0x74a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x74a-0x751 (7)
      |                                               |                |                  [0]{}: in 0x74a-0x74c (2)
 0x740|                              20               |                |                    opcode: "local.get" (0x20) 0x74a-0x74b (1)
@@ -1372,7 +1372,7 @@ $ fq -d wasm dv simd_load_extend-0.wasm
      |                                               |                |              code{}: 0x752-0x75a (8)
      |                                               |                |                t{}: 0x752-0x753 (1)
 0x750|      00                                       |  .             |                  n: 0 (valid) 0x752-0x753 (1)
-     |                                               |                |                  x[0:0]: 0x753-0x753 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x753-0x75a (7)
      |                                               |                |                  [0]{}: in 0x753-0x755 (2)
 0x750|         20                                    |                |                    opcode: "local.get" (0x20) 0x753-0x754 (1)

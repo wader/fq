@@ -25,10 +25,10 @@ $ fq -d wasm dv call_indirect-1.wasm
 0x10|   60                                          | `              |              tag: 0x60 (valid) 0x11-0x12 (1)
     |                                               |                |              rt1{}: 0x12-0x13 (1)
 0x10|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-    |                                               |                |                x[0:0]: 0x13-0x13 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x13-0x14 (1)
 0x10|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-    |                                               |                |                x[0:0]: 0x14-0x14 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [2]{}: ft 0x14-0x1b (7)
 0x10|            60                                 |    `           |              tag: 0x60 (valid) 0x14-0x15 (1)
     |                                               |                |              rt1{}: 0x15-0x19 (4)
@@ -187,7 +187,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0x7c-0x83 (7)
     |                                               |                |                t{}: 0x7c-0x7d (1)
 0x70|                                    00         |            .   |                  n: 0 (valid) 0x7c-0x7d (1)
-    |                                               |                |                  x[0:0]: 0x7d-0x7d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x7d-0x83 (6)
     |                                               |                |                  [0]{}: in 0x7d-0x7f (2)
 0x70|                                       20      |                |                    opcode: "local.get" (0x20) 0x7d-0x7e (1)
@@ -204,7 +204,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0x84-0x8b (7)
     |                                               |                |                t{}: 0x84-0x85 (1)
 0x80|            00                                 |    .           |                  n: 0 (valid) 0x84-0x85 (1)
-    |                                               |                |                  x[0:0]: 0x85-0x85 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x85-0x8b (6)
     |                                               |                |                  [0]{}: in 0x85-0x87 (2)
 0x80|               20                              |                |                    opcode: "local.get" (0x20) 0x85-0x86 (1)
@@ -221,7 +221,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0x8c-0x93 (7)
     |                                               |                |                t{}: 0x8c-0x8d (1)
 0x80|                                    00         |            .   |                  n: 0 (valid) 0x8c-0x8d (1)
-    |                                               |                |                  x[0:0]: 0x8d-0x8d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x8d-0x93 (6)
     |                                               |                |                  [0]{}: in 0x8d-0x8f (2)
 0x80|                                       20      |                |                    opcode: "local.get" (0x20) 0x8d-0x8e (1)
@@ -238,7 +238,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0x94-0x9b (7)
     |                                               |                |                t{}: 0x94-0x95 (1)
 0x90|            00                                 |    .           |                  n: 0 (valid) 0x94-0x95 (1)
-    |                                               |                |                  x[0:0]: 0x95-0x95 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x95-0x9b (6)
     |                                               |                |                  [0]{}: in 0x95-0x97 (2)
 0x90|               20                              |                |                    opcode: "local.get" (0x20) 0x95-0x96 (1)
@@ -255,7 +255,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0x9c-0xa3 (7)
     |                                               |                |                t{}: 0x9c-0x9d (1)
 0x90|                                    00         |            .   |                  n: 0 (valid) 0x9c-0x9d (1)
-    |                                               |                |                  x[0:0]: 0x9d-0x9d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x9d-0xa3 (6)
     |                                               |                |                  [0]{}: in 0x9d-0x9f (2)
 0x90|                                       20      |                |                    opcode: "local.get" (0x20) 0x9d-0x9e (1)
@@ -272,7 +272,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0xa4-0xa6 (2)
     |                                               |                |                t{}: 0xa4-0xa5 (1)
 0xa0|            00                                 |    .           |                  n: 0 (valid) 0xa4-0xa5 (1)
-    |                                               |                |                  x[0:0]: 0xa5-0xa5 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:1]: 0xa5-0xa6 (1)
     |                                               |                |                  [0]{}: in 0xa5-0xa6 (1)
 0xa0|               0b                              |     .          |                    opcode: "end" (0xb) 0xa5-0xa6 (1)
@@ -281,7 +281,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0xa7-0xb2 (11)
     |                                               |                |                t{}: 0xa7-0xa8 (1)
 0xa0|                     00                        |       .        |                  n: 0 (valid) 0xa7-0xa8 (1)
-    |                                               |                |                  x[0:0]: 0xa8-0xa8 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xa8-0xb2 (10)
     |                                               |                |                  [0]{}: in 0xa8-0xaa (2)
 0xa0|                        20                     |                |                    opcode: "local.get" (0x20) 0xa8-0xa9 (1)
@@ -303,7 +303,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0xb3-0xbe (11)
     |                                               |                |                t{}: 0xb3-0xb4 (1)
 0xb0|         00                                    |   .            |                  n: 0 (valid) 0xb3-0xb4 (1)
-    |                                               |                |                  x[0:0]: 0xb4-0xb4 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xb4-0xbe (10)
     |                                               |                |                  [0]{}: in 0xb4-0xb6 (2)
 0xb0|            20                                 |                |                    opcode: "local.get" (0x20) 0xb4-0xb5 (1)
@@ -325,7 +325,7 @@ $ fq -d wasm dv call_indirect-1.wasm
     |                                               |                |              code{}: 0xbf-0xca (11)
     |                                               |                |                t{}: 0xbf-0xc0 (1)
 0xb0|                                             00|               .|                  n: 0 (valid) 0xbf-0xc0 (1)
-    |                                               |                |                  x[0:0]: 0xc0-0xc0 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xc0-0xca (10)
     |                                               |                |                  [0]{}: in 0xc0-0xc2 (2)
 0xc0|20                                             |                |                    opcode: "local.get" (0x20) 0xc0-0xc1 (1)

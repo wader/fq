@@ -74,7 +74,7 @@ $ fq -d wasm dv linking-15.wasm
     |                                               |                |              code{}: 0x2e-0x35 (7)
     |                                               |                |                t{}: 0x2e-0x2f (1)
 0x20|                                          00   |              . |                  n: 0 (valid) 0x2e-0x2f (1)
-    |                                               |                |                  x[0:0]: 0x2f-0x2f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x2f-0x35 (6)
     |                                               |                |                  [0]{}: in 0x2f-0x31 (2)
 0x20|                                             20|                |                    opcode: "local.get" (0x20) 0x2f-0x30 (1)

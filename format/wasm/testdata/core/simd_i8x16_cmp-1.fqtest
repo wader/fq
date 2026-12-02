@@ -14,10 +14,10 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0xe-0x1e (16)
 0x000|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x000|                                             0e|               .|      size: 14 (valid) 0xf-0x10 (1)
@@ -170,7 +170,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0xe3-0x100 (29)
      |                                               |                |                t{}: 0xe3-0xe4 (1)
 0x0e0|         00                                    |   .            |                  n: 0 (valid) 0xe3-0xe4 (1)
-     |                                               |                |                  x[0:0]: 0xe4-0xe4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xe4-0x100 (28)
      |                                               |                |                  [0]{}: in 0xe4-0xff (27)
 0x0e0|            02                                 |    .           |                    opcode: "block" (0x2) 0xe4-0xe5 (1)
@@ -222,7 +222,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x101-0x11e (29)
      |                                               |                |                t{}: 0x101-0x102 (1)
 0x100|   00                                          | .              |                  n: 0 (valid) 0x101-0x102 (1)
-     |                                               |                |                  x[0:0]: 0x102-0x102 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x102-0x11e (28)
      |                                               |                |                  [0]{}: in 0x102-0x11d (27)
 0x100|      02                                       |  .             |                    opcode: "block" (0x2) 0x102-0x103 (1)
@@ -274,7 +274,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x11f-0x13c (29)
      |                                               |                |                t{}: 0x11f-0x120 (1)
 0x110|                                             00|               .|                  n: 0 (valid) 0x11f-0x120 (1)
-     |                                               |                |                  x[0:0]: 0x120-0x120 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x120-0x13c (28)
      |                                               |                |                  [0]{}: in 0x120-0x13b (27)
 0x120|02                                             |.               |                    opcode: "block" (0x2) 0x120-0x121 (1)
@@ -326,7 +326,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x13d-0x15a (29)
      |                                               |                |                t{}: 0x13d-0x13e (1)
 0x130|                                       00      |             .  |                  n: 0 (valid) 0x13d-0x13e (1)
-     |                                               |                |                  x[0:0]: 0x13e-0x13e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x13e-0x15a (28)
      |                                               |                |                  [0]{}: in 0x13e-0x159 (27)
 0x130|                                          02   |              . |                    opcode: "block" (0x2) 0x13e-0x13f (1)
@@ -378,7 +378,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x15b-0x178 (29)
      |                                               |                |                t{}: 0x15b-0x15c (1)
 0x150|                                 00            |           .    |                  n: 0 (valid) 0x15b-0x15c (1)
-     |                                               |                |                  x[0:0]: 0x15c-0x15c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x15c-0x178 (28)
      |                                               |                |                  [0]{}: in 0x15c-0x177 (27)
 0x150|                                    02         |            .   |                    opcode: "block" (0x2) 0x15c-0x15d (1)
@@ -430,7 +430,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x179-0x196 (29)
      |                                               |                |                t{}: 0x179-0x17a (1)
 0x170|                           00                  |         .      |                  n: 0 (valid) 0x179-0x17a (1)
-     |                                               |                |                  x[0:0]: 0x17a-0x17a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x17a-0x196 (28)
      |                                               |                |                  [0]{}: in 0x17a-0x195 (27)
 0x170|                              02               |          .     |                    opcode: "block" (0x2) 0x17a-0x17b (1)
@@ -482,7 +482,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x197-0x1d8 (65)
      |                                               |                |                t{}: 0x197-0x198 (1)
 0x190|                     00                        |       .        |                  n: 0 (valid) 0x197-0x198 (1)
-     |                                               |                |                  x[0:0]: 0x198-0x198 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x198-0x1d8 (64)
      |                                               |                |                  [0]{}: in 0x198-0x19a (2)
 0x190|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x198-0x199 (1)
@@ -586,7 +586,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x1d9-0x21a (65)
      |                                               |                |                t{}: 0x1d9-0x1da (1)
 0x1d0|                           00                  |         .      |                  n: 0 (valid) 0x1d9-0x1da (1)
-     |                                               |                |                  x[0:0]: 0x1da-0x1da (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x1da-0x21a (64)
      |                                               |                |                  [0]{}: in 0x1da-0x1dc (2)
 0x1d0|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x1da-0x1db (1)
@@ -690,7 +690,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x21b-0x25c (65)
      |                                               |                |                t{}: 0x21b-0x21c (1)
 0x210|                                 00            |           .    |                  n: 0 (valid) 0x21b-0x21c (1)
-     |                                               |                |                  x[0:0]: 0x21c-0x21c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x21c-0x25c (64)
      |                                               |                |                  [0]{}: in 0x21c-0x21e (2)
 0x210|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x21c-0x21d (1)
@@ -794,7 +794,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x25d-0x29e (65)
      |                                               |                |                t{}: 0x25d-0x25e (1)
 0x250|                                       00      |             .  |                  n: 0 (valid) 0x25d-0x25e (1)
-     |                                               |                |                  x[0:0]: 0x25e-0x25e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x25e-0x29e (64)
      |                                               |                |                  [0]{}: in 0x25e-0x260 (2)
 0x250|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x25e-0x25f (1)
@@ -898,7 +898,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x29f-0x2e0 (65)
      |                                               |                |                t{}: 0x29f-0x2a0 (1)
 0x290|                                             00|               .|                  n: 0 (valid) 0x29f-0x2a0 (1)
-     |                                               |                |                  x[0:0]: 0x2a0-0x2a0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x2a0-0x2e0 (64)
      |                                               |                |                  [0]{}: in 0x2a0-0x2a2 (2)
 0x2a0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x2a0-0x2a1 (1)
@@ -1002,7 +1002,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x2e1-0x322 (65)
      |                                               |                |                t{}: 0x2e1-0x2e2 (1)
 0x2e0|   00                                          | .              |                  n: 0 (valid) 0x2e1-0x2e2 (1)
-     |                                               |                |                  x[0:0]: 0x2e2-0x2e2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x2e2-0x322 (64)
      |                                               |                |                  [0]{}: in 0x2e2-0x2e4 (2)
 0x2e0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x2e2-0x2e3 (1)
@@ -1106,7 +1106,7 @@ $ fq -d wasm dv simd_i8x16_cmp-1.wasm
      |                                               |                |              code{}: 0x323-0x364 (65)
      |                                               |                |                t{}: 0x323-0x324 (1)
 0x320|         00                                    |   .            |                  n: 0 (valid) 0x323-0x324 (1)
-     |                                               |                |                  x[0:0]: 0x324-0x324 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:25]: 0x324-0x364 (64)
      |                                               |                |                  [0]{}: in 0x324-0x326 (2)
 0x320|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x324-0x325 (1)

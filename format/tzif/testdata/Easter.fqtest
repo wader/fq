@@ -331,7 +331,7 @@ $ fq -d tzif dv Easter
 0x310|                                          2d 30|              -0|      [3]: "-07" time_zone_designation 0x31e-0x322 (4)
 0x320|37 00                                          |7.              |
 0x320|      2d 30 35 00                              |  -05.          |      [4]: "-05" time_zone_designation 0x322-0x326 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x326-0x326 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x326-0x32d (7)
 0x320|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x326-0x327 (1)
 0x320|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x327-0x328 (1)
@@ -679,7 +679,7 @@ $ fq -d tzif dv Easter
 0x880|36 00                                          |6.              |
 0x880|      2d 30 37 00                              |  -07.          |      [3]: "-07" time_zone_designation 0x882-0x886 (4)
 0x880|                  2d 30 35 00                  |      -05.      |      [4]: "-05" time_zone_designation 0x886-0x88a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x88a-0x88a (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x88a-0x891 (7)
 0x880|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x88a-0x88b (1)
 0x880|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x88b-0x88c (1)

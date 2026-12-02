@@ -311,7 +311,7 @@ $ fq -d tzif dv Sofia
 0x2d0|                                             43|               C|      [3]: "CEST" time_zone_designation 0x2df-0x2e4 (5)
 0x2e0|45 53 54 00                                    |EST.            |
 0x2e0|            45 45 53 54 00                     |    EEST.       |      [4]: "EEST" time_zone_designation 0x2e4-0x2e9 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x2e9-0x2e9 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x2e9-0x2f2 (9)
 0x2e0|                           00                  |         .      |      [0]: 0 standard_wall_indicator (valid) 0x2e9-0x2ea (1)
 0x2e0|                              00               |          .     |      [1]: 0 standard_wall_indicator (valid) 0x2ea-0x2eb (1)
@@ -713,7 +713,7 @@ $ fq -d tzif dv Sofia
 0x7e0|00                                             |.               |
 0x7e0|   43 45 53 54 00                              | CEST.          |      [4]: "CEST" time_zone_designation 0x7e1-0x7e6 (5)
 0x7e0|                  45 45 53 54 00               |      EEST.     |      [5]: "EEST" time_zone_designation 0x7e6-0x7eb (5)
-     |                                               |                |    leap_second_records[0:0]: 0x7eb-0x7eb (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:10]: 0x7eb-0x7f5 (10)
 0x7e0|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x7eb-0x7ec (1)
 0x7e0|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x7ec-0x7ed (1)

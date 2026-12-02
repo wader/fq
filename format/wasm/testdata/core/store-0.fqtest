@@ -14,10 +14,10 @@ $ fq -d wasm dv store-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0xe-0x1a (12)
 0x000|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x000|                                             0a|               .|      size: 10 (valid) 0xf-0x10 (1)
@@ -134,7 +134,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0xbe-0xca (12)
      |                                               |                |                t{}: 0xbe-0xbf (1)
 0x0b0|                                          00   |              . |                  n: 0 (valid) 0xbe-0xbf (1)
-     |                                               |                |                  x[0:0]: 0xbf-0xbf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xbf-0xca (11)
      |                                               |                |                  [0]{}: in 0xbf-0xc9 (10)
 0x0b0|                                             02|               .|                    opcode: "block" (0x2) 0xbf-0xc0 (1)
@@ -159,7 +159,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0xcb-0xd7 (12)
      |                                               |                |                t{}: 0xcb-0xcc (1)
 0x0c0|                                 00            |           .    |                  n: 0 (valid) 0xcb-0xcc (1)
-     |                                               |                |                  x[0:0]: 0xcc-0xcc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xcc-0xd7 (11)
      |                                               |                |                  [0]{}: in 0xcc-0xd6 (10)
 0x0c0|                                    03         |            .   |                    opcode: "loop" (0x3) 0xcc-0xcd (1)
@@ -184,7 +184,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0xd8-0xe6 (14)
      |                                               |                |                t{}: 0xd8-0xd9 (1)
 0x0d0|                        00                     |        .       |                  n: 0 (valid) 0xd8-0xd9 (1)
-     |                                               |                |                  x[0:0]: 0xd9-0xd9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xd9-0xe6 (13)
      |                                               |                |                  [0]{}: in 0xd9-0xe5 (12)
 0x0d0|                           02                  |         .      |                    opcode: "block" (0x2) 0xd9-0xda (1)
@@ -212,7 +212,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0xe7-0xf7 (16)
      |                                               |                |                t{}: 0xe7-0xe8 (1)
 0x0e0|                     00                        |       .        |                  n: 0 (valid) 0xe7-0xe8 (1)
-     |                                               |                |                  x[0:0]: 0xe8-0xe8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xe8-0xf7 (15)
      |                                               |                |                  [0]{}: in 0xe8-0xf6 (14)
 0x0e0|                        02                     |        .       |                    opcode: "block" (0x2) 0xe8-0xe9 (1)
@@ -243,7 +243,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0xf8-0x108 (16)
      |                                               |                |                t{}: 0xf8-0xf9 (1)
 0x0f0|                        00                     |        .       |                  n: 0 (valid) 0xf8-0xf9 (1)
-     |                                               |                |                  x[0:0]: 0xf9-0xf9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xf9-0x108 (15)
      |                                               |                |                  [0]{}: in 0xf9-0x107 (14)
 0x0f0|                           02                  |         .      |                    opcode: "block" (0x2) 0xf9-0xfa (1)
@@ -274,7 +274,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0x109-0x11a (17)
      |                                               |                |                t{}: 0x109-0x10a (1)
 0x100|                           00                  |         .      |                  n: 0 (valid) 0x109-0x10a (1)
-     |                                               |                |                  x[0:0]: 0x10a-0x10a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x10a-0x11a (16)
      |                                               |                |                  [0]{}: in 0x10a-0x119 (15)
 0x100|                              02               |          .     |                    opcode: "block" (0x2) 0x10a-0x10b (1)
@@ -298,7 +298,7 @@ $ fq -d wasm dv store-0.wasm
 0x110|               0e                              |     .          |                        opcode: "br_table" (0xe) 0x115-0x116 (1)
      |                                               |                |                        l{}: 0x116-0x117 (1)
 0x110|                  00                           |      .         |                          n: 0 (valid) 0x116-0x117 (1)
-     |                                               |                |                          x[0:0]: 0x117-0x117 (0)
+     |                                               |                |                          x[0:0]:
 0x110|                     00                        |       .        |                        lN: 0 (valid) 0x117-0x118 (1)
 0x110|                        0b                     |        .       |                    end: 0xb (valid) 0x118-0x119 (1)
      |                                               |                |                  [1]{}: in 0x119-0x11a (1)
@@ -308,7 +308,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0x11b-0x125 (10)
      |                                               |                |                t{}: 0x11b-0x11c (1)
 0x110|                                 00            |           .    |                  n: 0 (valid) 0x11b-0x11c (1)
-     |                                               |                |                  x[0:0]: 0x11c-0x11c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x11c-0x125 (9)
      |                                               |                |                  [0]{}: in 0x11c-0x11e (2)
 0x110|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x11c-0x11d (1)
@@ -330,7 +330,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0x126-0x134 (14)
      |                                               |                |                t{}: 0x126-0x127 (1)
 0x120|                  00                           |      .         |                  n: 0 (valid) 0x126-0x127 (1)
-     |                                               |                |                  x[0:0]: 0x127-0x127 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x127-0x134 (13)
      |                                               |                |                  [0]{}: in 0x127-0x129 (2)
 0x120|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x127-0x128 (1)
@@ -358,7 +358,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |              code{}: 0x135-0x144 (15)
      |                                               |                |                t{}: 0x135-0x136 (1)
 0x130|               00                              |     .          |                  n: 0 (valid) 0x135-0x136 (1)
-     |                                               |                |                  x[0:0]: 0x136-0x136 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x136-0x144 (14)
      |                                               |                |                  [0]{}: in 0x136-0x138 (2)
 0x130|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x136-0x137 (1)
@@ -366,7 +366,7 @@ $ fq -d wasm dv store-0.wasm
      |                                               |                |                  [1]{}: in 0x138-0x143 (11)
 0x130|                        04                     |        .       |                    opcode: "if" (0x4) 0x138-0x139 (1)
 0x130|                           40                  |         @      |                    bt: "ε" (64) 0x139-0x13a (1)
-     |                                               |                |                    in1[0:0]: 0x13a-0x13a (0)
+     |                                               |                |                    in1[0:0]:
 0x130|                              05               |          .     |                    else: 0x5 (valid) 0x13a-0x13b (1)
      |                                               |                |                    in2[0:3]: 0x13b-0x142 (7)
      |                                               |                |                      [0]{}: instr 0x13b-0x13d (2)

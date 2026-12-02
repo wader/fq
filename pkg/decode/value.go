@@ -186,12 +186,18 @@ func (v *Value) postProcess() {
 	if err := v.WalkRootPostOrder(func(v *Value, _ *Value, _ int, _ int) error {
 		switch vv := v.V.(type) {
 		case *Compound:
+			// zero length ranges have no bits and are only anchored to where
+			// the decoder happened to be, eg structs and arrays of only
+			// synthetic values, so they should not extend this value's range.
 			first := true
 			for _, f := range vv.Children {
 				if f.Flags.IsRoot() {
 					continue
 				}
 				if f.Flags.IsSynthetic() {
+					continue
+				}
+				if f.Range.Len == 0 {
 					continue
 				}
 
@@ -201,6 +207,19 @@ func (v *Value) postProcess() {
 				} else {
 					v.Range = ranges.MinMax(v.Range, f.Range)
 				}
+			}
+
+			// compound with only synthetic children or no children at all is considered
+			// synthetic itself, eg structs and arrays built from only synthetic values
+			allSynthetic := true
+			for _, f := range vv.Children {
+				if !f.Flags.IsSynthetic() {
+					allSynthetic = false
+					break
+				}
+			}
+			if allSynthetic {
+				v.Flags |= FlagSynthetic
 			}
 
 			// sort struct fields and make sure to keep order if range is the same

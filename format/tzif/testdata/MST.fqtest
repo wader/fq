@@ -119,8 +119,8 @@ $ fq -d tzif dv MST
 0x100|                                 58 68 46 9a   |           XhF. |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x10b-0x10f (4)
 0x100|                                             00|               .|        corr: 27 0x10f-0x113 (4)
 0x110|00 00 1b                                       |...             |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x113-0x113 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x113-0x113 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x113-0x13f (44)
 0x110|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0x113-0x117 (4)
 0x110|                     32                        |       2        |    ver: "2" (0x32) (valid) 0x117-0x118 (1)
@@ -249,8 +249,8 @@ $ fq -d tzif dv MST
 0x280|                              00 00 00 00 58 68|          ....Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x28a-0x292 (8)
 0x290|46 9a                                          |F.              |
 0x290|      00 00 00 1b                              |  ....          |        corr: 27 0x292-0x296 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x296-0x296 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x296-0x296 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x296-0x298 (2)
 0x290|                  0a                           |      .         |    nl1: 10 (valid) 0x296-0x297 (1)
      |                                               |                |    tz_string: "" 0x297-0x297 (0)

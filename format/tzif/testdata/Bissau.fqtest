@@ -35,7 +35,7 @@ $ fq -d tzif dv Bissau
 0x40|                        4c 4d 54 00            |        LMT.    |      [0]: "LMT" time_zone_designation 0x48-0x4c (4)
 0x40|                                    2d 30 31 00|            -01.|      [1]: "-01" time_zone_designation 0x4c-0x50 (4)
 0x50|47 4d 54 00                                    |GMT.            |      [2]: "GMT" time_zone_designation 0x50-0x54 (4)
-    |                                               |                |    leap_second_records[0:0]: 0x54-0x54 (0)
+    |                                               |                |    leap_second_records[0:0]:
     |                                               |                |    standard_wall_indicators[0:3]: 0x54-0x57 (3)
 0x50|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x54-0x55 (1)
 0x50|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x55-0x56 (1)
@@ -84,7 +84,7 @@ $ fq -d tzif dv Bissau
 0xa0|                                          2d 30|              -0|      [1]: "-01" time_zone_designation 0xae-0xb2 (4)
 0xb0|31 00                                          |1.              |
 0xb0|      47 4d 54 00                              |  GMT.          |      [2]: "GMT" time_zone_designation 0xb2-0xb6 (4)
-    |                                               |                |    leap_second_records[0:0]: 0xb6-0xb6 (0)
+    |                                               |                |    leap_second_records[0:0]:
     |                                               |                |    standard_wall_indicators[0:3]: 0xb6-0xb9 (3)
 0xb0|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0xb6-0xb7 (1)
 0xb0|                     01                        |       .        |      [1]: 1 standard_wall_indicator (valid) 0xb7-0xb8 (1)

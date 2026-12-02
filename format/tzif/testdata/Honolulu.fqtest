@@ -62,7 +62,7 @@ $ fq -d tzif dv Honolulu
 0x070|                                             48|               H|      [3]: "HWT" time_zone_designation 0x7f-0x83 (4)
 0x080|57 54 00                                       |WT.             |
 0x080|         48 50 54 00                           |   HPT.         |      [4]: "HPT" time_zone_designation 0x83-0x87 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x87-0x87 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x87-0x8d (6)
 0x080|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x87-0x88 (1)
 0x080|                        00                     |        .       |      [1]: 0 standard_wall_indicator (valid) 0x88-0x89 (1)
@@ -143,7 +143,7 @@ $ fq -d tzif dv Honolulu
 0x120|                                          48 57|              HW|      [3]: "HWT" time_zone_designation 0x12e-0x132 (4)
 0x130|54 00                                          |T.              |
 0x130|      48 50 54 00                              |  HPT.          |      [4]: "HPT" time_zone_designation 0x132-0x136 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x136-0x136 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x136-0x13c (6)
 0x130|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x136-0x137 (1)
 0x130|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x137-0x138 (1)

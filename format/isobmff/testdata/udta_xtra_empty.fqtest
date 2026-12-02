@@ -24,7 +24,7 @@ $ fq -d mp4 -o force=true dv udta_xtra_empty
     |                                               |                |            [1]{}: box 0x35-0x3d (8)
 0x30|               00 00 00 08                     |     ....       |              size: 8 0x35-0x39 (4)
 0x30|                           69 6c 73 74         |         ilst   |              type: "ilst" 0x39-0x3d (4)
-    |                                               |                |              boxes[0:0]: 0x3d-0x3d (0)
+    |                                               |                |              boxes[0:0]:
     |                                               |                |        [1]{}: box 0x3d-0x45 (8)
 0x30|                                       00 00 00|             ...|          size: 8 0x3d-0x41 (4)
 0x40|08                                             |.               |

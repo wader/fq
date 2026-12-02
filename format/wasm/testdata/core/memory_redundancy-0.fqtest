@@ -14,15 +14,15 @@ $ fq -d wasm dv memory_redundancy-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0xe-0x12 (4)
 0x000|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
      |                                               |                |              rt1{}: 0xf-0x10 (1)
 0x000|                                             00|               .|                n: 0 (valid) 0xf-0x10 (1)
-     |                                               |                |                x[0:0]: 0x10-0x10 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x10-0x12 (2)
 0x010|01                                             |.               |                n: 1 (valid) 0x10-0x11 (1)
      |                                               |                |                x[0:1]: 0x11-0x12 (1)
@@ -31,7 +31,7 @@ $ fq -d wasm dv memory_redundancy-0.wasm
 0x010|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
      |                                               |                |              rt1{}: 0x13-0x14 (1)
 0x010|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-     |                                               |                |                x[0:0]: 0x14-0x14 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x14-0x16 (2)
 0x010|            01                                 |    .           |                n: 1 (valid) 0x14-0x15 (1)
      |                                               |                |                x[0:1]: 0x15-0x16 (1)
@@ -138,7 +138,7 @@ $ fq -d wasm dv memory_redundancy-0.wasm
      |                                               |                |              code{}: 0x9c-0xba (30)
      |                                               |                |                t{}: 0x9c-0x9d (1)
 0x090|                                    00         |            .   |                  n: 0 (valid) 0x9c-0x9d (1)
-     |                                               |                |                  x[0:0]: 0x9d-0x9d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:13]: 0x9d-0xba (29)
      |                                               |                |                  [0]{}: in 0x9d-0x9f (2)
 0x090|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x9d-0x9e (1)
@@ -191,7 +191,7 @@ $ fq -d wasm dv memory_redundancy-0.wasm
      |                                               |                |              code{}: 0xbb-0xd3 (24)
      |                                               |                |                t{}: 0xbb-0xbc (1)
 0x0b0|                                 00            |           .    |                  n: 0 (valid) 0xbb-0xbc (1)
-     |                                               |                |                  x[0:0]: 0xbc-0xbc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:9]: 0xbc-0xd3 (23)
      |                                               |                |                  [0]{}: in 0xbc-0xbe (2)
 0x0b0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0xbc-0xbd (1)
@@ -332,7 +332,7 @@ $ fq -d wasm dv memory_redundancy-0.wasm
      |                                               |                |              code{}: 0x117-0x11b (4)
      |                                               |                |                t{}: 0x117-0x118 (1)
 0x110|                     00                        |       .        |                  n: 0 (valid) 0x117-0x118 (1)
-     |                                               |                |                  x[0:0]: 0x118-0x118 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x118-0x11b (3)
      |                                               |                |                  [0]{}: in 0x118-0x11a (2)
 0x110|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x118-0x119 (1)

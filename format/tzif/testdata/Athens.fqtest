@@ -342,7 +342,7 @@ $ fq -d tzif dv Athens
 0x320|                                 43 45 54 00   |           CET. |      [4]: "CET" time_zone_designation 0x32b-0x32f (4)
 0x320|                                             43|               C|      [5]: "CEST" time_zone_designation 0x32f-0x334 (5)
 0x330|45 53 54 00                                    |EST.            |
-     |                                               |                |    leap_second_records[0:0]: 0x334-0x334 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:10]: 0x334-0x33e (10)
 0x330|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x334-0x335 (1)
 0x330|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0x335-0x336 (1)
@@ -776,7 +776,7 @@ $ fq -d tzif dv Athens
 0x890|                                 43 45 54 00   |           CET. |      [4]: "CET" time_zone_designation 0x89b-0x89f (4)
 0x890|                                             43|               C|      [5]: "CEST" time_zone_designation 0x89f-0x8a4 (5)
 0x8a0|45 53 54 00                                    |EST.            |
-     |                                               |                |    leap_second_records[0:0]: 0x8a4-0x8a4 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:10]: 0x8a4-0x8ae (10)
 0x8a0|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x8a4-0x8a5 (1)
 0x8a0|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0x8a5-0x8a6 (1)

@@ -19,7 +19,7 @@ $ fq -d wasm dv float_exprs-41.wasm
 0x00|                                          7c   |              | |                  [1]: "f64" (0x7c) t 0xe-0xf (1)
     |                                               |                |              rt2{}: 0xf-0x10 (1)
 0x00|                                             00|               .|                n: 0 (valid) 0xf-0x10 (1)
-    |                                               |                |                x[0:0]: 0x10-0x10 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [1]{}: ft 0x10-0x15 (5)
 0x10|60                                             |`               |              tag: 0x60 (valid) 0x10-0x11 (1)
     |                                               |                |              rt1{}: 0x11-0x13 (2)
@@ -92,7 +92,7 @@ $ fq -d wasm dv float_exprs-41.wasm
     |                                               |                |              code{}: 0x3d-0x46 (9)
     |                                               |                |                t{}: 0x3d-0x3e (1)
 0x30|                                       00      |             .  |                  n: 0 (valid) 0x3d-0x3e (1)
-    |                                               |                |                  x[0:0]: 0x3e-0x3e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x3e-0x46 (8)
     |                                               |                |                  [0]{}: in 0x3e-0x40 (2)
 0x30|                                          20   |                |                    opcode: "local.get" (0x20) 0x3e-0x3f (1)
@@ -177,7 +177,7 @@ $ fq -d wasm dv float_exprs-41.wasm
     |                                               |                |              code{}: 0x6d-0x74 (7)
     |                                               |                |                t{}: 0x6d-0x6e (1)
 0x60|                                       00      |             .  |                  n: 0 (valid) 0x6d-0x6e (1)
-    |                                               |                |                  x[0:0]: 0x6e-0x6e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x6e-0x74 (6)
     |                                               |                |                  [0]{}: in 0x6e-0x70 (2)
 0x60|                                          20   |                |                    opcode: "local.get" (0x20) 0x6e-0x6f (1)

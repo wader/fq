@@ -91,7 +91,7 @@ $ fq -d wasm dv simd_i32x4_arith-0.wasm
     |                                               |                |              code{}: 0x54-0x5d (9)
     |                                               |                |                t{}: 0x54-0x55 (1)
 0x50|            00                                 |    .           |                  n: 0 (valid) 0x54-0x55 (1)
-    |                                               |                |                  x[0:0]: 0x55-0x55 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x55-0x5d (8)
     |                                               |                |                  [0]{}: in 0x55-0x57 (2)
 0x50|               20                              |                |                    opcode: "local.get" (0x20) 0x55-0x56 (1)
@@ -109,7 +109,7 @@ $ fq -d wasm dv simd_i32x4_arith-0.wasm
     |                                               |                |              code{}: 0x5e-0x67 (9)
     |                                               |                |                t{}: 0x5e-0x5f (1)
 0x50|                                          00   |              . |                  n: 0 (valid) 0x5e-0x5f (1)
-    |                                               |                |                  x[0:0]: 0x5f-0x5f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x5f-0x67 (8)
     |                                               |                |                  [0]{}: in 0x5f-0x61 (2)
 0x50|                                             20|                |                    opcode: "local.get" (0x20) 0x5f-0x60 (1)
@@ -127,7 +127,7 @@ $ fq -d wasm dv simd_i32x4_arith-0.wasm
     |                                               |                |              code{}: 0x68-0x71 (9)
     |                                               |                |                t{}: 0x68-0x69 (1)
 0x60|                        00                     |        .       |                  n: 0 (valid) 0x68-0x69 (1)
-    |                                               |                |                  x[0:0]: 0x69-0x69 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x69-0x71 (8)
     |                                               |                |                  [0]{}: in 0x69-0x6b (2)
 0x60|                           20                  |                |                    opcode: "local.get" (0x20) 0x69-0x6a (1)
@@ -145,7 +145,7 @@ $ fq -d wasm dv simd_i32x4_arith-0.wasm
     |                                               |                |              code{}: 0x72-0x79 (7)
     |                                               |                |                t{}: 0x72-0x73 (1)
 0x70|      00                                       |  .             |                  n: 0 (valid) 0x72-0x73 (1)
-    |                                               |                |                  x[0:0]: 0x73-0x73 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x73-0x79 (6)
     |                                               |                |                  [0]{}: in 0x73-0x75 (2)
 0x70|         20                                    |                |                    opcode: "local.get" (0x20) 0x73-0x74 (1)

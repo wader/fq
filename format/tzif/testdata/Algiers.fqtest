@@ -124,7 +124,7 @@ $ fq -d tzif dv Algiers
 0x110|         57 45 54 00                           |   WET.         |      [3]: "WET" time_zone_designation 0x113-0x117 (4)
 0x110|                     43 45 53 54 00            |       CEST.    |      [4]: "CEST" time_zone_designation 0x117-0x11c (5)
 0x110|                                    43 45 54 00|            CET.|      [5]: "CET" time_zone_designation 0x11c-0x120 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x120-0x120 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x120-0x128 (8)
 0x120|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x120-0x121 (1)
 0x120|   00                                          | .              |      [1]: 0 standard_wall_indicator (valid) 0x121-0x122 (1)
@@ -134,7 +134,7 @@ $ fq -d tzif dv Algiers
 0x120|               00                              |     .          |      [5]: 0 standard_wall_indicator (valid) 0x125-0x126 (1)
 0x120|                  00                           |      .         |      [6]: 0 standard_wall_indicator (valid) 0x126-0x127 (1)
 0x120|                     00                        |       .        |      [7]: 0 standard_wall_indicator (valid) 0x127-0x128 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x128-0x128 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x128-0x154 (44)
 0x120|                        54 5a 69 66            |        TZif    |    magic: 0x545a6966 (valid) 0x128-0x12c (4)
 0x120|                                    32         |            2   |    ver: "2" (0x32) (valid) 0x12c-0x12d (1)
@@ -276,7 +276,7 @@ $ fq -d tzif dv Algiers
 0x2c0|         57 45 54 00                           |   WET.         |      [3]: "WET" time_zone_designation 0x2c3-0x2c7 (4)
 0x2c0|                     43 45 53 54 00            |       CEST.    |      [4]: "CEST" time_zone_designation 0x2c7-0x2cc (5)
 0x2c0|                                    43 45 54 00|            CET.|      [5]: "CET" time_zone_designation 0x2cc-0x2d0 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2d0-0x2d0 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x2d0-0x2d8 (8)
 0x2d0|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x2d0-0x2d1 (1)
 0x2d0|   00                                          | .              |      [1]: 0 standard_wall_indicator (valid) 0x2d1-0x2d2 (1)
@@ -286,7 +286,7 @@ $ fq -d tzif dv Algiers
 0x2d0|               00                              |     .          |      [5]: 0 standard_wall_indicator (valid) 0x2d5-0x2d6 (1)
 0x2d0|                  00                           |      .         |      [6]: 0 standard_wall_indicator (valid) 0x2d6-0x2d7 (1)
 0x2d0|                     00                        |       .        |      [7]: 0 standard_wall_indicator (valid) 0x2d7-0x2d8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2d8-0x2d8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x2d8-0x2df (7)
 0x2d0|                        0a                     |        .       |    nl1: 10 (valid) 0x2d8-0x2d9 (1)
 0x2d0|                           43 45 54 2d 31      |         CET-1  |    tz_string: "CET-1" 0x2d9-0x2de (5)

@@ -14,7 +14,7 @@ $ fq -d wasm dv float_memory-1.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv float_memory-1.wasm
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x10|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
     |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -32,10 +32,10 @@ $ fq -d wasm dv float_memory-1.wasm
 0x10|         60                                    |   `            |              tag: 0x60 (valid) 0x13-0x14 (1)
     |                                               |                |              rt1{}: 0x14-0x15 (1)
 0x10|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-    |                                               |                |                x[0:0]: 0x15-0x15 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x15-0x16 (1)
 0x10|               00                              |     .          |                n: 0 (valid) 0x15-0x16 (1)
-    |                                               |                |                x[0:0]: 0x16-0x16 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x16-0x1e (8)
 0x10|                  03                           |      .         |      id: "function_section" (3) 0x16-0x17 (1)
 0x10|                     06                        |       .        |      size: 6 (valid) 0x17-0x18 (1)
@@ -116,7 +116,7 @@ $ fq -d wasm dv float_memory-1.wasm
     |                                               |                |              code{}: 0x61-0x68 (7)
     |                                               |                |                t{}: 0x61-0x62 (1)
 0x60|   00                                          | .              |                  n: 0 (valid) 0x61-0x62 (1)
-    |                                               |                |                  x[0:0]: 0x62-0x62 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x62-0x68 (6)
     |                                               |                |                  [0]{}: in 0x62-0x64 (2)
 0x60|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x62-0x63 (1)
@@ -133,7 +133,7 @@ $ fq -d wasm dv float_memory-1.wasm
     |                                               |                |              code{}: 0x69-0x70 (7)
     |                                               |                |                t{}: 0x69-0x6a (1)
 0x60|                           00                  |         .      |                  n: 0 (valid) 0x69-0x6a (1)
-    |                                               |                |                  x[0:0]: 0x6a-0x6a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x6a-0x70 (6)
     |                                               |                |                  [0]{}: in 0x6a-0x6c (2)
 0x60|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x6a-0x6b (1)
@@ -150,7 +150,7 @@ $ fq -d wasm dv float_memory-1.wasm
     |                                               |                |              code{}: 0x71-0x81 (16)
     |                                               |                |                t{}: 0x71-0x72 (1)
 0x70|   00                                          | .              |                  n: 0 (valid) 0x71-0x72 (1)
-    |                                               |                |                  x[0:0]: 0x72-0x72 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x72-0x81 (15)
     |                                               |                |                  [0]{}: in 0x72-0x74 (2)
 0x70|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x72-0x73 (1)
@@ -170,7 +170,7 @@ $ fq -d wasm dv float_memory-1.wasm
     |                                               |                |              code{}: 0x82-0x94 (18)
     |                                               |                |                t{}: 0x82-0x83 (1)
 0x80|      00                                       |  .             |                  n: 0 (valid) 0x82-0x83 (1)
-    |                                               |                |                  x[0:0]: 0x83-0x83 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x83-0x94 (17)
     |                                               |                |                  [0]{}: in 0x83-0x85 (2)
 0x80|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0x83-0x84 (1)
@@ -190,7 +190,7 @@ $ fq -d wasm dv float_memory-1.wasm
     |                                               |                |              code{}: 0x95-0x9e (9)
     |                                               |                |                t{}: 0x95-0x96 (1)
 0x90|               00                              |     .          |                  n: 0 (valid) 0x95-0x96 (1)
-    |                                               |                |                  x[0:0]: 0x96-0x96 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x96-0x9e (8)
     |                                               |                |                  [0]{}: in 0x96-0x98 (2)
 0x90|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x96-0x97 (1)

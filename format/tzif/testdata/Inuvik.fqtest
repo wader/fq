@@ -323,8 +323,8 @@ $ fq -d tzif dv Inuvik
 0x2f0|                                 58 68 46 9a   |           XhF. |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x2fb-0x2ff (4)
 0x2f0|                                             00|               .|        corr: 27 0x2ff-0x303 (4)
 0x300|00 00 1b                                       |...             |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x303-0x303 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x303-0x303 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x303-0x32f (44)
 0x300|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0x303-0x307 (4)
 0x300|                     32                        |       2        |    ver: "2" (0x32) (valid) 0x307-0x308 (1)
@@ -702,8 +702,8 @@ $ fq -d tzif dv Inuvik
 0x7d0|                  00 00 00 00 58 68 46 9a      |      ....XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x7d6-0x7de (8)
 0x7d0|                                          00 00|              ..|        corr: 27 0x7de-0x7e2 (4)
 0x7e0|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x7e2-0x7e2 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x7e2-0x7e2 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x7e2-0x7e4 (2)
 0x7e0|      0a                                       |  .             |    nl1: 10 (valid) 0x7e2-0x7e3 (1)
      |                                               |                |    tz_string: "" 0x7e3-0x7e3 (0)

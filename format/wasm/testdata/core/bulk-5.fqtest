@@ -14,10 +14,10 @@ $ fq -d wasm dv bulk-5.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xe (1)
 0x00|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-    |                                               |                |                x[0:0]: 0xe-0xe (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [1]{}: ft 0xe-0x12 (4)
 0x00|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
     |                                               |                |              rt1{}: 0xf-0x11 (2)
@@ -26,7 +26,7 @@ $ fq -d wasm dv bulk-5.wasm
 0x10|7f                                             |.               |                  [0]: "i32" (0x7f) t 0x10-0x11 (1)
     |                                               |                |              rt2{}: 0x11-0x12 (1)
 0x10|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-    |                                               |                |                x[0:0]: 0x12-0x12 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x12-0x19 (7)
 0x10|      03                                       |  .             |      id: "function_section" (3) 0x12-0x13 (1)
 0x10|         05                                    |   .            |      size: 5 (valid) 0x13-0x14 (1)
@@ -102,7 +102,7 @@ $ fq -d wasm dv bulk-5.wasm
     |                                               |                |              code{}: 0x62-0x67 (5)
     |                                               |                |                t{}: 0x62-0x63 (1)
 0x60|      00                                       |  .             |                  n: 0 (valid) 0x62-0x63 (1)
-    |                                               |                |                  x[0:0]: 0x63-0x63 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x63-0x67 (4)
     |                                               |                |                  [0]{}: in 0x63-0x66 (3)
 0x60|         fc                                    |   .            |                    opcode: "prefix" (0xfc) 0x63-0x64 (1)
@@ -115,7 +115,7 @@ $ fq -d wasm dv bulk-5.wasm
     |                                               |                |              code{}: 0x68-0x74 (12)
     |                                               |                |                t{}: 0x68-0x69 (1)
 0x60|                        00                     |        .       |                  n: 0 (valid) 0x68-0x69 (1)
-    |                                               |                |                  x[0:0]: 0x69-0x69 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x69-0x74 (11)
     |                                               |                |                  [0]{}: in 0x69-0x6b (2)
 0x60|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x69-0x6a (1)
@@ -138,7 +138,7 @@ $ fq -d wasm dv bulk-5.wasm
     |                                               |                |              code{}: 0x75-0x7a (5)
     |                                               |                |                t{}: 0x75-0x76 (1)
 0x70|               00                              |     .          |                  n: 0 (valid) 0x75-0x76 (1)
-    |                                               |                |                  x[0:0]: 0x76-0x76 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x76-0x7a (4)
     |                                               |                |                  [0]{}: in 0x76-0x79 (3)
 0x70|                  fc                           |      .         |                    opcode: "prefix" (0xfc) 0x76-0x77 (1)
@@ -151,7 +151,7 @@ $ fq -d wasm dv bulk-5.wasm
     |                                               |                |              code{}: 0x7b-0x87 (12)
     |                                               |                |                t{}: 0x7b-0x7c (1)
 0x70|                                 00            |           .    |                  n: 0 (valid) 0x7b-0x7c (1)
-    |                                               |                |                  x[0:0]: 0x7c-0x7c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x7c-0x87 (11)
     |                                               |                |                  [0]{}: in 0x7c-0x7e (2)
 0x70|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x7c-0x7d (1)

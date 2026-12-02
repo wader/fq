@@ -327,7 +327,7 @@ $ fq -d tzif dv Vienna
 0x310|00                                             |.               |
 0x310|   43 45 53 54 00                              | CEST.          |      [1]: "CEST" time_zone_designation 0x311-0x316 (5)
 0x310|                  43 45 54 00                  |      CET.      |      [2]: "CET" time_zone_designation 0x316-0x31a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x31a-0x31a (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x31a-0x321 (7)
 0x310|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x31a-0x31b (1)
 0x310|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x31b-0x31c (1)
@@ -740,7 +740,7 @@ $ fq -d tzif dv Vienna
 0x860|   4c 4d 54 00                                 | LMT.           |      [0]: "LMT" time_zone_designation 0x861-0x865 (4)
 0x860|               43 45 53 54 00                  |     CEST.      |      [1]: "CEST" time_zone_designation 0x865-0x86a (5)
 0x860|                              43 45 54 00      |          CET.  |      [2]: "CET" time_zone_designation 0x86a-0x86e (4)
-     |                                               |                |    leap_second_records[0:0]: 0x86e-0x86e (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x86e-0x875 (7)
 0x860|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0x86e-0x86f (1)
 0x860|                                             00|               .|      [1]: 0 standard_wall_indicator (valid) 0x86f-0x870 (1)

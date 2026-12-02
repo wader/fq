@@ -267,7 +267,7 @@ $ fq -d tzif dv Tbilisi
 0x260|                                    01         |            .   |      [8]: 1 standard_wall_indicator (valid) 0x26c-0x26d (1)
 0x260|                                       00      |             .  |      [9]: 0 standard_wall_indicator (valid) 0x26d-0x26e (1)
 0x260|                                          00   |              . |      [10]: 0 standard_wall_indicator (valid) 0x26e-0x26f (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x26f-0x26f (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x26f-0x29b (44)
 0x260|                                             54|               T|    magic: 0x545a6966 (valid) 0x26f-0x273 (4)
 0x270|5a 69 66                                       |Zif             |
@@ -586,7 +586,7 @@ $ fq -d tzif dv Tbilisi
 0x610|                                 01            |           .    |      [8]: 1 standard_wall_indicator (valid) 0x61b-0x61c (1)
 0x610|                                    00         |            .   |      [9]: 0 standard_wall_indicator (valid) 0x61c-0x61d (1)
 0x610|                                       00      |             .  |      [10]: 0 standard_wall_indicator (valid) 0x61d-0x61e (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x61e-0x61e (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x61e-0x620 (2)
 0x610|                                          0a   |              . |    nl1: 10 (valid) 0x61e-0x61f (1)
      |                                               |                |    tz_string: "" 0x61f-0x61f (0)

@@ -57,7 +57,7 @@ $ fq 'first(grep_by(.type=="enhanced_packet")), .[0].tcp_connections | dv' tls12
 0x180|e0 01 00 00 dc 03 03 f6 7a 28 b3 86 b3 1c 62 0d|........z(....b.|
 *    |until 0x260.7 (229)                            |                |
 0x260|   00 00 00                                    | ...            |  padding: raw bits 0x261-0x264 (3)
-     |                                               |                |  options[0:0]: 0x264-0x264 (0)
+     |                                               |                |  options[0:0]:
 0x260|            3c 01 00 00                        |    <...        |  footer_length: 316 0x264-0x268 (4)
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.[0].tcp_connections[0:2]: 0x2814-0x2814 (0)
        |                                               |                |  [0]{}: tcp_connection 0x2814-0x2814 (0)

@@ -264,7 +264,7 @@ $ fq -d tzif dv Port-au-Prince
 0x250|                                          00   |              . |      [3]: 0 standard_wall_indicator (valid) 0x25e-0x25f (1)
 0x250|                                             01|               .|      [4]: 1 standard_wall_indicator (valid) 0x25f-0x260 (1)
 0x260|01                                             |.               |      [5]: 1 standard_wall_indicator (valid) 0x260-0x261 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x261-0x261 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x261-0x28d (44)
 0x260|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x261-0x265 (4)
 0x260|               32                              |     2          |    ver: "2" (0x32) (valid) 0x265-0x266 (1)
@@ -554,7 +554,7 @@ $ fq -d tzif dv Port-au-Prince
 0x610|         00                                    |   .            |      [3]: 0 standard_wall_indicator (valid) 0x613-0x614 (1)
 0x610|            01                                 |    .           |      [4]: 1 standard_wall_indicator (valid) 0x614-0x615 (1)
 0x610|               01                              |     .          |      [5]: 1 standard_wall_indicator (valid) 0x615-0x616 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x616-0x616 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x616-0x618 (2)
 0x610|                  0a                           |      .         |    nl1: 10 (valid) 0x616-0x617 (1)
      |                                               |                |    tz_string: "" 0x617-0x617 (0)

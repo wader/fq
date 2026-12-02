@@ -180,8 +180,8 @@ $ fq -d tzif dv Santo_Domingo
      |                                               |                |      [26]{}: leap_second_record 0x195-0x19d (8)
 0x190|               58 68 46 9a                     |     XhF.       |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x195-0x199 (4)
 0x190|                           00 00 00 1b         |         ....   |        corr: 27 0x199-0x19d (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x19d-0x19d (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x19d-0x19d (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x19d-0x1c9 (44)
 0x190|                                       54 5a 69|             TZi|    magic: 0x545a6966 (valid) 0x19d-0x1a1 (4)
 0x1a0|66                                             |f               |
@@ -379,8 +379,8 @@ $ fq -d tzif dv Santo_Domingo
      |                                               |                |      [26]{}: leap_second_record 0x3e2-0x3ee (12)
 0x3e0|      00 00 00 00 58 68 46 9a                  |  ....XhF.      |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x3e2-0x3ea (8)
 0x3e0|                              00 00 00 1b      |          ....  |        corr: 27 0x3ea-0x3ee (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x3ee-0x3ee (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x3ee-0x3ee (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x3ee-0x3f0 (2)
 0x3e0|                                          0a   |              . |    nl1: 10 (valid) 0x3ee-0x3ef (1)
      |                                               |                |    tz_string: "" 0x3ef-0x3ef (0)

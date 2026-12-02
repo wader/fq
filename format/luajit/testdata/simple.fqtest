@@ -65,7 +65,7 @@ $ fq dv simple.luac
      |                                               |                |        uvdata[0:2]: 0x39-0x3d (4)
 0x030|                           01 c0               |         ..     |          [0]: 49153 uv 0x39-0x3b (2)
 0x030|                                 02 c0         |           ..   |          [1]: 49154 uv 0x3b-0x3d (2)
-     |                                               |                |        kgc[0:0]: 0x3d-0x3d (0)
+     |                                               |                |        kgc[0:0]:
      |                                               |                |        knum[0:2]: 0x3d-0x4b (14)
 0x030|                                       d2 f9 ea|             ...|          [0]: 2973289 knum 0x3d-0x41 (4)
 0x040|02                                             |.               |
@@ -159,7 +159,7 @@ $ fq dv simple.luac
 0x090|                                             4b|               K|            op: "RET0" (75) 0x9f-0xa0 (1)
 0x0a0|00                                             |.               |            a: 0 0xa0-0xa1 (1)
 0x0a0|   01 00                                       | ..             |            d: 1 0xa1-0xa3 (2)
-     |                                               |                |        uvdata[0:0]: 0xa3-0xa3 (0)
+     |                                               |                |        uvdata[0:0]:
      |                                               |                |        kgc[0:7]: 0xa3-0x15a (183)
      |                                               |                |          [0]{}: kgc 0xa3-0xb1 (14)
 0x0a0|         12                                    |   .            |            type: "str" (18) 0xa3-0xa4 (1)
@@ -260,7 +260,7 @@ $ fq dv simple.luac
      |                                               |                |                value{}: 0x154-0x15a (6)
 0x150|            03                                 |    .           |                  type: "int" (3) 0x154-0x155 (1)
 0x150|               fd ff ff ff 0f                  |     .....      |                  value: 4294967293 0x155-0x15a (5)
-     |                                               |                |        knum[0:0]: 0x15a-0x15a (0)
+     |                                               |                |        knum[0:0]:
      |                                               |                |        debug{}: 0x15a-0x182 (40)
      |                                               |                |          lines[0:14]: 0x15a-0x168 (14)
 0x150|                              01               |          .     |            [0]: 1 value 0x15a-0x15b (1)

@@ -38,9 +38,9 @@ $ fq -d tzif dv Pitcairn
 0x50|00                                             |.               |
 0x50|   2d 30 38 33 30 00                           | -0830.         |      [1]: "-0830" time_zone_designation 0x51-0x57 (6)
 0x50|                     2d 30 38 00               |       -08.     |      [2]: "-08" time_zone_designation 0x57-0x5b (4)
-    |                                               |                |    leap_second_records[0:0]: 0x5b-0x5b (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x5b-0x5b (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x5b-0x5b (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x5b-0x87 (44)
 0x50|                                 54 5a 69 66   |           TZif |    magic: 0x545a6966 (valid) 0x5b-0x5f (4)
 0x50|                                             32|               2|    ver: "2" (0x32) (valid) 0x5f-0x60 (1)
@@ -82,9 +82,9 @@ $ fq -d tzif dv Pitcairn
 0xb0|                        2d 30 38 33 30 00      |        -0830.  |      [1]: "-0830" time_zone_designation 0xb8-0xbe (6)
 0xb0|                                          2d 30|              -0|      [2]: "-08" time_zone_designation 0xbe-0xc2 (4)
 0xc0|38 00                                          |8.              |
-    |                                               |                |    leap_second_records[0:0]: 0xc2-0xc2 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xc2-0xc2 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xc2-0xc2 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xc2-0xca (8)
 0xc0|      0a                                       |  .             |    nl1: 10 (valid) 0xc2-0xc3 (1)
 0xc0|         3c 2d 30 38 3e 38                     |   <-08>8       |    tz_string: "<-08>8" 0xc3-0xc9 (6)

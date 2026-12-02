@@ -331,7 +331,7 @@ $ fq -d tzif dv Kyiv
 0x2f0|                     43 45 53 54 00            |       CEST.    |      [5]: "CEST" time_zone_designation 0x2f7-0x2fc (5)
 0x2f0|                                    4d 53 44 00|            MSD.|      [6]: "MSD" time_zone_designation 0x2fc-0x300 (4)
 0x300|45 45 53 54 00                                 |EEST.           |      [7]: "EEST" time_zone_designation 0x300-0x305 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x305-0x305 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x305-0x314 (15)
 0x300|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0x305-0x306 (1)
 0x300|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0x306-0x307 (1)
@@ -756,7 +756,7 @@ $ fq -d tzif dv Kyiv
 0x800|53 54 00                                       |ST.             |
 0x800|         4d 53 44 00                           |   MSD.         |      [6]: "MSD" time_zone_designation 0x803-0x807 (4)
 0x800|                     45 45 53 54 00            |       EEST.    |      [7]: "EEST" time_zone_designation 0x807-0x80c (5)
-     |                                               |                |    leap_second_records[0:0]: 0x80c-0x80c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x80c-0x81b (15)
 0x800|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x80c-0x80d (1)
 0x800|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x80d-0x80e (1)

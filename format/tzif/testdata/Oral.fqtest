@@ -259,7 +259,7 @@ $ fq -d tzif dv Oral
 0x250|                                             01|               .|      [7]: 1 standard_wall_indicator (valid) 0x25f-0x260 (1)
 0x260|01                                             |.               |      [8]: 1 standard_wall_indicator (valid) 0x260-0x261 (1)
 0x260|   01                                          | .              |      [9]: 1 standard_wall_indicator (valid) 0x261-0x262 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x262-0x262 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x262-0x28e (44)
 0x260|      54 5a 69 66                              |  TZif          |    magic: 0x545a6966 (valid) 0x262-0x266 (4)
 0x260|                  32                           |      2         |    ver: "2" (0x32) (valid) 0x266-0x267 (1)
@@ -568,7 +568,7 @@ $ fq -d tzif dv Oral
 0x5f0|                                       01      |             .  |      [7]: 1 standard_wall_indicator (valid) 0x5fd-0x5fe (1)
 0x5f0|                                          01   |              . |      [8]: 1 standard_wall_indicator (valid) 0x5fe-0x5ff (1)
 0x5f0|                                             01|               .|      [9]: 1 standard_wall_indicator (valid) 0x5ff-0x600 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x600-0x600 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x600-0x602 (2)
 0x600|0a                                             |.               |    nl1: 10 (valid) 0x600-0x601 (1)
      |                                               |                |    tz_string: "" 0x601-0x601 (0)

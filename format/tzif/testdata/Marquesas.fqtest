@@ -30,9 +30,9 @@ $ fq -d tzif dv Marquesas
     |                                               |                |    time_zone_designations[0:2]: 0x42-0x4c (10)
 0x40|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0x42-0x46 (4)
 0x40|                  2d 30 39 33 30 00            |      -0930.    |      [1]: "-0930" time_zone_designation 0x46-0x4c (6)
-    |                                               |                |    leap_second_records[0:0]: 0x4c-0x4c (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x4c-0x4c (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x4c-0x4c (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x4c-0x78 (44)
 0x40|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x4c-0x50 (4)
 0x50|32                                             |2               |    ver: "2" (0x32) (valid) 0x50-0x51 (1)
@@ -62,9 +62,9 @@ $ fq -d tzif dv Marquesas
     |                                               |                |    time_zone_designations[0:2]: 0x96-0xa0 (10)
 0x90|                  4c 4d 54 00                  |      LMT.      |      [0]: "LMT" time_zone_designation 0x96-0x9a (4)
 0x90|                              2d 30 39 33 30 00|          -0930.|      [1]: "-0930" time_zone_designation 0x9a-0xa0 (6)
-    |                                               |                |    leap_second_records[0:0]: 0xa0-0xa0 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xa0-0xa0 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xa0-0xa0 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xa0-0xad (13)
 0xa0|0a                                             |.               |    nl1: 10 (valid) 0xa0-0xa1 (1)
 0xa0|   3c 2d 30 39 33 30 3e 39 3a 33 30            | <-0930>9:30    |    tz_string: "<-0930>9:30" 0xa1-0xac (11)

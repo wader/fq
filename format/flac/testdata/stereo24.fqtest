@@ -370,7 +370,7 @@ $ fq -d flac dv stereo24.flac
        |                                               |                |          lpc_order: 0
 0x02a10|                              10               |          .     |          wasted_bits_flag: 0 0x2a1a.7-0x2a1b (0.1)
        |                                               |                |          subframe_sample_size: 24
-       |                                               |                |          warmup_samples[0:0]: 0x2a1b-0x2a1b (0)
+       |                                               |                |          warmup_samples[0:0]:
 0x02a10|                                 56            |           V    |          residual_coding_method: 5 (1) (rice2) 0x2a1b-0x2a1b.2 (0.2)
 0x02a10|                                 56            |           V    |          partition_order: 5 0x2a1b.2-0x2a1b.6 (0.4)
        |                                               |                |          rice_partitions: 32
@@ -573,7 +573,7 @@ $ fq -d flac dv stereo24.flac
        |                                               |                |          lpc_order: 0
 0x05920|   20                                          |                |          wasted_bits_flag: 0 0x5921.6-0x5921.7 (0.1)
        |                                               |                |          subframe_sample_size: 25
-       |                                               |                |          warmup_samples[0:0]: 0x5921.7-0x5921.7 (0)
+       |                                               |                |          warmup_samples[0:0]:
 0x05920|   20 ad                                       |  .             |          residual_coding_method: 5 (1) (rice2) 0x5921.7-0x5922.1 (0.2)
 0x05920|      ad                                       |  .             |          partition_order: 5 0x5922.1-0x5922.5 (0.4)
        |                                               |                |          rice_partitions: 32
@@ -1227,7 +1227,7 @@ $ fq -d flac dv stereo24.flac
        |                                               |                |          lpc_order: 0
 0x0d410|               10                              |     .          |          wasted_bits_flag: 0 0xd415.7-0xd416 (0.1)
        |                                               |                |          subframe_sample_size: 24
-       |                                               |                |          warmup_samples[0:0]: 0xd416-0xd416 (0)
+       |                                               |                |          warmup_samples[0:0]:
 0x0d410|                  52                           |      R         |          residual_coding_method: 5 (1) (rice2) 0xd416-0xd416.2 (0.2)
 0x0d410|                  52                           |      R         |          partition_order: 4 0xd416.2-0xd416.6 (0.4)
        |                                               |                |          rice_partitions: 16

@@ -24,15 +24,15 @@ $ fq -d wasm dv unreached-valid-0.wasm
 0x010|60                                             |`               |              tag: 0x60 (valid) 0x10-0x11 (1)
      |                                               |                |              rt1{}: 0x11-0x12 (1)
 0x010|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-     |                                               |                |                x[0:0]: 0x12-0x12 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x010|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-     |                                               |                |                x[0:0]: 0x13-0x13 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x13-0x17 (4)
 0x010|         60                                    |   `            |              tag: 0x60 (valid) 0x13-0x14 (1)
      |                                               |                |              rt1{}: 0x14-0x15 (1)
 0x010|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-     |                                               |                |                x[0:0]: 0x15-0x15 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x15-0x17 (2)
 0x010|               01                              |     .          |                n: 1 (valid) 0x15-0x16 (1)
      |                                               |                |                x[0:1]: 0x16-0x17 (1)
@@ -41,7 +41,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
 0x010|                     60                        |       `        |              tag: 0x60 (valid) 0x17-0x18 (1)
      |                                               |                |              rt1{}: 0x18-0x19 (1)
 0x010|                        00                     |        .       |                n: 0 (valid) 0x18-0x19 (1)
-     |                                               |                |                x[0:0]: 0x19-0x19 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x19-0x1b (2)
 0x010|                           01                  |         .      |                n: 1 (valid) 0x19-0x1a (1)
      |                                               |                |                x[0:1]: 0x1a-0x1b (1)
@@ -135,7 +135,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0xc3-0xcb (8)
      |                                               |                |                t{}: 0xc3-0xc4 (1)
 0x0c0|         00                                    |   .            |                  n: 0 (valid) 0xc3-0xc4 (1)
-     |                                               |                |                  x[0:0]: 0xc4-0xc4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xc4-0xcb (7)
      |                                               |                |                  [0]{}: in 0xc4-0xc5 (1)
 0x0c0|            00                                 |    .           |                    opcode: "unreachable" (0x0) 0xc4-0xc5 (1)
@@ -154,7 +154,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0xcc-0xd4 (8)
      |                                               |                |                t{}: 0xcc-0xcd (1)
 0x0c0|                                    00         |            .   |                  n: 0 (valid) 0xcc-0xcd (1)
-     |                                               |                |                  x[0:0]: 0xcd-0xcd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xcd-0xd4 (7)
      |                                               |                |                  [0]{}: in 0xcd-0xcf (2)
 0x0c0|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0xcd-0xce (1)
@@ -173,7 +173,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0xd5-0xf5 (32)
      |                                               |                |                t{}: 0xd5-0xd6 (1)
 0x0d0|               00                              |     .          |                  n: 0 (valid) 0xd5-0xd6 (1)
-     |                                               |                |                  x[0:0]: 0xd6-0xd6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:20]: 0xd6-0xf5 (31)
      |                                               |                |                  [0]{}: in 0xd6-0xd7 (1)
 0x0d0|                  00                           |      .         |                    opcode: "unreachable" (0x0) 0xd6-0xd7 (1)
@@ -228,7 +228,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0xf6-0xfb (5)
      |                                               |                |                t{}: 0xf6-0xf7 (1)
 0x0f0|                  00                           |      .         |                  n: 0 (valid) 0xf6-0xf7 (1)
-     |                                               |                |                  x[0:0]: 0xf7-0xf7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0xf7-0xfb (4)
      |                                               |                |                  [0]{}: in 0xf7-0xf8 (1)
 0x0f0|                     00                        |       .        |                    opcode: "unreachable" (0x0) 0xf7-0xf8 (1)
@@ -243,7 +243,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0xfc-0x105 (9)
      |                                               |                |                t{}: 0xfc-0xfd (1)
 0x0f0|                                    00         |            .   |                  n: 0 (valid) 0xfc-0xfd (1)
-     |                                               |                |                  x[0:0]: 0xfd-0xfd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0xfd-0x105 (8)
      |                                               |                |                  [0]{}: in 0xfd-0xfe (1)
 0x0f0|                                       00      |             .  |                    opcode: "unreachable" (0x0) 0xfd-0xfe (1)
@@ -264,7 +264,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0x106-0x10c (6)
      |                                               |                |                t{}: 0x106-0x107 (1)
 0x100|                  00                           |      .         |                  n: 0 (valid) 0x106-0x107 (1)
-     |                                               |                |                  x[0:0]: 0x107-0x107 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x107-0x10c (5)
      |                                               |                |                  [0]{}: in 0x107-0x108 (1)
 0x100|                     00                        |       .        |                    opcode: "unreachable" (0x0) 0x107-0x108 (1)
@@ -281,7 +281,7 @@ $ fq -d wasm dv unreached-valid-0.wasm
      |                                               |                |              code{}: 0x10d-0x113 (6)
      |                                               |                |                t{}: 0x10d-0x10e (1)
 0x100|                                       00      |             .  |                  n: 0 (valid) 0x10d-0x10e (1)
-     |                                               |                |                  x[0:0]: 0x10e-0x10e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x10e-0x113 (5)
      |                                               |                |                  [0]{}: in 0x10e-0x10f (1)
 0x100|                                          00   |              . |                    opcode: "unreachable" (0x0) 0x10e-0x10f (1)

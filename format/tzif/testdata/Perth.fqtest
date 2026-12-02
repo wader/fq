@@ -75,13 +75,13 @@ $ fq -d tzif dv Perth
 0x0a0|                     41 57 44 54 00            |       AWDT.    |      [1]: "AWDT" time_zone_designation 0xa7-0xac (5)
 0x0a0|                                    41 57 53 54|            AWST|      [2]: "AWST" time_zone_designation 0xac-0xb1 (5)
 0x0b0|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0xb1-0xb1 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0xb1-0xb5 (4)
 0x0b0|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0xb1-0xb2 (1)
 0x0b0|      01                                       |  .             |      [1]: 1 standard_wall_indicator (valid) 0xb2-0xb3 (1)
 0x0b0|         01                                    |   .            |      [2]: 1 standard_wall_indicator (valid) 0xb3-0xb4 (1)
 0x0b0|            00                                 |    .           |      [3]: 0 standard_wall_indicator (valid) 0xb4-0xb5 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0xb5-0xb5 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xb5-0xe1 (44)
 0x0b0|               54 5a 69 66                     |     TZif       |    magic: 0x545a6966 (valid) 0xb5-0xb9 (4)
 0x0b0|                           32                  |         2      |    ver: "2" (0x32) (valid) 0xb9-0xba (1)
@@ -168,13 +168,13 @@ $ fq -d tzif dv Perth
 0x1a0|                        41 57 44 54 00         |        AWDT.   |      [1]: "AWDT" time_zone_designation 0x1a8-0x1ad (5)
 0x1a0|                                       41 57 53|             AWS|      [2]: "AWST" time_zone_designation 0x1ad-0x1b2 (5)
 0x1b0|54 00                                          |T.              |
-     |                                               |                |    leap_second_records[0:0]: 0x1b2-0x1b2 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x1b2-0x1b6 (4)
 0x1b0|      00                                       |  .             |      [0]: 0 standard_wall_indicator (valid) 0x1b2-0x1b3 (1)
 0x1b0|         01                                    |   .            |      [1]: 1 standard_wall_indicator (valid) 0x1b3-0x1b4 (1)
 0x1b0|            01                                 |    .           |      [2]: 1 standard_wall_indicator (valid) 0x1b4-0x1b5 (1)
 0x1b0|               00                              |     .          |      [3]: 0 standard_wall_indicator (valid) 0x1b5-0x1b6 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1b6-0x1b6 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x1b6-0x1be (8)
 0x1b0|                  0a                           |      .         |    nl1: 10 (valid) 0x1b6-0x1b7 (1)
 0x1b0|                     41 57 53 54 2d 38         |       AWST-8   |    tz_string: "AWST-8" 0x1b7-0x1bd (6)

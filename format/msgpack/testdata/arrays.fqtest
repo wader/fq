@@ -7,7 +7,7 @@ $ fq -d msgpack 'dv,torepr' arrays.msgpack
     |                                               |                |    [0]{}: element 0x1-0x2 (1)
 0x00|   90                                          | .              |      type: "fixarray" (0x90) 0x1-0x2 (1)
 0x00|   90                                          | .              |      length: 0 0x1.4-0x2 (0.4)
-    |                                               |                |      elements[0:0]: 0x2-0x2 (0)
+    |                                               |                |      elements[0:0]:
     |                                               |                |    [1]{}: element 0x2-0x5 (3)
 0x00|      91                                       |  .             |      type: "fixarray" (0x91) 0x2-0x3 (1)
 0x00|      91                                       |  .             |      length: 1 0x2.4-0x3 (0.4)

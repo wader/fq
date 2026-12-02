@@ -371,7 +371,7 @@ $ fq -d tzif dv Macquarie
 0x380|            01                                 |    .           |      [4]: 1 standard_wall_indicator (valid) 0x384-0x385 (1)
 0x380|               01                              |     .          |      [5]: 1 standard_wall_indicator (valid) 0x385-0x386 (1)
 0x380|                  01                           |      .         |      [6]: 1 standard_wall_indicator (valid) 0x386-0x387 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x387-0x387 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x387-0x3b3 (44)
 0x380|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0x387-0x38b (4)
 0x380|                                 32            |           2    |    ver: "2" (0x32) (valid) 0x38b-0x38c (1)
@@ -824,7 +824,7 @@ $ fq -d tzif dv Macquarie
 0x940|                     01                        |       .        |      [4]: 1 standard_wall_indicator (valid) 0x947-0x948 (1)
 0x940|                        01                     |        .       |      [5]: 1 standard_wall_indicator (valid) 0x948-0x949 (1)
 0x940|                           01                  |         .      |      [6]: 1 standard_wall_indicator (valid) 0x949-0x94a (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x94a-0x94a (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x94a-0x94c (2)
 0x940|                              0a               |          .     |    nl1: 10 (valid) 0x94a-0x94b (1)
      |                                               |                |    tz_string: "" 0x94b-0x94b (0)

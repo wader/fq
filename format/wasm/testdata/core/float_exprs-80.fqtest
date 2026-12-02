@@ -76,7 +76,7 @@ $ fq -d wasm dv float_exprs-80.wasm
     |                                               |                |              code{}: 0x4c-0x8f (67)
     |                                               |                |                t{}: 0x4c-0x4d (1)
 0x40|                                    00         |            .   |                  n: 0 (valid) 0x4c-0x4d (1)
-    |                                               |                |                  x[0:0]: 0x4d-0x4d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x4d-0x8f (66)
     |                                               |                |                  [0]{}: in 0x4d-0x6e (33)
 0x40|                                       03      |             .  |                    opcode: "loop" (0x3) 0x4d-0x4e (1)
@@ -166,7 +166,7 @@ $ fq -d wasm dv float_exprs-80.wasm
     |                                               |                |              code{}: 0x90-0xe7 (87)
     |                                               |                |                t{}: 0x90-0x91 (1)
 0x90|00                                             |.               |                  n: 0 (valid) 0x90-0x91 (1)
-    |                                               |                |                  x[0:0]: 0x91-0x91 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x91-0xe7 (86)
     |                                               |                |                  [0]{}: in 0x91-0xbe (45)
 0x90|   03                                          | .              |                    opcode: "loop" (0x3) 0x91-0x92 (1)

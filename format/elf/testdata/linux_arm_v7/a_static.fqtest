@@ -56,7 +56,7 @@ $ fq -d elf dv a_static
 0x01fa0|                                    0c 02 01 00|            ....|      data: raw bits 0x1fac-0x20b0 (260)
 0x01fb0|c8 01 01 00 08 20 02 00 f8 25 02 00 00 00 00 00|..... ...%......|
 *      |until 0x20af.7 (260)                           |                |
-       |                                               |                |    [2]{}: program_header 0x0-0x94 (148)
+       |                                               |                |    [2]{}: program_header 0x74-0x94 (32)
        |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x00070|            51 e5 74 64                        |    Q.td        |      type: "gnu_stack" (1685382481) (GNU stack permission) 0x74-0x78 (4)
 0x00070|                        00 00 00 00            |        ....    |      offset: 0x0 0x78-0x7c (4)

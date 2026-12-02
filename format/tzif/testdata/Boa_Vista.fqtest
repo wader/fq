@@ -181,8 +181,8 @@ $ fq -d tzif dv Boa_Vista
      |                                               |                |      [26]{}: leap_second_record 0x1c4-0x1cc (8)
 0x1c0|            58 68 46 9a                        |    XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x1c4-0x1c8 (4)
 0x1c0|                        00 00 00 1b            |        ....    |        corr: 27 0x1c8-0x1cc (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x1cc-0x1cc (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1cc-0x1cc (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1cc-0x1f8 (44)
 0x1c0|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x1cc-0x1d0 (4)
 0x1d0|32                                             |2               |    ver: "2" (0x32) (valid) 0x1d0-0x1d1 (1)
@@ -369,8 +369,8 @@ $ fq -d tzif dv Boa_Vista
      |                                               |                |      [26]{}: leap_second_record 0x480-0x48c (12)
 0x480|00 00 00 00 58 68 46 9a                        |....XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x480-0x488 (8)
 0x480|                        00 00 00 1b            |        ....    |        corr: 27 0x488-0x48c (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x48c-0x48c (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x48c-0x48c (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x48c-0x48e (2)
 0x480|                                    0a         |            .   |    nl1: 10 (valid) 0x48c-0x48d (1)
      |                                               |                |    tz_string: "" 0x48d-0x48d (0)

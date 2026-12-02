@@ -440,7 +440,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x005f0|22 3a 20 34 30 39 34 35 31 34 34 38 33 2c 20 22|": 4094514483, "|
 *      |until 0x66d.7 (136)                            |                |
 0x00660|                                          00 00|              ..|        padding: raw bits 0x66e-0x670 (2)
-       |                                               |                |        options[0:0]: 0x670-0x670 (0)
+       |                                               |                |        options[0:0]:
 0x00670|d4 00 00 00                                    |....            |        footer_length: 212 0x670-0x674 (4)
        |                                               |                |      [13]{}: block 0x674-0x748 (212)
 0x00670|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x674-0x678 (4)
@@ -480,7 +480,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x006c0|5f 69 6e 74 22 3a 20 34 30 39 34 35 31 34 34 38|_int": 409451448|
 *      |until 0x741.7 (136)                            |                |
 0x00740|      00 00                                    |  ..            |        padding: raw bits 0x742-0x744 (2)
-       |                                               |                |        options[0:0]: 0x744-0x744 (0)
+       |                                               |                |        options[0:0]:
 0x00740|            d4 00 00 00                        |    ....        |        footer_length: 212 0x744-0x748 (4)
        |                                               |                |      [14]{}: block 0x748-0x810 (200)
 0x00740|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x748-0x74c (4)
@@ -517,7 +517,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00790|20 34 30 39 34 35 31 34 34 38 33 2c 20 22 76 65| 4094514483, "ve|
 *      |until 0x80b.7 (136)                            |                |
        |                                               |                |        padding: raw bits 0x80c-0x80c (0)
-       |                                               |                |        options[0:0]: 0x80c-0x80c (0)
+       |                                               |                |        options[0:0]:
 0x00800|                                    c8 00 00 00|            ....|        footer_length: 200 0x80c-0x810 (4)
        |                                               |                |      [15]{}: block 0x810-0x8d8 (200)
 0x00810|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x810-0x814 (4)
@@ -554,7 +554,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00850|73 74 5f 69 6e 74 22 3a 20 34 30 39 34 35 31 34|st_int": 4094514|
 *      |until 0x8d3.7 (136)                            |                |
        |                                               |                |        padding: raw bits 0x8d4-0x8d4 (0)
-       |                                               |                |        options[0:0]: 0x8d4-0x8d4 (0)
+       |                                               |                |        options[0:0]:
 0x008d0|            c8 00 00 00                        |    ....        |        footer_length: 200 0x8d4-0x8d8 (4)
        |                                               |                |      [16]{}: block 0x8d8-0x950 (120)
 0x008d0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x8d8-0x8dc (4)
@@ -632,11 +632,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "139.1.168.192.in-addr.arpa"
 0x00940|                  00 0c                        |      ..        |                    type: "ptr" (12) 0x946-0x948 (2)
 0x00940|                        00 01                  |        ..      |                    class: "in" (1) (Internet) 0x948-0x94a (2)
-       |                                               |                |                answers[0:0]: 0x94a-0x94a (0)
-       |                                               |                |                nameservers[0:0]: 0x94a-0x94a (0)
-       |                                               |                |                additionals[0:0]: 0x94a-0x94a (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x00940|                              00 00            |          ..    |        padding: raw bits 0x94a-0x94c (2)
-       |                                               |                |        options[0:0]: 0x94c-0x94c (0)
+       |                                               |                |        options[0:0]:
 0x00940|                                    78 00 00 00|            x...|        footer_length: 120 0x94c-0x950 (4)
        |                                               |                |      [17]{}: block 0x950-0x9cc (124)
 0x00950|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x950-0x954 (4)
@@ -676,7 +676,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x009a0|0a f6 11 fd 0c fd d9 7b 62 3c bf e4 9d cd d9 7b|.......{b<.....{|
 *      |until 0x9c5.7 (48)                             |                |
 0x009c0|                  00 00                        |      ..        |        padding: raw bits 0x9c6-0x9c8 (2)
-       |                                               |                |        options[0:0]: 0x9c8-0x9c8 (0)
+       |                                               |                |        options[0:0]:
 0x009c0|                        7c 00 00 00            |        |...    |        footer_length: 124 0x9c8-0x9cc (4)
        |                                               |                |      [18]{}: block 0x9cc-0xa5c (144)
 0x009c0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x9cc-0x9d0 (4)
@@ -798,10 +798,10 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                        [1]{}: label 0xa57-0xa58 (1)
 0x00a50|                     00                        |       .        |                          length: 0 0xa57-0xa58 (1)
        |                                               |                |                      value: "Hadriels-MBP"
-       |                                               |                |                nameservers[0:0]: 0xa58-0xa58 (0)
-       |                                               |                |                additionals[0:0]: 0xa58-0xa58 (0)
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
        |                                               |                |        padding: raw bits 0xa58-0xa58 (0)
-       |                                               |                |        options[0:0]: 0xa58-0xa58 (0)
+       |                                               |                |        options[0:0]:
 0x00a50|                        90 00 00 00            |        ....    |        footer_length: 144 0xa58-0xa5c (4)
        |                                               |                |      [19]{}: block 0xa5c-0xad4 (120)
 0x00a50|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0xa5c-0xa60 (4)
@@ -881,11 +881,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "255.255.255.255.in-addr.arpa"
 0x00ac0|                                    00 0c      |            ..  |                    type: "ptr" (12) 0xacc-0xace (2)
 0x00ac0|                                          00 01|              ..|                    class: "in" (1) (Internet) 0xace-0xad0 (2)
-       |                                               |                |                answers[0:0]: 0xad0-0xad0 (0)
-       |                                               |                |                nameservers[0:0]: 0xad0-0xad0 (0)
-       |                                               |                |                additionals[0:0]: 0xad0-0xad0 (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
        |                                               |                |        padding: raw bits 0xad0-0xad0 (0)
-       |                                               |                |        options[0:0]: 0xad0-0xad0 (0)
+       |                                               |                |        options[0:0]:
 0x00ad0|78 00 00 00                                    |x...            |        footer_length: 120 0xad0-0xad4 (4)
        |                                               |                |      [20]{}: block 0xad4-0xb8c (184)
 0x00ad0|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0xad4-0xad8 (4)
@@ -965,7 +965,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "255.255.255.255.in-addr.arpa"
 0x00b40|            00 0c                              |    ..          |                    type: "ptr" (12) 0xb44-0xb46 (2)
 0x00b40|                  00 01                        |      ..        |                    class: "in" (1) (Internet) 0xb46-0xb48 (2)
-       |                                               |                |                answers[0:0]: 0xb48-0xb48 (0)
+       |                                               |                |                answers[0:0]:
        |                                               |                |                nameservers[0:1]: 0xb48-0xb87 (63)
        |                                               |                |                  [0]{}: nameserver 0xb48-0xb87 (63)
        |                                               |                |                    name{}: 0xb48-0xb66 (30)
@@ -1031,9 +1031,9 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00b70|                                             00|               .|                    expire: 604800 0xb7f-0xb83 (4)
 0x00b80|09 3a 80                                       |.:.             |
 0x00b80|         00 01 51 80                           |   ..Q.         |                    minimum: 86400 0xb83-0xb87 (4)
-       |                                               |                |                additionals[0:0]: 0xb87-0xb87 (0)
+       |                                               |                |                additionals[0:0]:
 0x00b80|                     00                        |       .        |        padding: raw bits 0xb87-0xb88 (1)
-       |                                               |                |        options[0:0]: 0xb88-0xb88 (0)
+       |                                               |                |        options[0:0]:
 0x00b80|                        b8 00 00 00            |        ....    |        footer_length: 184 0xb88-0xb8c (4)
        |                                               |                |      [21]{}: block 0xb8c-0xc04 (120)
 0x00b80|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0xb8c-0xb90 (4)
@@ -1113,11 +1113,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "255.1.168.192.in-addr.arpa"
 0x00bf0|                              00 0c            |          ..    |                    type: "ptr" (12) 0xbfa-0xbfc (2)
 0x00bf0|                                    00 01      |            ..  |                    class: "in" (1) (Internet) 0xbfc-0xbfe (2)
-       |                                               |                |                answers[0:0]: 0xbfe-0xbfe (0)
-       |                                               |                |                nameservers[0:0]: 0xbfe-0xbfe (0)
-       |                                               |                |                additionals[0:0]: 0xbfe-0xbfe (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x00bf0|                                          00 00|              ..|        padding: raw bits 0xbfe-0xc00 (2)
-       |                                               |                |        options[0:0]: 0xc00-0xc00 (0)
+       |                                               |                |        options[0:0]:
 0x00c00|78 00 00 00                                    |x...            |        footer_length: 120 0xc00-0xc04 (4)
        |                                               |                |      [22]{}: block 0xc04-0xc80 (124)
 0x00c00|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0xc04-0xc08 (4)
@@ -1157,7 +1157,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00c50|00 00 00 00 00 47 47 50 53 73 d9 7b 64 77 91 fd|.....GGPSs.{dw..|
 *      |until 0xc79.7 (48)                             |                |
 0x00c70|                              00 00            |          ..    |        padding: raw bits 0xc7a-0xc7c (2)
-       |                                               |                |        options[0:0]: 0xc7c-0xc7c (0)
+       |                                               |                |        options[0:0]:
 0x00c70|                                    7c 00 00 00|            |...|        footer_length: 124 0xc7c-0xc80 (4)
        |                                               |                |      [23]{}: block 0xc80-0xcf8 (120)
 0x00c80|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0xc80-0xc84 (4)
@@ -1235,11 +1235,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "255.1.168.192.in-addr.arpa"
 0x00ce0|                                          00 0c|              ..|                    type: "ptr" (12) 0xcee-0xcf0 (2)
 0x00cf0|00 01                                          |..              |                    class: "in" (1) (Internet) 0xcf0-0xcf2 (2)
-       |                                               |                |                answers[0:0]: 0xcf2-0xcf2 (0)
-       |                                               |                |                nameservers[0:0]: 0xcf2-0xcf2 (0)
-       |                                               |                |                additionals[0:0]: 0xcf2-0xcf2 (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x00cf0|      00 00                                    |  ..            |        padding: raw bits 0xcf2-0xcf4 (2)
-       |                                               |                |        options[0:0]: 0xcf4-0xcf4 (0)
+       |                                               |                |        options[0:0]:
 0x00cf0|            78 00 00 00                        |    x...        |        footer_length: 120 0xcf4-0xcf8 (4)
        |                                               |                |      [24]{}: block 0xcf8-0xd6c (116)
 0x00cf0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0xcf8-0xcfc (4)
@@ -1279,7 +1279,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00d40|01 65 d8 b9 9d 48 7a 21 2c ba a9 0d b3 e7 5e bf|.e...Hz!,.....^.|
 *      |until 0xd67.7 (42)                             |                |
        |                                               |                |        padding: raw bits 0xd68-0xd68 (0)
-       |                                               |                |        options[0:0]: 0xd68-0xd68 (0)
+       |                                               |                |        options[0:0]:
 0x00d60|                        74 00 00 00            |        t...    |        footer_length: 116 0xd68-0xd6c (4)
        |                                               |                |      [25]{}: block 0xd6c-0xde4 (120)
 0x00d60|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0xd6c-0xd70 (4)
@@ -1359,11 +1359,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "253.12.253.17.in-addr.arpa"
 0x00dd0|                              00 0c            |          ..    |                    type: "ptr" (12) 0xdda-0xddc (2)
 0x00dd0|                                    00 01      |            ..  |                    class: "in" (1) (Internet) 0xddc-0xdde (2)
-       |                                               |                |                answers[0:0]: 0xdde-0xdde (0)
-       |                                               |                |                nameservers[0:0]: 0xdde-0xdde (0)
-       |                                               |                |                additionals[0:0]: 0xdde-0xdde (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x00dd0|                                          00 00|              ..|        padding: raw bits 0xdde-0xde0 (2)
-       |                                               |                |        options[0:0]: 0xde0-0xde0 (0)
+       |                                               |                |        options[0:0]:
 0x00de0|78 00 00 00                                    |x...            |        footer_length: 120 0xde0-0xde4 (4)
        |                                               |                |      [26]{}: block 0xde4-0xe58 (116)
 0x00de0|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0xde4-0xde8 (4)
@@ -1403,7 +1403,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00e30|b9 ba e6 d0 23 9d 37 49 b0 99 fa 95 56 2f 71 80|....#.7I....V/q.|
 *      |until 0xe53.7 (42)                             |                |
        |                                               |                |        padding: raw bits 0xe54-0xe54 (0)
-       |                                               |                |        options[0:0]: 0xe54-0xe54 (0)
+       |                                               |                |        options[0:0]:
 0x00e50|            74 00 00 00                        |    t...        |        footer_length: 116 0xe54-0xe58 (4)
        |                                               |                |      [27]{}: block 0xe58-0xed0 (120)
 0x00e50|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0xe58-0xe5c (4)
@@ -1443,7 +1443,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00ea0|95 8f 95 ab 35 c2 ea 87 7e 63 12 43 74 c4 ff cb|....5...~c.Ct...|
 *      |until 0xec9.7 (44)                             |                |
 0x00ec0|                              00 00            |          ..    |        padding: raw bits 0xeca-0xecc (2)
-       |                                               |                |        options[0:0]: 0xecc-0xecc (0)
+       |                                               |                |        options[0:0]:
 0x00ec0|                                    78 00 00 00|            x...|        footer_length: 120 0xecc-0xed0 (4)
        |                                               |                |      [28]{}: block 0xed0-0xf88 (184)
 0x00ed0|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0xed0-0xed4 (4)
@@ -1615,10 +1615,10 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x00f60|                                          00 01|              ..|                    class: "in" (1) (Internet) 0xf6e-0xf70 (2)
 0x00f70|00 00 0a 8c                                    |....            |                    ttl: 2700 0xf70-0xf74 (4)
 0x00f70|            00 0d                              |    ..          |                    rdlength: 13 0xf74-0xf76 (2)
-       |                                               |                |                nameservers[0:0]: 0xf83-0xf83 (0)
-       |                                               |                |                additionals[0:0]: 0xf83-0xf83 (0)
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x00f80|         00                                    |   .            |        padding: raw bits 0xf83-0xf84 (1)
-       |                                               |                |        options[0:0]: 0xf84-0xf84 (0)
+       |                                               |                |        options[0:0]:
 0x00f80|            b8 00 00 00                        |    ....        |        footer_length: 184 0xf84-0xf88 (4)
        |                                               |                |      [29]{}: block 0xf88-0xffc (116)
 0x00f80|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0xf88-0xf8c (4)
@@ -1698,11 +1698,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "1.1.168.192.in-addr.arpa"
 0x00ff0|            00 0c                              |    ..          |                    type: "ptr" (12) 0xff4-0xff6 (2)
 0x00ff0|                  00 01                        |      ..        |                    class: "in" (1) (Internet) 0xff6-0xff8 (2)
-       |                                               |                |                answers[0:0]: 0xff8-0xff8 (0)
-       |                                               |                |                nameservers[0:0]: 0xff8-0xff8 (0)
-       |                                               |                |                additionals[0:0]: 0xff8-0xff8 (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
        |                                               |                |        padding: raw bits 0xff8-0xff8 (0)
-       |                                               |                |        options[0:0]: 0xff8-0xff8 (0)
+       |                                               |                |        options[0:0]:
 0x00ff0|                        74 00 00 00            |        t...    |        footer_length: 116 0xff8-0xffc (4)
        |                                               |                |      [30]{}: block 0xffc-0x1088 (140)
 0x00ff0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0xffc-0x1000 (4)
@@ -1821,10 +1821,10 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                        [1]{}: label 0x1080-0x1081 (1)
 0x01080|00                                             |.               |                          length: 0 0x1080-0x1081 (1)
        |                                               |                |                      value: "kaplake"
-       |                                               |                |                nameservers[0:0]: 0x1081-0x1081 (0)
-       |                                               |                |                additionals[0:0]: 0x1081-0x1081 (0)
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x01080|   00 00 00                                    | ...            |        padding: raw bits 0x1081-0x1084 (3)
-       |                                               |                |        options[0:0]: 0x1084-0x1084 (0)
+       |                                               |                |        options[0:0]:
 0x01080|            8c 00 00 00                        |    ....        |        footer_length: 140 0x1084-0x1088 (4)
        |                                               |                |      [31]{}: block 0x1088-0x1100 (120)
 0x01080|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x1088-0x108c (4)
@@ -1904,11 +1904,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "189.204.194.173.in-addr.arpa"
 0x010f0|                        00 0c                  |        ..      |                    type: "ptr" (12) 0x10f8-0x10fa (2)
 0x010f0|                              00 01            |          ..    |                    class: "in" (1) (Internet) 0x10fa-0x10fc (2)
-       |                                               |                |                answers[0:0]: 0x10fc-0x10fc (0)
-       |                                               |                |                nameservers[0:0]: 0x10fc-0x10fc (0)
-       |                                               |                |                additionals[0:0]: 0x10fc-0x10fc (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
        |                                               |                |        padding: raw bits 0x10fc-0x10fc (0)
-       |                                               |                |        options[0:0]: 0x10fc-0x10fc (0)
+       |                                               |                |        options[0:0]:
 0x010f0|                                    78 00 00 00|            x...|        footer_length: 120 0x10fc-0x1100 (4)
        |                                               |                |      [32]{}: block 0x1100-0x119c (156)
 0x01100|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x1100-0x1104 (4)
@@ -2034,10 +2034,10 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                        [3]{}: label 0x1195-0x1196 (1)
 0x01190|               00                              |     .          |                          length: 0 0x1195-0x1196 (1)
        |                                               |                |                      value: "qb-in-f189.1e100.net"
-       |                                               |                |                nameservers[0:0]: 0x1196-0x1196 (0)
-       |                                               |                |                additionals[0:0]: 0x1196-0x1196 (0)
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x01190|                  00 00                        |      ..        |        padding: raw bits 0x1196-0x1198 (2)
-       |                                               |                |        options[0:0]: 0x1198-0x1198 (0)
+       |                                               |                |        options[0:0]:
 0x01190|                        9c 00 00 00            |        ....    |        footer_length: 156 0x1198-0x119c (4)
        |                                               |                |      [33]{}: block 0x119c-0x120c (112)
 0x01190|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x119c-0x11a0 (4)
@@ -2108,11 +2108,11 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |                      value: "clients6.google.com"
 0x01200|         00 01                                 |   ..           |                    type: "a" (1) 0x1203-0x1205 (2)
 0x01200|               00 01                           |     ..         |                    class: "in" (1) (Internet) 0x1205-0x1207 (2)
-       |                                               |                |                answers[0:0]: 0x1207-0x1207 (0)
-       |                                               |                |                nameservers[0:0]: 0x1207-0x1207 (0)
-       |                                               |                |                additionals[0:0]: 0x1207-0x1207 (0)
+       |                                               |                |                answers[0:0]:
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x01200|                     00                        |       .        |        padding: raw bits 0x1207-0x1208 (1)
-       |                                               |                |        options[0:0]: 0x1208-0x1208 (0)
+       |                                               |                |        options[0:0]:
 0x01200|                        70 00 00 00            |        p...    |        footer_length: 112 0x1208-0x120c (4)
        |                                               |                |      [34]{}: block 0x120c-0x1344 (312)
 0x01200|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x120c-0x1210 (4)
@@ -2547,10 +2547,10 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01330|               00 00 00 e9                     |     ....       |                    ttl: 233 0x1335-0x1339 (4)
 0x01330|                           00 04               |         ..     |                    rdlength: 4 0x1339-0x133b (2)
 0x01330|                                 4a 7d e4 ee   |           J}.. |                    address: "74.125.228.238" 0x133b-0x133f (4)
-       |                                               |                |                nameservers[0:0]: 0x133f-0x133f (0)
-       |                                               |                |                additionals[0:0]: 0x133f-0x133f (0)
+       |                                               |                |                nameservers[0:0]:
+       |                                               |                |                additionals[0:0]:
 0x01330|                                             00|               .|        padding: raw bits 0x133f-0x1340 (1)
-       |                                               |                |        options[0:0]: 0x1340-0x1340 (0)
+       |                                               |                |        options[0:0]:
 0x01340|38 01 00 00                                    |8...            |        footer_length: 312 0x1340-0x1344 (4)
        |                                               |                |      [35]{}: block 0x1344-0x13b4 (112)
 0x01340|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x1344-0x1348 (4)
@@ -2629,7 +2629,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x013a0|                                       00      |             .  |                  kind: "end" (0) (End of options list) 0x13ad-0x13ae (1)
        |                                               |                |              payload: raw bits 0x13ae-0x13ae (0)
 0x013a0|                                          00 00|              ..|        padding: raw bits 0x13ae-0x13b0 (2)
-       |                                               |                |        options[0:0]: 0x13b0-0x13b0 (0)
+       |                                               |                |        options[0:0]:
 0x013b0|70 00 00 00                                    |p...            |        footer_length: 112 0x13b0-0x13b4 (4)
        |                                               |                |      [36]{}: block 0x13b4-0x1420 (108)
 0x013b0|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x13b4-0x13b8 (4)
@@ -2701,7 +2701,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01410|                           07                  |         .      |                  shift: 7 0x1419-0x141a (1)
        |                                               |                |              payload: raw bits 0x141a-0x141a (0)
 0x01410|                              00 00            |          ..    |        padding: raw bits 0x141a-0x141c (2)
-       |                                               |                |        options[0:0]: 0x141c-0x141c (0)
+       |                                               |                |        options[0:0]:
 0x01410|                                    6c 00 00 00|            l...|        footer_length: 108 0x141c-0x1420 (4)
        |                                               |                |      [37]{}: block 0x1420-0x1484 (100)
 0x01420|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x1420-0x1424 (4)
@@ -2763,7 +2763,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01470|                              e4 57 7b 53      |          .W{S  |                  echo_reply: 3830938451 0x147a-0x147e (4)
        |                                               |                |              payload: raw bits 0x147e-0x147e (0)
 0x01470|                                          00 00|              ..|        padding: raw bits 0x147e-0x1480 (2)
-       |                                               |                |        options[0:0]: 0x1480-0x1480 (0)
+       |                                               |                |        options[0:0]:
 0x01480|64 00 00 00                                    |d...            |        footer_length: 100 0x1480-0x1484 (4)
        |                                               |                |      [38]{}: block 0x1484-0x16ec (616)
 0x01480|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x1484-0x1488 (4)
@@ -2828,7 +2828,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x014f0|87 3e ed 9d cc 98 4a 6a 2e 84 3f 5c 1d 9b a9 e9|.>....Jj..?\....|
 *      |until 0x16e6.7 (517)                           |                |
 0x016e0|                     00                        |       .        |        padding: raw bits 0x16e7-0x16e8 (1)
-       |                                               |                |        options[0:0]: 0x16e8-0x16e8 (0)
+       |                                               |                |        options[0:0]:
 0x016e0|                        68 02 00 00            |        h...    |        footer_length: 616 0x16e8-0x16ec (4)
        |                                               |                |      [39]{}: block 0x16ec-0x1750 (100)
 0x016e0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x16ec-0x16f0 (4)
@@ -2891,7 +2891,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01740|                  4b 2a 91 3b                  |      K*.;      |                  echo_reply: 1261080891 0x1746-0x174a (4)
        |                                               |                |              payload: raw bits 0x174a-0x174a (0)
 0x01740|                              00 00            |          ..    |        padding: raw bits 0x174a-0x174c (2)
-       |                                               |                |        options[0:0]: 0x174c-0x174c (0)
+       |                                               |                |        options[0:0]:
 0x01740|                                    64 00 00 00|            d...|        footer_length: 100 0x174c-0x1750 (4)
        |                                               |                |      [40]{}: block 0x1750-0x1844 (244)
 0x01750|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x1750-0x1754 (4)
@@ -2955,7 +2955,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x017b0|03 00 5a 02 00 00 56 03 03 55 d0 e5 ff ab 64 a2|..Z...V..U....d.|
 *      |until 0x183f.7 (146)                           |                |
        |                                               |                |        padding: raw bits 0x1840-0x1840 (0)
-       |                                               |                |        options[0:0]: 0x1840-0x1840 (0)
+       |                                               |                |        options[0:0]:
 0x01840|f4 00 00 00                                    |....            |        footer_length: 244 0x1840-0x1844 (4)
        |                                               |                |      [41]{}: block 0x1844-0x18a8 (100)
 0x01840|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x1844-0x1848 (4)
@@ -3018,7 +3018,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x018a0|7b 6e                                          |{n              |
        |                                               |                |              payload: raw bits 0x18a2-0x18a2 (0)
 0x018a0|      00 00                                    |  ..            |        padding: raw bits 0x18a2-0x18a4 (2)
-       |                                               |                |        options[0:0]: 0x18a4-0x18a4 (0)
+       |                                               |                |        options[0:0]:
 0x018a0|            64 00 00 00                        |    d...        |        footer_length: 100 0x18a4-0x18a8 (4)
        |                                               |                |      [42]{}: block 0x18a8-0x1940 (152)
 0x018a0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x18a8-0x18ac (4)
@@ -3084,7 +3084,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01910|28 00 00 00 00 00 00 00 00 2f 64 40 f5 c5 eb af|(......../d@....|
 *      |until 0x1938.7 (51)                            |                |
 0x01930|                           00 00 00            |         ...    |        padding: raw bits 0x1939-0x193c (3)
-       |                                               |                |        options[0:0]: 0x193c-0x193c (0)
+       |                                               |                |        options[0:0]:
 0x01930|                                    98 00 00 00|            ....|        footer_length: 152 0x193c-0x1940 (4)
        |                                               |                |      [43]{}: block 0x1940-0x19d8 (152)
 0x01940|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x1940-0x1944 (4)
@@ -3148,7 +3148,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x019a0|03 00 30 00 00 00 00 00 00 00 01 51 98 2a 12 b0|..0........Q.*..|
 *      |until 0x19d2.7 (53)                            |                |
 0x019d0|         00                                    |   .            |        padding: raw bits 0x19d3-0x19d4 (1)
-       |                                               |                |        options[0:0]: 0x19d4-0x19d4 (0)
+       |                                               |                |        options[0:0]:
 0x019d0|            98 00 00 00                        |    ....        |        footer_length: 152 0x19d4-0x19d8 (4)
        |                                               |                |      [44]{}: block 0x19d8-0x1a6c (148)
 0x019d0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x19d8-0x19dc (4)
@@ -3214,7 +3214,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01a40|00 00 02 f0 bc fa 7b fe 22 8d 11 11 1b 0b 72 db|......{.".....r.|
 *      |until 0x1a67.7 (50)                            |                |
        |                                               |                |        padding: raw bits 0x1a68-0x1a68 (0)
-       |                                               |                |        options[0:0]: 0x1a68-0x1a68 (0)
+       |                                               |                |        options[0:0]:
 0x01a60|                        94 00 00 00            |        ....    |        footer_length: 148 0x1a68-0x1a6c (4)
        |                                               |                |      [45]{}: block 0x1a6c-0x1af8 (140)
 0x01a60|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x1a6c-0x1a70 (4)
@@ -3279,7 +3279,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01ad0|00 00 00 00 00 00 03 91 f4 86 be 5b 2a 4f 9f 3e|...........[*O.>|
 *      |until 0x1af3.7 (42)                            |                |
        |                                               |                |        padding: raw bits 0x1af4-0x1af4 (0)
-       |                                               |                |        options[0:0]: 0x1af4-0x1af4 (0)
+       |                                               |                |        options[0:0]:
 0x01af0|            8c 00 00 00                        |    ....        |        footer_length: 140 0x1af4-0x1af8 (4)
        |                                               |                |      [46]{}: block 0x1af8-0x1ff0 (1272)
 0x01af0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x1af8-0x1afc (4)
@@ -3345,7 +3345,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x01b60|00 00 04 98 59 fb 7c d9 ba ce c7 cc 54 de 7c d1|....Y.|.....T.|.|
 *      |until 0x1fe9.7 (1172)                          |                |
 0x01fe0|                              00 00            |          ..    |        padding: raw bits 0x1fea-0x1fec (2)
-       |                                               |                |        options[0:0]: 0x1fec-0x1fec (0)
+       |                                               |                |        options[0:0]:
 0x01fe0|                                    f8 04 00 00|            ....|        footer_length: 1272 0x1fec-0x1ff0 (4)
        |                                               |                |      [47]{}: block 0x1ff0-0x2054 (100)
 0x01ff0|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x1ff0-0x1ff4 (4)
@@ -3407,7 +3407,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02040|                              4b 2a 91 55      |          K*.U  |                  echo_reply: 1261080917 0x204a-0x204e (4)
        |                                               |                |              payload: raw bits 0x204e-0x204e (0)
 0x02040|                                          00 00|              ..|        padding: raw bits 0x204e-0x2050 (2)
-       |                                               |                |        options[0:0]: 0x2050-0x2050 (0)
+       |                                               |                |        options[0:0]:
 0x02050|64 00 00 00                                    |d...            |        footer_length: 100 0x2050-0x2054 (4)
        |                                               |                |      [48]{}: block 0x2054-0x20f0 (156)
 0x02050|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x2054-0x2058 (4)
@@ -3472,7 +3472,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x020c0|43 dc 31 8d ea 84 17 37 3d ee 7d 47 7d a0 24 3f|C.1....7=.}G}.$?|
 *      |until 0x20e9.7 (56)                            |                |
 0x020e0|                              00 00            |          ..    |        padding: raw bits 0x20ea-0x20ec (2)
-       |                                               |                |        options[0:0]: 0x20ec-0x20ec (0)
+       |                                               |                |        options[0:0]:
 0x020e0|                                    9c 00 00 00|            ....|        footer_length: 156 0x20ec-0x20f0 (4)
        |                                               |                |      [49]{}: block 0x20f0-0x217c (140)
 0x020f0|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x20f0-0x20f4 (4)
@@ -3536,7 +3536,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02150|03 00 25 00 00 00 00 00 00 00 02 a8 2a 53 77 c7|..%.........*Sw.|
 *      |until 0x2177.7 (42)                            |                |
        |                                               |                |        padding: raw bits 0x2178-0x2178 (0)
-       |                                               |                |        options[0:0]: 0x2178-0x2178 (0)
+       |                                               |                |        options[0:0]:
 0x02170|                        8c 00 00 00            |        ....    |        footer_length: 140 0x2178-0x217c (4)
        |                                               |                |      [50]{}: block 0x217c-0x2204 (136)
 0x02170|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x217c-0x2180 (4)
@@ -3601,7 +3601,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x021e0|00 00 00 00 00 00 03 bd 10 a7 a4 4e 7d 28 b4 4a|...........N}(.J|
 0x021f0|55 a3 39 db 64 b3 7a ae 3d e4 2e fc eb 8e 66 c5|U.9.d.z.=.....f.|
        |                                               |                |        padding: raw bits 0x2200-0x2200 (0)
-       |                                               |                |        options[0:0]: 0x2200-0x2200 (0)
+       |                                               |                |        options[0:0]:
 0x02200|88 00 00 00                                    |....            |        footer_length: 136 0x2200-0x2204 (4)
        |                                               |                |      [51]{}: block 0x2204-0x2268 (100)
 0x02200|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x2204-0x2208 (4)
@@ -3664,7 +3664,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02260|7b 8d                                          |{.              |
        |                                               |                |              payload: raw bits 0x2262-0x2262 (0)
 0x02260|      00 00                                    |  ..            |        padding: raw bits 0x2262-0x2264 (2)
-       |                                               |                |        options[0:0]: 0x2264-0x2264 (0)
+       |                                               |                |        options[0:0]:
 0x02260|            64 00 00 00                        |    d...        |        footer_length: 100 0x2264-0x2268 (4)
        |                                               |                |      [52]{}: block 0x2268-0x22cc (100)
 0x02260|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x2268-0x226c (4)
@@ -3728,7 +3728,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x022c0|      e4 57 7b 8d                              |  .W{.          |                  echo_reply: 3830938509 0x22c2-0x22c6 (4)
        |                                               |                |              payload: raw bits 0x22c6-0x22c6 (0)
 0x022c0|                  00 00                        |      ..        |        padding: raw bits 0x22c6-0x22c8 (2)
-       |                                               |                |        options[0:0]: 0x22c8-0x22c8 (0)
+       |                                               |                |        options[0:0]:
 0x022c0|                        64 00 00 00            |        d...    |        footer_length: 100 0x22c8-0x22cc (4)
        |                                               |                |      [53]{}: block 0x22cc-0x2330 (100)
 0x022c0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x22cc-0x22d0 (4)
@@ -3791,7 +3791,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02320|                  e4 57 7b 8e                  |      .W{.      |                  echo_reply: 3830938510 0x2326-0x232a (4)
        |                                               |                |              payload: raw bits 0x232a-0x232a (0)
 0x02320|                              00 00            |          ..    |        padding: raw bits 0x232a-0x232c (2)
-       |                                               |                |        options[0:0]: 0x232c-0x232c (0)
+       |                                               |                |        options[0:0]:
 0x02320|                                    64 00 00 00|            d...|        footer_length: 100 0x232c-0x2330 (4)
        |                                               |                |      [54]{}: block 0x2330-0x23b8 (136)
 0x02330|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x2330-0x2334 (4)
@@ -3855,7 +3855,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02390|03 00 21 00 00 00 00 00 00 00 05 04 b0 d9 88 2d|..!............-|
 *      |until 0x23b3.7 (38)                            |                |
        |                                               |                |        padding: raw bits 0x23b4-0x23b4 (0)
-       |                                               |                |        options[0:0]: 0x23b4-0x23b4 (0)
+       |                                               |                |        options[0:0]:
 0x023b0|            88 00 00 00                        |    ....        |        footer_length: 136 0x23b4-0x23b8 (4)
        |                                               |                |      [55]{}: block 0x23b8-0x2608 (592)
 0x023b0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x23b8-0x23bc (4)
@@ -3921,7 +3921,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02420|00 00 04 cf 1d 4f e3 82 9a 07 84 9e f6 6f 6c 9c|.....O.......ol.|
 *      |until 0x2603.7 (494)                           |                |
        |                                               |                |        padding: raw bits 0x2604-0x2604 (0)
-       |                                               |                |        options[0:0]: 0x2604-0x2604 (0)
+       |                                               |                |        options[0:0]:
 0x02600|            50 02 00 00                        |    P...        |        footer_length: 592 0x2604-0x2608 (4)
        |                                               |                |      [56]{}: block 0x2608-0x2690 (136)
 0x02600|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x2608-0x260c (4)
@@ -3987,7 +3987,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02670|00 00 05 d5 71 fb a3 87 9f 58 83 90 15 c7 2d 65|....q....X....-e|
 0x02680|52 df 40 13 ee cb 7f d6 30 c8 39 81            |R.@.....0.9.    |
        |                                               |                |        padding: raw bits 0x268c-0x268c (0)
-       |                                               |                |        options[0:0]: 0x268c-0x268c (0)
+       |                                               |                |        options[0:0]:
 0x02680|                                    88 00 00 00|            ....|        footer_length: 136 0x268c-0x2690 (4)
        |                                               |                |      [57]{}: block 0x2690-0x2720 (144)
 0x02690|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x2690-0x2694 (4)
@@ -4051,7 +4051,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x026f0|03 00 29 00 00 00 00 00 00 00 06 a7 fa e5 cc 23|..)............#|
 *      |until 0x271b.7 (46)                            |                |
        |                                               |                |        padding: raw bits 0x271c-0x271c (0)
-       |                                               |                |        options[0:0]: 0x271c-0x271c (0)
+       |                                               |                |        options[0:0]:
 0x02710|                                    90 00 00 00|            ....|        footer_length: 144 0x271c-0x2720 (4)
        |                                               |                |      [58]{}: block 0x2720-0x2784 (100)
 0x02720|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x2720-0x2724 (4)
@@ -4113,7 +4113,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02770|                              e4 57 7b 99      |          .W{.  |                  echo_reply: 3830938521 0x277a-0x277e (4)
        |                                               |                |              payload: raw bits 0x277e-0x277e (0)
 0x02770|                                          00 00|              ..|        padding: raw bits 0x277e-0x2780 (2)
-       |                                               |                |        options[0:0]: 0x2780-0x2780 (0)
+       |                                               |                |        options[0:0]:
 0x02780|64 00 00 00                                    |d...            |        footer_length: 100 0x2780-0x2784 (4)
        |                                               |                |      [59]{}: block 0x2784-0x27e8 (100)
 0x02780|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x2784-0x2788 (4)
@@ -4176,7 +4176,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x027e0|7b 99                                          |{.              |
        |                                               |                |              payload: raw bits 0x27e2-0x27e2 (0)
 0x027e0|      00 00                                    |  ..            |        padding: raw bits 0x27e2-0x27e4 (2)
-       |                                               |                |        options[0:0]: 0x27e4-0x27e4 (0)
+       |                                               |                |        options[0:0]:
 0x027e0|            64 00 00 00                        |    d...        |        footer_length: 100 0x27e4-0x27e8 (4)
        |                                               |                |      [60]{}: block 0x27e8-0x284c (100)
 0x027e0|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x27e8-0x27ec (4)
@@ -4240,7 +4240,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02840|      e4 57 7b 99                              |  .W{.          |                  echo_reply: 3830938521 0x2842-0x2846 (4)
        |                                               |                |              payload: raw bits 0x2846-0x2846 (0)
 0x02840|                  00 00                        |      ..        |        padding: raw bits 0x2846-0x2848 (2)
-       |                                               |                |        options[0:0]: 0x2848-0x2848 (0)
+       |                                               |                |        options[0:0]:
 0x02840|                        64 00 00 00            |        d...    |        footer_length: 100 0x2848-0x284c (4)
        |                                               |                |      [61]{}: block 0x284c-0x28dc (144)
 0x02840|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x284c-0x2850 (4)
@@ -4305,7 +4305,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x028b0|00 00 00 00 00 00 06 96 50 96 ef 10 f4 be e9 a0|........P.......|
 *      |until 0x28d7.7 (46)                            |                |
        |                                               |                |        padding: raw bits 0x28d8-0x28d8 (0)
-       |                                               |                |        options[0:0]: 0x28d8-0x28d8 (0)
+       |                                               |                |        options[0:0]:
 0x028d0|                        90 00 00 00            |        ....    |        footer_length: 144 0x28d8-0x28dc (4)
        |                                               |                |      [62]{}: block 0x28dc-0x2e6c (1424)
 0x028d0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x28dc-0x28e0 (4)
@@ -4345,7 +4345,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02930|0b f5 37 e5 76 ae 5f 9e 40 35 6f 33 01 a0 01 00|..7.v._.@5o3....|
 *      |until 0x2e67.7 (1350)                          |                |
        |                                               |                |        padding: raw bits 0x2e68-0x2e68 (0)
-       |                                               |                |        options[0:0]: 0x2e68-0x2e68 (0)
+       |                                               |                |        options[0:0]:
 0x02e60|                        90 05 00 00            |        ....    |        footer_length: 1424 0x2e68-0x2e6c (4)
        |                                               |                |      [63]{}: block 0x2e6c-0x2edc (112)
 0x02e60|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x2e6c-0x2e70 (4)
@@ -4426,7 +4426,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02ed0|               00                              |     .          |                  kind: "end" (0) (End of options list) 0x2ed5-0x2ed6 (1)
        |                                               |                |              payload: raw bits 0x2ed6-0x2ed6 (0)
 0x02ed0|                  00 00                        |      ..        |        padding: raw bits 0x2ed6-0x2ed8 (2)
-       |                                               |                |        options[0:0]: 0x2ed8-0x2ed8 (0)
+       |                                               |                |        options[0:0]:
 0x02ed0|                        70 00 00 00            |        p...    |        footer_length: 112 0x2ed8-0x2edc (4)
        |                                               |                |      [64]{}: block 0x2edc-0x2f40 (100)
 0x02ed0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x2edc-0x2ee0 (4)
@@ -4489,7 +4489,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02f30|                  4b 2a 91 84                  |      K*..      |                  echo_reply: 1261080964 0x2f36-0x2f3a (4)
        |                                               |                |              payload: raw bits 0x2f3a-0x2f3a (0)
 0x02f30|                              00 00            |          ..    |        padding: raw bits 0x2f3a-0x2f3c (2)
-       |                                               |                |        options[0:0]: 0x2f3c-0x2f3c (0)
+       |                                               |                |        options[0:0]:
 0x02f30|                                    64 00 00 00|            d...|        footer_length: 100 0x2f3c-0x2f40 (4)
        |                                               |                |      [65]{}: block 0x2f40-0x2fac (108)
 0x02f40|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x2f40-0x2f44 (4)
@@ -4561,7 +4561,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x02fa0|               07                              |     .          |                  shift: 7 0x2fa5-0x2fa6 (1)
        |                                               |                |              payload: raw bits 0x2fa6-0x2fa6 (0)
 0x02fa0|                  00 00                        |      ..        |        padding: raw bits 0x2fa6-0x2fa8 (2)
-       |                                               |                |        options[0:0]: 0x2fa8-0x2fa8 (0)
+       |                                               |                |        options[0:0]:
 0x02fa0|                        6c 00 00 00            |        l...    |        footer_length: 108 0x2fa8-0x2fac (4)
        |                                               |                |      [66]{}: block 0x2fac-0x3010 (100)
 0x02fa0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x2fac-0x2fb0 (4)
@@ -4624,7 +4624,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x03000|                  e4 57 7b c4                  |      .W{.      |                  echo_reply: 3830938564 0x3006-0x300a (4)
        |                                               |                |              payload: raw bits 0x300a-0x300a (0)
 0x03000|                              00 00            |          ..    |        padding: raw bits 0x300a-0x300c (2)
-       |                                               |                |        options[0:0]: 0x300c-0x300c (0)
+       |                                               |                |        options[0:0]:
 0x03000|                                    64 00 00 00|            d...|        footer_length: 100 0x300c-0x3010 (4)
        |                                               |                |      [67]{}: block 0x3010-0x314c (316)
 0x03010|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x3010-0x3014 (4)
@@ -4688,7 +4688,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x03070|01 00 d3 01 00 00 cf 03 03 c0 a6 33 83 e1 1e ec|...........3....|
 *      |until 0x3145.7 (216)                           |                |
 0x03140|                  00 00                        |      ..        |        padding: raw bits 0x3146-0x3148 (2)
-       |                                               |                |        options[0:0]: 0x3148-0x3148 (0)
+       |                                               |                |        options[0:0]:
 0x03140|                        3c 01 00 00            |        <...    |        footer_length: 316 0x3148-0x314c (4)
        |                                               |                |      [68]{}: block 0x314c-0x36dc (1424)
 0x03140|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x314c-0x3150 (4)
@@ -4728,7 +4728,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x031a0|2a 82 7d 60 fe 3d e8 fa a2 6e 20 72 01 a0 01 00|*.}`.=...n r....|
 *      |until 0x36d7.7 (1350)                          |                |
        |                                               |                |        padding: raw bits 0x36d8-0x36d8 (0)
-       |                                               |                |        options[0:0]: 0x36d8-0x36d8 (0)
+       |                                               |                |        options[0:0]:
 0x036d0|                        90 05 00 00            |        ....    |        footer_length: 1424 0x36d8-0x36dc (4)
        |                                               |                |      [69]{}: block 0x36dc-0x3740 (100)
 0x036d0|                                    06 00 00 00|            ....|        type: "enhanced_packet" (0x6) 0x36dc-0x36e0 (4)
@@ -4767,7 +4767,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x03720|      1c e0 57 42 2b 58 7f c5 3f bc 11 58 7c 40|  ..WB+X..?..X|@|              payload: raw bits 0x3722-0x373b (25)
 0x03730|13 78 17 d5 b1 13 d4 7f 63 8c ca               |.x......c..     |
 0x03730|                                 00            |           .    |        padding: raw bits 0x373b-0x373c (1)
-       |                                               |                |        options[0:0]: 0x373c-0x373c (0)
+       |                                               |                |        options[0:0]:
 0x03730|                                    64 00 00 00|            d...|        footer_length: 100 0x373c-0x3740 (4)
        |                                               |                |      [70]{}: block 0x3740-0x3cd0 (1424)
 0x03740|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x3740-0x3744 (4)
@@ -4807,7 +4807,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x03790|1a d3 aa 5e 10 5f b8 8d 0f 72 8d 0d ea a9 f6 ac|...^._...r......|
 *      |until 0x3ccb.7 (1350)                          |                |
        |                                               |                |        padding: raw bits 0x3ccc-0x3ccc (0)
-       |                                               |                |        options[0:0]: 0x3ccc-0x3ccc (0)
+       |                                               |                |        options[0:0]:
 0x03cc0|                                    90 05 00 00|            ....|        footer_length: 1424 0x3ccc-0x3cd0 (4)
        |                                               |                |      [71]{}: block 0x3cd0-0x4260 (1424)
 0x03cd0|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x3cd0-0x3cd4 (4)
@@ -4847,7 +4847,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x03d20|95 43 de c9 13 1e ac 8e 74 9c 4f 1b 2c 89 f9 93|.C......t.O.,...|
 *      |until 0x425b.7 (1350)                          |                |
        |                                               |                |        padding: raw bits 0x425c-0x425c (0)
-       |                                               |                |        options[0:0]: 0x425c-0x425c (0)
+       |                                               |                |        options[0:0]:
 0x04250|                                    90 05 00 00|            ....|        footer_length: 1424 0x425c-0x4260 (4)
        |                                               |                |      [72]{}: block 0x4260-0x42d4 (116)
 0x04260|06 00 00 00                                    |....            |        type: "enhanced_packet" (0x6) 0x4260-0x4264 (4)
@@ -4887,7 +4887,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x042b0|07 5f f3 2a 24 ab f0 88 33 52 36 56 b5 b4 8d d4|._.*$...3R6V....|
 0x042c0|50 71 5d 32 5d 13 6a 91 e7 33 a1 30 a7 bd      |Pq]2].j..3.0..  |
 0x042c0|                                          00 00|              ..|        padding: raw bits 0x42ce-0x42d0 (2)
-       |                                               |                |        options[0:0]: 0x42d0-0x42d0 (0)
+       |                                               |                |        options[0:0]:
 0x042d0|74 00 00 00                                    |t...            |        footer_length: 116 0x42d0-0x42d4 (4)
        |                                               |                |      [73]{}: block 0x42d4-0x4864 (1424)
 0x042d0|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x42d4-0x42d8 (4)
@@ -4927,7 +4927,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x04320|39 cd 13 04 6f 4c 6d 50 81 9f d3 3c 13 d9 36 57|9...oLmP...<..6W|
 *      |until 0x485f.7 (1350)                          |                |
        |                                               |                |        padding: raw bits 0x4860-0x4860 (0)
-       |                                               |                |        options[0:0]: 0x4860-0x4860 (0)
+       |                                               |                |        options[0:0]:
 0x04860|90 05 00 00                                    |....            |        footer_length: 1424 0x4860-0x4864 (4)
        |                                               |                |      [74]{}: block 0x4864-0x4b58 (756)
 0x04860|            06 00 00 00                        |    ....        |        type: "enhanced_packet" (0x6) 0x4864-0x4868 (4)
@@ -4967,7 +4967,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x048b0|39 cd 13 05 02 33 9a 73 17 03 94 a4 a1 ac ca e1|9....3.s........|
 *      |until 0x4b53.7 (682)                           |                |
        |                                               |                |        padding: raw bits 0x4b54-0x4b54 (0)
-       |                                               |                |        options[0:0]: 0x4b54-0x4b54 (0)
+       |                                               |                |        options[0:0]:
 0x04b50|            f4 02 00 00                        |    ....        |        footer_length: 756 0x4b54-0x4b58 (4)
        |                                               |                |      [75]{}: block 0x4b58-0x4c3c (228)
 0x04b50|                        06 00 00 00            |        ....    |        type: "enhanced_packet" (0x6) 0x4b58-0x4b5c (4)
@@ -5007,7 +5007,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x04ba0|4a 3d 55 c4 39 cd 13 06 d6 ed 7f 96 60 64 e0 90|J=U.9.......`d..|
 *      |until 0x4c36.7 (153)                           |                |
 0x04c30|                     00                        |       .        |        padding: raw bits 0x4c37-0x4c38 (1)
-       |                                               |                |        options[0:0]: 0x4c38-0x4c38 (0)
+       |                                               |                |        options[0:0]:
 0x04c30|                        e4 00 00 00            |        ....    |        footer_length: 228 0x4c38-0x4c3c (4)
        |                                               |                |      [76]{}: block 0x4c3c-0x4d14 (216)
 0x04c30|                                    04 00 00 00|            ....|        type: "name_resolution" (0x4) 0x4c3c-0x4c40 (4)
@@ -5075,7 +5075,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
        |                                               |                |          [7]{}: record 0x4d0c-0x4d10 (4)
 0x04d00|                                    00 00      |            ..  |            type: "end" (0) 0x4d0c-0x4d0e (2)
 0x04d00|                                          00 00|              ..|            length: 0 0x4d0e-0x4d10 (2)
-       |                                               |                |        options[0:0]: 0x4d10-0x4d10 (0)
+       |                                               |                |        options[0:0]:
 0x04d10|d8 00 00 00                                    |....            |        footer_length: 216 0x4d10-0x4d14 (4)
        |                                               |                |      [77]{}: block 0x4d14-0x4d80 (108)
 0x04d10|            05 00 00 00                        |    ....        |        type: "interface_statistics" (0x5) 0x4d14-0x4d18 (4)
@@ -5512,7 +5512,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x051b0|00 00                                          |..              |            code: "end" (0) (End of options) 0x51b0-0x51b2 (2)
 0x051b0|      00 00                                    |  ..            |            length: 0 0x51b2-0x51b4 (2)
 0x051b0|            6c 00 00 00|                       |    l...|       |        footer_length: 108 0x51b4-0x51b8 (4)
-       |                                               |                |    ipv4_reassembled[0:0]: 0x51b8-0x51b8 (0)
+       |                                               |                |    ipv4_reassembled[0:0]:
        |                                               |                |    tcp_connections[0:2]: 0x51b8-0x51b8 (0)
        |                                               |                |      [0]{}: tcp_connection 0x51b8-0x51b8 (0)
        |                                               |                |        client{}: 0x51b8-0x51b8 (0)

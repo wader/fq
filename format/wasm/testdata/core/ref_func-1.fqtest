@@ -24,15 +24,15 @@ $ fq -d wasm dv ref_func-1.wasm
 0x010|60                                             |`               |              tag: 0x60 (valid) 0x10-0x11 (1)
      |                                               |                |              rt1{}: 0x11-0x12 (1)
 0x010|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-     |                                               |                |                x[0:0]: 0x12-0x12 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x010|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-     |                                               |                |                x[0:0]: 0x13-0x13 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x13-0x17 (4)
 0x010|         60                                    |   `            |              tag: 0x60 (valid) 0x13-0x14 (1)
      |                                               |                |              rt1{}: 0x14-0x15 (1)
 0x010|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-     |                                               |                |                x[0:0]: 0x15-0x15 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x15-0x17 (2)
 0x010|               01                              |     .          |                n: 1 (valid) 0x15-0x16 (1)
      |                                               |                |                x[0:1]: 0x16-0x17 (1)
@@ -253,7 +253,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xbb-0xc2 (7)
      |                                               |                |                t{}: 0xbb-0xbc (1)
 0x0b0|                                 00            |           .    |                  n: 0 (valid) 0xbb-0xbc (1)
-     |                                               |                |                  x[0:0]: 0xbc-0xbc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0xbc-0xc2 (6)
      |                                               |                |                  [0]{}: in 0xbc-0xbe (2)
 0x0b0|                                    20         |                |                    opcode: "local.get" (0x20) 0xbc-0xbd (1)
@@ -270,7 +270,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xc3-0xcb (8)
      |                                               |                |                t{}: 0xc3-0xc4 (1)
 0x0c0|         00                                    |   .            |                  n: 0 (valid) 0xc3-0xc4 (1)
-     |                                               |                |                  x[0:0]: 0xc4-0xc4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xc4-0xcb (7)
      |                                               |                |                  [0]{}: in 0xc4-0xc6 (2)
 0x0c0|            d2                                 |    .           |                    opcode: "ref.func" (0xd2) 0xc4-0xc5 (1)
@@ -289,7 +289,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xcc-0xce (2)
      |                                               |                |                t{}: 0xcc-0xcd (1)
 0x0c0|                                    00         |            .   |                  n: 0 (valid) 0xcc-0xcd (1)
-     |                                               |                |                  x[0:0]: 0xcd-0xcd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xcd-0xce (1)
      |                                               |                |                  [0]{}: in 0xcd-0xce (1)
 0x0c0|                                       0b      |             .  |                    opcode: "end" (0xb) 0xcd-0xce (1)
@@ -298,7 +298,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xcf-0xd1 (2)
      |                                               |                |                t{}: 0xcf-0xd0 (1)
 0x0c0|                                             00|               .|                  n: 0 (valid) 0xcf-0xd0 (1)
-     |                                               |                |                  x[0:0]: 0xd0-0xd0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd0-0xd1 (1)
      |                                               |                |                  [0]{}: in 0xd0-0xd1 (1)
 0x0d0|0b                                             |.               |                    opcode: "end" (0xb) 0xd0-0xd1 (1)
@@ -307,7 +307,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xd2-0xd4 (2)
      |                                               |                |                t{}: 0xd2-0xd3 (1)
 0x0d0|      00                                       |  .             |                  n: 0 (valid) 0xd2-0xd3 (1)
-     |                                               |                |                  x[0:0]: 0xd3-0xd3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd3-0xd4 (1)
      |                                               |                |                  [0]{}: in 0xd3-0xd4 (1)
 0x0d0|         0b                                    |   .            |                    opcode: "end" (0xb) 0xd3-0xd4 (1)
@@ -316,7 +316,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xd5-0xd7 (2)
      |                                               |                |                t{}: 0xd5-0xd6 (1)
 0x0d0|               00                              |     .          |                  n: 0 (valid) 0xd5-0xd6 (1)
-     |                                               |                |                  x[0:0]: 0xd6-0xd6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd6-0xd7 (1)
      |                                               |                |                  [0]{}: in 0xd6-0xd7 (1)
 0x0d0|                  0b                           |      .         |                    opcode: "end" (0xb) 0xd6-0xd7 (1)
@@ -325,7 +325,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xd8-0xdd (5)
      |                                               |                |                t{}: 0xd8-0xd9 (1)
 0x0d0|                        00                     |        .       |                  n: 0 (valid) 0xd8-0xd9 (1)
-     |                                               |                |                  x[0:0]: 0xd9-0xd9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xd9-0xdd (4)
      |                                               |                |                  [0]{}: in 0xd9-0xdb (2)
 0x0d0|                           d2                  |         .      |                    opcode: "ref.func" (0xd2) 0xd9-0xda (1)
@@ -339,7 +339,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xde-0xe3 (5)
      |                                               |                |                t{}: 0xde-0xdf (1)
 0x0d0|                                          00   |              . |                  n: 0 (valid) 0xde-0xdf (1)
-     |                                               |                |                  x[0:0]: 0xdf-0xdf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xdf-0xe3 (4)
      |                                               |                |                  [0]{}: in 0xdf-0xe1 (2)
 0x0d0|                                             d2|               .|                    opcode: "ref.func" (0xd2) 0xdf-0xe0 (1)
@@ -353,7 +353,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xe4-0xe9 (5)
      |                                               |                |                t{}: 0xe4-0xe5 (1)
 0x0e0|            00                                 |    .           |                  n: 0 (valid) 0xe4-0xe5 (1)
-     |                                               |                |                  x[0:0]: 0xe5-0xe5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xe5-0xe9 (4)
      |                                               |                |                  [0]{}: in 0xe5-0xe7 (2)
 0x0e0|               23                              |     #          |                    opcode: "global.get" (0x23) 0xe5-0xe6 (1)
@@ -367,7 +367,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xea-0xf0 (6)
      |                                               |                |                t{}: 0xea-0xeb (1)
 0x0e0|                              00               |          .     |                  n: 0 (valid) 0xea-0xeb (1)
-     |                                               |                |                  x[0:0]: 0xeb-0xeb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xeb-0xf0 (5)
      |                                               |                |                  [0]{}: in 0xeb-0xed (2)
 0x0e0|                                 d2            |           .    |                    opcode: "ref.func" (0xd2) 0xeb-0xec (1)
@@ -382,7 +382,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xf1-0xf7 (6)
      |                                               |                |                t{}: 0xf1-0xf2 (1)
 0x0f0|   00                                          | .              |                  n: 0 (valid) 0xf1-0xf2 (1)
-     |                                               |                |                  x[0:0]: 0xf2-0xf2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0xf2-0xf7 (5)
      |                                               |                |                  [0]{}: in 0xf2-0xf4 (2)
 0x0f0|      d2                                       |  .             |                    opcode: "ref.func" (0xd2) 0xf2-0xf3 (1)
@@ -397,7 +397,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0xf8-0x107 (15)
      |                                               |                |                t{}: 0xf8-0xf9 (1)
 0x0f0|                        00                     |        .       |                  n: 0 (valid) 0xf8-0xf9 (1)
-     |                                               |                |                  x[0:0]: 0xf9-0xf9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xf9-0x107 (14)
      |                                               |                |                  [0]{}: in 0xf9-0xfb (2)
 0x0f0|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0xf9-0xfa (1)
@@ -425,7 +425,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0x108-0x117 (15)
      |                                               |                |                t{}: 0x108-0x109 (1)
 0x100|                        00                     |        .       |                  n: 0 (valid) 0x108-0x109 (1)
-     |                                               |                |                  x[0:0]: 0x109-0x109 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x109-0x117 (14)
      |                                               |                |                  [0]{}: in 0x109-0x10b (2)
 0x100|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x109-0x10a (1)
@@ -453,7 +453,7 @@ $ fq -d wasm dv ref_func-1.wasm
      |                                               |                |              code{}: 0x118-0x127 (15)
      |                                               |                |                t{}: 0x118-0x119 (1)
 0x110|                        00                     |        .       |                  n: 0 (valid) 0x118-0x119 (1)
-     |                                               |                |                  x[0:0]: 0x119-0x119 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x119-0x127 (14)
      |                                               |                |                  [0]{}: in 0x119-0x11b (2)
 0x110|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x119-0x11a (1)

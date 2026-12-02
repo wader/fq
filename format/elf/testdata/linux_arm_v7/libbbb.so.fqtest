@@ -72,7 +72,7 @@ $ fq -d elf dv libbbb.so
 0x0ef0|                        01 00 00 00 90 00 00 00|        ........|      data: raw bits 0xef8-0xfd0 (216)
 0x0f00|0c 00 00 00 c8 02 00 00 0d 00 00 00 a8 04 00 00|................|
 *     |until 0xfcf.7 (216)                            |                |
-      |                                               |                |    [3]{}: program_header 0x0-0xb4 (180)
+      |                                               |                |    [3]{}: program_header 0x94-0xb4 (32)
       |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x0090|            51 e5 74 64                        |    Q.td        |      type: "gnu_stack" (1685382481) (GNU stack permission) 0x94-0x98 (4)
 0x0090|                        00 00 00 00            |        ....    |      offset: 0x0 0x98-0x9c (4)

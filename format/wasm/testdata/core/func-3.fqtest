@@ -14,18 +14,18 @@ $ fq -d wasm dv func-3.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0xe-0x11 (3)
 0x000|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
      |                                               |                |              rt1{}: 0xf-0x10 (1)
 0x000|                                             00|               .|                n: 0 (valid) 0xf-0x10 (1)
-     |                                               |                |                x[0:0]: 0x10-0x10 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x10-0x11 (1)
 0x010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-     |                                               |                |                x[0:0]: 0x11-0x11 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x11-0x1c (11)
 0x010|   60                                          | `              |              tag: 0x60 (valid) 0x11-0x12 (1)
      |                                               |                |              rt1{}: 0x12-0x1b (9)
@@ -41,7 +41,7 @@ $ fq -d wasm dv func-3.wasm
 0x010|                              7f               |          .     |                  [7]: "i32" (0x7f) t 0x1a-0x1b (1)
      |                                               |                |              rt2{}: 0x1b-0x1c (1)
 0x010|                                 00            |           .    |                n: 0 (valid) 0x1b-0x1c (1)
-     |                                               |                |                x[0:0]: 0x1c-0x1c (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [3]{}: ft 0x1c-0x27 (11)
 0x010|                                    60         |            `   |              tag: 0x60 (valid) 0x1c-0x1d (1)
      |                                               |                |              rt1{}: 0x1d-0x26 (9)
@@ -57,7 +57,7 @@ $ fq -d wasm dv func-3.wasm
 0x020|               7f                              |     .          |                  [7]: "i32" (0x7f) t 0x25-0x26 (1)
      |                                               |                |              rt2{}: 0x26-0x27 (1)
 0x020|                  00                           |      .         |                n: 0 (valid) 0x26-0x27 (1)
-     |                                               |                |                x[0:0]: 0x27-0x27 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0x27-0x35 (14)
 0x020|                     03                        |       .        |      id: "function_section" (3) 0x27-0x28 (1)
 0x020|                        0c                     |        .       |      size: 12 (valid) 0x28-0x29 (1)
@@ -168,7 +168,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xc9-0xcb (2)
      |                                               |                |                t{}: 0xc9-0xca (1)
 0x0c0|                           00                  |         .      |                  n: 0 (valid) 0xc9-0xca (1)
-     |                                               |                |                  x[0:0]: 0xca-0xca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xca-0xcb (1)
      |                                               |                |                  [0]{}: in 0xca-0xcb (1)
 0x0c0|                              0b               |          .     |                    opcode: "end" (0xb) 0xca-0xcb (1)
@@ -177,7 +177,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xcc-0xce (2)
      |                                               |                |                t{}: 0xcc-0xcd (1)
 0x0c0|                                    00         |            .   |                  n: 0 (valid) 0xcc-0xcd (1)
-     |                                               |                |                  x[0:0]: 0xcd-0xcd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xcd-0xce (1)
      |                                               |                |                  [0]{}: in 0xcd-0xce (1)
 0x0c0|                                       0b      |             .  |                    opcode: "end" (0xb) 0xcd-0xce (1)
@@ -186,7 +186,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xcf-0xd1 (2)
      |                                               |                |                t{}: 0xcf-0xd0 (1)
 0x0c0|                                             00|               .|                  n: 0 (valid) 0xcf-0xd0 (1)
-     |                                               |                |                  x[0:0]: 0xd0-0xd0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd0-0xd1 (1)
      |                                               |                |                  [0]{}: in 0xd0-0xd1 (1)
 0x0d0|0b                                             |.               |                    opcode: "end" (0xb) 0xd0-0xd1 (1)
@@ -195,7 +195,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xd2-0xd4 (2)
      |                                               |                |                t{}: 0xd2-0xd3 (1)
 0x0d0|      00                                       |  .             |                  n: 0 (valid) 0xd2-0xd3 (1)
-     |                                               |                |                  x[0:0]: 0xd3-0xd3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd3-0xd4 (1)
      |                                               |                |                  [0]{}: in 0xd3-0xd4 (1)
 0x0d0|         0b                                    |   .            |                    opcode: "end" (0xb) 0xd3-0xd4 (1)
@@ -204,7 +204,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xd5-0xd7 (2)
      |                                               |                |                t{}: 0xd5-0xd6 (1)
 0x0d0|               00                              |     .          |                  n: 0 (valid) 0xd5-0xd6 (1)
-     |                                               |                |                  x[0:0]: 0xd6-0xd6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd6-0xd7 (1)
      |                                               |                |                  [0]{}: in 0xd6-0xd7 (1)
 0x0d0|                  0b                           |      .         |                    opcode: "end" (0xb) 0xd6-0xd7 (1)
@@ -213,7 +213,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xd8-0xda (2)
      |                                               |                |                t{}: 0xd8-0xd9 (1)
 0x0d0|                        00                     |        .       |                  n: 0 (valid) 0xd8-0xd9 (1)
-     |                                               |                |                  x[0:0]: 0xd9-0xd9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xd9-0xda (1)
      |                                               |                |                  [0]{}: in 0xd9-0xda (1)
 0x0d0|                           0b                  |         .      |                    opcode: "end" (0xb) 0xd9-0xda (1)
@@ -222,7 +222,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xdb-0xdd (2)
      |                                               |                |                t{}: 0xdb-0xdc (1)
 0x0d0|                                 00            |           .    |                  n: 0 (valid) 0xdb-0xdc (1)
-     |                                               |                |                  x[0:0]: 0xdc-0xdc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0xdc-0xdd (1)
      |                                               |                |                  [0]{}: in 0xdc-0xdd (1)
 0x0d0|                                    0b         |            .   |                    opcode: "end" (0xb) 0xdc-0xdd (1)
@@ -231,7 +231,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xde-0xea (12)
      |                                               |                |                t{}: 0xde-0xdf (1)
 0x0d0|                                          00   |              . |                  n: 0 (valid) 0xde-0xdf (1)
-     |                                               |                |                  x[0:0]: 0xdf-0xdf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xdf-0xea (11)
      |                                               |                |                  [0]{}: in 0xdf-0xe1 (2)
 0x0d0|                                             41|               A|                    opcode: "i32.const" (0x41) 0xdf-0xe0 (1)
@@ -254,7 +254,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0xec-0x175 (137)
      |                                               |                |                t{}: 0xec-0xed (1)
 0x0e0|                                    00         |            .   |                  n: 0 (valid) 0xec-0xed (1)
-     |                                               |                |                  x[0:0]: 0xed-0xed (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:31]: 0xed-0x175 (136)
      |                                               |                |                  [0]{}: in 0xed-0xf6 (9)
 0x0e0|                                       44      |             D  |                    opcode: "f64.const" (0x44) 0xed-0xee (1)
@@ -361,7 +361,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0x176-0x17d (7)
      |                                               |                |                t{}: 0x176-0x177 (1)
 0x170|                  00                           |      .         |                  n: 0 (valid) 0x176-0x177 (1)
-     |                                               |                |                  x[0:0]: 0x177-0x177 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x177-0x17d (6)
      |                                               |                |                  [0]{}: in 0x177-0x179 (2)
 0x170|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x177-0x178 (1)
@@ -377,7 +377,7 @@ $ fq -d wasm dv func-3.wasm
      |                                               |                |              code{}: 0x17e-0x1cc (78)
      |                                               |                |                t{}: 0x17e-0x17f (1)
 0x170|                                          00   |              . |                  n: 0 (valid) 0x17e-0x17f (1)
-     |                                               |                |                  x[0:0]: 0x17f-0x17f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:21]: 0x17f-0x1cc (77)
      |                                               |                |                  [0]{}: in 0x17f-0x181 (2)
 0x170|                                             42|               B|                    opcode: "i64.const" (0x42) 0x17f-0x180 (1)

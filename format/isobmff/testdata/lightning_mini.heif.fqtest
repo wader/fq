@@ -8,7 +8,7 @@ $ fq -d heif dv lightning_mini.heif
 0x0000|            66 74 79 70                        |    ftyp        |      type: "ftyp" (File type and compatibility) 0x4-0x8 (4)
 0x0000|                        6d 69 66 33            |        mif3    |      major_brand: "mif3" 0x8-0xc (4)
 0x0000|                                    68 65 69 63|            heic|      minor_version: 1751476579 0xc-0x10 (4)
-      |                                               |                |      brands[0:0]: 0x10-0x10 (0)
+      |                                               |                |      brands[0:0]:
       |                                               |                |    [1]{}: box 0x10-0x4b2d (19229)
 0x0010|00 00 4b 1d                                    |..K.            |      size: 19229 0x10-0x14 (4)
 0x0010|            6d 69 6e 69                        |    mini        |      type: "mini" 0x14-0x18 (4)

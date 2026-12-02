@@ -14,7 +14,7 @@ $ fq -d wasm dv memory_size-2.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -27,7 +27,7 @@ $ fq -d wasm dv memory_size-2.wasm
 0x10|   7f                                          | .              |                  [0]: "i32" (0x7f) t 0x11-0x12 (1)
     |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x10|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-    |                                               |                |                x[0:0]: 0x13-0x13 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x13-0x18 (5)
 0x10|         03                                    |   .            |      id: "function_section" (3) 0x13-0x14 (1)
 0x10|            03                                 |    .           |      size: 3 (valid) 0x14-0x15 (1)
@@ -82,7 +82,7 @@ $ fq -d wasm dv memory_size-2.wasm
     |                                               |                |              code{}: 0x33-0x37 (4)
     |                                               |                |                t{}: 0x33-0x34 (1)
 0x30|         00                                    |   .            |                  n: 0 (valid) 0x33-0x34 (1)
-    |                                               |                |                  x[0:0]: 0x34-0x34 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x34-0x37 (3)
     |                                               |                |                  [0]{}: in 0x34-0x36 (2)
 0x30|            3f                                 |    ?           |                    opcode: "memory.size" (0x3f) 0x34-0x35 (1)
@@ -94,7 +94,7 @@ $ fq -d wasm dv memory_size-2.wasm
     |                                               |                |              code{}: 0x38-0x3f (7)
     |                                               |                |                t{}: 0x38-0x39 (1)
 0x30|                        00                     |        .       |                  n: 0 (valid) 0x38-0x39 (1)
-    |                                               |                |                  x[0:0]: 0x39-0x39 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x39-0x3f (6)
     |                                               |                |                  [0]{}: in 0x39-0x3b (2)
 0x30|                           20                  |                |                    opcode: "local.get" (0x20) 0x39-0x3a (1)

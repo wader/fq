@@ -521,7 +521,7 @@ $ fq -d tzif dv Lisbon
 0x4e0|   57 45 4d 54 00                              | WEMT.          |      [3]: "WEMT" time_zone_designation 0x4e1-0x4e6 (5)
 0x4e0|                  43 45 54 00                  |      CET.      |      [4]: "CET" time_zone_designation 0x4e6-0x4ea (4)
 0x4e0|                              43 45 53 54 00   |          CEST. |      [5]: "CEST" time_zone_designation 0x4ea-0x4ef (5)
-     |                                               |                |    leap_second_records[0:0]: 0x4ef-0x4ef (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:12]: 0x4ef-0x4fb (12)
 0x4e0|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x4ef-0x4f0 (1)
 0x4f0|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x4f0-0x4f1 (1)
@@ -1185,7 +1185,7 @@ $ fq -d tzif dv Lisbon
 0xd60|                                       43 45 54|             CET|      [4]: "CET" time_zone_designation 0xd6d-0xd71 (4)
 0xd70|00                                             |.               |
 0xd70|   43 45 53 54 00                              | CEST.          |      [5]: "CEST" time_zone_designation 0xd71-0xd76 (5)
-     |                                               |                |    leap_second_records[0:0]: 0xd76-0xd76 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:12]: 0xd76-0xd82 (12)
 0xd70|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0xd76-0xd77 (1)
 0xd70|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0xd77-0xd78 (1)

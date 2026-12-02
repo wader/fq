@@ -615,7 +615,7 @@ $ fq -d pcap dv http_gzip.cap
 0x006a0|         19 c9 2c e6                           |   ..,.         |                value: 432614630 0x6a3-0x6a7 (4)
 0x006a0|                     77 e3 58 02|              |       w.X.|    |                echo_reply: 2011387906 0x6a7-0x6ab (4)
        |                                               |                |            payload: raw bits 0x6ab-0x6ab (0)
-       |                                               |                |  ipv4_reassembled[0:0]: 0x6ab-0x6ab (0)
+       |                                               |                |  ipv4_reassembled[0:0]:
        |                                               |                |  tcp_connections[0:1]: 0x6ab-0x6ab (0)
        |                                               |                |    [0]{}: tcp_connection 0x6ab-0x6ab (0)
        |                                               |                |      client{}: 0x6ab-0x6ab (0)

@@ -209,7 +209,7 @@ json> .[] | select(.decoded) | .cbor | from_base64 | cbor | dv
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
 0x0|80|                                            |.|              |  major_type: "array" (4) 0x0-0x0.3 (0.3)
 0x0|80|                                            |.|              |  short_count: 0 0x0.3-0x1 (0.5)
-   |                                               |                |  elements[0:0]: 0x1-0x1 (0)
+   |                                               |                |  elements[0:0]:
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x4 (4)
 0x0|83                                             |.               |  major_type: "array" (4) 0x0-0x0.3 (0.3)
 0x0|83                                             |.               |  short_count: 3 0x0.3-0x1 (0.5)
@@ -368,7 +368,7 @@ json> .[] | select(.decoded) | .cbor | from_base64 | cbor | dv
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
 0x0|a0|                                            |.|              |  major_type: "map" (5) 0x0-0x0.3 (0.3)
 0x0|a0|                                            |.|              |  short_count: 0 0x0.3-0x1 (0.5)
-   |                                               |                |  pairs[0:0]: 0x1-0x1 (0)
+   |                                               |                |  pairs[0:0]:
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x9 (9)
 0x0|a2                                             |.               |  major_type: "map" (5) 0x0-0x0.3 (0.3)
 0x0|a2                                             |.               |  short_count: 2 0x0.3-0x1 (0.5)
@@ -486,7 +486,7 @@ json> .[] | select(.decoded) | .cbor | from_base64 | cbor | dv
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x2 (2)
 0x0|9f                                             |.               |  major_type: "array" (4) 0x0-0x0.3 (0.3)
 0x0|9f                                             |.               |  short_count: "indefinite" (31) 0x0.3-0x1 (0.5)
-   |                                               |                |  elements[0:0]: 0x1-0x1 (0)
+   |                                               |                |  elements[0:0]:
 0x0|   ff|                                         | .|             |  break: 255 0x1-0x2 (1)
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0xa (10)
 0x0|9f                                             |.               |  major_type: "array" (4) 0x0-0x0.3 (0.3)

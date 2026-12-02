@@ -26,15 +26,15 @@ $ fq -d wasm dv return-0.wasm
 0x010|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
      |                                               |                |              rt1{}: 0x13-0x14 (1)
 0x010|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-     |                                               |                |                x[0:0]: 0x14-0x14 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x14-0x15 (1)
 0x010|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-     |                                               |                |                x[0:0]: 0x15-0x15 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x15-0x19 (4)
 0x010|               60                              |     `          |              tag: 0x60 (valid) 0x15-0x16 (1)
      |                                               |                |              rt1{}: 0x16-0x17 (1)
 0x010|                  00                           |      .         |                n: 0 (valid) 0x16-0x17 (1)
-     |                                               |                |                x[0:0]: 0x17-0x17 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x17-0x19 (2)
 0x010|                     01                        |       .        |                n: 1 (valid) 0x17-0x18 (1)
      |                                               |                |                x[0:1]: 0x18-0x19 (1)
@@ -43,7 +43,7 @@ $ fq -d wasm dv return-0.wasm
 0x010|                           60                  |         `      |              tag: 0x60 (valid) 0x19-0x1a (1)
      |                                               |                |              rt1{}: 0x1a-0x1b (1)
 0x010|                              00               |          .     |                n: 0 (valid) 0x1a-0x1b (1)
-     |                                               |                |                x[0:0]: 0x1b-0x1b (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x1b-0x1d (2)
 0x010|                                 01            |           .    |                n: 1 (valid) 0x1b-0x1c (1)
      |                                               |                |                x[0:1]: 0x1c-0x1d (1)
@@ -52,7 +52,7 @@ $ fq -d wasm dv return-0.wasm
 0x010|                                       60      |             `  |              tag: 0x60 (valid) 0x1d-0x1e (1)
      |                                               |                |              rt1{}: 0x1e-0x1f (1)
 0x010|                                          00   |              . |                n: 0 (valid) 0x1e-0x1f (1)
-     |                                               |                |                x[0:0]: 0x1f-0x1f (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x1f-0x21 (2)
 0x010|                                             01|               .|                n: 1 (valid) 0x1f-0x20 (1)
      |                                               |                |                x[0:1]: 0x20-0x21 (1)
@@ -61,7 +61,7 @@ $ fq -d wasm dv return-0.wasm
 0x020|   60                                          | `              |              tag: 0x60 (valid) 0x21-0x22 (1)
      |                                               |                |              rt1{}: 0x22-0x23 (1)
 0x020|      00                                       |  .             |                n: 0 (valid) 0x22-0x23 (1)
-     |                                               |                |                x[0:0]: 0x23-0x23 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x23-0x25 (2)
 0x020|         01                                    |   .            |                n: 1 (valid) 0x23-0x24 (1)
      |                                               |                |                x[0:1]: 0x24-0x25 (1)
@@ -684,7 +684,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x488-0x48a (2)
      |                                               |                |                t{}: 0x488-0x489 (1)
 0x480|                        00                     |        .       |                  n: 0 (valid) 0x488-0x489 (1)
-     |                                               |                |                  x[0:0]: 0x489-0x489 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:1]: 0x489-0x48a (1)
      |                                               |                |                  [0]{}: in 0x489-0x48a (1)
 0x480|                           0b                  |         .      |                    opcode: "end" (0xb) 0x489-0x48a (1)
@@ -693,7 +693,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x48b-0x490 (5)
      |                                               |                |                t{}: 0x48b-0x48c (1)
 0x480|                                 00            |           .    |                  n: 0 (valid) 0x48b-0x48c (1)
-     |                                               |                |                  x[0:0]: 0x48c-0x48c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x48c-0x490 (4)
      |                                               |                |                  [0]{}: in 0x48c-0x48d (1)
 0x480|                                    0f         |            .   |                    opcode: "return" (0xf) 0x48c-0x48d (1)
@@ -708,7 +708,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x491-0x496 (5)
      |                                               |                |                t{}: 0x491-0x492 (1)
 0x490|   00                                          | .              |                  n: 0 (valid) 0x491-0x492 (1)
-     |                                               |                |                  x[0:0]: 0x492-0x492 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x492-0x496 (4)
      |                                               |                |                  [0]{}: in 0x492-0x493 (1)
 0x490|      0f                                       |  .             |                    opcode: "return" (0xf) 0x492-0x493 (1)
@@ -723,7 +723,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x497-0x49c (5)
      |                                               |                |                t{}: 0x497-0x498 (1)
 0x490|                     00                        |       .        |                  n: 0 (valid) 0x497-0x498 (1)
-     |                                               |                |                  x[0:0]: 0x498-0x498 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x498-0x49c (4)
      |                                               |                |                  [0]{}: in 0x498-0x499 (1)
 0x490|                        0f                     |        .       |                    opcode: "return" (0xf) 0x498-0x499 (1)
@@ -738,7 +738,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x49d-0x4a2 (5)
      |                                               |                |                t{}: 0x49d-0x49e (1)
 0x490|                                       00      |             .  |                  n: 0 (valid) 0x49d-0x49e (1)
-     |                                               |                |                  x[0:0]: 0x49e-0x49e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x49e-0x4a2 (4)
      |                                               |                |                  [0]{}: in 0x49e-0x49f (1)
 0x490|                                          0f   |              . |                    opcode: "return" (0xf) 0x49e-0x49f (1)
@@ -753,7 +753,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4a3-0x4ac (9)
      |                                               |                |                t{}: 0x4a3-0x4a4 (1)
 0x4a0|         00                                    |   .            |                  n: 0 (valid) 0x4a3-0x4a4 (1)
-     |                                               |                |                  x[0:0]: 0x4a4-0x4a4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x4a4-0x4ac (8)
      |                                               |                |                  [0]{}: in 0x4a4-0x4ab (7)
 0x4a0|            02                                 |    .           |                    opcode: "block" (0x2) 0x4a4-0x4a5 (1)
@@ -774,7 +774,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4ad-0x4b6 (9)
      |                                               |                |                t{}: 0x4ad-0x4ae (1)
 0x4a0|                                       00      |             .  |                  n: 0 (valid) 0x4ad-0x4ae (1)
-     |                                               |                |                  x[0:0]: 0x4ae-0x4ae (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x4ae-0x4b6 (8)
      |                                               |                |                  [0]{}: in 0x4ae-0x4b5 (7)
 0x4a0|                                          02   |              . |                    opcode: "block" (0x2) 0x4ae-0x4af (1)
@@ -795,7 +795,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4b7-0x4c3 (12)
      |                                               |                |                t{}: 0x4b7-0x4b8 (1)
 0x4b0|                     00                        |       .        |                  n: 0 (valid) 0x4b7-0x4b8 (1)
-     |                                               |                |                  x[0:0]: 0x4b8-0x4b8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x4b8-0x4c3 (11)
      |                                               |                |                  [0]{}: in 0x4b8-0x4c2 (10)
 0x4b0|                        02                     |        .       |                    opcode: "block" (0x2) 0x4b8-0x4b9 (1)
@@ -816,7 +816,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4c4-0x4d4 (16)
      |                                               |                |                t{}: 0x4c4-0x4c5 (1)
 0x4c0|            00                                 |    .           |                  n: 0 (valid) 0x4c4-0x4c5 (1)
-     |                                               |                |                  x[0:0]: 0x4c5-0x4c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x4c5-0x4d4 (15)
      |                                               |                |                  [0]{}: in 0x4c5-0x4d3 (14)
 0x4c0|               02                              |     .          |                    opcode: "block" (0x2) 0x4c5-0x4c6 (1)
@@ -837,7 +837,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4d5-0x4d8 (3)
      |                                               |                |                t{}: 0x4d5-0x4d6 (1)
 0x4d0|               00                              |     .          |                  n: 0 (valid) 0x4d5-0x4d6 (1)
-     |                                               |                |                  x[0:0]: 0x4d6-0x4d6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x4d6-0x4d8 (2)
      |                                               |                |                  [0]{}: in 0x4d6-0x4d7 (1)
 0x4d0|                  0f                           |      .         |                    opcode: "return" (0xf) 0x4d6-0x4d7 (1)
@@ -848,7 +848,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4d9-0x4e5 (12)
      |                                               |                |                t{}: 0x4d9-0x4da (1)
 0x4d0|                           00                  |         .      |                  n: 0 (valid) 0x4d9-0x4da (1)
-     |                                               |                |                  x[0:0]: 0x4da-0x4da (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x4da-0x4e5 (11)
      |                                               |                |                  [0]{}: in 0x4da-0x4e3 (9)
 0x4d0|                              44               |          D     |                    opcode: "f64.const" (0x44) 0x4da-0x4db (1)
@@ -863,7 +863,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4e6-0x4ed (7)
      |                                               |                |                t{}: 0x4e6-0x4e7 (1)
 0x4e0|                  00                           |      .         |                  n: 0 (valid) 0x4e6-0x4e7 (1)
-     |                                               |                |                  x[0:0]: 0x4e7-0x4e7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x4e7-0x4ed (6)
      |                                               |                |                  [0]{}: in 0x4e7-0x4e9 (2)
 0x4e0|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x4e7-0x4e8 (1)
@@ -880,7 +880,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4ee-0x4f7 (9)
      |                                               |                |                t{}: 0x4ee-0x4ef (1)
 0x4e0|                                          00   |              . |                  n: 0 (valid) 0x4ee-0x4ef (1)
-     |                                               |                |                  x[0:0]: 0x4ef-0x4ef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x4ef-0x4f7 (8)
      |                                               |                |                  [0]{}: in 0x4ef-0x4f1 (2)
 0x4e0|                                             10|               .|                    opcode: "call" (0x10) 0x4ef-0x4f0 (1)
@@ -900,7 +900,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4f8-0x4fe (6)
      |                                               |                |                t{}: 0x4f8-0x4f9 (1)
 0x4f0|                        00                     |        .       |                  n: 0 (valid) 0x4f8-0x4f9 (1)
-     |                                               |                |                  x[0:0]: 0x4f9-0x4f9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x4f9-0x4fe (5)
      |                                               |                |                  [0]{}: in 0x4f9-0x4fa (1)
 0x4f0|                           01                  |         .      |                    opcode: "nop" (0x1) 0x4f9-0x4fa (1)
@@ -916,7 +916,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x4ff-0x507 (8)
      |                                               |                |                t{}: 0x4ff-0x500 (1)
 0x4f0|                                             00|               .|                  n: 0 (valid) 0x4ff-0x500 (1)
-     |                                               |                |                  x[0:0]: 0x500-0x500 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x500-0x507 (7)
      |                                               |                |                  [0]{}: in 0x500-0x501 (1)
 0x500|01                                             |.               |                    opcode: "nop" (0x1) 0x500-0x501 (1)
@@ -935,7 +935,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x508-0x510 (8)
      |                                               |                |                t{}: 0x508-0x509 (1)
 0x500|                        00                     |        .       |                  n: 0 (valid) 0x508-0x509 (1)
-     |                                               |                |                  x[0:0]: 0x509-0x509 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x509-0x510 (7)
      |                                               |                |                  [0]{}: in 0x509-0x50f (6)
 0x500|                           02                  |         .      |                    opcode: "block" (0x2) 0x509-0x50a (1)
@@ -954,7 +954,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x511-0x51b (10)
      |                                               |                |                t{}: 0x511-0x512 (1)
 0x510|   00                                          | .              |                  n: 0 (valid) 0x511-0x512 (1)
-     |                                               |                |                  x[0:0]: 0x512-0x512 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x512-0x51b (9)
      |                                               |                |                  [0]{}: in 0x512-0x51a (8)
 0x510|      02                                       |  .             |                    opcode: "block" (0x2) 0x512-0x513 (1)
@@ -976,7 +976,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x51c-0x525 (9)
      |                                               |                |                t{}: 0x51c-0x51d (1)
 0x510|                                    00         |            .   |                  n: 0 (valid) 0x51c-0x51d (1)
-     |                                               |                |                  x[0:0]: 0x51d-0x51d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x51d-0x525 (8)
      |                                               |                |                  [0]{}: in 0x51d-0x524 (7)
 0x510|                                       02      |             .  |                    opcode: "block" (0x2) 0x51d-0x51e (1)
@@ -997,7 +997,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x526-0x531 (11)
      |                                               |                |                t{}: 0x526-0x527 (1)
 0x520|                  00                           |      .         |                  n: 0 (valid) 0x526-0x527 (1)
-     |                                               |                |                  x[0:0]: 0x527-0x527 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x527-0x531 (10)
      |                                               |                |                  [0]{}: in 0x527-0x530 (9)
 0x520|                     02                        |       .        |                    opcode: "block" (0x2) 0x527-0x528 (1)
@@ -1021,7 +1021,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x532-0x53c (10)
      |                                               |                |                t{}: 0x532-0x533 (1)
 0x530|      00                                       |  .             |                  n: 0 (valid) 0x532-0x533 (1)
-     |                                               |                |                  x[0:0]: 0x533-0x533 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x533-0x53c (9)
      |                                               |                |                  [0]{}: in 0x533-0x53b (8)
 0x530|         03                                    |   .            |                    opcode: "loop" (0x3) 0x533-0x534 (1)
@@ -1043,7 +1043,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x53d-0x549 (12)
      |                                               |                |                t{}: 0x53d-0x53e (1)
 0x530|                                       00      |             .  |                  n: 0 (valid) 0x53d-0x53e (1)
-     |                                               |                |                  x[0:0]: 0x53e-0x53e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x53e-0x549 (11)
      |                                               |                |                  [0]{}: in 0x53e-0x548 (10)
 0x530|                                          03   |              . |                    opcode: "loop" (0x3) 0x53e-0x53f (1)
@@ -1068,7 +1068,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x54a-0x555 (11)
      |                                               |                |                t{}: 0x54a-0x54b (1)
 0x540|                              00               |          .     |                  n: 0 (valid) 0x54a-0x54b (1)
-     |                                               |                |                  x[0:0]: 0x54b-0x54b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x54b-0x555 (10)
      |                                               |                |                  [0]{}: in 0x54b-0x554 (9)
 0x540|                                 03            |           .    |                    opcode: "loop" (0x3) 0x54b-0x54c (1)
@@ -1092,7 +1092,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x556-0x560 (10)
      |                                               |                |                t{}: 0x556-0x557 (1)
 0x550|                  00                           |      .         |                  n: 0 (valid) 0x556-0x557 (1)
-     |                                               |                |                  x[0:0]: 0x557-0x557 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x557-0x560 (9)
      |                                               |                |                  [0]{}: in 0x557-0x55f (8)
 0x550|                     02                        |       .        |                    opcode: "block" (0x2) 0x557-0x558 (1)
@@ -1114,7 +1114,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x561-0x569 (8)
      |                                               |                |                t{}: 0x561-0x562 (1)
 0x560|   00                                          | .              |                  n: 0 (valid) 0x561-0x562 (1)
-     |                                               |                |                  x[0:0]: 0x562-0x562 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x562-0x569 (7)
      |                                               |                |                  [0]{}: in 0x562-0x568 (6)
 0x560|      02                                       |  .             |                    opcode: "block" (0x2) 0x562-0x563 (1)
@@ -1133,7 +1133,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x56a-0x579 (15)
      |                                               |                |                t{}: 0x56a-0x56b (1)
 0x560|                              00               |          .     |                  n: 0 (valid) 0x56a-0x56b (1)
-     |                                               |                |                  x[0:0]: 0x56b-0x56b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x56b-0x579 (14)
      |                                               |                |                  [0]{}: in 0x56b-0x578 (13)
 0x560|                                 02            |           .    |                    opcode: "block" (0x2) 0x56b-0x56c (1)
@@ -1163,7 +1163,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x57a-0x589 (15)
      |                                               |                |                t{}: 0x57a-0x57b (1)
 0x570|                              00               |          .     |                  n: 0 (valid) 0x57a-0x57b (1)
-     |                                               |                |                  x[0:0]: 0x57b-0x57b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x57b-0x589 (14)
      |                                               |                |                  [0]{}: in 0x57b-0x588 (13)
 0x570|                                 02            |           .    |                    opcode: "block" (0x2) 0x57b-0x57c (1)
@@ -1193,7 +1193,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x58a-0x599 (15)
      |                                               |                |                t{}: 0x58a-0x58b (1)
 0x580|                              00               |          .     |                  n: 0 (valid) 0x58a-0x58b (1)
-     |                                               |                |                  x[0:0]: 0x58b-0x58b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x58b-0x599 (14)
      |                                               |                |                  [0]{}: in 0x58b-0x596 (11)
 0x580|                                 02            |           .    |                    opcode: "block" (0x2) 0x58b-0x58c (1)
@@ -1223,7 +1223,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x59a-0x5ab (17)
      |                                               |                |                t{}: 0x59a-0x59b (1)
 0x590|                              00               |          .     |                  n: 0 (valid) 0x59a-0x59b (1)
-     |                                               |                |                  x[0:0]: 0x59b-0x59b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x59b-0x5ab (16)
      |                                               |                |                  [0]{}: in 0x59b-0x5aa (15)
 0x590|                                 02            |           .    |                    opcode: "block" (0x2) 0x59b-0x59c (1)
@@ -1256,7 +1256,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5ac-0x5bc (16)
      |                                               |                |                t{}: 0x5ac-0x5ad (1)
 0x5a0|                                    00         |            .   |                  n: 0 (valid) 0x5ac-0x5ad (1)
-     |                                               |                |                  x[0:0]: 0x5ad-0x5ad (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x5ad-0x5bc (15)
      |                                               |                |                  [0]{}: in 0x5ad-0x5bb (14)
 0x5a0|                                       02      |             .  |                    opcode: "block" (0x2) 0x5ad-0x5ae (1)
@@ -1288,7 +1288,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5bd-0x5c3 (6)
      |                                               |                |                t{}: 0x5bd-0x5be (1)
 0x5b0|                                       00      |             .  |                  n: 0 (valid) 0x5bd-0x5be (1)
-     |                                               |                |                  x[0:0]: 0x5be-0x5be (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5be-0x5c3 (5)
      |                                               |                |                  [0]{}: in 0x5be-0x5c0 (2)
 0x5b0|                                          42   |              B |                    opcode: "i64.const" (0x42) 0x5be-0x5bf (1)
@@ -1304,7 +1304,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5c4-0x5d1 (13)
      |                                               |                |                t{}: 0x5c4-0x5c5 (1)
 0x5c0|            00                                 |    .           |                  n: 0 (valid) 0x5c4-0x5c5 (1)
-     |                                               |                |                  x[0:0]: 0x5c5-0x5c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5c5-0x5d1 (12)
      |                                               |                |                  [0]{}: in 0x5c5-0x5c7 (2)
 0x5c0|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x5c5-0x5c6 (1)
@@ -1331,7 +1331,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5d2-0x5df (13)
      |                                               |                |                t{}: 0x5d2-0x5d3 (1)
 0x5d0|      00                                       |  .             |                  n: 0 (valid) 0x5d2-0x5d3 (1)
-     |                                               |                |                  x[0:0]: 0x5d3-0x5d3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5d3-0x5df (12)
      |                                               |                |                  [0]{}: in 0x5d3-0x5d5 (2)
 0x5d0|         20                                    |                |                    opcode: "local.get" (0x20) 0x5d3-0x5d4 (1)
@@ -1358,7 +1358,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5e0-0x5ed (13)
      |                                               |                |                t{}: 0x5e0-0x5e1 (1)
 0x5e0|00                                             |.               |                  n: 0 (valid) 0x5e0-0x5e1 (1)
-     |                                               |                |                  x[0:0]: 0x5e1-0x5e1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5e1-0x5ed (12)
      |                                               |                |                  [0]{}: in 0x5e1-0x5e3 (2)
 0x5e0|   20                                          |                |                    opcode: "local.get" (0x20) 0x5e1-0x5e2 (1)
@@ -1385,7 +1385,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5ee-0x5f8 (10)
      |                                               |                |                t{}: 0x5ee-0x5ef (1)
 0x5e0|                                          00   |              . |                  n: 0 (valid) 0x5ee-0x5ef (1)
-     |                                               |                |                  x[0:0]: 0x5ef-0x5ef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x5ef-0x5f8 (9)
      |                                               |                |                  [0]{}: in 0x5ef-0x5f1 (2)
 0x5e0|                                             41|               A|                    opcode: "i32.const" (0x41) 0x5ef-0x5f0 (1)
@@ -1407,7 +1407,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x5f9-0x603 (10)
      |                                               |                |                t{}: 0x5f9-0x5fa (1)
 0x5f0|                           00                  |         .      |                  n: 0 (valid) 0x5f9-0x5fa (1)
-     |                                               |                |                  x[0:0]: 0x5fa-0x5fa (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x5fa-0x603 (9)
      |                                               |                |                  [0]{}: in 0x5fa-0x5fc (2)
 0x5f0|                              20               |                |                    opcode: "local.get" (0x20) 0x5fa-0x5fb (1)
@@ -1429,7 +1429,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x604-0x60e (10)
      |                                               |                |                t{}: 0x604-0x605 (1)
 0x600|            00                                 |    .           |                  n: 0 (valid) 0x604-0x605 (1)
-     |                                               |                |                  x[0:0]: 0x605-0x605 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x605-0x60e (9)
      |                                               |                |                  [0]{}: in 0x605-0x607 (2)
 0x600|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x605-0x606 (1)
@@ -1451,7 +1451,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x60f-0x613 (4)
      |                                               |                |                t{}: 0x60f-0x610 (1)
 0x600|                                             00|               .|                  n: 0 (valid) 0x60f-0x610 (1)
-     |                                               |                |                  x[0:0]: 0x610-0x610 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x610-0x613 (3)
      |                                               |                |                  [0]{}: in 0x610-0x612 (2)
 0x610|41                                             |A               |                    opcode: "i32.const" (0x41) 0x610-0x611 (1)
@@ -1463,7 +1463,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x614-0x61f (11)
      |                                               |                |                t{}: 0x614-0x615 (1)
 0x610|            00                                 |    .           |                  n: 0 (valid) 0x614-0x615 (1)
-     |                                               |                |                  x[0:0]: 0x615-0x615 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x615-0x61f (10)
      |                                               |                |                  [0]{}: in 0x615-0x617 (2)
 0x610|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x615-0x616 (1)
@@ -1486,7 +1486,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x620-0x62b (11)
      |                                               |                |                t{}: 0x620-0x621 (1)
 0x620|00                                             |.               |                  n: 0 (valid) 0x620-0x621 (1)
-     |                                               |                |                  x[0:0]: 0x621-0x621 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x621-0x62b (10)
      |                                               |                |                  [0]{}: in 0x621-0x623 (2)
 0x620|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x621-0x622 (1)
@@ -1509,7 +1509,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x62c-0x637 (11)
      |                                               |                |                t{}: 0x62c-0x62d (1)
 0x620|                                    00         |            .   |                  n: 0 (valid) 0x62c-0x62d (1)
-     |                                               |                |                  x[0:0]: 0x62d-0x62d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x62d-0x637 (10)
      |                                               |                |                  [0]{}: in 0x62d-0x62f (2)
 0x620|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x62d-0x62e (1)
@@ -1532,7 +1532,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x638-0x646 (14)
      |                                               |                |                t{}: 0x638-0x639 (1)
 0x630|                        00                     |        .       |                  n: 0 (valid) 0x638-0x639 (1)
-     |                                               |                |                  x[0:0]: 0x639-0x639 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x639-0x646 (13)
      |                                               |                |                  [0]{}: in 0x639-0x63b (2)
 0x630|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x639-0x63a (1)
@@ -1559,7 +1559,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x647-0x655 (14)
      |                                               |                |                t{}: 0x647-0x648 (1)
 0x640|                     00                        |       .        |                  n: 0 (valid) 0x647-0x648 (1)
-     |                                               |                |                  x[0:0]: 0x648-0x648 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x648-0x655 (13)
      |                                               |                |                  [0]{}: in 0x648-0x64a (2)
 0x640|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x648-0x649 (1)
@@ -1586,7 +1586,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x656-0x664 (14)
      |                                               |                |                t{}: 0x656-0x657 (1)
 0x650|                  00                           |      .         |                  n: 0 (valid) 0x656-0x657 (1)
-     |                                               |                |                  x[0:0]: 0x657-0x657 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x657-0x664 (13)
      |                                               |                |                  [0]{}: in 0x657-0x659 (2)
 0x650|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x657-0x658 (1)
@@ -1613,7 +1613,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x665-0x673 (14)
      |                                               |                |                t{}: 0x665-0x666 (1)
 0x660|               00                              |     .          |                  n: 0 (valid) 0x665-0x666 (1)
-     |                                               |                |                  x[0:0]: 0x666-0x666 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x666-0x673 (13)
      |                                               |                |                  [0]{}: in 0x666-0x668 (2)
 0x660|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x666-0x667 (1)
@@ -1683,7 +1683,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x68a-0x691 (7)
      |                                               |                |                t{}: 0x68a-0x68b (1)
 0x680|                              00               |          .     |                  n: 0 (valid) 0x68a-0x68b (1)
-     |                                               |                |                  x[0:0]: 0x68b-0x68b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x68b-0x691 (6)
      |                                               |                |                  [0]{}: in 0x68b-0x68d (2)
 0x680|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x68b-0x68c (1)
@@ -1700,7 +1700,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x692-0x69d (11)
      |                                               |                |                t{}: 0x692-0x693 (1)
 0x690|      00                                       |  .             |                  n: 0 (valid) 0x692-0x693 (1)
-     |                                               |                |                  x[0:0]: 0x693-0x693 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x693-0x69d (10)
      |                                               |                |                  [0]{}: in 0x693-0x698 (5)
 0x690|         43                                    |   C            |                    opcode: "f32.const" (0x43) 0x693-0x694 (1)
@@ -1719,7 +1719,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x69e-0x6a6 (8)
      |                                               |                |                t{}: 0x69e-0x69f (1)
 0x690|                                          00   |              . |                  n: 0 (valid) 0x69e-0x69f (1)
-     |                                               |                |                  x[0:0]: 0x69f-0x69f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x69f-0x6a6 (7)
      |                                               |                |                  [0]{}: in 0x69f-0x6a1 (2)
 0x690|                                             42|               B|                    opcode: "i64.const" (0x42) 0x69f-0x6a0 (1)
@@ -1738,7 +1738,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6a7-0x6ba (19)
      |                                               |                |                t{}: 0x6a7-0x6a8 (1)
 0x6a0|                     00                        |       .        |                  n: 0 (valid) 0x6a7-0x6a8 (1)
-     |                                               |                |                  x[0:0]: 0x6a8-0x6a8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6a8-0x6ba (18)
      |                                               |                |                  [0]{}: in 0x6a8-0x6aa (2)
 0x6a0|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x6a8-0x6a9 (1)
@@ -1764,7 +1764,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6bb-0x6c7 (12)
      |                                               |                |                t{}: 0x6bb-0x6bc (1)
 0x6b0|                                 00            |           .    |                  n: 0 (valid) 0x6bb-0x6bc (1)
-     |                                               |                |                  x[0:0]: 0x6bc-0x6bc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6bc-0x6c7 (11)
      |                                               |                |                  [0]{}: in 0x6bc-0x6be (2)
 0x6b0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x6bc-0x6bd (1)
@@ -1789,7 +1789,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6c8-0x6d4 (12)
      |                                               |                |                t{}: 0x6c8-0x6c9 (1)
 0x6c0|                        00                     |        .       |                  n: 0 (valid) 0x6c8-0x6c9 (1)
-     |                                               |                |                  x[0:0]: 0x6c9-0x6c9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6c9-0x6d4 (11)
      |                                               |                |                  [0]{}: in 0x6c9-0x6cb (2)
 0x6c0|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x6c9-0x6ca (1)
@@ -1814,7 +1814,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6d5-0x6e1 (12)
      |                                               |                |                t{}: 0x6d5-0x6d6 (1)
 0x6d0|               00                              |     .          |                  n: 0 (valid) 0x6d5-0x6d6 (1)
-     |                                               |                |                  x[0:0]: 0x6d6-0x6d6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6d6-0x6e1 (11)
      |                                               |                |                  [0]{}: in 0x6d6-0x6d8 (2)
 0x6d0|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x6d6-0x6d7 (1)
@@ -1839,7 +1839,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6e2-0x6eb (9)
      |                                               |                |                t{}: 0x6e2-0x6e3 (1)
 0x6e0|      00                                       |  .             |                  n: 0 (valid) 0x6e2-0x6e3 (1)
-     |                                               |                |                  x[0:0]: 0x6e3-0x6e3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x6e3-0x6eb (8)
      |                                               |                |                  [0]{}: in 0x6e3-0x6e8 (5)
 0x6e0|         43                                    |   C            |                    opcode: "f32.const" (0x43) 0x6e3-0x6e4 (1)
@@ -1855,7 +1855,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6ec-0x6f4 (8)
      |                                               |                |                t{}: 0x6ec-0x6ed (1)
 0x6e0|                                    00         |            .   |                  n: 0 (valid) 0x6ec-0x6ed (1)
-     |                                               |                |                  x[0:0]: 0x6ed-0x6ed (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x6ed-0x6f4 (7)
      |                                               |                |                  [0]{}: in 0x6ed-0x6ef (2)
 0x6e0|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x6ed-0x6ee (1)
@@ -1874,7 +1874,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6f5-0x6fd (8)
      |                                               |                |                t{}: 0x6f5-0x6f6 (1)
 0x6f0|               00                              |     .          |                  n: 0 (valid) 0x6f5-0x6f6 (1)
-     |                                               |                |                  x[0:0]: 0x6f6-0x6f6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x6f6-0x6fd (7)
      |                                               |                |                  [0]{}: in 0x6f6-0x6f8 (2)
 0x6f0|                  42                           |      B         |                    opcode: "i64.const" (0x42) 0x6f6-0x6f7 (1)
@@ -1893,7 +1893,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x6fe-0x704 (6)
      |                                               |                |                t{}: 0x6fe-0x6ff (1)
 0x6f0|                                          00   |              . |                  n: 0 (valid) 0x6fe-0x6ff (1)
-     |                                               |                |                  x[0:0]: 0x6ff-0x6ff (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x6ff-0x704 (5)
      |                                               |                |                  [0]{}: in 0x6ff-0x701 (2)
 0x6f0|                                             41|               A|                    opcode: "i32.const" (0x41) 0x6ff-0x700 (1)
@@ -1909,7 +1909,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x705-0x714 (15)
      |                                               |                |                t{}: 0x705-0x706 (1)
 0x700|               00                              |     .          |                  n: 0 (valid) 0x705-0x706 (1)
-     |                                               |                |                  x[0:0]: 0x706-0x706 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x706-0x714 (14)
      |                                               |                |                  [0]{}: in 0x706-0x708 (2)
 0x700|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x706-0x707 (1)
@@ -1929,7 +1929,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x715-0x720 (11)
      |                                               |                |                t{}: 0x715-0x716 (1)
 0x710|               00                              |     .          |                  n: 0 (valid) 0x715-0x716 (1)
-     |                                               |                |                  x[0:0]: 0x716-0x716 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x716-0x720 (10)
      |                                               |                |                  [0]{}: in 0x716-0x71b (5)
 0x710|                  43                           |      C         |                    opcode: "f32.const" (0x43) 0x716-0x717 (1)
@@ -1948,7 +1948,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x721-0x727 (6)
      |                                               |                |                t{}: 0x721-0x722 (1)
 0x720|   00                                          | .              |                  n: 0 (valid) 0x721-0x722 (1)
-     |                                               |                |                  x[0:0]: 0x722-0x722 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x722-0x727 (5)
      |                                               |                |                  [0]{}: in 0x722-0x724 (2)
 0x720|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x722-0x723 (1)
@@ -1964,7 +1964,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |              code{}: 0x728-0x72f (7)
      |                                               |                |                t{}: 0x728-0x729 (1)
 0x720|                        00                     |        .       |                  n: 0 (valid) 0x728-0x729 (1)
-     |                                               |                |                  x[0:0]: 0x729-0x729 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x729-0x72f (6)
      |                                               |                |                  [0]{}: in 0x729-0x72b (2)
 0x720|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x729-0x72a (1)

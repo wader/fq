@@ -273,7 +273,7 @@ $ fq -d tzif dv Atyrau
 0x250|                              01               |          .     |      [7]: 1 standard_wall_indicator (valid) 0x25a-0x25b (1)
 0x250|                                 01            |           .    |      [8]: 1 standard_wall_indicator (valid) 0x25b-0x25c (1)
 0x250|                                    01         |            .   |      [9]: 1 standard_wall_indicator (valid) 0x25c-0x25d (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x25d-0x25d (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x25d-0x289 (44)
 0x250|                                       54 5a 69|             TZi|    magic: 0x545a6966 (valid) 0x25d-0x261 (4)
 0x260|66                                             |f               |
@@ -566,7 +566,7 @@ $ fq -d tzif dv Atyrau
 0x5e0|                                             01|               .|      [7]: 1 standard_wall_indicator (valid) 0x5ef-0x5f0 (1)
 0x5f0|01                                             |.               |      [8]: 1 standard_wall_indicator (valid) 0x5f0-0x5f1 (1)
 0x5f0|   01                                          | .              |      [9]: 1 standard_wall_indicator (valid) 0x5f1-0x5f2 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x5f2-0x5f2 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x5f2-0x5f4 (2)
 0x5f0|      0a                                       |  .             |    nl1: 10 (valid) 0x5f2-0x5f3 (1)
      |                                               |                |    tz_string: "" 0x5f3-0x5f3 (0)

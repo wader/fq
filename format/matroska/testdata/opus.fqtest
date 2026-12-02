@@ -278,7 +278,7 @@ $ fq -d matroska dv opus.mkv
 0x1a0|                        63 c0                  |        c.      |                  id: "targets" (0x63c0) (Specifies which other elements the metadata represented by the tag value applies to) 0x1a8-0x1aa (2)
      |                                               |                |                  type: "master"
 0x1a0|                              80               |          .     |                  size: 0 0x1aa-0x1ab (1)
-     |                                               |                |                  elements[0:0]: 0x1ab-0x1ab (0)
+     |                                               |                |                  elements[0:0]:
      |                                               |                |                [1]{}: element 0x1ab-0x1cf (36)
 0x1a0|                                 67 c8         |           g.   |                  id: "simple_tag" (0x67c8) (Contains general information about the target) 0x1ab-0x1ad (2)
      |                                               |                |                  type: "master"

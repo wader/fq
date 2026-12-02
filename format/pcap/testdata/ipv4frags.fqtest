@@ -125,4 +125,4 @@ $ fq -d pcap dv ipv4frags.pcap
   0x001|                        13 c2 00 01 14 2b d2 59|        .....+.Y|        content: raw bits 0x18-0x594 (1404)
   0x002|00 00 00 00 3d 2a 08 00 00 00 00 00 10 11 12 13|....=*..........|
   *    |until 0x593.7 (end) (1404)                     |                |
-       |                                               |                |  tcp_connections[0:0]: 0xbae-0xbae (0)
+       |                                               |                |  tcp_connections[0:0]:

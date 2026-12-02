@@ -66,9 +66,9 @@ $ fq -d tzif dv Kosrae
 0x080|                           2b 31 30 00         |         +10.   |      [3]: "+10" time_zone_designation 0x89-0x8d (4)
 0x080|                                       2b 31 32|             +12|      [4]: "+12" time_zone_designation 0x8d-0x91 (4)
 0x090|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x91-0x91 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x91-0x91 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x91-0x91 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x91-0xbd (44)
 0x090|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x91-0x95 (4)
 0x090|               32                              |     2          |    ver: "2" (0x32) (valid) 0x95-0x96 (1)
@@ -147,9 +147,9 @@ $ fq -d tzif dv Kosrae
 0x140|                                       2b 31 30|             +10|      [3]: "+10" time_zone_designation 0x14d-0x151 (4)
 0x150|00                                             |.               |
 0x150|   2b 31 32 00                                 | +12.           |      [4]: "+12" time_zone_designation 0x151-0x155 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x155-0x155 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x155-0x155 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x155-0x155 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x155-0x15f (10)
 0x150|               0a                              |     .          |    nl1: 10 (valid) 0x155-0x156 (1)
 0x150|                  3c 2b 31 31 3e 2d 31 31      |      <+11>-11  |    tz_string: "<+11>-11" 0x156-0x15e (8)

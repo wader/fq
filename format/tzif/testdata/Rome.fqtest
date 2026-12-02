@@ -387,7 +387,7 @@ $ fq -d tzif dv Rome
 0x3a0|         4c 4d 54 00                           |   LMT.         |      [0]: "LMT" time_zone_designation 0x3a3-0x3a7 (4)
 0x3a0|                     43 45 53 54 00            |       CEST.    |      [1]: "CEST" time_zone_designation 0x3a7-0x3ac (5)
 0x3a0|                                    43 45 54 00|            CET.|      [2]: "CET" time_zone_designation 0x3ac-0x3b0 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x3b0-0x3b0 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x3b0-0x3b7 (7)
 0x3b0|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x3b0-0x3b1 (1)
 0x3b0|   00                                          | .              |      [1]: 0 standard_wall_indicator (valid) 0x3b1-0x3b2 (1)
@@ -885,7 +885,7 @@ $ fq -d tzif dv Rome
 0xa10|                                    43 45 53 54|            CEST|      [2]: "CEST" time_zone_designation 0xa1c-0xa21 (5)
 0xa20|00                                             |.               |
 0xa20|   43 45 54 00                                 | CET.           |      [3]: "CET" time_zone_designation 0xa21-0xa25 (4)
-     |                                               |                |    leap_second_records[0:0]: 0xa25-0xa25 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0xa25-0xa2d (8)
 0xa20|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0xa25-0xa26 (1)
 0xa20|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0xa26-0xa27 (1)

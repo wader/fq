@@ -105,7 +105,7 @@ $ fq -d elf dv coredump
 0x00cd0|                        7f 03 00 00 00 00 00 00|        ........|          desc: raw bits 0xcd8-0x1018 (832)
 0x00ce0|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
 *      |until 0x1017.7 (832)                           |                |
-       |                                               |                |    [1]{}: program_header 0x78-0x2000 (8072)
+       |                                               |                |    [1]{}: program_header 0x78-0xb0 (56)
 0x00070|                        01 00 00 00            |        ....    |      type: "load" (1) (Loadable segment) 0x78-0x7c (4)
        |                                               |                |      flags{}: 0x7c-0x80 (4)
 0x00070|                                    04         |            .   |        unused0: 0 0x7c-0x7c.5 (0.5)
@@ -120,7 +120,7 @@ $ fq -d elf dv coredump
 0x000a0|00 10 00 00 00 00 00 00                        |........        |      memsz: 4096 0xa0-0xa8 (8)
 0x000a0|                        00 10 00 00 00 00 00 00|        ........|      align: 4096 0xa8-0xb0 (8)
        |                                               |                |      data: raw bits 0x2000-0x2000 (0)
-       |                                               |                |    [2]{}: program_header 0xb0-0x2000 (8016)
+       |                                               |                |    [2]{}: program_header 0xb0-0xe8 (56)
 0x000b0|01 00 00 00                                    |....            |      type: "load" (1) (Loadable segment) 0xb0-0xb4 (4)
        |                                               |                |      flags{}: 0xb4-0xb8 (4)
 0x000b0|            05                                 |    .           |        unused0: 0 0xb4-0xb4.5 (0.5)
@@ -135,7 +135,7 @@ $ fq -d elf dv coredump
 0x000d0|                        00 10 00 00 00 00 00 00|        ........|      memsz: 4096 0xd8-0xe0 (8)
 0x000e0|00 10 00 00 00 00 00 00                        |........        |      align: 4096 0xe0-0xe8 (8)
        |                                               |                |      data: raw bits 0x2000-0x2000 (0)
-       |                                               |                |    [3]{}: program_header 0xe8-0x2000 (7960)
+       |                                               |                |    [3]{}: program_header 0xe8-0x120 (56)
 0x000e0|                        01 00 00 00            |        ....    |      type: "load" (1) (Loadable segment) 0xe8-0xec (4)
        |                                               |                |      flags{}: 0xec-0xf0 (4)
 0x000e0|                                    04         |            .   |        unused0: 0 0xec-0xec.5 (0.5)
@@ -182,7 +182,7 @@ $ fq -d elf dv coredump
 0x00180|                        00 10 00 00 00 00 00 00|        ........|      align: 4096 0x188-0x190 (8)
 0x03000|00 20 b3 29 6f 55 00 00 00 00 00 00 00 00 00 00|. .)oU..........|      data: raw bits 0x3000-0x4000 (4096)
 *      |until 0x3fff.7 (4096)                          |                |
-       |                                               |                |    [6]{}: program_header 0x190-0x4000 (15984)
+       |                                               |                |    [6]{}: program_header 0x190-0x1c8 (56)
 0x00190|01 00 00 00                                    |....            |      type: "load" (1) (Loadable segment) 0x190-0x194 (4)
        |                                               |                |      flags{}: 0x194-0x198 (4)
 0x00190|            00                                 |    .           |        unused0: 0 0x194-0x194.5 (0.5)
@@ -213,7 +213,7 @@ $ fq -d elf dv coredump
 0x001f0|                        00 10 00 00 00 00 00 00|        ........|      align: 4096 0x1f8-0x200 (8)
 0x04000|ad 9b f8 6b d9 87 e7 ac 00 00 00 00 00 00 00 00|...k............|      data: raw bits 0x4000-0x5000 (4096)
 *      |until 0x4fff.7 (4096)                          |                |
-       |                                               |                |    [8]{}: program_header 0x200-0x5000 (19968)
+       |                                               |                |    [8]{}: program_header 0x200-0x238 (56)
 0x00200|01 00 00 00                                    |....            |      type: "load" (1) (Loadable segment) 0x200-0x204 (4)
        |                                               |                |      flags{}: 0x204-0x208 (4)
 0x00200|            04                                 |    .           |        unused0: 0 0x204-0x204.5 (0.5)
@@ -228,7 +228,7 @@ $ fq -d elf dv coredump
 0x00220|                        00 50 01 00 00 00 00 00|        .P......|      memsz: 86016 0x228-0x230 (8)
 0x00230|00 10 00 00 00 00 00 00                        |........        |      align: 4096 0x230-0x238 (8)
        |                                               |                |      data: raw bits 0x5000-0x5000 (0)
-       |                                               |                |    [9]{}: program_header 0x238-0x5000 (19912)
+       |                                               |                |    [9]{}: program_header 0x238-0x270 (56)
 0x00230|                        01 00 00 00            |        ....    |      type: "load" (1) (Loadable segment) 0x238-0x23c (4)
        |                                               |                |      flags{}: 0x23c-0x240 (4)
 0x00230|                                    05         |            .   |        unused0: 0 0x23c-0x23c.5 (0.5)
@@ -243,7 +243,7 @@ $ fq -d elf dv coredump
 0x00260|00 80 04 00 00 00 00 00                        |........        |      memsz: 294912 0x260-0x268 (8)
 0x00260|                        00 10 00 00 00 00 00 00|        ........|      align: 4096 0x268-0x270 (8)
        |                                               |                |      data: raw bits 0x5000-0x5000 (0)
-       |                                               |                |    [10]{}: program_header 0x270-0x5000 (19856)
+       |                                               |                |    [10]{}: program_header 0x270-0x2a8 (56)
 0x00270|01 00 00 00                                    |....            |      type: "load" (1) (Loadable segment) 0x270-0x274 (4)
        |                                               |                |      flags{}: 0x274-0x278 (4)
 0x00270|            04                                 |    .           |        unused0: 0 0x274-0x274.5 (0.5)
@@ -370,7 +370,7 @@ $ fq -d elf dv coredump
 0x00420|                        00 10 00 00 00 00 00 00|        ........|      align: 4096 0x428-0x430 (8)
 0x31000|48 c7 c0 60 00 00 00 0f 05 c3 cc cc cc cc cc cc|H..`............|      data: raw bits 0x31000-0x32000 (4096)
 *      |until 0x31fff.7 (end) (4096)                   |                |
-       |                                               |                |  section_headers[0:0]: 0x430-0x430 (0)
+       |                                               |                |  section_headers[0:0]:
 0x01010|                        00 00 00 00 00 00 00 00|        ........|  gap0: raw bits 0x1018-0x2000 (4072)
 0x01020|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
 *      |until 0x1fff.7 (4072)                          |                |

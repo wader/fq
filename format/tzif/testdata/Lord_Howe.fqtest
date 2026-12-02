@@ -275,9 +275,9 @@ $ fq -d tzif dv Lord_Howe
 0x290|                                       2b 31 30|             +10|      [3]: "+1030" time_zone_designation 0x29d-0x2a3 (6)
 0x2a0|33 30 00                                       |30.             |
 0x2a0|         2b 31 31 00                           |   +11.         |      [4]: "+11" time_zone_designation 0x2a3-0x2a7 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2a7-0x2a7 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x2a7-0x2a7 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2a7-0x2a7 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2a7-0x2d3 (44)
 0x2a0|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0x2a7-0x2ab (4)
 0x2a0|                                 32            |           2    |    ver: "2" (0x32) (valid) 0x2ab-0x2ac (1)
@@ -614,9 +614,9 @@ $ fq -d tzif dv Lord_Howe
 0x710|31 33 30 00                                    |130.            |
 0x710|            2b 31 30 33 30 00                  |    +1030.      |      [3]: "+1030" time_zone_designation 0x714-0x71a (6)
 0x710|                              2b 31 31 00      |          +11.  |      [4]: "+11" time_zone_designation 0x71a-0x71e (4)
-     |                                               |                |    leap_second_records[0:0]: 0x71e-0x71e (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x71e-0x71e (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x71e-0x71e (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x71e-0x744 (38)
 0x710|                                          0a   |              . |    nl1: 10 (valid) 0x71e-0x71f (1)
 0x710|                                             3c|               <|    tz_string: "<+1030>-10:30<+11>-11,M10.1.0,M4.1.0" 0x71f-0x743 (36)

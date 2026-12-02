@@ -35,7 +35,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
 0x010|                  60                           |      `         |              tag: 0x60 (valid) 0x16-0x17 (1)
      |                                               |                |              rt1{}: 0x17-0x18 (1)
 0x010|                     00                        |       .        |                n: 0 (valid) 0x17-0x18 (1)
-     |                                               |                |                x[0:0]: 0x18-0x18 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x18-0x1a (2)
 0x010|                        01                     |        .       |                n: 1 (valid) 0x18-0x19 (1)
      |                                               |                |                x[0:1]: 0x19-0x1a (1)
@@ -335,7 +335,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x306-0x30e (8)
      |                                               |                |                t{}: 0x306-0x307 (1)
 0x300|                  00                           |      .         |                  n: 0 (valid) 0x306-0x307 (1)
-     |                                               |                |                  x[0:0]: 0x307-0x307 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x307-0x30e (7)
      |                                               |                |                  [0]{}: in 0x307-0x309 (2)
 0x300|                     20                        |                |                    opcode: "local.get" (0x20) 0x307-0x308 (1)
@@ -353,7 +353,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x30f-0x317 (8)
      |                                               |                |                t{}: 0x30f-0x310 (1)
 0x300|                                             00|               .|                  n: 0 (valid) 0x30f-0x310 (1)
-     |                                               |                |                  x[0:0]: 0x310-0x310 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x310-0x317 (7)
      |                                               |                |                  [0]{}: in 0x310-0x312 (2)
 0x310|20                                             |                |                    opcode: "local.get" (0x20) 0x310-0x311 (1)
@@ -371,7 +371,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x318-0x320 (8)
      |                                               |                |                t{}: 0x318-0x319 (1)
 0x310|                        00                     |        .       |                  n: 0 (valid) 0x318-0x319 (1)
-     |                                               |                |                  x[0:0]: 0x319-0x319 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x319-0x320 (7)
      |                                               |                |                  [0]{}: in 0x319-0x31b (2)
 0x310|                           20                  |                |                    opcode: "local.get" (0x20) 0x319-0x31a (1)
@@ -389,7 +389,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x321-0x329 (8)
      |                                               |                |                t{}: 0x321-0x322 (1)
 0x320|   00                                          | .              |                  n: 0 (valid) 0x321-0x322 (1)
-     |                                               |                |                  x[0:0]: 0x322-0x322 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x322-0x329 (7)
      |                                               |                |                  [0]{}: in 0x322-0x324 (2)
 0x320|      20                                       |                |                    opcode: "local.get" (0x20) 0x322-0x323 (1)
@@ -407,7 +407,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x32a-0x332 (8)
      |                                               |                |                t{}: 0x32a-0x32b (1)
 0x320|                              00               |          .     |                  n: 0 (valid) 0x32a-0x32b (1)
-     |                                               |                |                  x[0:0]: 0x32b-0x32b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x32b-0x332 (7)
      |                                               |                |                  [0]{}: in 0x32b-0x32d (2)
 0x320|                                 20            |                |                    opcode: "local.get" (0x20) 0x32b-0x32c (1)
@@ -425,7 +425,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x333-0x339 (6)
      |                                               |                |                t{}: 0x333-0x334 (1)
 0x330|         00                                    |   .            |                  n: 0 (valid) 0x333-0x334 (1)
-     |                                               |                |                  x[0:0]: 0x334-0x334 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x334-0x339 (5)
      |                                               |                |                  [0]{}: in 0x334-0x336 (2)
 0x330|            20                                 |                |                    opcode: "local.get" (0x20) 0x334-0x335 (1)
@@ -440,7 +440,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x33a-0x340 (6)
      |                                               |                |                t{}: 0x33a-0x33b (1)
 0x330|                              00               |          .     |                  n: 0 (valid) 0x33a-0x33b (1)
-     |                                               |                |                  x[0:0]: 0x33b-0x33b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x33b-0x340 (5)
      |                                               |                |                  [0]{}: in 0x33b-0x33d (2)
 0x330|                                 20            |                |                    opcode: "local.get" (0x20) 0x33b-0x33c (1)
@@ -455,7 +455,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x341-0x369 (40)
      |                                               |                |                t{}: 0x341-0x342 (1)
 0x340|   00                                          | .              |                  n: 0 (valid) 0x341-0x342 (1)
-     |                                               |                |                  x[0:0]: 0x342-0x342 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x342-0x369 (39)
      |                                               |                |                  [0]{}: in 0x342-0x354 (18)
 0x340|      fd                                       |  .             |                    opcode: "vector" (0xfd) 0x342-0x343 (1)
@@ -477,7 +477,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x36a-0x392 (40)
      |                                               |                |                t{}: 0x36a-0x36b (1)
 0x360|                              00               |          .     |                  n: 0 (valid) 0x36a-0x36b (1)
-     |                                               |                |                  x[0:0]: 0x36b-0x36b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x36b-0x392 (39)
      |                                               |                |                  [0]{}: in 0x36b-0x37d (18)
 0x360|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x36b-0x36c (1)
@@ -499,7 +499,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x393-0x3bb (40)
      |                                               |                |                t{}: 0x393-0x394 (1)
 0x390|         00                                    |   .            |                  n: 0 (valid) 0x393-0x394 (1)
-     |                                               |                |                  x[0:0]: 0x394-0x394 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x394-0x3bb (39)
      |                                               |                |                  [0]{}: in 0x394-0x3a6 (18)
 0x390|            fd                                 |    .           |                    opcode: "vector" (0xfd) 0x394-0x395 (1)
@@ -521,7 +521,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x3bc-0x3e4 (40)
      |                                               |                |                t{}: 0x3bc-0x3bd (1)
 0x3b0|                                    00         |            .   |                  n: 0 (valid) 0x3bc-0x3bd (1)
-     |                                               |                |                  x[0:0]: 0x3bd-0x3bd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x3bd-0x3e4 (39)
      |                                               |                |                  [0]{}: in 0x3bd-0x3cf (18)
 0x3b0|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x3bd-0x3be (1)
@@ -543,7 +543,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x3e5-0x40d (40)
      |                                               |                |                t{}: 0x3e5-0x3e6 (1)
 0x3e0|               00                              |     .          |                  n: 0 (valid) 0x3e5-0x3e6 (1)
-     |                                               |                |                  x[0:0]: 0x3e6-0x3e6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x3e6-0x40d (39)
      |                                               |                |                  [0]{}: in 0x3e6-0x3f8 (18)
 0x3e0|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x3e6-0x3e7 (1)
@@ -565,7 +565,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x40e-0x436 (40)
      |                                               |                |                t{}: 0x40e-0x40f (1)
 0x400|                                          00   |              . |                  n: 0 (valid) 0x40e-0x40f (1)
-     |                                               |                |                  x[0:0]: 0x40f-0x40f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x40f-0x436 (39)
      |                                               |                |                  [0]{}: in 0x40f-0x421 (18)
 0x400|                                             fd|               .|                    opcode: "vector" (0xfd) 0x40f-0x410 (1)
@@ -587,7 +587,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x437-0x45f (40)
      |                                               |                |                t{}: 0x437-0x438 (1)
 0x430|                     00                        |       .        |                  n: 0 (valid) 0x437-0x438 (1)
-     |                                               |                |                  x[0:0]: 0x438-0x438 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x438-0x45f (39)
      |                                               |                |                  [0]{}: in 0x438-0x44a (18)
 0x430|                        fd                     |        .       |                    opcode: "vector" (0xfd) 0x438-0x439 (1)
@@ -609,7 +609,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x460-0x488 (40)
      |                                               |                |                t{}: 0x460-0x461 (1)
 0x460|00                                             |.               |                  n: 0 (valid) 0x460-0x461 (1)
-     |                                               |                |                  x[0:0]: 0x461-0x461 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x461-0x488 (39)
      |                                               |                |                  [0]{}: in 0x461-0x473 (18)
 0x460|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x461-0x462 (1)
@@ -631,7 +631,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x489-0x4b1 (40)
      |                                               |                |                t{}: 0x489-0x48a (1)
 0x480|                           00                  |         .      |                  n: 0 (valid) 0x489-0x48a (1)
-     |                                               |                |                  x[0:0]: 0x48a-0x48a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x48a-0x4b1 (39)
      |                                               |                |                  [0]{}: in 0x48a-0x49c (18)
 0x480|                              fd               |          .     |                    opcode: "vector" (0xfd) 0x48a-0x48b (1)
@@ -653,7 +653,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x4b2-0x4da (40)
      |                                               |                |                t{}: 0x4b2-0x4b3 (1)
 0x4b0|      00                                       |  .             |                  n: 0 (valid) 0x4b2-0x4b3 (1)
-     |                                               |                |                  x[0:0]: 0x4b3-0x4b3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x4b3-0x4da (39)
      |                                               |                |                  [0]{}: in 0x4b3-0x4c5 (18)
 0x4b0|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x4b3-0x4b4 (1)
@@ -675,7 +675,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x4db-0x4f1 (22)
      |                                               |                |                t{}: 0x4db-0x4dc (1)
 0x4d0|                                 00            |           .    |                  n: 0 (valid) 0x4db-0x4dc (1)
-     |                                               |                |                  x[0:0]: 0x4dc-0x4dc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x4dc-0x4f1 (21)
      |                                               |                |                  [0]{}: in 0x4dc-0x4ee (18)
 0x4d0|                                    fd         |            .   |                    opcode: "vector" (0xfd) 0x4dc-0x4dd (1)
@@ -692,7 +692,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x4f2-0x508 (22)
      |                                               |                |                t{}: 0x4f2-0x4f3 (1)
 0x4f0|      00                                       |  .             |                  n: 0 (valid) 0x4f2-0x4f3 (1)
-     |                                               |                |                  x[0:0]: 0x4f3-0x4f3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x4f3-0x508 (21)
      |                                               |                |                  [0]{}: in 0x4f3-0x505 (18)
 0x4f0|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x4f3-0x4f4 (1)
@@ -709,7 +709,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x509-0x521 (24)
      |                                               |                |                t{}: 0x509-0x50a (1)
 0x500|                           00                  |         .      |                  n: 0 (valid) 0x509-0x50a (1)
-     |                                               |                |                  x[0:0]: 0x50a-0x50a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x50a-0x521 (23)
      |                                               |                |                  [0]{}: in 0x50a-0x50c (2)
 0x500|                              20               |                |                    opcode: "local.get" (0x20) 0x50a-0x50b (1)
@@ -729,7 +729,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x522-0x53a (24)
      |                                               |                |                t{}: 0x522-0x523 (1)
 0x520|      00                                       |  .             |                  n: 0 (valid) 0x522-0x523 (1)
-     |                                               |                |                  x[0:0]: 0x523-0x523 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x523-0x53a (23)
      |                                               |                |                  [0]{}: in 0x523-0x525 (2)
 0x520|         20                                    |                |                    opcode: "local.get" (0x20) 0x523-0x524 (1)
@@ -749,7 +749,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x53b-0x553 (24)
      |                                               |                |                t{}: 0x53b-0x53c (1)
 0x530|                                 00            |           .    |                  n: 0 (valid) 0x53b-0x53c (1)
-     |                                               |                |                  x[0:0]: 0x53c-0x53c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x53c-0x553 (23)
      |                                               |                |                  [0]{}: in 0x53c-0x53e (2)
 0x530|                                    20         |                |                    opcode: "local.get" (0x20) 0x53c-0x53d (1)
@@ -768,7 +768,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x554-0x56c (24)
      |                                               |                |                t{}: 0x554-0x555 (1)
 0x550|            00                                 |    .           |                  n: 0 (valid) 0x554-0x555 (1)
-     |                                               |                |                  x[0:0]: 0x555-0x555 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x555-0x56c (23)
      |                                               |                |                  [0]{}: in 0x555-0x557 (2)
 0x550|               20                              |                |                    opcode: "local.get" (0x20) 0x555-0x556 (1)
@@ -788,7 +788,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x56d-0x585 (24)
      |                                               |                |                t{}: 0x56d-0x56e (1)
 0x560|                                       00      |             .  |                  n: 0 (valid) 0x56d-0x56e (1)
-     |                                               |                |                  x[0:0]: 0x56e-0x56e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x56e-0x585 (23)
      |                                               |                |                  [0]{}: in 0x56e-0x570 (2)
 0x560|                                          20   |                |                    opcode: "local.get" (0x20) 0x56e-0x56f (1)
@@ -808,7 +808,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x586-0x59e (24)
      |                                               |                |                t{}: 0x586-0x587 (1)
 0x580|                  00                           |      .         |                  n: 0 (valid) 0x586-0x587 (1)
-     |                                               |                |                  x[0:0]: 0x587-0x587 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x587-0x59e (23)
      |                                               |                |                  [0]{}: in 0x587-0x589 (2)
 0x580|                     20                        |                |                    opcode: "local.get" (0x20) 0x587-0x588 (1)
@@ -828,7 +828,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x59f-0x5b7 (24)
      |                                               |                |                t{}: 0x59f-0x5a0 (1)
 0x590|                                             00|               .|                  n: 0 (valid) 0x59f-0x5a0 (1)
-     |                                               |                |                  x[0:0]: 0x5a0-0x5a0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5a0-0x5b7 (23)
      |                                               |                |                  [0]{}: in 0x5a0-0x5a2 (2)
 0x5a0|20                                             |                |                    opcode: "local.get" (0x20) 0x5a0-0x5a1 (1)
@@ -848,7 +848,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x5b8-0x5d0 (24)
      |                                               |                |                t{}: 0x5b8-0x5b9 (1)
 0x5b0|                        00                     |        .       |                  n: 0 (valid) 0x5b8-0x5b9 (1)
-     |                                               |                |                  x[0:0]: 0x5b9-0x5b9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5b9-0x5d0 (23)
      |                                               |                |                  [0]{}: in 0x5b9-0x5bb (2)
 0x5b0|                           20                  |                |                    opcode: "local.get" (0x20) 0x5b9-0x5ba (1)
@@ -868,7 +868,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x5d1-0x5e9 (24)
      |                                               |                |                t{}: 0x5d1-0x5d2 (1)
 0x5d0|   00                                          | .              |                  n: 0 (valid) 0x5d1-0x5d2 (1)
-     |                                               |                |                  x[0:0]: 0x5d2-0x5d2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5d2-0x5e9 (23)
      |                                               |                |                  [0]{}: in 0x5d2-0x5d4 (2)
 0x5d0|      20                                       |                |                    opcode: "local.get" (0x20) 0x5d2-0x5d3 (1)
@@ -888,7 +888,7 @@ $ fq -d wasm dv simd_i8x16_arith2-0.wasm
      |                                               |                |              code{}: 0x5ea-0x602 (24)
      |                                               |                |                t{}: 0x5ea-0x5eb (1)
 0x5e0|                              00               |          .     |                  n: 0 (valid) 0x5ea-0x5eb (1)
-     |                                               |                |                  x[0:0]: 0x5eb-0x5eb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5eb-0x602 (23)
      |                                               |                |                  [0]{}: in 0x5eb-0x5ed (2)
 0x5e0|                                 20            |                |                    opcode: "local.get" (0x20) 0x5eb-0x5ec (1)

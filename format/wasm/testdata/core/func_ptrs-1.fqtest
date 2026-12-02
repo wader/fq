@@ -14,7 +14,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x10|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
     |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -124,7 +124,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x4f-0x53 (4)
     |                                               |                |                t{}: 0x4f-0x50 (1)
 0x40|                                             00|               .|                  n: 0 (valid) 0x4f-0x50 (1)
-    |                                               |                |                  x[0:0]: 0x50-0x50 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x50-0x53 (3)
     |                                               |                |                  [0]{}: in 0x50-0x52 (2)
 0x50|41                                             |A               |                    opcode: "i32.const" (0x41) 0x50-0x51 (1)
@@ -136,7 +136,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x54-0x58 (4)
     |                                               |                |                t{}: 0x54-0x55 (1)
 0x50|            00                                 |    .           |                  n: 0 (valid) 0x54-0x55 (1)
-    |                                               |                |                  x[0:0]: 0x55-0x55 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x55-0x58 (3)
     |                                               |                |                  [0]{}: in 0x55-0x57 (2)
 0x50|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x55-0x56 (1)
@@ -148,7 +148,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x59-0x5d (4)
     |                                               |                |                t{}: 0x59-0x5a (1)
 0x50|                           00                  |         .      |                  n: 0 (valid) 0x59-0x5a (1)
-    |                                               |                |                  x[0:0]: 0x5a-0x5a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x5a-0x5d (3)
     |                                               |                |                  [0]{}: in 0x5a-0x5c (2)
 0x50|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x5a-0x5b (1)
@@ -160,7 +160,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x5e-0x62 (4)
     |                                               |                |                t{}: 0x5e-0x5f (1)
 0x50|                                          00   |              . |                  n: 0 (valid) 0x5e-0x5f (1)
-    |                                               |                |                  x[0:0]: 0x5f-0x5f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x5f-0x62 (3)
     |                                               |                |                  [0]{}: in 0x5f-0x61 (2)
 0x50|                                             41|               A|                    opcode: "i32.const" (0x41) 0x5f-0x60 (1)
@@ -172,7 +172,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x63-0x67 (4)
     |                                               |                |                t{}: 0x63-0x64 (1)
 0x60|         00                                    |   .            |                  n: 0 (valid) 0x63-0x64 (1)
-    |                                               |                |                  x[0:0]: 0x64-0x64 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x64-0x67 (3)
     |                                               |                |                  [0]{}: in 0x64-0x66 (2)
 0x60|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x64-0x65 (1)
@@ -184,7 +184,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x68-0x6f (7)
     |                                               |                |                t{}: 0x68-0x69 (1)
 0x60|                        00                     |        .       |                  n: 0 (valid) 0x68-0x69 (1)
-    |                                               |                |                  x[0:0]: 0x69-0x69 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x69-0x6f (6)
     |                                               |                |                  [0]{}: in 0x69-0x6b (2)
 0x60|                           20                  |                |                    opcode: "local.get" (0x20) 0x69-0x6a (1)
@@ -200,7 +200,7 @@ $ fq -d wasm dv func_ptrs-1.wasm
     |                                               |                |              code{}: 0x70-0x77 (7)
     |                                               |                |                t{}: 0x70-0x71 (1)
 0x70|00                                             |.               |                  n: 0 (valid) 0x70-0x71 (1)
-    |                                               |                |                  x[0:0]: 0x71-0x71 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x71-0x77 (6)
     |                                               |                |                  [0]{}: in 0x71-0x73 (2)
 0x70|   20                                          |                |                    opcode: "local.get" (0x20) 0x71-0x72 (1)

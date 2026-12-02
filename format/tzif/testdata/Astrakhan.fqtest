@@ -189,7 +189,7 @@ $ fq -d tzif dv Astrakhan
 0x1a0|                                             2b|               +|      [2]: "+05" time_zone_designation 0x1af-0x1b3 (4)
 0x1b0|30 35 00                                       |05.             |
 0x1b0|         2b 30 34 00                           |   +04.         |      [3]: "+04" time_zone_designation 0x1b3-0x1b7 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1b7-0x1b7 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x1b7-0x1c0 (9)
 0x1b0|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x1b7-0x1b8 (1)
 0x1b0|                        00                     |        .       |      [1]: 0 standard_wall_indicator (valid) 0x1b8-0x1b9 (1)
@@ -200,7 +200,7 @@ $ fq -d tzif dv Astrakhan
 0x1b0|                                       01      |             .  |      [6]: 1 standard_wall_indicator (valid) 0x1bd-0x1be (1)
 0x1b0|                                          01   |              . |      [7]: 1 standard_wall_indicator (valid) 0x1be-0x1bf (1)
 0x1b0|                                             01|               .|      [8]: 1 standard_wall_indicator (valid) 0x1bf-0x1c0 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1c0-0x1c0 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1c0-0x1ec (44)
 0x1c0|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0x1c0-0x1c4 (4)
 0x1c0|            32                                 |    2           |    ver: "2" (0x32) (valid) 0x1c4-0x1c5 (1)
@@ -423,7 +423,7 @@ $ fq -d tzif dv Astrakhan
 0x470|30 33 00                                       |03.             |
 0x470|         2b 30 35 00                           |   +05.         |      [2]: "+05" time_zone_designation 0x473-0x477 (4)
 0x470|                     2b 30 34 00               |       +04.     |      [3]: "+04" time_zone_designation 0x477-0x47b (4)
-     |                                               |                |    leap_second_records[0:0]: 0x47b-0x47b (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x47b-0x484 (9)
 0x470|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x47b-0x47c (1)
 0x470|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x47c-0x47d (1)
@@ -434,7 +434,7 @@ $ fq -d tzif dv Astrakhan
 0x480|   01                                          | .              |      [6]: 1 standard_wall_indicator (valid) 0x481-0x482 (1)
 0x480|      01                                       |  .             |      [7]: 1 standard_wall_indicator (valid) 0x482-0x483 (1)
 0x480|         01                                    |   .            |      [8]: 1 standard_wall_indicator (valid) 0x483-0x484 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x484-0x484 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x484-0x48d (9)
 0x480|            0a                                 |    .           |    nl1: 10 (valid) 0x484-0x485 (1)
 0x480|               3c 2b 30 34 3e 2d 34            |     <+04>-4    |    tz_string: "<+04>-4" 0x485-0x48c (7)

@@ -101,9 +101,9 @@ $ fq -d tzif dv Rarotonga
 0x0e0|31 30 33 30 00                                 |1030.           |
 0x0e0|               2d 31 30 00                     |     -10.       |      [2]: "-10" time_zone_designation 0xe5-0xe9 (4)
 0x0e0|                           2d 30 39 33 30 00   |         -0930. |      [3]: "-0930" time_zone_designation 0xe9-0xef (6)
-     |                                               |                |    leap_second_records[0:0]: 0xef-0xef (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0xef-0xef (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0xef-0xef (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xef-0x11b (44)
 0x0e0|                                             54|               T|    magic: 0x545a6966 (valid) 0xef-0xf3 (4)
 0x0f0|5a 69 66                                       |Zif             |
@@ -221,9 +221,9 @@ $ fq -d tzif dv Rarotonga
 0x240|                        2d 31 30 00            |        -10.    |      [2]: "-10" time_zone_designation 0x248-0x24c (4)
 0x240|                                    2d 30 39 33|            -093|      [3]: "-0930" time_zone_designation 0x24c-0x252 (6)
 0x250|30 00                                          |0.              |
-     |                                               |                |    leap_second_records[0:0]: 0x252-0x252 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x252-0x252 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x252-0x252 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x252-0x25b (9)
 0x250|      0a                                       |  .             |    nl1: 10 (valid) 0x252-0x253 (1)
 0x250|         3c 2d 31 30 3e 31 30                  |   <-10>10      |    tz_string: "<-10>10" 0x253-0x25a (7)

@@ -28,7 +28,7 @@ $ fq -d wasm dv address-3.wasm
 0x10|      7f                                       |  .             |                  [0]: "i32" (0x7f) t 0x12-0x13 (1)
     |                                               |                |              rt2{}: 0x13-0x14 (1)
 0x10|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-    |                                               |                |                x[0:0]: 0x14-0x14 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x14-0x1d (9)
 0x10|            03                                 |    .           |      id: "function_section" (3) 0x14-0x15 (1)
 0x10|               07                              |     .          |      size: 7 (valid) 0x15-0x16 (1)
@@ -116,7 +116,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x69-0x70 (7)
     |                                               |                |                t{}: 0x69-0x6a (1)
 0x60|                           00                  |         .      |                  n: 0 (valid) 0x69-0x6a (1)
-    |                                               |                |                  x[0:0]: 0x6a-0x6a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x6a-0x70 (6)
     |                                               |                |                  [0]{}: in 0x6a-0x6c (2)
 0x60|                              20               |                |                    opcode: "local.get" (0x20) 0x6a-0x6b (1)
@@ -133,7 +133,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x71-0x78 (7)
     |                                               |                |                t{}: 0x71-0x72 (1)
 0x70|   00                                          | .              |                  n: 0 (valid) 0x71-0x72 (1)
-    |                                               |                |                  x[0:0]: 0x72-0x72 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x72-0x78 (6)
     |                                               |                |                  [0]{}: in 0x72-0x74 (2)
 0x70|      20                                       |                |                    opcode: "local.get" (0x20) 0x72-0x73 (1)
@@ -150,7 +150,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x79-0x80 (7)
     |                                               |                |                t{}: 0x79-0x7a (1)
 0x70|                           00                  |         .      |                  n: 0 (valid) 0x79-0x7a (1)
-    |                                               |                |                  x[0:0]: 0x7a-0x7a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x7a-0x80 (6)
     |                                               |                |                  [0]{}: in 0x7a-0x7c (2)
 0x70|                              20               |                |                    opcode: "local.get" (0x20) 0x7a-0x7b (1)
@@ -167,7 +167,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x81-0x88 (7)
     |                                               |                |                t{}: 0x81-0x82 (1)
 0x80|   00                                          | .              |                  n: 0 (valid) 0x81-0x82 (1)
-    |                                               |                |                  x[0:0]: 0x82-0x82 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x82-0x88 (6)
     |                                               |                |                  [0]{}: in 0x82-0x84 (2)
 0x80|      20                                       |                |                    opcode: "local.get" (0x20) 0x82-0x83 (1)
@@ -184,7 +184,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x89-0x90 (7)
     |                                               |                |                t{}: 0x89-0x8a (1)
 0x80|                           00                  |         .      |                  n: 0 (valid) 0x89-0x8a (1)
-    |                                               |                |                  x[0:0]: 0x8a-0x8a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x8a-0x90 (6)
     |                                               |                |                  [0]{}: in 0x8a-0x8c (2)
 0x80|                              20               |                |                    opcode: "local.get" (0x20) 0x8a-0x8b (1)
@@ -201,7 +201,7 @@ $ fq -d wasm dv address-3.wasm
     |                                               |                |              code{}: 0x91-0x9d (12)
     |                                               |                |                t{}: 0x91-0x92 (1)
 0x90|   00                                          | .              |                  n: 0 (valid) 0x91-0x92 (1)
-    |                                               |                |                  x[0:0]: 0x92-0x92 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x92-0x9d (11)
     |                                               |                |                  [0]{}: in 0x92-0x94 (2)
 0x90|      20                                       |                |                    opcode: "local.get" (0x20) 0x92-0x93 (1)

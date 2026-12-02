@@ -247,7 +247,7 @@ $ fq -d tzif dv Kaliningrad
 0x220|                                    4d 53 44 00|            MSD.|      [5]: "MSD" time_zone_designation 0x22c-0x230 (4)
 0x230|4d 53 4b 00                                    |MSK.            |      [6]: "MSK" time_zone_designation 0x230-0x234 (4)
 0x230|            2b 30 33 00                        |    +03.        |      [7]: "+03" time_zone_designation 0x234-0x238 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x238-0x238 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x238-0x247 (15)
 0x230|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x238-0x239 (1)
 0x230|                           00                  |         .      |      [1]: 0 standard_wall_indicator (valid) 0x239-0x23a (1)
@@ -264,7 +264,7 @@ $ fq -d tzif dv Kaliningrad
 0x240|            01                                 |    .           |      [12]: 1 standard_wall_indicator (valid) 0x244-0x245 (1)
 0x240|               01                              |     .          |      [13]: 1 standard_wall_indicator (valid) 0x245-0x246 (1)
 0x240|                  01                           |      .         |      [14]: 1 standard_wall_indicator (valid) 0x246-0x247 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x247-0x247 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x247-0x273 (44)
 0x240|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0x247-0x24b (4)
 0x240|                                 32            |           2    |    ver: "2" (0x32) (valid) 0x24b-0x24c (1)
@@ -556,7 +556,7 @@ $ fq -d tzif dv Kaliningrad
 0x5b0|         4d 53 44 00                           |   MSD.         |      [5]: "MSD" time_zone_designation 0x5b3-0x5b7 (4)
 0x5b0|                     4d 53 4b 00               |       MSK.     |      [6]: "MSK" time_zone_designation 0x5b7-0x5bb (4)
 0x5b0|                                 2b 30 33 00   |           +03. |      [7]: "+03" time_zone_designation 0x5bb-0x5bf (4)
-     |                                               |                |    leap_second_records[0:0]: 0x5bf-0x5bf (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x5bf-0x5ce (15)
 0x5b0|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x5bf-0x5c0 (1)
 0x5c0|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x5c0-0x5c1 (1)
@@ -573,7 +573,7 @@ $ fq -d tzif dv Kaliningrad
 0x5c0|                                 01            |           .    |      [12]: 1 standard_wall_indicator (valid) 0x5cb-0x5cc (1)
 0x5c0|                                    01         |            .   |      [13]: 1 standard_wall_indicator (valid) 0x5cc-0x5cd (1)
 0x5c0|                                       01      |             .  |      [14]: 1 standard_wall_indicator (valid) 0x5cd-0x5ce (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x5ce-0x5ce (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x5ce-0x5d5 (7)
 0x5c0|                                          0a   |              . |    nl1: 10 (valid) 0x5ce-0x5cf (1)
 0x5c0|                                             45|               E|    tz_string: "EET-2" 0x5cf-0x5d4 (5)

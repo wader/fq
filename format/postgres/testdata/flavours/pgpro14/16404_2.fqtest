@@ -5,7 +5,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x2900|00 00 06 00                                    |....            |      ip_blkid: 393216 0x2900-0x2904 (4)
 0x2900|            01 00                              |    ..          |      ip_posid: 1 0x2904-0x2906 (2)
 0x2900|                  10 20                        |      .         |    t_info: 8208 0x2906-0x2908 (2)
-      |                                               |                |    flags{}: 0x2908-0x2908 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -16,7 +16,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3fe0|00 00 00 00                                    |....            |      ip_blkid: 0 0x3fe0-0x3fe4 (4)
 0x3fe0|            01 00                              |    ..          |      ip_posid: 1 0x3fe4-0x3fe6 (2)
 0x3fe0|                  10 00                        |      ..        |    t_info: 16 0x3fe6-0x3fe8 (2)
-      |                                               |                |    flags{}: 0x3fe8-0x3fe8 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -27,7 +27,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3fd0|00 00 00 00                                    |....            |      ip_blkid: 0 0x3fd0-0x3fd4 (4)
 0x3fd0|            02 00                              |    ..          |      ip_posid: 2 0x3fd4-0x3fd6 (2)
 0x3fd0|                  10 00                        |      ..        |    t_info: 16 0x3fd6-0x3fd8 (2)
-      |                                               |                |    flags{}: 0x3fd8-0x3fd8 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -38,7 +38,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3fc0|00 00 00 00                                    |....            |      ip_blkid: 0 0x3fc0-0x3fc4 (4)
 0x3fc0|            03 00                              |    ..          |      ip_posid: 3 0x3fc4-0x3fc6 (2)
 0x3fc0|                  10 00                        |      ..        |    t_info: 16 0x3fc6-0x3fc8 (2)
-      |                                               |                |    flags{}: 0x3fc8-0x3fc8 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -49,7 +49,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3fb0|00 00 00 00                                    |....            |      ip_blkid: 0 0x3fb0-0x3fb4 (4)
 0x3fb0|            04 00                              |    ..          |      ip_posid: 4 0x3fb4-0x3fb6 (2)
 0x3fb0|                  10 00                        |      ..        |    t_info: 16 0x3fb6-0x3fb8 (2)
-      |                                               |                |    flags{}: 0x3fb8-0x3fb8 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -60,7 +60,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3fa0|00 00 00 00                                    |....            |      ip_blkid: 0 0x3fa0-0x3fa4 (4)
 0x3fa0|            05 00                              |    ..          |      ip_posid: 5 0x3fa4-0x3fa6 (2)
 0x3fa0|                  10 00                        |      ..        |    t_info: 16 0x3fa6-0x3fa8 (2)
-      |                                               |                |    flags{}: 0x3fa8-0x3fa8 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -71,7 +71,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3f90|00 00 00 00                                    |....            |      ip_blkid: 0 0x3f90-0x3f94 (4)
 0x3f90|            06 00                              |    ..          |      ip_posid: 6 0x3f94-0x3f96 (2)
 0x3f90|                  10 00                        |      ..        |    t_info: 16 0x3f96-0x3f98 (2)
-      |                                               |                |    flags{}: 0x3f98-0x3f98 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -82,7 +82,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3f80|00 00 00 00                                    |....            |      ip_blkid: 0 0x3f80-0x3f84 (4)
 0x3f80|            07 00                              |    ..          |      ip_posid: 7 0x3f84-0x3f86 (2)
 0x3f80|                  10 00                        |      ..        |    t_info: 16 0x3f86-0x3f88 (2)
-      |                                               |                |    flags{}: 0x3f88-0x3f88 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -93,7 +93,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3f70|00 00 00 00                                    |....            |      ip_blkid: 0 0x3f70-0x3f74 (4)
 0x3f70|            08 00                              |    ..          |      ip_posid: 8 0x3f74-0x3f76 (2)
 0x3f70|                  10 00                        |      ..        |    t_info: 16 0x3f76-0x3f78 (2)
-      |                                               |                |    flags{}: 0x3f78-0x3f78 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16
@@ -104,7 +104,7 @@ $ fq -d pg_btree ".[1].tuples[0,1,2,3,4,5,6,7,8,9] | dv" 16404
 0x3f60|00 00 00 00                                    |....            |      ip_blkid: 0 0x3f60-0x3f64 (4)
 0x3f60|            09 00                              |    ..          |      ip_posid: 9 0x3f64-0x3f66 (2)
 0x3f60|                  10 00                        |      ..        |    t_info: 16 0x3f66-0x3f68 (2)
-      |                                               |                |    flags{}: 0x3f68-0x3f68 (0)
+      |                                               |                |    flags{}:
       |                                               |                |      has_nulls: false
       |                                               |                |      has_var_widths: false
       |                                               |                |    size: 16

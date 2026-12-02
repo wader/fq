@@ -131,7 +131,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xac-0xb6 (10)
     |                                               |                |                t{}: 0xac-0xad (1)
 0xa0|                                    00         |            .   |                  n: 0 (valid) 0xac-0xad (1)
-    |                                               |                |                  x[0:0]: 0xad-0xad (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xad-0xb6 (9)
     |                                               |                |                  [0]{}: in 0xad-0xaf (2)
 0xa0|                                       20      |                |                    opcode: "local.get" (0x20) 0xad-0xae (1)
@@ -153,7 +153,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xb7-0xc1 (10)
     |                                               |                |                t{}: 0xb7-0xb8 (1)
 0xb0|                     00                        |       .        |                  n: 0 (valid) 0xb7-0xb8 (1)
-    |                                               |                |                  x[0:0]: 0xb8-0xb8 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xb8-0xc1 (9)
     |                                               |                |                  [0]{}: in 0xb8-0xba (2)
 0xb0|                        20                     |                |                    opcode: "local.get" (0x20) 0xb8-0xb9 (1)
@@ -175,7 +175,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xc2-0xcc (10)
     |                                               |                |                t{}: 0xc2-0xc3 (1)
 0xc0|      00                                       |  .             |                  n: 0 (valid) 0xc2-0xc3 (1)
-    |                                               |                |                  x[0:0]: 0xc3-0xc3 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xc3-0xcc (9)
     |                                               |                |                  [0]{}: in 0xc3-0xc5 (2)
 0xc0|         20                                    |                |                    opcode: "local.get" (0x20) 0xc3-0xc4 (1)
@@ -197,7 +197,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xcd-0xd7 (10)
     |                                               |                |                t{}: 0xcd-0xce (1)
 0xc0|                                       00      |             .  |                  n: 0 (valid) 0xcd-0xce (1)
-    |                                               |                |                  x[0:0]: 0xce-0xce (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xce-0xd7 (9)
     |                                               |                |                  [0]{}: in 0xce-0xd0 (2)
 0xc0|                                          20   |                |                    opcode: "local.get" (0x20) 0xce-0xcf (1)
@@ -219,7 +219,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xd8-0xe2 (10)
     |                                               |                |                t{}: 0xd8-0xd9 (1)
 0xd0|                        00                     |        .       |                  n: 0 (valid) 0xd8-0xd9 (1)
-    |                                               |                |                  x[0:0]: 0xd9-0xd9 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xd9-0xe2 (9)
     |                                               |                |                  [0]{}: in 0xd9-0xdb (2)
 0xd0|                           20                  |                |                    opcode: "local.get" (0x20) 0xd9-0xda (1)
@@ -241,7 +241,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xe3-0xed (10)
     |                                               |                |                t{}: 0xe3-0xe4 (1)
 0xe0|         00                                    |   .            |                  n: 0 (valid) 0xe3-0xe4 (1)
-    |                                               |                |                  x[0:0]: 0xe4-0xe4 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0xe4-0xed (9)
     |                                               |                |                  [0]{}: in 0xe4-0xe6 (2)
 0xe0|            20                                 |                |                    opcode: "local.get" (0x20) 0xe4-0xe5 (1)
@@ -263,7 +263,7 @@ $ fq -d wasm dv float_exprs-76.wasm
     |                                               |                |              code{}: 0xee-0xf6 (8)
     |                                               |                |                t{}: 0xee-0xef (1)
 0xe0|                                          00   |              . |                  n: 0 (valid) 0xee-0xef (1)
-    |                                               |                |                  x[0:0]: 0xef-0xef (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xef-0xf6 (7)
     |                                               |                |                  [0]{}: in 0xef-0xf1 (2)
 0xe0|                                             20|                |                    opcode: "local.get" (0x20) 0xef-0xf0 (1)

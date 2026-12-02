@@ -280,7 +280,7 @@ $ fq -d tzif dv Qyzylorda
 0x260|                     01                        |       .        |      [8]: 1 standard_wall_indicator (valid) 0x267-0x268 (1)
 0x260|                        01                     |        .       |      [9]: 1 standard_wall_indicator (valid) 0x268-0x269 (1)
 0x260|                           00                  |         .      |      [10]: 0 standard_wall_indicator (valid) 0x269-0x26a (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x26a-0x26a (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x26a-0x296 (44)
 0x260|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x26a-0x26e (4)
 0x260|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x26e-0x26f (1)
@@ -597,7 +597,7 @@ $ fq -d tzif dv Qyzylorda
 0x610|   01                                          | .              |      [8]: 1 standard_wall_indicator (valid) 0x611-0x612 (1)
 0x610|      01                                       |  .             |      [9]: 1 standard_wall_indicator (valid) 0x612-0x613 (1)
 0x610|         00                                    |   .            |      [10]: 0 standard_wall_indicator (valid) 0x613-0x614 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x614-0x614 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x614-0x616 (2)
 0x610|            0a                                 |    .           |    nl1: 10 (valid) 0x614-0x615 (1)
      |                                               |                |    tz_string: "" 0x615-0x615 (0)

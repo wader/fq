@@ -78,13 +78,13 @@ $ fq -d tzif dv Lindeman
 0x0b0|00                                             |.               |
 0x0b0|   41 45 44 54 00                              | AEDT.          |      [1]: "AEDT" time_zone_designation 0xb1-0xb6 (5)
 0x0b0|                  41 45 53 54 00               |      AEST.     |      [2]: "AEST" time_zone_designation 0xb6-0xbb (5)
-     |                                               |                |    leap_second_records[0:0]: 0xbb-0xbb (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0xbb-0xbf (4)
 0x0b0|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0xbb-0xbc (1)
 0x0b0|                                    01         |            .   |      [1]: 1 standard_wall_indicator (valid) 0xbc-0xbd (1)
 0x0b0|                                       01      |             .  |      [2]: 1 standard_wall_indicator (valid) 0xbd-0xbe (1)
 0x0b0|                                          00   |              . |      [3]: 0 standard_wall_indicator (valid) 0xbe-0xbf (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0xbf-0xbf (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xbf-0xeb (44)
 0x0b0|                                             54|               T|    magic: 0x545a6966 (valid) 0xbf-0xc3 (4)
 0x0c0|5a 69 66                                       |Zif             |
@@ -176,13 +176,13 @@ $ fq -d tzif dv Lindeman
 0x1c0|4c 4d 54 00                                    |LMT.            |      [0]: "LMT" time_zone_designation 0x1c0-0x1c4 (4)
 0x1c0|            41 45 44 54 00                     |    AEDT.       |      [1]: "AEDT" time_zone_designation 0x1c4-0x1c9 (5)
 0x1c0|                           41 45 53 54 00      |         AEST.  |      [2]: "AEST" time_zone_designation 0x1c9-0x1ce (5)
-     |                                               |                |    leap_second_records[0:0]: 0x1ce-0x1ce (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x1ce-0x1d2 (4)
 0x1c0|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0x1ce-0x1cf (1)
 0x1c0|                                             01|               .|      [1]: 1 standard_wall_indicator (valid) 0x1cf-0x1d0 (1)
 0x1d0|01                                             |.               |      [2]: 1 standard_wall_indicator (valid) 0x1d0-0x1d1 (1)
 0x1d0|   00                                          | .              |      [3]: 0 standard_wall_indicator (valid) 0x1d1-0x1d2 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1d2-0x1d2 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x1d2-0x1db (9)
 0x1d0|      0a                                       |  .             |    nl1: 10 (valid) 0x1d2-0x1d3 (1)
 0x1d0|         41 45 53 54 2d 31 30                  |   AEST-10      |    tz_string: "AEST-10" 0x1d3-0x1da (7)
