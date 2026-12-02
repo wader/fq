@@ -235,8 +235,8 @@ $ fq -d tzif dv Ulaanbaatar
      |                                               |                |      [26]{}: leap_second_record 0x223-0x22b (8)
 0x220|         58 68 46 9a                           |   XhF.         |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x223-0x227 (4)
 0x220|                     00 00 00 1b               |       ....     |        corr: 27 0x227-0x22b (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x22b-0x22b (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x22b-0x22b (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x22b-0x257 (44)
 0x220|                                 54 5a 69 66   |           TZif |    magic: 0x545a6966 (valid) 0x22b-0x22f (4)
 0x220|                                             32|               2|    ver: "2" (0x32) (valid) 0x22f-0x230 (1)
@@ -505,8 +505,8 @@ $ fq -d tzif dv Ulaanbaatar
      |                                               |                |      [26]{}: leap_second_record 0x582-0x58e (12)
 0x580|      00 00 00 00 58 68 46 9a                  |  ....XhF.      |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x582-0x58a (8)
 0x580|                              00 00 00 1b      |          ....  |        corr: 27 0x58a-0x58e (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x58e-0x58e (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x58e-0x58e (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x58e-0x590 (2)
 0x580|                                          0a   |              . |    nl1: 10 (valid) 0x58e-0x58f (1)
      |                                               |                |    tz_string: "" 0x58f-0x58f (0)

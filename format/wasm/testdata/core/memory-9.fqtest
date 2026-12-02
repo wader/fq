@@ -14,7 +14,7 @@ $ fq -d wasm dv memory-9.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv memory-9.wasm
 0x000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
      |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-     |                                               |                |                x[0:0]: 0x11-0x11 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x010|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
      |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -189,7 +189,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0xda-0x128 (78)
      |                                               |                |                t{}: 0xda-0xdb (1)
 0x0d0|                              00               |          .     |                  n: 0 (valid) 0xda-0xdb (1)
-     |                                               |                |                  x[0:0]: 0xdb-0xdb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:40]: 0xdb-0x128 (77)
      |                                               |                |                  [0]{}: in 0xdb-0xdd (2)
 0x0d0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0xdb-0xdc (1)
@@ -317,7 +317,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x129-0x161 (56)
      |                                               |                |                t{}: 0x129-0x12a (1)
 0x120|                           00                  |         .      |                  n: 0 (valid) 0x129-0x12a (1)
-     |                                               |                |                  x[0:0]: 0x12a-0x12a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:18]: 0x12a-0x161 (55)
      |                                               |                |                  [0]{}: in 0x12a-0x12c (2)
 0x120|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x12a-0x12b (1)
@@ -392,7 +392,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x162-0x170 (14)
      |                                               |                |                t{}: 0x162-0x163 (1)
 0x160|      00                                       |  .             |                  n: 0 (valid) 0x162-0x163 (1)
-     |                                               |                |                  x[0:0]: 0x163-0x163 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x163-0x170 (13)
      |                                               |                |                  [0]{}: in 0x163-0x165 (2)
 0x160|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0x163-0x164 (1)
@@ -420,7 +420,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x171-0x17f (14)
      |                                               |                |                t{}: 0x171-0x172 (1)
 0x170|   00                                          | .              |                  n: 0 (valid) 0x171-0x172 (1)
-     |                                               |                |                  x[0:0]: 0x172-0x172 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x172-0x17f (13)
      |                                               |                |                  [0]{}: in 0x172-0x174 (2)
 0x170|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x172-0x173 (1)
@@ -448,7 +448,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x180-0x18e (14)
      |                                               |                |                t{}: 0x180-0x181 (1)
 0x180|00                                             |.               |                  n: 0 (valid) 0x180-0x181 (1)
-     |                                               |                |                  x[0:0]: 0x181-0x181 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x181-0x18e (13)
      |                                               |                |                  [0]{}: in 0x181-0x183 (2)
 0x180|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x181-0x182 (1)
@@ -476,7 +476,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x18f-0x19d (14)
      |                                               |                |                t{}: 0x18f-0x190 (1)
 0x180|                                             00|               .|                  n: 0 (valid) 0x18f-0x190 (1)
-     |                                               |                |                  x[0:0]: 0x190-0x190 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x190-0x19d (13)
      |                                               |                |                  [0]{}: in 0x190-0x192 (2)
 0x190|41                                             |A               |                    opcode: "i32.const" (0x41) 0x190-0x191 (1)
@@ -504,7 +504,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x19e-0x1ac (14)
      |                                               |                |                t{}: 0x19e-0x19f (1)
 0x190|                                          00   |              . |                  n: 0 (valid) 0x19e-0x19f (1)
-     |                                               |                |                  x[0:0]: 0x19f-0x19f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x19f-0x1ac (13)
      |                                               |                |                  [0]{}: in 0x19f-0x1a1 (2)
 0x190|                                             41|               A|                    opcode: "i32.const" (0x41) 0x19f-0x1a0 (1)
@@ -532,7 +532,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x1ad-0x1bb (14)
      |                                               |                |                t{}: 0x1ad-0x1ae (1)
 0x1a0|                                       00      |             .  |                  n: 0 (valid) 0x1ad-0x1ae (1)
-     |                                               |                |                  x[0:0]: 0x1ae-0x1ae (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1ae-0x1bb (13)
      |                                               |                |                  [0]{}: in 0x1ae-0x1b0 (2)
 0x1a0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x1ae-0x1af (1)
@@ -560,7 +560,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x1bc-0x1ca (14)
      |                                               |                |                t{}: 0x1bc-0x1bd (1)
 0x1b0|                                    00         |            .   |                  n: 0 (valid) 0x1bc-0x1bd (1)
-     |                                               |                |                  x[0:0]: 0x1bd-0x1bd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1bd-0x1ca (13)
      |                                               |                |                  [0]{}: in 0x1bd-0x1bf (2)
 0x1b0|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x1bd-0x1be (1)
@@ -588,7 +588,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x1cb-0x1d9 (14)
      |                                               |                |                t{}: 0x1cb-0x1cc (1)
 0x1c0|                                 00            |           .    |                  n: 0 (valid) 0x1cb-0x1cc (1)
-     |                                               |                |                  x[0:0]: 0x1cc-0x1cc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1cc-0x1d9 (13)
      |                                               |                |                  [0]{}: in 0x1cc-0x1ce (2)
 0x1c0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x1cc-0x1cd (1)
@@ -616,7 +616,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x1da-0x1e8 (14)
      |                                               |                |                t{}: 0x1da-0x1db (1)
 0x1d0|                              00               |          .     |                  n: 0 (valid) 0x1da-0x1db (1)
-     |                                               |                |                  x[0:0]: 0x1db-0x1db (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1db-0x1e8 (13)
      |                                               |                |                  [0]{}: in 0x1db-0x1dd (2)
 0x1d0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x1db-0x1dc (1)
@@ -644,7 +644,7 @@ $ fq -d wasm dv memory-9.wasm
      |                                               |                |              code{}: 0x1e9-0x1f7 (14)
      |                                               |                |                t{}: 0x1e9-0x1ea (1)
 0x1e0|                           00                  |         .      |                  n: 0 (valid) 0x1e9-0x1ea (1)
-     |                                               |                |                  x[0:0]: 0x1ea-0x1ea (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1ea-0x1f7 (13)
      |                                               |                |                  [0]{}: in 0x1ea-0x1ec (2)
 0x1e0|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x1ea-0x1eb (1)

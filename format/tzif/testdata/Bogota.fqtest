@@ -143,8 +143,8 @@ $ fq -d tzif dv Bogota
 0x130|                                       58 68 46|             XhF|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x13d-0x141 (4)
 0x140|9a                                             |.               |
 0x140|   00 00 00 1b                                 | ....           |        corr: 27 0x141-0x145 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x145-0x145 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x145-0x145 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x145-0x171 (44)
 0x140|               54 5a 69 66                     |     TZif       |    magic: 0x545a6966 (valid) 0x145-0x149 (4)
 0x140|                           32                  |         2      |    ver: "2" (0x32) (valid) 0x149-0x14a (1)
@@ -299,8 +299,8 @@ $ fq -d tzif dv Bogota
 0x2f0|                                          00 00|              ..|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x2fe-0x306 (8)
 0x300|00 00 58 68 46 9a                              |..XhF.          |
 0x300|                  00 00 00 1b                  |      ....      |        corr: 27 0x306-0x30a (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x30a-0x30a (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x30a-0x30a (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x30a-0x30c (2)
 0x300|                              0a               |          .     |    nl1: 10 (valid) 0x30a-0x30b (1)
      |                                               |                |    tz_string: "" 0x30b-0x30b (0)

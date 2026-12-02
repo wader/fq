@@ -127,7 +127,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xb3-0xc1 (14)
      |                                               |                |                t{}: 0xb3-0xb4 (1)
 0x0b0|         00                                    |   .            |                  n: 0 (valid) 0xb3-0xb4 (1)
-     |                                               |                |                  x[0:0]: 0xb4-0xb4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0xb4-0xc1 (13)
      |                                               |                |                  [0]{}: in 0xb4-0xb6 (2)
 0x0b0|            20                                 |                |                    opcode: "local.get" (0x20) 0xb4-0xb5 (1)
@@ -151,7 +151,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xc2-0xd0 (14)
      |                                               |                |                t{}: 0xc2-0xc3 (1)
 0x0c0|      00                                       |  .             |                  n: 0 (valid) 0xc2-0xc3 (1)
-     |                                               |                |                  x[0:0]: 0xc3-0xc3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0xc3-0xd0 (13)
      |                                               |                |                  [0]{}: in 0xc3-0xc5 (2)
 0x0c0|         20                                    |                |                    opcode: "local.get" (0x20) 0xc3-0xc4 (1)
@@ -175,7 +175,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xd1-0xdf (14)
      |                                               |                |                t{}: 0xd1-0xd2 (1)
 0x0d0|   00                                          | .              |                  n: 0 (valid) 0xd1-0xd2 (1)
-     |                                               |                |                  x[0:0]: 0xd2-0xd2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0xd2-0xdf (13)
      |                                               |                |                  [0]{}: in 0xd2-0xd4 (2)
 0x0d0|      20                                       |                |                    opcode: "local.get" (0x20) 0xd2-0xd3 (1)
@@ -199,7 +199,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xe0-0xee (14)
      |                                               |                |                t{}: 0xe0-0xe1 (1)
 0x0e0|00                                             |.               |                  n: 0 (valid) 0xe0-0xe1 (1)
-     |                                               |                |                  x[0:0]: 0xe1-0xe1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0xe1-0xee (13)
      |                                               |                |                  [0]{}: in 0xe1-0xe3 (2)
 0x0e0|   20                                          |                |                    opcode: "local.get" (0x20) 0xe1-0xe2 (1)
@@ -223,7 +223,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xef-0xfb (12)
      |                                               |                |                t{}: 0xef-0xf0 (1)
 0x0e0|                                             00|               .|                  n: 0 (valid) 0xef-0xf0 (1)
-     |                                               |                |                  x[0:0]: 0xf0-0xf0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xf0-0xfb (11)
      |                                               |                |                  [0]{}: in 0xf0-0xf2 (2)
 0x0f0|20                                             |                |                    opcode: "local.get" (0x20) 0xf0-0xf1 (1)
@@ -244,7 +244,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0xfc-0x108 (12)
      |                                               |                |                t{}: 0xfc-0xfd (1)
 0x0f0|                                    00         |            .   |                  n: 0 (valid) 0xfc-0xfd (1)
-     |                                               |                |                  x[0:0]: 0xfd-0xfd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0xfd-0x108 (11)
      |                                               |                |                  [0]{}: in 0xfd-0xff (2)
 0x0f0|                                       20      |                |                    opcode: "local.get" (0x20) 0xfd-0xfe (1)
@@ -265,7 +265,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0x109-0x115 (12)
      |                                               |                |                t{}: 0x109-0x10a (1)
 0x100|                           00                  |         .      |                  n: 0 (valid) 0x109-0x10a (1)
-     |                                               |                |                  x[0:0]: 0x10a-0x10a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x10a-0x115 (11)
      |                                               |                |                  [0]{}: in 0x10a-0x10c (2)
 0x100|                              20               |                |                    opcode: "local.get" (0x20) 0x10a-0x10b (1)
@@ -286,7 +286,7 @@ $ fq -d wasm dv simd_i16x8_sat_arith-1.wasm
      |                                               |                |              code{}: 0x116-0x122 (12)
      |                                               |                |                t{}: 0x116-0x117 (1)
 0x110|                  00                           |      .         |                  n: 0 (valid) 0x116-0x117 (1)
-     |                                               |                |                  x[0:0]: 0x117-0x117 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x117-0x122 (11)
      |                                               |                |                  [0]{}: in 0x117-0x119 (2)
 0x110|                     20                        |                |                    opcode: "local.get" (0x20) 0x117-0x118 (1)

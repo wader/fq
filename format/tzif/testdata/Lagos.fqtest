@@ -44,9 +44,9 @@ $ fq -d tzif dv Lagos
 0x50|                                    47 4d 54 00|            GMT.|      [1]: "GMT" time_zone_designation 0x5c-0x60 (4)
 0x60|2b 30 30 33 30 00                              |+0030.          |      [2]: "+0030" time_zone_designation 0x60-0x66 (6)
 0x60|                  57 41 54 00                  |      WAT.      |      [3]: "WAT" time_zone_designation 0x66-0x6a (4)
-    |                                               |                |    leap_second_records[0:0]: 0x6a-0x6a (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x6a-0x6a (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x6a-0x6a (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x6a-0x96 (44)
 0x60|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x6a-0x6e (4)
 0x60|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x6e-0x6f (1)
@@ -95,9 +95,9 @@ $ fq -d tzif dv Lagos
 0xd0|                  47 4d 54 00                  |      GMT.      |      [1]: "GMT" time_zone_designation 0xd6-0xda (4)
 0xd0|                              2b 30 30 33 30 00|          +0030.|      [2]: "+0030" time_zone_designation 0xda-0xe0 (6)
 0xe0|57 41 54 00                                    |WAT.            |      [3]: "WAT" time_zone_designation 0xe0-0xe4 (4)
-    |                                               |                |    leap_second_records[0:0]: 0xe4-0xe4 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xe4-0xe4 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xe4-0xe4 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xe4-0xeb (7)
 0xe0|            0a                                 |    .           |    nl1: 10 (valid) 0xe4-0xe5 (1)
 0xe0|               57 41 54 2d 31                  |     WAT-1      |    tz_string: "WAT-1" 0xe5-0xea (5)

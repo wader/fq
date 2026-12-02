@@ -232,9 +232,9 @@ $ fq -d tzif dv Casablanca
 0x220|                           2b 30 31 00         |         +01.   |      [1]: "+01" time_zone_designation 0x229-0x22d (4)
 0x220|                                       2b 30 30|             +00|      [2]: "+00" time_zone_designation 0x22d-0x231 (4)
 0x230|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x231-0x231 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x231-0x231 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x231-0x231 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x231-0x25d (44)
 0x230|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x231-0x235 (4)
 0x230|               32                              |     2          |    ver: "2" (0x32) (valid) 0x235-0x236 (1)
@@ -768,9 +768,9 @@ $ fq -d tzif dv Casablanca
 0x960|                        4c 4d 54 00            |        LMT.    |      [0]: "LMT" time_zone_designation 0x968-0x96c (4)
 0x960|                                    2b 30 31 00|            +01.|      [1]: "+01" time_zone_designation 0x96c-0x970 (4)
 0x970|2b 30 30 00                                    |+00.            |      [2]: "+00" time_zone_designation 0x970-0x974 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x974-0x974 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x974-0x974 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x974-0x974 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x974-0x97d (9)
 0x970|            0a                                 |    .           |    nl1: 10 (valid) 0x974-0x975 (1)
 0x970|               3c 2b 30 31 3e 2d 31            |     <+01>-1    |    tz_string: "<+01>-1" 0x975-0x97c (7)

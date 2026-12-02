@@ -18,7 +18,7 @@ $ fq -d wasm dv exports-5.wasm
 0x00|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
     |                                               |                |              rt2{}: 0xe-0xf (1)
 0x00|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-    |                                               |                |                x[0:0]: 0xf-0xf (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xf-0x13 (4)
 0x00|                                             03|               .|      id: "function_section" (3) 0xf-0x10 (1)
 0x10|02                                             |.               |      size: 2 (valid) 0x10-0x11 (1)
@@ -60,7 +60,7 @@ $ fq -d wasm dv exports-5.wasm
     |                                               |                |              code{}: 0x22-0x24 (2)
     |                                               |                |                t{}: 0x22-0x23 (1)
 0x20|      00                                       |  .             |                  n: 0 (valid) 0x22-0x23 (1)
-    |                                               |                |                  x[0:0]: 0x23-0x23 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:1]: 0x23-0x24 (1)
     |                                               |                |                  [0]{}: in 0x23-0x24 (1)
 0x20|         0b|                                   |   .|           |                    opcode: "end" (0xb) 0x23-0x24 (1)

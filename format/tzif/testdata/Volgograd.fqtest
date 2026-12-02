@@ -186,7 +186,7 @@ $ fq -d tzif dv Volgograd
 0x1a0|                                          2b 30|              +0|      [2]: "+04" time_zone_designation 0x1ae-0x1b2 (4)
 0x1b0|34 00                                          |4.              |
 0x1b0|      2b 30 35 00                              |  +05.          |      [3]: "+05" time_zone_designation 0x1b2-0x1b6 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1b6-0x1b6 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x1b6-0x1be (8)
 0x1b0|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x1b6-0x1b7 (1)
 0x1b0|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x1b7-0x1b8 (1)
@@ -196,7 +196,7 @@ $ fq -d tzif dv Volgograd
 0x1b0|                                 01            |           .    |      [5]: 1 standard_wall_indicator (valid) 0x1bb-0x1bc (1)
 0x1b0|                                    01         |            .   |      [6]: 1 standard_wall_indicator (valid) 0x1bc-0x1bd (1)
 0x1b0|                                       01      |             .  |      [7]: 1 standard_wall_indicator (valid) 0x1bd-0x1be (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1be-0x1be (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1be-0x1ea (44)
 0x1b0|                                          54 5a|              TZ|    magic: 0x545a6966 (valid) 0x1be-0x1c2 (4)
 0x1c0|69 66                                          |if              |
@@ -417,7 +417,7 @@ $ fq -d tzif dv Volgograd
 0x470|2b 30 33 00                                    |+03.            |      [1]: "+03" time_zone_designation 0x470-0x474 (4)
 0x470|            2b 30 34 00                        |    +04.        |      [2]: "+04" time_zone_designation 0x474-0x478 (4)
 0x470|                        2b 30 35 00            |        +05.    |      [3]: "+05" time_zone_designation 0x478-0x47c (4)
-     |                                               |                |    leap_second_records[0:0]: 0x47c-0x47c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x47c-0x484 (8)
 0x470|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x47c-0x47d (1)
 0x470|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x47d-0x47e (1)
@@ -427,7 +427,7 @@ $ fq -d tzif dv Volgograd
 0x480|   01                                          | .              |      [5]: 1 standard_wall_indicator (valid) 0x481-0x482 (1)
 0x480|      01                                       |  .             |      [6]: 1 standard_wall_indicator (valid) 0x482-0x483 (1)
 0x480|         01                                    |   .            |      [7]: 1 standard_wall_indicator (valid) 0x483-0x484 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x484-0x484 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x484-0x48d (9)
 0x480|            0a                                 |    .           |    nl1: 10 (valid) 0x484-0x485 (1)
 0x480|               3c 2b 30 33 3e 2d 33            |     <+03>-3    |    tz_string: "<+03>-3" 0x485-0x48c (7)

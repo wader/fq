@@ -14,7 +14,7 @@ $ fq -d wasm dv float_exprs-84.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv float_exprs-84.wasm
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x10|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
     |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -72,7 +72,7 @@ $ fq -d wasm dv float_exprs-84.wasm
     |                                               |                |              code{}: 0x3b-0x5a (31)
     |                                               |                |                t{}: 0x3b-0x3c (1)
 0x30|                                 00            |           .    |                  n: 0 (valid) 0x3b-0x3c (1)
-    |                                               |                |                  x[0:0]: 0x3c-0x3c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:10]: 0x3c-0x5a (30)
     |                                               |                |                  [0]{}: in 0x3c-0x41 (5)
 0x30|                                    43         |            C   |                    opcode: "f32.const" (0x43) 0x3c-0x3d (1)
@@ -105,7 +105,7 @@ $ fq -d wasm dv float_exprs-84.wasm
     |                                               |                |              code{}: 0x5b-0x8e (51)
     |                                               |                |                t{}: 0x5b-0x5c (1)
 0x50|                                 00            |           .    |                  n: 0 (valid) 0x5b-0x5c (1)
-    |                                               |                |                  x[0:0]: 0x5c-0x5c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:10]: 0x5c-0x8e (50)
     |                                               |                |                  [0]{}: in 0x5c-0x65 (9)
 0x50|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x5c-0x5d (1)

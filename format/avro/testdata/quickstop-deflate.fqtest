@@ -26,7 +26,7 @@ $ fq 'dv({array_truncate: 5})' quickstop-deflate.avro
 *       |until 0x118.7 (243)                            |                |
         |                                               |                |      [1]{}: block 0x119-0x11a (1)
 0x000110|                           00                  |         .      |        count: 0 0x119-0x11a (1)
-        |                                               |                |        data[0:0]: 0x11a-0x11a (0)
+        |                                               |                |        data[0:0]:
 0x000110|                              93 e7 87 9e 02 95|          ......|    sync: raw bits 0x11a-0x12a (16)
 0x000120|d5 9e 4f 58 37 ad b2 a2 ce cd                  |..OX7.....      |
         |                                               |                |  blocks[0:12]: 0x12a-0x5836 (22284)

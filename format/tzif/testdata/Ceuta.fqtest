@@ -307,7 +307,7 @@ $ fq -d tzif dv Ceuta
 0x2d0|                                             43|               C|      [3]: "CET" time_zone_designation 0x2df-0x2e3 (4)
 0x2e0|45 54 00                                       |ET.             |
 0x2e0|         43 45 53 54 00                        |   CEST.        |      [4]: "CEST" time_zone_designation 0x2e3-0x2e8 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x2e8-0x2e8 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x2e8-0x2f0 (8)
 0x2e0|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x2e8-0x2e9 (1)
 0x2e0|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0x2e9-0x2ea (1)
@@ -696,7 +696,7 @@ $ fq -d tzif dv Ceuta
 0x7c0|                                             43|               C|      [3]: "CET" time_zone_designation 0x7cf-0x7d3 (4)
 0x7d0|45 54 00                                       |ET.             |
 0x7d0|         43 45 53 54 00                        |   CEST.        |      [4]: "CEST" time_zone_designation 0x7d3-0x7d8 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x7d8-0x7d8 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x7d8-0x7e0 (8)
 0x7d0|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x7d8-0x7d9 (1)
 0x7d0|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0x7d9-0x7da (1)

@@ -16,12 +16,12 @@ $ fq -d pg_heap -o flavour=pgproee11 ".[0].tuples[0,-1] | dv" 90153
 0x11e0|            00 00 00 00                        |    ....        |      ip_blkid: 0 0x11e4-0x11e8 (4)
 0x11e0|                        04 00                  |        ..      |      ip_posid: 4 0x11e8-0x11ea (2)
 0x11e0|                              04 80            |          ..    |    t_infomask2: 32772 0x11ea-0x11ec (2)
-      |                                               |                |    infomask2{}: 0x11ec-0x11ec (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: true
 0x11e0|                                    01 29      |            .)  |    t_infomask: 10497 0x11ec-0x11ee (2)
-      |                                               |                |    infomask{}: 0x11ee-0x11ee (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: true
       |                                               |                |      heap_hasvarwidth: false
       |                                               |                |      heap_hasexternal: false
@@ -63,12 +63,12 @@ $ fq -d pg_heap -o flavour=pgproee11 ".[0].tuples[0,-1] | dv" 90153
 0x1820|            00 00 00 00                        |    ....        |      ip_blkid: 0 0x1824-0x1828 (4)
 0x1820|                        fe 00                  |        ..      |      ip_posid: 254 0x1828-0x182a (2)
 0x1820|                              04 80            |          ..    |    t_infomask2: 32772 0x182a-0x182c (2)
-      |                                               |                |    infomask2{}: 0x182c-0x182c (0)
+      |                                               |                |    infomask2{}:
       |                                               |                |      heap_keys_updated: false
       |                                               |                |      heap_hot_updated: false
       |                                               |                |      heap_only_tuple: true
 0x1820|                                    01 29      |            .)  |    t_infomask: 10497 0x182c-0x182e (2)
-      |                                               |                |    infomask{}: 0x182e-0x182e (0)
+      |                                               |                |    infomask{}:
       |                                               |                |      heap_hasnull: true
       |                                               |                |      heap_hasvarwidth: false
       |                                               |                |      heap_hasexternal: false

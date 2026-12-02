@@ -63,8 +63,8 @@ $ fq -d hevc_annexb dv hevc_annexb
   0x00|                              08 00 00 00 00   |          ..... |      general_reserved_zero_34bits: 0 0xa.5-0xe.7 (4.2)
   0x00|                                          00   |              . |      general_inbld_flag: false 0xe.7-0xf (0.1)
   0x00|                                             3c|               <|      general_level_idc: 60 0xf-0x10 (1)
-      |                                               |                |      sub_layer_presents[0:0]: 0x10-0x10 (0)
-      |                                               |                |      sub_layers[0:0]: 0x10-0x10 (0)
+      |                                               |                |      sub_layer_presents[0:0]:
+      |                                               |                |      sub_layers[0:0]:
   0x01|95                                             |.               |      vps_sub_layer_ordering_info_present_flag: true 0x10-0x10.1 (0.1)
       |                                               |                |      vps_sub_layer_ordering_infos[0:1]: 0x10.1-0x11.6 (1.5)
       |                                               |                |        [0]{}: sps_sub_layer_ordering_info 0x10.1-0x11.6 (1.5)
@@ -142,8 +142,8 @@ $ fq -d hevc_annexb dv hevc_annexb
   0x00|                     08 00 00 00 00            |       .....    |      general_reserved_zero_34bits: 0 0x7.5-0xb.7 (4.2)
   0x00|                                 00            |           .    |      general_inbld_flag: false 0xb.7-0xc (0.1)
   0x00|                                    3c         |            <   |      general_level_idc: 60 0xc-0xd (1)
-      |                                               |                |      sub_layer_presents[0:0]: 0xd-0xd (0)
-      |                                               |                |      sub_layers[0:0]: 0xd-0xd (0)
+      |                                               |                |      sub_layer_presents[0:0]:
+      |                                               |                |      sub_layers[0:0]:
   0x00|                                       90      |             .  |      sps_seq_parameter_set_id: 0 0xd-0xd.1 (0.1)
   0x00|                                       90      |             .  |      chroma_format_idc: "4:4:4" (3) 0xd.1-0xd.6 (0.5)
   0x00|                                       90      |             .  |      separate_colour_plane_flag: false 0xd.6-0xd.7 (0.1)

@@ -198,7 +198,7 @@ $ fq -d tzif dv Samara
 0x1b0|                                 2b 30 34 00   |           +04. |      [2]: "+04" time_zone_designation 0x1bb-0x1bf (4)
 0x1b0|                                             2b|               +|      [3]: "+05" time_zone_designation 0x1bf-0x1c3 (4)
 0x1c0|30 35 00                                       |05.             |
-     |                                               |                |    leap_second_records[0:0]: 0x1c3-0x1c3 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x1c3-0x1ce (11)
 0x1c0|         00                                    |   .            |      [0]: 0 standard_wall_indicator (valid) 0x1c3-0x1c4 (1)
 0x1c0|            01                                 |    .           |      [1]: 1 standard_wall_indicator (valid) 0x1c4-0x1c5 (1)
@@ -453,7 +453,7 @@ $ fq -d tzif dv Samara
 0x490|            2b 30 33 00                        |    +03.        |      [1]: "+03" time_zone_designation 0x494-0x498 (4)
 0x490|                        2b 30 34 00            |        +04.    |      [2]: "+04" time_zone_designation 0x498-0x49c (4)
 0x490|                                    2b 30 35 00|            +05.|      [3]: "+05" time_zone_designation 0x49c-0x4a0 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x4a0-0x4a0 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x4a0-0x4ab (11)
 0x4a0|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x4a0-0x4a1 (1)
 0x4a0|   01                                          | .              |      [1]: 1 standard_wall_indicator (valid) 0x4a1-0x4a2 (1)

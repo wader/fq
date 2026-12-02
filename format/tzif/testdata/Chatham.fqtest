@@ -302,14 +302,14 @@ $ fq -d tzif dv Chatham
 0x2d0|                                          2b 31|              +1|      [2]: "+1345" time_zone_designation 0x2de-0x2e4 (6)
 0x2e0|33 34 35 00                                    |345.            |
 0x2e0|            2b 31 32 34 35 00                  |    +1245.      |      [3]: "+1245" time_zone_designation 0x2e4-0x2ea (6)
-     |                                               |                |    leap_second_records[0:0]: 0x2ea-0x2ea (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x2ea-0x2ef (5)
 0x2e0|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x2ea-0x2eb (1)
 0x2e0|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x2eb-0x2ec (1)
 0x2e0|                                    01         |            .   |      [2]: 1 standard_wall_indicator (valid) 0x2ec-0x2ed (1)
 0x2e0|                                       01      |             .  |      [3]: 1 standard_wall_indicator (valid) 0x2ed-0x2ee (1)
 0x2e0|                                          00   |              . |      [4]: 0 standard_wall_indicator (valid) 0x2ee-0x2ef (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2ef-0x2ef (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2ef-0x31b (44)
 0x2e0|                                             54|               T|    magic: 0x545a6966 (valid) 0x2ef-0x2f3 (4)
 0x2f0|5a 69 66                                       |Zif             |
@@ -681,14 +681,14 @@ $ fq -d tzif dv Chatham
 0x7d0|               2b 31 33 34 35 00               |     +1345.     |      [2]: "+1345" time_zone_designation 0x7d5-0x7db (6)
 0x7d0|                                 2b 31 32 34 35|           +1245|      [3]: "+1245" time_zone_designation 0x7db-0x7e1 (6)
 0x7e0|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x7e1-0x7e1 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x7e1-0x7e6 (5)
 0x7e0|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0x7e1-0x7e2 (1)
 0x7e0|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0x7e2-0x7e3 (1)
 0x7e0|         01                                    |   .            |      [2]: 1 standard_wall_indicator (valid) 0x7e3-0x7e4 (1)
 0x7e0|            01                                 |    .           |      [3]: 1 standard_wall_indicator (valid) 0x7e4-0x7e5 (1)
 0x7e0|               00                              |     .          |      [4]: 0 standard_wall_indicator (valid) 0x7e5-0x7e6 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x7e6-0x7e6 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x7e6-0x814 (46)
 0x7e0|                  0a                           |      .         |    nl1: 10 (valid) 0x7e6-0x7e7 (1)
 0x7e0|                     3c 2b 31 32 34 35 3e 2d 31|       <+1245>-1|    tz_string: "<+1245>-12:45<+1345>,M9.5.0/2:45,M4.1.0/3:45" 0x7e7-0x813 (44)

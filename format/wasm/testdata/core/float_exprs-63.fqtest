@@ -76,7 +76,7 @@ $ fq -d wasm dv float_exprs-63.wasm
     |                                               |                |              code{}: 0x4f-0x57 (8)
     |                                               |                |                t{}: 0x4f-0x50 (1)
 0x40|                                             00|               .|                  n: 0 (valid) 0x4f-0x50 (1)
-    |                                               |                |                  x[0:0]: 0x50-0x50 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x50-0x57 (7)
     |                                               |                |                  [0]{}: in 0x50-0x52 (2)
 0x50|20                                             |                |                    opcode: "local.get" (0x20) 0x50-0x51 (1)
@@ -95,7 +95,7 @@ $ fq -d wasm dv float_exprs-63.wasm
     |                                               |                |              code{}: 0x58-0x60 (8)
     |                                               |                |                t{}: 0x58-0x59 (1)
 0x50|                        00                     |        .       |                  n: 0 (valid) 0x58-0x59 (1)
-    |                                               |                |                  x[0:0]: 0x59-0x59 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x59-0x60 (7)
     |                                               |                |                  [0]{}: in 0x59-0x5b (2)
 0x50|                           20                  |                |                    opcode: "local.get" (0x20) 0x59-0x5a (1)

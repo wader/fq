@@ -267,8 +267,8 @@ $ fq -d tzif dv Catamarca
 0x260|                              58 68 46 9a      |          XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x26a-0x26e (4)
 0x260|                                          00 00|              ..|        corr: 27 0x26e-0x272 (4)
 0x270|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x272-0x272 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x272-0x272 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x272-0x29e (44)
 0x270|      54 5a 69 66                              |  TZif          |    magic: 0x545a6966 (valid) 0x272-0x276 (4)
 0x270|                  32                           |      2         |    ver: "2" (0x32) (valid) 0x276-0x277 (1)
@@ -560,8 +560,8 @@ $ fq -d tzif dv Catamarca
 0x630|                                    00 00 00 00|            ....|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x63c-0x644 (8)
 0x640|58 68 46 9a                                    |XhF.            |
 0x640|            00 00 00 1b                        |    ....        |        corr: 27 0x644-0x648 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x648-0x648 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x648-0x648 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x648-0x64a (2)
 0x640|                        0a                     |        .       |    nl1: 10 (valid) 0x648-0x649 (1)
      |                                               |                |    tz_string: "" 0x649-0x649 (0)

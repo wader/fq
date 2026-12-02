@@ -238,8 +238,8 @@ $ fq -d tzif dv Bahia
      |                                               |                |      [26]{}: leap_second_record 0x250-0x258 (8)
 0x250|58 68 46 9a                                    |XhF.            |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x250-0x254 (4)
 0x250|            00 00 00 1b                        |    ....        |        corr: 27 0x254-0x258 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x258-0x258 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x258-0x258 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x258-0x284 (44)
 0x250|                        54 5a 69 66            |        TZif    |    magic: 0x545a6966 (valid) 0x258-0x25c (4)
 0x250|                                    32         |            2   |    ver: "2" (0x32) (valid) 0x25c-0x25d (1)
@@ -516,8 +516,8 @@ $ fq -d tzif dv Bahia
      |                                               |                |      [26]{}: leap_second_record 0x608-0x614 (12)
 0x600|                        00 00 00 00 58 68 46 9a|        ....XhF.|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x608-0x610 (8)
 0x610|00 00 00 1b                                    |....            |        corr: 27 0x610-0x614 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x614-0x614 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x614-0x614 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x614-0x616 (2)
 0x610|            0a                                 |    .           |    nl1: 10 (valid) 0x614-0x615 (1)
      |                                               |                |    tz_string: "" 0x615-0x615 (0)

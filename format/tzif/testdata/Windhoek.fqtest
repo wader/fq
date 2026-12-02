@@ -153,9 +153,9 @@ $ fq -d tzif dv Windhoek
 0x160|         53 41 53 54 00                        |   SAST.        |      [2]: "SAST" time_zone_designation 0x163-0x168 (5)
 0x160|                        57 41 54 00            |        WAT.    |      [3]: "WAT" time_zone_designation 0x168-0x16c (4)
 0x160|                                    43 41 54 00|            CAT.|      [4]: "CAT" time_zone_designation 0x16c-0x170 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x170-0x170 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x170-0x170 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x170-0x170 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x170-0x19c (44)
 0x170|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0x170-0x174 (4)
 0x170|            32                                 |    2           |    ver: "2" (0x32) (valid) 0x174-0x175 (1)
@@ -336,9 +336,9 @@ $ fq -d tzif dv Windhoek
 0x3a0|                     53 41 53 54 00            |       SAST.    |      [2]: "SAST" time_zone_designation 0x3a7-0x3ac (5)
 0x3a0|                                    57 41 54 00|            WAT.|      [3]: "WAT" time_zone_designation 0x3ac-0x3b0 (4)
 0x3b0|43 41 54 00                                    |CAT.            |      [4]: "CAT" time_zone_designation 0x3b0-0x3b4 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x3b4-0x3b4 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x3b4-0x3b4 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x3b4-0x3b4 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x3b4-0x3bb (7)
 0x3b0|            0a                                 |    .           |    nl1: 10 (valid) 0x3b4-0x3b5 (1)
 0x3b0|               43 41 54 2d 32                  |     CAT-2      |    tz_string: "CAT-2" 0x3b5-0x3ba (5)

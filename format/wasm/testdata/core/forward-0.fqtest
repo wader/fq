@@ -62,7 +62,7 @@ $ fq -d wasm dv forward-0.wasm
     |                                               |                |              code{}: 0x29-0x3d (20)
     |                                               |                |                t{}: 0x29-0x2a (1)
 0x20|                           00                  |         .      |                  n: 0 (valid) 0x29-0x2a (1)
-    |                                               |                |                  x[0:0]: 0x2a-0x2a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x2a-0x3d (19)
     |                                               |                |                  [0]{}: in 0x2a-0x2c (2)
 0x20|                              20               |                |                    opcode: "local.get" (0x20) 0x2a-0x2b (1)
@@ -100,7 +100,7 @@ $ fq -d wasm dv forward-0.wasm
     |                                               |                |              code{}: 0x3e-0x52 (20)
     |                                               |                |                t{}: 0x3e-0x3f (1)
 0x30|                                          00   |              . |                  n: 0 (valid) 0x3e-0x3f (1)
-    |                                               |                |                  x[0:0]: 0x3f-0x3f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x3f-0x52 (19)
     |                                               |                |                  [0]{}: in 0x3f-0x41 (2)
 0x30|                                             20|                |                    opcode: "local.get" (0x20) 0x3f-0x40 (1)

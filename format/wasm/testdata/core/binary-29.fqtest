@@ -18,4 +18,4 @@ $ fq -d wasm dv binary-29.wasm
 0x0|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
    |                                               |                |              rt2{}: 0xe-0xf (1)
 0x0|                                          00|  |              .||                n: 0 (valid) 0xe-0xf (1)
-   |                                               |                |                x[0:0]: 0xf-0xf (0)
+   |                                               |                |                x[0:0]:

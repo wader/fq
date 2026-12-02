@@ -150,7 +150,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x123-0x12a (7)
      |                                               |                |                t{}: 0x123-0x124 (1)
 0x120|         00                                    |   .            |                  n: 0 (valid) 0x123-0x124 (1)
-     |                                               |                |                  x[0:0]: 0x124-0x124 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x124-0x12a (6)
      |                                               |                |                  [0]{}: in 0x124-0x126 (2)
 0x120|            20                                 |                |                    opcode: "local.get" (0x20) 0x124-0x125 (1)
@@ -165,7 +165,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x12b-0x132 (7)
      |                                               |                |                t{}: 0x12b-0x12c (1)
 0x120|                                 00            |           .    |                  n: 0 (valid) 0x12b-0x12c (1)
-     |                                               |                |                  x[0:0]: 0x12c-0x12c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x12c-0x132 (6)
      |                                               |                |                  [0]{}: in 0x12c-0x12e (2)
 0x120|                                    20         |                |                    opcode: "local.get" (0x20) 0x12c-0x12d (1)
@@ -181,7 +181,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x133-0x13a (7)
      |                                               |                |                t{}: 0x133-0x134 (1)
 0x130|         00                                    |   .            |                  n: 0 (valid) 0x133-0x134 (1)
-     |                                               |                |                  x[0:0]: 0x134-0x134 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x134-0x13a (6)
      |                                               |                |                  [0]{}: in 0x134-0x136 (2)
 0x130|            20                                 |                |                    opcode: "local.get" (0x20) 0x134-0x135 (1)
@@ -196,7 +196,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x13b-0x142 (7)
      |                                               |                |                t{}: 0x13b-0x13c (1)
 0x130|                                 00            |           .    |                  n: 0 (valid) 0x13b-0x13c (1)
-     |                                               |                |                  x[0:0]: 0x13c-0x13c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x13c-0x142 (6)
      |                                               |                |                  [0]{}: in 0x13c-0x13e (2)
 0x130|                                    20         |                |                    opcode: "local.get" (0x20) 0x13c-0x13d (1)
@@ -212,7 +212,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x143-0x14b (8)
      |                                               |                |                t{}: 0x143-0x144 (1)
 0x140|         00                                    |   .            |                  n: 0 (valid) 0x143-0x144 (1)
-     |                                               |                |                  x[0:0]: 0x144-0x144 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x144-0x14b (7)
      |                                               |                |                  [0]{}: in 0x144-0x146 (2)
 0x140|            20                                 |                |                    opcode: "local.get" (0x20) 0x144-0x145 (1)
@@ -230,7 +230,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x14c-0x154 (8)
      |                                               |                |                t{}: 0x14c-0x14d (1)
 0x140|                                    00         |            .   |                  n: 0 (valid) 0x14c-0x14d (1)
-     |                                               |                |                  x[0:0]: 0x14d-0x14d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x14d-0x154 (7)
      |                                               |                |                  [0]{}: in 0x14d-0x14f (2)
 0x140|                                       20      |                |                    opcode: "local.get" (0x20) 0x14d-0x14e (1)
@@ -248,7 +248,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x155-0x15e (9)
      |                                               |                |                t{}: 0x155-0x156 (1)
 0x150|               00                              |     .          |                  n: 0 (valid) 0x155-0x156 (1)
-     |                                               |                |                  x[0:0]: 0x156-0x156 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x156-0x15e (8)
      |                                               |                |                  [0]{}: in 0x156-0x158 (2)
 0x150|                  20                           |                |                    opcode: "local.get" (0x20) 0x156-0x157 (1)
@@ -266,7 +266,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x15f-0x168 (9)
      |                                               |                |                t{}: 0x15f-0x160 (1)
 0x150|                                             00|               .|                  n: 0 (valid) 0x15f-0x160 (1)
-     |                                               |                |                  x[0:0]: 0x160-0x160 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x160-0x168 (8)
      |                                               |                |                  [0]{}: in 0x160-0x162 (2)
 0x160|20                                             |                |                    opcode: "local.get" (0x20) 0x160-0x161 (1)
@@ -284,7 +284,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x169-0x16f (6)
      |                                               |                |                t{}: 0x169-0x16a (1)
 0x160|                           00                  |         .      |                  n: 0 (valid) 0x169-0x16a (1)
-     |                                               |                |                  x[0:0]: 0x16a-0x16a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x16a-0x16f (5)
      |                                               |                |                  [0]{}: in 0x16a-0x16c (2)
 0x160|                              20               |                |                    opcode: "local.get" (0x20) 0x16a-0x16b (1)
@@ -299,7 +299,7 @@ $ fq -d wasm dv simd_conversions-0.wasm
      |                                               |                |              code{}: 0x170-0x176 (6)
      |                                               |                |                t{}: 0x170-0x171 (1)
 0x170|00                                             |.               |                  n: 0 (valid) 0x170-0x171 (1)
-     |                                               |                |                  x[0:0]: 0x171-0x171 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x171-0x176 (5)
      |                                               |                |                  [0]{}: in 0x171-0x173 (2)
 0x170|   20                                          |                |                    opcode: "local.get" (0x20) 0x171-0x172 (1)

@@ -497,7 +497,7 @@ $ fq -d rtmp 'dv({array_truncate: 40})' server_stream
          |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [2]{}: message (amf0) 0x16-0x18 (2)
   0x00001|                  01                           |      .         |          type: "boolean" (1) 0x16-0x17 (1)
   0x00001|                     00|                       |       .|       |          value: 0 0x17-0x18 (1)
-         |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [18]{}: message 0x0-0x0 (0)
+         |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [18]{}: message
          |                                               |                |      message_stream_id: 1
          |                                               |                |      message_type_id: "audio_message" (8)
          |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [19]{}: message 0x0-0x2c (44)

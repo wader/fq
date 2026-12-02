@@ -219,7 +219,7 @@ $ fq -d tzif dv Minsk
 0x1e0|                                    4d 53 44 00|            MSD.|      [6]: "MSD" time_zone_designation 0x1ec-0x1f0 (4)
 0x1f0|45 45 53 54 00                                 |EEST.           |      [7]: "EEST" time_zone_designation 0x1f0-0x1f5 (5)
 0x1f0|               2b 30 33 00                     |     +03.       |      [8]: "+03" time_zone_designation 0x1f5-0x1f9 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1f9-0x1f9 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:13]: 0x1f9-0x206 (13)
 0x1f0|                           00                  |         .      |      [0]: 0 standard_wall_indicator (valid) 0x1f9-0x1fa (1)
 0x1f0|                              00               |          .     |      [1]: 0 standard_wall_indicator (valid) 0x1fa-0x1fb (1)
@@ -234,7 +234,7 @@ $ fq -d tzif dv Minsk
 0x200|         01                                    |   .            |      [10]: 1 standard_wall_indicator (valid) 0x203-0x204 (1)
 0x200|            01                                 |    .           |      [11]: 1 standard_wall_indicator (valid) 0x204-0x205 (1)
 0x200|               01                              |     .          |      [12]: 1 standard_wall_indicator (valid) 0x205-0x206 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x206-0x206 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x206-0x232 (44)
 0x200|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x206-0x20a (4)
 0x200|                              32               |          2     |    ver: "2" (0x32) (valid) 0x20a-0x20b (1)
@@ -492,7 +492,7 @@ $ fq -d tzif dv Minsk
 0x500|                              45 45 53 54 00   |          EEST. |      [7]: "EEST" time_zone_designation 0x50a-0x50f (5)
 0x500|                                             2b|               +|      [8]: "+03" time_zone_designation 0x50f-0x513 (4)
 0x510|30 33 00                                       |03.             |
-     |                                               |                |    leap_second_records[0:0]: 0x513-0x513 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:13]: 0x513-0x520 (13)
 0x510|         00                                    |   .            |      [0]: 0 standard_wall_indicator (valid) 0x513-0x514 (1)
 0x510|            00                                 |    .           |      [1]: 0 standard_wall_indicator (valid) 0x514-0x515 (1)
@@ -507,7 +507,7 @@ $ fq -d tzif dv Minsk
 0x510|                                       01      |             .  |      [10]: 1 standard_wall_indicator (valid) 0x51d-0x51e (1)
 0x510|                                          01   |              . |      [11]: 1 standard_wall_indicator (valid) 0x51e-0x51f (1)
 0x510|                                             01|               .|      [12]: 1 standard_wall_indicator (valid) 0x51f-0x520 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x520-0x520 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x520-0x529 (9)
 0x520|0a                                             |.               |    nl1: 10 (valid) 0x520-0x521 (1)
 0x520|   3c 2b 30 33 3e 2d 33                        | <+03>-3        |    tz_string: "<+03>-3" 0x521-0x528 (7)

@@ -213,9 +213,9 @@ $ fq -d tzif dv El_Aaiun
 0x1f0|                        2d 30 31 00            |        -01.    |      [1]: "-01" time_zone_designation 0x1f8-0x1fc (4)
 0x1f0|                                    2b 30 31 00|            +01.|      [2]: "+01" time_zone_designation 0x1fc-0x200 (4)
 0x200|2b 30 30 00                                    |+00.            |      [3]: "+00" time_zone_designation 0x200-0x204 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x204-0x204 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x204-0x204 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x204-0x204 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x204-0x230 (44)
 0x200|            54 5a 69 66                        |    TZif        |    magic: 0x545a6966 (valid) 0x204-0x208 (4)
 0x200|                        32                     |        2       |    ver: "2" (0x32) (valid) 0x208-0x209 (1)
@@ -633,9 +633,9 @@ $ fq -d tzif dv El_Aaiun
 0x8e0|      2d 30 31 00                              |  -01.          |      [1]: "-01" time_zone_designation 0x8e2-0x8e6 (4)
 0x8e0|                  2b 30 31 00                  |      +01.      |      [2]: "+01" time_zone_designation 0x8e6-0x8ea (4)
 0x8e0|                              2b 30 30 00      |          +00.  |      [3]: "+00" time_zone_designation 0x8ea-0x8ee (4)
-     |                                               |                |    leap_second_records[0:0]: 0x8ee-0x8ee (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x8ee-0x8ee (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x8ee-0x8ee (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x8ee-0x8f7 (9)
 0x8e0|                                          0a   |              . |    nl1: 10 (valid) 0x8ee-0x8ef (1)
 0x8e0|                                             3c|               <|    tz_string: "<+01>-1" 0x8ef-0x8f6 (7)

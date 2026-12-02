@@ -261,7 +261,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x198-0x1a0 (8)
      |                                               |                |                t{}: 0x198-0x199 (1)
 0x190|                        00                     |        .       |                  n: 0 (valid) 0x198-0x199 (1)
-     |                                               |                |                  x[0:0]: 0x199-0x199 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x199-0x1a0 (7)
      |                                               |                |                  [0]{}: in 0x199-0x19b (2)
 0x190|                           20                  |                |                    opcode: "local.get" (0x20) 0x199-0x19a (1)
@@ -279,7 +279,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1a1-0x1a9 (8)
      |                                               |                |                t{}: 0x1a1-0x1a2 (1)
 0x1a0|   00                                          | .              |                  n: 0 (valid) 0x1a1-0x1a2 (1)
-     |                                               |                |                  x[0:0]: 0x1a2-0x1a2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1a2-0x1a9 (7)
      |                                               |                |                  [0]{}: in 0x1a2-0x1a4 (2)
 0x1a0|      20                                       |                |                    opcode: "local.get" (0x20) 0x1a2-0x1a3 (1)
@@ -297,7 +297,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1aa-0x1b2 (8)
      |                                               |                |                t{}: 0x1aa-0x1ab (1)
 0x1a0|                              00               |          .     |                  n: 0 (valid) 0x1aa-0x1ab (1)
-     |                                               |                |                  x[0:0]: 0x1ab-0x1ab (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1ab-0x1b2 (7)
      |                                               |                |                  [0]{}: in 0x1ab-0x1ad (2)
 0x1a0|                                 20            |                |                    opcode: "local.get" (0x20) 0x1ab-0x1ac (1)
@@ -315,7 +315,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1b3-0x1bc (9)
      |                                               |                |                t{}: 0x1b3-0x1b4 (1)
 0x1b0|         00                                    |   .            |                  n: 0 (valid) 0x1b3-0x1b4 (1)
-     |                                               |                |                  x[0:0]: 0x1b4-0x1b4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1b4-0x1bc (8)
      |                                               |                |                  [0]{}: in 0x1b4-0x1b6 (2)
 0x1b0|            20                                 |                |                    opcode: "local.get" (0x20) 0x1b4-0x1b5 (1)
@@ -333,7 +333,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1bd-0x1c6 (9)
      |                                               |                |                t{}: 0x1bd-0x1be (1)
 0x1b0|                                       00      |             .  |                  n: 0 (valid) 0x1bd-0x1be (1)
-     |                                               |                |                  x[0:0]: 0x1be-0x1be (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1be-0x1c6 (8)
      |                                               |                |                  [0]{}: in 0x1be-0x1c0 (2)
 0x1b0|                                          20   |                |                    opcode: "local.get" (0x20) 0x1be-0x1bf (1)
@@ -351,7 +351,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1c7-0x1d0 (9)
      |                                               |                |                t{}: 0x1c7-0x1c8 (1)
 0x1c0|                     00                        |       .        |                  n: 0 (valid) 0x1c7-0x1c8 (1)
-     |                                               |                |                  x[0:0]: 0x1c8-0x1c8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1c8-0x1d0 (8)
      |                                               |                |                  [0]{}: in 0x1c8-0x1ca (2)
 0x1c0|                        20                     |                |                    opcode: "local.get" (0x20) 0x1c8-0x1c9 (1)
@@ -369,7 +369,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1d1-0x1da (9)
      |                                               |                |                t{}: 0x1d1-0x1d2 (1)
 0x1d0|   00                                          | .              |                  n: 0 (valid) 0x1d1-0x1d2 (1)
-     |                                               |                |                  x[0:0]: 0x1d2-0x1d2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1d2-0x1da (8)
      |                                               |                |                  [0]{}: in 0x1d2-0x1d4 (2)
 0x1d0|      20                                       |                |                    opcode: "local.get" (0x20) 0x1d2-0x1d3 (1)
@@ -387,7 +387,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1db-0x1e4 (9)
      |                                               |                |                t{}: 0x1db-0x1dc (1)
 0x1d0|                                 00            |           .    |                  n: 0 (valid) 0x1db-0x1dc (1)
-     |                                               |                |                  x[0:0]: 0x1dc-0x1dc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1dc-0x1e4 (8)
      |                                               |                |                  [0]{}: in 0x1dc-0x1de (2)
 0x1d0|                                    20         |                |                    opcode: "local.get" (0x20) 0x1dc-0x1dd (1)
@@ -405,7 +405,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1e5-0x1ee (9)
      |                                               |                |                t{}: 0x1e5-0x1e6 (1)
 0x1e0|               00                              |     .          |                  n: 0 (valid) 0x1e5-0x1e6 (1)
-     |                                               |                |                  x[0:0]: 0x1e6-0x1e6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1e6-0x1ee (8)
      |                                               |                |                  [0]{}: in 0x1e6-0x1e8 (2)
 0x1e0|                  20                           |                |                    opcode: "local.get" (0x20) 0x1e6-0x1e7 (1)
@@ -423,7 +423,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1ef-0x1f8 (9)
      |                                               |                |                t{}: 0x1ef-0x1f0 (1)
 0x1e0|                                             00|               .|                  n: 0 (valid) 0x1ef-0x1f0 (1)
-     |                                               |                |                  x[0:0]: 0x1f0-0x1f0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1f0-0x1f8 (8)
      |                                               |                |                  [0]{}: in 0x1f0-0x1f2 (2)
 0x1f0|20                                             |                |                    opcode: "local.get" (0x20) 0x1f0-0x1f1 (1)
@@ -441,7 +441,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x1f9-0x202 (9)
      |                                               |                |                t{}: 0x1f9-0x1fa (1)
 0x1f0|                           00                  |         .      |                  n: 0 (valid) 0x1f9-0x1fa (1)
-     |                                               |                |                  x[0:0]: 0x1fa-0x1fa (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x1fa-0x202 (8)
      |                                               |                |                  [0]{}: in 0x1fa-0x1fc (2)
 0x1f0|                              20               |                |                    opcode: "local.get" (0x20) 0x1fa-0x1fb (1)
@@ -460,7 +460,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x203-0x20c (9)
      |                                               |                |                t{}: 0x203-0x204 (1)
 0x200|         00                                    |   .            |                  n: 0 (valid) 0x203-0x204 (1)
-     |                                               |                |                  x[0:0]: 0x204-0x204 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x204-0x20c (8)
      |                                               |                |                  [0]{}: in 0x204-0x206 (2)
 0x200|            20                                 |                |                    opcode: "local.get" (0x20) 0x204-0x205 (1)
@@ -478,7 +478,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x20d-0x215 (8)
      |                                               |                |                t{}: 0x20d-0x20e (1)
 0x200|                                       00      |             .  |                  n: 0 (valid) 0x20d-0x20e (1)
-     |                                               |                |                  x[0:0]: 0x20e-0x20e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x20e-0x215 (7)
      |                                               |                |                  [0]{}: in 0x20e-0x210 (2)
 0x200|                                          20   |                |                    opcode: "local.get" (0x20) 0x20e-0x20f (1)
@@ -496,7 +496,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x216-0x21e (8)
      |                                               |                |                t{}: 0x216-0x217 (1)
 0x210|                  00                           |      .         |                  n: 0 (valid) 0x216-0x217 (1)
-     |                                               |                |                  x[0:0]: 0x217-0x217 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x217-0x21e (7)
      |                                               |                |                  [0]{}: in 0x217-0x219 (2)
 0x210|                     20                        |                |                    opcode: "local.get" (0x20) 0x217-0x218 (1)
@@ -514,7 +514,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x21f-0x227 (8)
      |                                               |                |                t{}: 0x21f-0x220 (1)
 0x210|                                             00|               .|                  n: 0 (valid) 0x21f-0x220 (1)
-     |                                               |                |                  x[0:0]: 0x220-0x220 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x220-0x227 (7)
      |                                               |                |                  [0]{}: in 0x220-0x222 (2)
 0x220|20                                             |                |                    opcode: "local.get" (0x20) 0x220-0x221 (1)
@@ -532,7 +532,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x228-0x231 (9)
      |                                               |                |                t{}: 0x228-0x229 (1)
 0x220|                        00                     |        .       |                  n: 0 (valid) 0x228-0x229 (1)
-     |                                               |                |                  x[0:0]: 0x229-0x229 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x229-0x231 (8)
      |                                               |                |                  [0]{}: in 0x229-0x22b (2)
 0x220|                           20                  |                |                    opcode: "local.get" (0x20) 0x229-0x22a (1)
@@ -550,7 +550,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x232-0x23b (9)
      |                                               |                |                t{}: 0x232-0x233 (1)
 0x230|      00                                       |  .             |                  n: 0 (valid) 0x232-0x233 (1)
-     |                                               |                |                  x[0:0]: 0x233-0x233 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x233-0x23b (8)
      |                                               |                |                  [0]{}: in 0x233-0x235 (2)
 0x230|         20                                    |                |                    opcode: "local.get" (0x20) 0x233-0x234 (1)
@@ -568,7 +568,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x23c-0x245 (9)
      |                                               |                |                t{}: 0x23c-0x23d (1)
 0x230|                                    00         |            .   |                  n: 0 (valid) 0x23c-0x23d (1)
-     |                                               |                |                  x[0:0]: 0x23d-0x23d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x23d-0x245 (8)
      |                                               |                |                  [0]{}: in 0x23d-0x23f (2)
 0x230|                                       20      |                |                    opcode: "local.get" (0x20) 0x23d-0x23e (1)
@@ -586,7 +586,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x246-0x24f (9)
      |                                               |                |                t{}: 0x246-0x247 (1)
 0x240|                  00                           |      .         |                  n: 0 (valid) 0x246-0x247 (1)
-     |                                               |                |                  x[0:0]: 0x247-0x247 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x247-0x24f (8)
      |                                               |                |                  [0]{}: in 0x247-0x249 (2)
 0x240|                     20                        |                |                    opcode: "local.get" (0x20) 0x247-0x248 (1)
@@ -604,7 +604,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x250-0x259 (9)
      |                                               |                |                t{}: 0x250-0x251 (1)
 0x250|00                                             |.               |                  n: 0 (valid) 0x250-0x251 (1)
-     |                                               |                |                  x[0:0]: 0x251-0x251 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x251-0x259 (8)
      |                                               |                |                  [0]{}: in 0x251-0x253 (2)
 0x250|   20                                          |                |                    opcode: "local.get" (0x20) 0x251-0x252 (1)
@@ -622,7 +622,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x25a-0x263 (9)
      |                                               |                |                t{}: 0x25a-0x25b (1)
 0x250|                              00               |          .     |                  n: 0 (valid) 0x25a-0x25b (1)
-     |                                               |                |                  x[0:0]: 0x25b-0x25b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x25b-0x263 (8)
      |                                               |                |                  [0]{}: in 0x25b-0x25d (2)
 0x250|                                 20            |                |                    opcode: "local.get" (0x20) 0x25b-0x25c (1)
@@ -640,7 +640,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x264-0x26d (9)
      |                                               |                |                t{}: 0x264-0x265 (1)
 0x260|            00                                 |    .           |                  n: 0 (valid) 0x264-0x265 (1)
-     |                                               |                |                  x[0:0]: 0x265-0x265 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x265-0x26d (8)
      |                                               |                |                  [0]{}: in 0x265-0x267 (2)
 0x260|               20                              |                |                    opcode: "local.get" (0x20) 0x265-0x266 (1)
@@ -658,7 +658,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x26e-0x278 (10)
      |                                               |                |                t{}: 0x26e-0x26f (1)
 0x260|                                          00   |              . |                  n: 0 (valid) 0x26e-0x26f (1)
-     |                                               |                |                  x[0:0]: 0x26f-0x26f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x26f-0x278 (9)
      |                                               |                |                  [0]{}: in 0x26f-0x271 (2)
 0x260|                                             20|                |                    opcode: "local.get" (0x20) 0x26f-0x270 (1)
@@ -676,7 +676,7 @@ $ fq -d wasm dv simd_bit_shift-0.wasm
      |                                               |                |              code{}: 0x279-0x283 (10)
      |                                               |                |                t{}: 0x279-0x27a (1)
 0x270|                           00                  |         .      |                  n: 0 (valid) 0x279-0x27a (1)
-     |                                               |                |                  x[0:0]: 0x27a-0x27a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x27a-0x283 (9)
      |                                               |                |                  [0]{}: in 0x27a-0x27c (2)
 0x270|                              20               |                |                    opcode: "local.get" (0x20) 0x27a-0x27b (1)

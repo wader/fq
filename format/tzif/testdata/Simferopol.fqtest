@@ -243,7 +243,7 @@ $ fq -d tzif dv Simferopol
 0x210|                     43 45 53 54 00            |       CEST.    |      [5]: "CEST" time_zone_designation 0x217-0x21c (5)
 0x210|                                    4d 53 44 00|            MSD.|      [6]: "MSD" time_zone_designation 0x21c-0x220 (4)
 0x220|45 45 53 54 00                                 |EEST.           |      [7]: "EEST" time_zone_designation 0x220-0x225 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x225-0x225 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:16]: 0x225-0x235 (16)
 0x220|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0x225-0x226 (1)
 0x220|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0x226-0x227 (1)
@@ -558,7 +558,7 @@ $ fq -d tzif dv Simferopol
 0x580|                                       4d 53 44|             MSD|      [6]: "MSD" time_zone_designation 0x58d-0x591 (4)
 0x590|00                                             |.               |
 0x590|   45 45 53 54 00                              | EEST.          |      [7]: "EEST" time_zone_designation 0x591-0x596 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x596-0x596 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:16]: 0x596-0x5a6 (16)
 0x590|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x596-0x597 (1)
 0x590|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0x597-0x598 (1)

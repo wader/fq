@@ -14,10 +14,10 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0xe-0x29 (27)
 0x000|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x000|                                             19|               .|      size: 25 (valid) 0xf-0x10 (1)
@@ -275,7 +275,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x237-0x24d (22)
      |                                               |                |                t{}: 0x237-0x238 (1)
 0x230|                     00                        |       .        |                  n: 0 (valid) 0x237-0x238 (1)
-     |                                               |                |                  x[0:0]: 0x238-0x238 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x238-0x24d (21)
      |                                               |                |                  [0]{}: in 0x238-0x24c (20)
 0x230|                        02                     |        .       |                    opcode: "block" (0x2) 0x238-0x239 (1)
@@ -316,7 +316,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x24e-0x264 (22)
      |                                               |                |                t{}: 0x24e-0x24f (1)
 0x240|                                          00   |              . |                  n: 0 (valid) 0x24e-0x24f (1)
-     |                                               |                |                  x[0:0]: 0x24f-0x24f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x24f-0x264 (21)
      |                                               |                |                  [0]{}: in 0x24f-0x263 (20)
 0x240|                                             02|               .|                    opcode: "block" (0x2) 0x24f-0x250 (1)
@@ -357,7 +357,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x265-0x27b (22)
      |                                               |                |                t{}: 0x265-0x266 (1)
 0x260|               00                              |     .          |                  n: 0 (valid) 0x265-0x266 (1)
-     |                                               |                |                  x[0:0]: 0x266-0x266 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x266-0x27b (21)
      |                                               |                |                  [0]{}: in 0x266-0x27a (20)
 0x260|                  02                           |      .         |                    opcode: "block" (0x2) 0x266-0x267 (1)
@@ -398,7 +398,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x27c-0x293 (23)
      |                                               |                |                t{}: 0x27c-0x27d (1)
 0x270|                                    00         |            .   |                  n: 0 (valid) 0x27c-0x27d (1)
-     |                                               |                |                  x[0:0]: 0x27d-0x27d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x27d-0x293 (22)
      |                                               |                |                  [0]{}: in 0x27d-0x292 (21)
 0x270|                                       02      |             .  |                    opcode: "block" (0x2) 0x27d-0x27e (1)
@@ -439,7 +439,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x294-0x2ab (23)
      |                                               |                |                t{}: 0x294-0x295 (1)
 0x290|            00                                 |    .           |                  n: 0 (valid) 0x294-0x295 (1)
-     |                                               |                |                  x[0:0]: 0x295-0x295 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x295-0x2ab (22)
      |                                               |                |                  [0]{}: in 0x295-0x2aa (21)
 0x290|               02                              |     .          |                    opcode: "block" (0x2) 0x295-0x296 (1)
@@ -480,7 +480,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x2ac-0x2c3 (23)
      |                                               |                |                t{}: 0x2ac-0x2ad (1)
 0x2a0|                                    00         |            .   |                  n: 0 (valid) 0x2ac-0x2ad (1)
-     |                                               |                |                  x[0:0]: 0x2ad-0x2ad (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2ad-0x2c3 (22)
      |                                               |                |                  [0]{}: in 0x2ad-0x2c2 (21)
 0x2a0|                                       02      |             .  |                    opcode: "block" (0x2) 0x2ad-0x2ae (1)
@@ -521,7 +521,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x2c4-0x2db (23)
      |                                               |                |                t{}: 0x2c4-0x2c5 (1)
 0x2c0|            00                                 |    .           |                  n: 0 (valid) 0x2c4-0x2c5 (1)
-     |                                               |                |                  x[0:0]: 0x2c5-0x2c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2c5-0x2db (22)
      |                                               |                |                  [0]{}: in 0x2c5-0x2da (21)
 0x2c0|               02                              |     .          |                    opcode: "block" (0x2) 0x2c5-0x2c6 (1)
@@ -562,7 +562,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x2dc-0x2f3 (23)
      |                                               |                |                t{}: 0x2dc-0x2dd (1)
 0x2d0|                                    00         |            .   |                  n: 0 (valid) 0x2dc-0x2dd (1)
-     |                                               |                |                  x[0:0]: 0x2dd-0x2dd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2dd-0x2f3 (22)
      |                                               |                |                  [0]{}: in 0x2dd-0x2f2 (21)
 0x2d0|                                       02      |             .  |                    opcode: "block" (0x2) 0x2dd-0x2de (1)
@@ -603,7 +603,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x2f4-0x30b (23)
      |                                               |                |                t{}: 0x2f4-0x2f5 (1)
 0x2f0|            00                                 |    .           |                  n: 0 (valid) 0x2f4-0x2f5 (1)
-     |                                               |                |                  x[0:0]: 0x2f5-0x2f5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2f5-0x30b (22)
      |                                               |                |                  [0]{}: in 0x2f5-0x30a (21)
 0x2f0|               02                              |     .          |                    opcode: "block" (0x2) 0x2f5-0x2f6 (1)
@@ -644,7 +644,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x30c-0x323 (23)
      |                                               |                |                t{}: 0x30c-0x30d (1)
 0x300|                                    00         |            .   |                  n: 0 (valid) 0x30c-0x30d (1)
-     |                                               |                |                  x[0:0]: 0x30d-0x30d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x30d-0x323 (22)
      |                                               |                |                  [0]{}: in 0x30d-0x322 (21)
 0x300|                                       02      |             .  |                    opcode: "block" (0x2) 0x30d-0x30e (1)
@@ -685,7 +685,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x324-0x33b (23)
      |                                               |                |                t{}: 0x324-0x325 (1)
 0x320|            00                                 |    .           |                  n: 0 (valid) 0x324-0x325 (1)
-     |                                               |                |                  x[0:0]: 0x325-0x325 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x325-0x33b (22)
      |                                               |                |                  [0]{}: in 0x325-0x33a (21)
 0x320|               02                              |     .          |                    opcode: "block" (0x2) 0x325-0x326 (1)
@@ -726,7 +726,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x33c-0x353 (23)
      |                                               |                |                t{}: 0x33c-0x33d (1)
 0x330|                                    00         |            .   |                  n: 0 (valid) 0x33c-0x33d (1)
-     |                                               |                |                  x[0:0]: 0x33d-0x33d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x33d-0x353 (22)
      |                                               |                |                  [0]{}: in 0x33d-0x352 (21)
 0x330|                                       02      |             .  |                    opcode: "block" (0x2) 0x33d-0x33e (1)
@@ -767,7 +767,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x354-0x369 (21)
      |                                               |                |                t{}: 0x354-0x355 (1)
 0x350|            00                                 |    .           |                  n: 0 (valid) 0x354-0x355 (1)
-     |                                               |                |                  x[0:0]: 0x355-0x355 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x355-0x369 (20)
      |                                               |                |                  [0]{}: in 0x355-0x357 (2)
 0x350|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x355-0x356 (1)
@@ -805,7 +805,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x36a-0x37f (21)
      |                                               |                |                t{}: 0x36a-0x36b (1)
 0x360|                              00               |          .     |                  n: 0 (valid) 0x36a-0x36b (1)
-     |                                               |                |                  x[0:0]: 0x36b-0x36b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x36b-0x37f (20)
      |                                               |                |                  [0]{}: in 0x36b-0x36d (2)
 0x360|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x36b-0x36c (1)
@@ -843,7 +843,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x380-0x395 (21)
      |                                               |                |                t{}: 0x380-0x381 (1)
 0x380|00                                             |.               |                  n: 0 (valid) 0x380-0x381 (1)
-     |                                               |                |                  x[0:0]: 0x381-0x381 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x381-0x395 (20)
      |                                               |                |                  [0]{}: in 0x381-0x383 (2)
 0x380|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x381-0x382 (1)
@@ -881,7 +881,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x396-0x3ae (24)
      |                                               |                |                t{}: 0x396-0x397 (1)
 0x390|                  00                           |      .         |                  n: 0 (valid) 0x396-0x397 (1)
-     |                                               |                |                  x[0:0]: 0x397-0x397 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x397-0x3ae (23)
      |                                               |                |                  [0]{}: in 0x397-0x399 (2)
 0x390|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x397-0x398 (1)
@@ -919,7 +919,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x3af-0x3c7 (24)
      |                                               |                |                t{}: 0x3af-0x3b0 (1)
 0x3a0|                                             00|               .|                  n: 0 (valid) 0x3af-0x3b0 (1)
-     |                                               |                |                  x[0:0]: 0x3b0-0x3b0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x3b0-0x3c7 (23)
      |                                               |                |                  [0]{}: in 0x3b0-0x3b2 (2)
 0x3b0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x3b0-0x3b1 (1)
@@ -957,7 +957,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x3c8-0x3e0 (24)
      |                                               |                |                t{}: 0x3c8-0x3c9 (1)
 0x3c0|                        00                     |        .       |                  n: 0 (valid) 0x3c8-0x3c9 (1)
-     |                                               |                |                  x[0:0]: 0x3c9-0x3c9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x3c9-0x3e0 (23)
      |                                               |                |                  [0]{}: in 0x3c9-0x3cb (2)
 0x3c0|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x3c9-0x3ca (1)
@@ -995,7 +995,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x3e1-0x3f9 (24)
      |                                               |                |                t{}: 0x3e1-0x3e2 (1)
 0x3e0|   00                                          | .              |                  n: 0 (valid) 0x3e1-0x3e2 (1)
-     |                                               |                |                  x[0:0]: 0x3e2-0x3e2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x3e2-0x3f9 (23)
      |                                               |                |                  [0]{}: in 0x3e2-0x3e4 (2)
 0x3e0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x3e2-0x3e3 (1)
@@ -1033,7 +1033,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x3fa-0x412 (24)
      |                                               |                |                t{}: 0x3fa-0x3fb (1)
 0x3f0|                              00               |          .     |                  n: 0 (valid) 0x3fa-0x3fb (1)
-     |                                               |                |                  x[0:0]: 0x3fb-0x3fb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x3fb-0x412 (23)
      |                                               |                |                  [0]{}: in 0x3fb-0x3fd (2)
 0x3f0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x3fb-0x3fc (1)
@@ -1071,7 +1071,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x413-0x42b (24)
      |                                               |                |                t{}: 0x413-0x414 (1)
 0x410|         00                                    |   .            |                  n: 0 (valid) 0x413-0x414 (1)
-     |                                               |                |                  x[0:0]: 0x414-0x414 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x414-0x42b (23)
      |                                               |                |                  [0]{}: in 0x414-0x416 (2)
 0x410|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x414-0x415 (1)
@@ -1109,7 +1109,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x42c-0x444 (24)
      |                                               |                |                t{}: 0x42c-0x42d (1)
 0x420|                                    00         |            .   |                  n: 0 (valid) 0x42c-0x42d (1)
-     |                                               |                |                  x[0:0]: 0x42d-0x42d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x42d-0x444 (23)
      |                                               |                |                  [0]{}: in 0x42d-0x42f (2)
 0x420|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x42d-0x42e (1)
@@ -1147,7 +1147,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x445-0x45d (24)
      |                                               |                |                t{}: 0x445-0x446 (1)
 0x440|               00                              |     .          |                  n: 0 (valid) 0x445-0x446 (1)
-     |                                               |                |                  x[0:0]: 0x446-0x446 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x446-0x45d (23)
      |                                               |                |                  [0]{}: in 0x446-0x448 (2)
 0x440|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x446-0x447 (1)
@@ -1186,7 +1186,7 @@ $ fq -d wasm dv simd_bit_shift-1.wasm
      |                                               |                |              code{}: 0x45e-0x476 (24)
      |                                               |                |                t{}: 0x45e-0x45f (1)
 0x450|                                          00   |              . |                  n: 0 (valid) 0x45e-0x45f (1)
-     |                                               |                |                  x[0:0]: 0x45f-0x45f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x45f-0x476 (23)
      |                                               |                |                  [0]{}: in 0x45f-0x461 (2)
 0x450|                                             41|               A|                    opcode: "i32.const" (0x41) 0x45f-0x460 (1)

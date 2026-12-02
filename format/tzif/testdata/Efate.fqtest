@@ -87,7 +87,7 @@ $ fq -d tzif dv Efate
 0x0c0|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0xc2-0xc6 (4)
 0x0c0|                  2b 31 32 00                  |      +12.      |      [1]: "+12" time_zone_designation 0xc6-0xca (4)
 0x0c0|                              2b 31 31 00      |          +11.  |      [2]: "+11" time_zone_designation 0xca-0xce (4)
-     |                                               |                |    leap_second_records[0:0]: 0xce-0xce (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0xce-0xd3 (5)
 0x0c0|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0xce-0xcf (1)
 0x0c0|                                             01|               .|      [1]: 1 standard_wall_indicator (valid) 0xcf-0xd0 (1)
@@ -201,7 +201,7 @@ $ fq -d tzif dv Efate
 0x1f0|                                          2b 31|              +1|      [1]: "+12" time_zone_designation 0x1fe-0x202 (4)
 0x200|32 00                                          |2.              |
 0x200|      2b 31 31 00                              |  +11.          |      [2]: "+11" time_zone_designation 0x202-0x206 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x206-0x206 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x206-0x20b (5)
 0x200|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0x206-0x207 (1)
 0x200|                     01                        |       .        |      [1]: 1 standard_wall_indicator (valid) 0x207-0x208 (1)

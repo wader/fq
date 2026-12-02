@@ -69,8 +69,8 @@ $ fq dv link_type_raw.pcap
     |                                               |                |                  value: "mtalk.google.com"
 0x60|      00 1c                                    |  ..            |                type: "aaaa" (28) 0x62-0x64 (2)
 0x60|            00 01|                             |    ..|         |                class: "in" (1) (Internet) 0x64-0x66 (2)
-    |                                               |                |            answers[0:0]: 0x66-0x66 (0)
-    |                                               |                |            nameservers[0:0]: 0x66-0x66 (0)
-    |                                               |                |            additionals[0:0]: 0x66-0x66 (0)
-    |                                               |                |  ipv4_reassembled[0:0]: 0x66-0x66 (0)
-    |                                               |                |  tcp_connections[0:0]: 0x66-0x66 (0)
+    |                                               |                |            answers[0:0]:
+    |                                               |                |            nameservers[0:0]:
+    |                                               |                |            additionals[0:0]:
+    |                                               |                |  ipv4_reassembled[0:0]:
+    |                                               |                |  tcp_connections[0:0]:

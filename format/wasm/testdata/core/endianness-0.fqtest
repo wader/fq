@@ -19,7 +19,7 @@ $ fq -d wasm dv endianness-0.wasm
 0x000|                                          7f   |              . |                  [1]: "i32" (0x7f) t 0xe-0xf (1)
      |                                               |                |              rt2{}: 0xf-0x10 (1)
 0x000|                                             00|               .|                n: 0 (valid) 0xf-0x10 (1)
-     |                                               |                |                x[0:0]: 0x10-0x10 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0x10-0x15 (5)
 0x010|60                                             |`               |              tag: 0x60 (valid) 0x10-0x11 (1)
      |                                               |                |              rt1{}: 0x11-0x14 (3)
@@ -29,7 +29,7 @@ $ fq -d wasm dv endianness-0.wasm
 0x010|         7e                                    |   ~            |                  [1]: "i64" (0x7e) t 0x13-0x14 (1)
      |                                               |                |              rt2{}: 0x14-0x15 (1)
 0x010|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-     |                                               |                |                x[0:0]: 0x15-0x15 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [2]{}: ft 0x15-0x1a (5)
 0x010|               60                              |     `          |              tag: 0x60 (valid) 0x15-0x16 (1)
      |                                               |                |              rt1{}: 0x16-0x18 (2)
@@ -267,7 +267,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x136-0x14c (22)
      |                                               |                |                t{}: 0x136-0x137 (1)
 0x130|                  00                           |      .         |                  n: 0 (valid) 0x136-0x137 (1)
-     |                                               |                |                  x[0:0]: 0x137-0x137 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:11]: 0x137-0x14c (21)
      |                                               |                |                  [0]{}: in 0x137-0x139 (2)
 0x130|                     20                        |                |                    opcode: "local.get" (0x20) 0x137-0x138 (1)
@@ -308,7 +308,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x14d-0x161 (20)
      |                                               |                |                t{}: 0x14d-0x14e (1)
 0x140|                                       00      |             .  |                  n: 0 (valid) 0x14d-0x14e (1)
-     |                                               |                |                  x[0:0]: 0x14e-0x14e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:11]: 0x14e-0x161 (19)
      |                                               |                |                  [0]{}: in 0x14e-0x150 (2)
 0x140|                                          20   |                |                    opcode: "local.get" (0x20) 0x14e-0x14f (1)
@@ -345,7 +345,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x162-0x178 (22)
      |                                               |                |                t{}: 0x162-0x163 (1)
 0x160|      00                                       |  .             |                  n: 0 (valid) 0x162-0x163 (1)
-     |                                               |                |                  x[0:0]: 0x163-0x163 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:13]: 0x163-0x178 (21)
      |                                               |                |                  [0]{}: in 0x163-0x165 (2)
 0x160|         20                                    |                |                    opcode: "local.get" (0x20) 0x163-0x164 (1)
@@ -386,7 +386,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x179-0x18c (19)
      |                                               |                |                t{}: 0x179-0x17a (1)
 0x170|                           00                  |         .      |                  n: 0 (valid) 0x179-0x17a (1)
-     |                                               |                |                  x[0:0]: 0x17a-0x17a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x17a-0x18c (18)
      |                                               |                |                  [0]{}: in 0x17a-0x17c (2)
 0x170|                              20               |                |                    opcode: "local.get" (0x20) 0x17a-0x17b (1)
@@ -423,7 +423,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x18d-0x19e (17)
      |                                               |                |                t{}: 0x18d-0x18e (1)
 0x180|                                       00      |             .  |                  n: 0 (valid) 0x18d-0x18e (1)
-     |                                               |                |                  x[0:0]: 0x18e-0x18e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:10]: 0x18e-0x19e (16)
      |                                               |                |                  [0]{}: in 0x18e-0x190 (2)
 0x180|                                          20   |                |                    opcode: "local.get" (0x20) 0x18e-0x18f (1)
@@ -456,7 +456,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x19f-0x1b2 (19)
      |                                               |                |                t{}: 0x19f-0x1a0 (1)
 0x190|                                             00|               .|                  n: 0 (valid) 0x19f-0x1a0 (1)
-     |                                               |                |                  x[0:0]: 0x1a0-0x1a0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:12]: 0x1a0-0x1b2 (18)
      |                                               |                |                  [0]{}: in 0x1a0-0x1a2 (2)
 0x1a0|20                                             |                |                    opcode: "local.get" (0x20) 0x1a0-0x1a1 (1)
@@ -493,7 +493,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1b3-0x1c0 (13)
      |                                               |                |                t{}: 0x1b3-0x1b4 (1)
 0x1b0|         00                                    |   .            |                  n: 0 (valid) 0x1b3-0x1b4 (1)
-     |                                               |                |                  x[0:0]: 0x1b4-0x1b4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1b4-0x1c0 (12)
      |                                               |                |                  [0]{}: in 0x1b4-0x1b6 (2)
 0x1b0|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x1b4-0x1b5 (1)
@@ -519,7 +519,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1c1-0x1ce (13)
      |                                               |                |                t{}: 0x1c1-0x1c2 (1)
 0x1c0|   00                                          | .              |                  n: 0 (valid) 0x1c1-0x1c2 (1)
-     |                                               |                |                  x[0:0]: 0x1c2-0x1c2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1c2-0x1ce (12)
      |                                               |                |                  [0]{}: in 0x1c2-0x1c4 (2)
 0x1c0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x1c2-0x1c3 (1)
@@ -545,7 +545,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1cf-0x1dc (13)
      |                                               |                |                t{}: 0x1cf-0x1d0 (1)
 0x1c0|                                             00|               .|                  n: 0 (valid) 0x1cf-0x1d0 (1)
-     |                                               |                |                  x[0:0]: 0x1d0-0x1d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x1d0-0x1dc (12)
      |                                               |                |                  [0]{}: in 0x1d0-0x1d2 (2)
 0x1d0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x1d0-0x1d1 (1)
@@ -571,7 +571,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1dd-0x1eb (14)
      |                                               |                |                t{}: 0x1dd-0x1de (1)
 0x1d0|                                       00      |             .  |                  n: 0 (valid) 0x1dd-0x1de (1)
-     |                                               |                |                  x[0:0]: 0x1de-0x1de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x1de-0x1eb (13)
      |                                               |                |                  [0]{}: in 0x1de-0x1e0 (2)
 0x1d0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x1de-0x1df (1)
@@ -599,7 +599,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1ec-0x1fa (14)
      |                                               |                |                t{}: 0x1ec-0x1ed (1)
 0x1e0|                                    00         |            .   |                  n: 0 (valid) 0x1ec-0x1ed (1)
-     |                                               |                |                  x[0:0]: 0x1ed-0x1ed (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x1ed-0x1fa (13)
      |                                               |                |                  [0]{}: in 0x1ed-0x1ef (2)
 0x1e0|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x1ed-0x1ee (1)
@@ -627,7 +627,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x1fb-0x209 (14)
      |                                               |                |                t{}: 0x1fb-0x1fc (1)
 0x1f0|                                 00            |           .    |                  n: 0 (valid) 0x1fb-0x1fc (1)
-     |                                               |                |                  x[0:0]: 0x1fc-0x1fc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x1fc-0x209 (13)
      |                                               |                |                  [0]{}: in 0x1fc-0x1fe (2)
 0x1f0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x1fc-0x1fd (1)
@@ -655,7 +655,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x20a-0x218 (14)
      |                                               |                |                t{}: 0x20a-0x20b (1)
 0x200|                              00               |          .     |                  n: 0 (valid) 0x20a-0x20b (1)
-     |                                               |                |                  x[0:0]: 0x20b-0x20b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x20b-0x218 (13)
      |                                               |                |                  [0]{}: in 0x20b-0x20d (2)
 0x200|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x20b-0x20c (1)
@@ -683,7 +683,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x219-0x226 (13)
      |                                               |                |                t{}: 0x219-0x21a (1)
 0x210|                           00                  |         .      |                  n: 0 (valid) 0x219-0x21a (1)
-     |                                               |                |                  x[0:0]: 0x21a-0x21a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x21a-0x226 (12)
      |                                               |                |                  [0]{}: in 0x21a-0x21c (2)
 0x210|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x21a-0x21b (1)
@@ -709,7 +709,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x227-0x235 (14)
      |                                               |                |                t{}: 0x227-0x228 (1)
 0x220|                     00                        |       .        |                  n: 0 (valid) 0x227-0x228 (1)
-     |                                               |                |                  x[0:0]: 0x228-0x228 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x228-0x235 (13)
      |                                               |                |                  [0]{}: in 0x228-0x22a (2)
 0x220|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x228-0x229 (1)
@@ -737,7 +737,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x236-0x244 (14)
      |                                               |                |                t{}: 0x236-0x237 (1)
 0x230|                  00                           |      .         |                  n: 0 (valid) 0x236-0x237 (1)
-     |                                               |                |                  x[0:0]: 0x237-0x237 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x237-0x244 (13)
      |                                               |                |                  [0]{}: in 0x237-0x239 (2)
 0x230|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x237-0x238 (1)
@@ -765,7 +765,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x245-0x252 (13)
      |                                               |                |                t{}: 0x245-0x246 (1)
 0x240|               00                              |     .          |                  n: 0 (valid) 0x245-0x246 (1)
-     |                                               |                |                  x[0:0]: 0x246-0x246 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x246-0x252 (12)
      |                                               |                |                  [0]{}: in 0x246-0x248 (2)
 0x240|                  41                           |      A         |                    opcode: "i32.const" (0x41) 0x246-0x247 (1)
@@ -791,7 +791,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x253-0x260 (13)
      |                                               |                |                t{}: 0x253-0x254 (1)
 0x250|         00                                    |   .            |                  n: 0 (valid) 0x253-0x254 (1)
-     |                                               |                |                  x[0:0]: 0x254-0x254 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x254-0x260 (12)
      |                                               |                |                  [0]{}: in 0x254-0x256 (2)
 0x250|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x254-0x255 (1)
@@ -817,7 +817,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x261-0x26f (14)
      |                                               |                |                t{}: 0x261-0x262 (1)
 0x260|   00                                          | .              |                  n: 0 (valid) 0x261-0x262 (1)
-     |                                               |                |                  x[0:0]: 0x262-0x262 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x262-0x26f (13)
      |                                               |                |                  [0]{}: in 0x262-0x264 (2)
 0x260|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x262-0x263 (1)
@@ -845,7 +845,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x270-0x27e (14)
      |                                               |                |                t{}: 0x270-0x271 (1)
 0x270|00                                             |.               |                  n: 0 (valid) 0x270-0x271 (1)
-     |                                               |                |                  x[0:0]: 0x271-0x271 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x271-0x27e (13)
      |                                               |                |                  [0]{}: in 0x271-0x273 (2)
 0x270|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x271-0x272 (1)
@@ -873,7 +873,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x27f-0x28c (13)
      |                                               |                |                t{}: 0x27f-0x280 (1)
 0x270|                                             00|               .|                  n: 0 (valid) 0x27f-0x280 (1)
-     |                                               |                |                  x[0:0]: 0x280-0x280 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x280-0x28c (12)
      |                                               |                |                  [0]{}: in 0x280-0x282 (2)
 0x280|41                                             |A               |                    opcode: "i32.const" (0x41) 0x280-0x281 (1)
@@ -899,7 +899,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x28d-0x29b (14)
      |                                               |                |                t{}: 0x28d-0x28e (1)
 0x280|                                       00      |             .  |                  n: 0 (valid) 0x28d-0x28e (1)
-     |                                               |                |                  x[0:0]: 0x28e-0x28e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x28e-0x29b (13)
      |                                               |                |                  [0]{}: in 0x28e-0x290 (2)
 0x280|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x28e-0x28f (1)
@@ -927,7 +927,7 @@ $ fq -d wasm dv endianness-0.wasm
      |                                               |                |              code{}: 0x29c-0x2aa (14)
      |                                               |                |                t{}: 0x29c-0x29d (1)
 0x290|                                    00         |            .   |                  n: 0 (valid) 0x29c-0x29d (1)
-     |                                               |                |                  x[0:0]: 0x29d-0x29d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x29d-0x2aa (13)
      |                                               |                |                  [0]{}: in 0x29d-0x29f (2)
 0x290|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x29d-0x29e (1)

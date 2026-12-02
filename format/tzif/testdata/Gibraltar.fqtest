@@ -453,7 +453,7 @@ $ fq -d tzif dv Gibraltar
 0x440|                                 43 45 54 00   |           CET. |      [4]: "CET" time_zone_designation 0x44b-0x44f (4)
 0x440|                                             43|               C|      [5]: "CEST" time_zone_designation 0x44f-0x454 (5)
 0x450|45 53 54 00                                    |EST.            |
-     |                                               |                |    leap_second_records[0:0]: 0x454-0x454 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x454-0x45c (8)
 0x450|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x454-0x455 (1)
 0x450|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x455-0x456 (1)
@@ -924,7 +924,7 @@ $ fq -d tzif dv Gibraltar
 0xbc0|      42 44 53 54 00                           |  BDST.         |      [3]: "BDST" time_zone_designation 0xbc2-0xbc7 (5)
 0xbc0|                     43 45 54 00               |       CET.     |      [4]: "CET" time_zone_designation 0xbc7-0xbcb (4)
 0xbc0|                                 43 45 53 54 00|           CEST.|      [5]: "CEST" time_zone_designation 0xbcb-0xbd0 (5)
-     |                                               |                |    leap_second_records[0:0]: 0xbd0-0xbd0 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0xbd0-0xbd8 (8)
 0xbd0|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0xbd0-0xbd1 (1)
 0xbd0|   01                                          | .              |      [1]: 1 standard_wall_indicator (valid) 0xbd1-0xbd2 (1)

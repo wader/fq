@@ -14,7 +14,7 @@ $ fq -d wasm dv table_init-2.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,10 +23,10 @@ $ fq -d wasm dv table_init-2.wasm
 0x00|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
     |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x11-0x12 (1)
 0x10|   00                                          | .              |                n: 0 (valid) 0x11-0x12 (1)
-    |                                               |                |                x[0:0]: 0x12-0x12 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [2]{}: ft 0x12-0x17 (5)
 0x10|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
     |                                               |                |              rt1{}: 0x13-0x15 (2)
@@ -219,7 +219,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0x92-0x96 (4)
     |                                               |                |                t{}: 0x92-0x93 (1)
 0x90|      00                                       |  .             |                  n: 0 (valid) 0x92-0x93 (1)
-    |                                               |                |                  x[0:0]: 0x93-0x93 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x93-0x96 (3)
     |                                               |                |                  [0]{}: in 0x93-0x95 (2)
 0x90|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0x93-0x94 (1)
@@ -231,7 +231,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0x97-0x9b (4)
     |                                               |                |                t{}: 0x97-0x98 (1)
 0x90|                     00                        |       .        |                  n: 0 (valid) 0x97-0x98 (1)
-    |                                               |                |                  x[0:0]: 0x98-0x98 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x98-0x9b (3)
     |                                               |                |                  [0]{}: in 0x98-0x9a (2)
 0x90|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x98-0x99 (1)
@@ -243,7 +243,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0x9c-0xa0 (4)
     |                                               |                |                t{}: 0x9c-0x9d (1)
 0x90|                                    00         |            .   |                  n: 0 (valid) 0x9c-0x9d (1)
-    |                                               |                |                  x[0:0]: 0x9d-0x9d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x9d-0xa0 (3)
     |                                               |                |                  [0]{}: in 0x9d-0x9f (2)
 0x90|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x9d-0x9e (1)
@@ -255,7 +255,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0xa1-0xa5 (4)
     |                                               |                |                t{}: 0xa1-0xa2 (1)
 0xa0|   00                                          | .              |                  n: 0 (valid) 0xa1-0xa2 (1)
-    |                                               |                |                  x[0:0]: 0xa2-0xa2 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0xa2-0xa5 (3)
     |                                               |                |                  [0]{}: in 0xa2-0xa4 (2)
 0xa0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0xa2-0xa3 (1)
@@ -267,7 +267,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0xa6-0xaa (4)
     |                                               |                |                t{}: 0xa6-0xa7 (1)
 0xa0|                  00                           |      .         |                  n: 0 (valid) 0xa6-0xa7 (1)
-    |                                               |                |                  x[0:0]: 0xa7-0xa7 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0xa7-0xaa (3)
     |                                               |                |                  [0]{}: in 0xa7-0xa9 (2)
 0xa0|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0xa7-0xa8 (1)
@@ -279,7 +279,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0xab-0xb7 (12)
     |                                               |                |                t{}: 0xab-0xac (1)
 0xa0|                                 00            |           .    |                  n: 0 (valid) 0xab-0xac (1)
-    |                                               |                |                  x[0:0]: 0xac-0xac (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xac-0xb7 (11)
     |                                               |                |                  [0]{}: in 0xac-0xae (2)
 0xa0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0xac-0xad (1)
@@ -302,7 +302,7 @@ $ fq -d wasm dv table_init-2.wasm
     |                                               |                |              code{}: 0xb8-0xbf (7)
     |                                               |                |                t{}: 0xb8-0xb9 (1)
 0xb0|                        00                     |        .       |                  n: 0 (valid) 0xb8-0xb9 (1)
-    |                                               |                |                  x[0:0]: 0xb9-0xb9 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0xb9-0xbf (6)
     |                                               |                |                  [0]{}: in 0xb9-0xbb (2)
 0xb0|                           20                  |                |                    opcode: "local.get" (0x20) 0xb9-0xba (1)

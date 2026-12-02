@@ -270,8 +270,8 @@ $ fq -d tzif dv La_Rioja
 0x260|                                             58|               X|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x26f-0x273 (4)
 0x270|68 46 9a                                       |hF.             |
 0x270|         00 00 00 1b                           |   ....         |        corr: 27 0x273-0x277 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x277-0x277 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x277-0x277 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x277-0x2a3 (44)
 0x270|                     54 5a 69 66               |       TZif     |    magic: 0x545a6966 (valid) 0x277-0x27b (4)
 0x270|                                 32            |           2    |    ver: "2" (0x32) (valid) 0x27b-0x27c (1)
@@ -580,8 +580,8 @@ $ fq -d tzif dv La_Rioja
 0x640|                              00 00 00 00 58 68|          ....Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x64a-0x652 (8)
 0x650|46 9a                                          |F.              |
 0x650|      00 00 00 1b                              |  ....          |        corr: 27 0x652-0x656 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x656-0x656 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x656-0x656 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x656-0x658 (2)
 0x650|                  0a                           |      .         |    nl1: 10 (valid) 0x656-0x657 (1)
      |                                               |                |    tz_string: "" 0x657-0x657 (0)

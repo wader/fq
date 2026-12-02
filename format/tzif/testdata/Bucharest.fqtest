@@ -326,7 +326,7 @@ $ fq -d tzif dv Bucharest
 0x300|                                    45 45 53 54|            EEST|      [2]: "EEST" time_zone_designation 0x30c-0x311 (5)
 0x310|00                                             |.               |
 0x310|   45 45 54 00                                 | EET.           |      [3]: "EET" time_zone_designation 0x311-0x315 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x315-0x315 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x315-0x31d (8)
 0x310|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0x315-0x316 (1)
 0x310|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0x316-0x317 (1)
@@ -742,7 +742,7 @@ $ fq -d tzif dv Bucharest
 0x850|00                                             |.               |
 0x850|   45 45 53 54 00                              | EEST.          |      [2]: "EEST" time_zone_designation 0x851-0x856 (5)
 0x850|                  45 45 54 00                  |      EET.      |      [3]: "EET" time_zone_designation 0x856-0x85a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x85a-0x85a (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x85a-0x862 (8)
 0x850|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x85a-0x85b (1)
 0x850|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x85b-0x85c (1)

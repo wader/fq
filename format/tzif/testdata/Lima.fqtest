@@ -166,8 +166,8 @@ $ fq -d tzif dv Lima
      |                                               |                |      [26]{}: leap_second_record 0x175-0x17d (8)
 0x170|               58 68 46 9a                     |     XhF.       |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x175-0x179 (4)
 0x170|                           00 00 00 1b         |         ....   |        corr: 27 0x179-0x17d (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x17d-0x17d (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x17d-0x17d (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x17d-0x1a9 (44)
 0x170|                                       54 5a 69|             TZi|    magic: 0x545a6966 (valid) 0x17d-0x181 (4)
 0x180|66                                             |f               |
@@ -352,8 +352,8 @@ $ fq -d tzif dv Lima
 0x390|                                          00 00|              ..|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x39e-0x3a6 (8)
 0x3a0|00 00 58 68 46 9a                              |..XhF.          |
 0x3a0|                  00 00 00 1b                  |      ....      |        corr: 27 0x3a6-0x3aa (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x3aa-0x3aa (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x3aa-0x3aa (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x3aa-0x3ac (2)
 0x3a0|                              0a               |          .     |    nl1: 10 (valid) 0x3aa-0x3ab (1)
      |                                               |                |    tz_string: "" 0x3ab-0x3ab (0)

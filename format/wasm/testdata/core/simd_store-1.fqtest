@@ -14,10 +14,10 @@ $ fq -d wasm dv simd_store-1.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0xe-0x1a (12)
 0x000|                                          03   |              . |      id: "function_section" (3) 0xe-0xf (1)
 0x000|                                             0a|               .|      size: 10 (valid) 0xf-0x10 (1)
@@ -134,7 +134,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0xbe-0xdb (29)
      |                                               |                |                t{}: 0xbe-0xbf (1)
 0x0b0|                                          00   |              . |                  n: 0 (valid) 0xbe-0xbf (1)
-     |                                               |                |                  x[0:0]: 0xbf-0xbf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xbf-0xdb (28)
      |                                               |                |                  [0]{}: in 0xbf-0xda (27)
 0x0b0|                                             02|               .|                    opcode: "block" (0x2) 0xbf-0xc0 (1)
@@ -162,7 +162,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0xdc-0xf9 (29)
      |                                               |                |                t{}: 0xdc-0xdd (1)
 0x0d0|                                    00         |            .   |                  n: 0 (valid) 0xdc-0xdd (1)
-     |                                               |                |                  x[0:0]: 0xdd-0xdd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xdd-0xf9 (28)
      |                                               |                |                  [0]{}: in 0xdd-0xf8 (27)
 0x0d0|                                       03      |             .  |                    opcode: "loop" (0x3) 0xdd-0xde (1)
@@ -190,7 +190,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0xfa-0x119 (31)
      |                                               |                |                t{}: 0xfa-0xfb (1)
 0x0f0|                              00               |          .     |                  n: 0 (valid) 0xfa-0xfb (1)
-     |                                               |                |                  x[0:0]: 0xfb-0xfb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xfb-0x119 (30)
      |                                               |                |                  [0]{}: in 0xfb-0x118 (29)
 0x0f0|                                 02            |           .    |                    opcode: "block" (0x2) 0xfb-0xfc (1)
@@ -221,7 +221,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x11a-0x13b (33)
      |                                               |                |                t{}: 0x11a-0x11b (1)
 0x110|                              00               |          .     |                  n: 0 (valid) 0x11a-0x11b (1)
-     |                                               |                |                  x[0:0]: 0x11b-0x11b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x11b-0x13b (32)
      |                                               |                |                  [0]{}: in 0x11b-0x13a (31)
 0x110|                                 02            |           .    |                    opcode: "block" (0x2) 0x11b-0x11c (1)
@@ -255,7 +255,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x13c-0x15d (33)
      |                                               |                |                t{}: 0x13c-0x13d (1)
 0x130|                                    00         |            .   |                  n: 0 (valid) 0x13c-0x13d (1)
-     |                                               |                |                  x[0:0]: 0x13d-0x13d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x13d-0x15d (32)
      |                                               |                |                  [0]{}: in 0x13d-0x15c (31)
 0x130|                                       02      |             .  |                    opcode: "block" (0x2) 0x13d-0x13e (1)
@@ -289,7 +289,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x15e-0x180 (34)
      |                                               |                |                t{}: 0x15e-0x15f (1)
 0x150|                                          00   |              . |                  n: 0 (valid) 0x15e-0x15f (1)
-     |                                               |                |                  x[0:0]: 0x15f-0x15f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x15f-0x180 (33)
      |                                               |                |                  [0]{}: in 0x15f-0x17f (32)
 0x150|                                             02|               .|                    opcode: "block" (0x2) 0x15f-0x160 (1)
@@ -316,7 +316,7 @@ $ fq -d wasm dv simd_store-1.wasm
 0x170|                                 0e            |           .    |                        opcode: "br_table" (0xe) 0x17b-0x17c (1)
      |                                               |                |                        l{}: 0x17c-0x17d (1)
 0x170|                                    00         |            .   |                          n: 0 (valid) 0x17c-0x17d (1)
-     |                                               |                |                          x[0:0]: 0x17d-0x17d (0)
+     |                                               |                |                          x[0:0]:
 0x170|                                       00      |             .  |                        lN: 0 (valid) 0x17d-0x17e (1)
 0x170|                                          0b   |              . |                    end: 0xb (valid) 0x17e-0x17f (1)
      |                                               |                |                  [1]{}: in 0x17f-0x180 (1)
@@ -326,7 +326,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x181-0x19c (27)
      |                                               |                |                t{}: 0x181-0x182 (1)
 0x180|   00                                          | .              |                  n: 0 (valid) 0x181-0x182 (1)
-     |                                               |                |                  x[0:0]: 0x182-0x182 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x182-0x19c (26)
      |                                               |                |                  [0]{}: in 0x182-0x184 (2)
 0x180|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x182-0x183 (1)
@@ -351,7 +351,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x19d-0x1bc (31)
      |                                               |                |                t{}: 0x19d-0x19e (1)
 0x190|                                       00      |             .  |                  n: 0 (valid) 0x19d-0x19e (1)
-     |                                               |                |                  x[0:0]: 0x19e-0x19e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x19e-0x1bc (30)
      |                                               |                |                  [0]{}: in 0x19e-0x1a0 (2)
 0x190|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x19e-0x19f (1)
@@ -382,7 +382,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |              code{}: 0x1bd-0x1dd (32)
      |                                               |                |                t{}: 0x1bd-0x1be (1)
 0x1b0|                                       00      |             .  |                  n: 0 (valid) 0x1bd-0x1be (1)
-     |                                               |                |                  x[0:0]: 0x1be-0x1be (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1be-0x1dd (31)
      |                                               |                |                  [0]{}: in 0x1be-0x1c0 (2)
 0x1b0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x1be-0x1bf (1)
@@ -390,7 +390,7 @@ $ fq -d wasm dv simd_store-1.wasm
      |                                               |                |                  [1]{}: in 0x1c0-0x1dc (28)
 0x1c0|04                                             |.               |                    opcode: "if" (0x4) 0x1c0-0x1c1 (1)
 0x1c0|   40                                          | @              |                    bt: "ε" (64) 0x1c1-0x1c2 (1)
-     |                                               |                |                    in1[0:0]: 0x1c2-0x1c2 (0)
+     |                                               |                |                    in1[0:0]:
 0x1c0|      05                                       |  .             |                    else: 0x5 (valid) 0x1c2-0x1c3 (1)
      |                                               |                |                    in2[0:3]: 0x1c3-0x1db (24)
      |                                               |                |                      [0]{}: instr 0x1c3-0x1c5 (2)

@@ -14,7 +14,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
 0x000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
      |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-     |                                               |                |                x[0:0]: 0x11-0x11 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x010|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
      |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -240,7 +240,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x27c-0x28a (14)
      |                                               |                |                t{}: 0x27c-0x27d (1)
 0x270|                                    00         |            .   |                  n: 0 (valid) 0x27c-0x27d (1)
-     |                                               |                |                  x[0:0]: 0x27d-0x27d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x27d-0x28a (13)
      |                                               |                |                  [0]{}: in 0x27d-0x289 (12)
 0x270|                                       02      |             .  |                    opcode: "block" (0x2) 0x27d-0x27e (1)
@@ -268,7 +268,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x28b-0x299 (14)
      |                                               |                |                t{}: 0x28b-0x28c (1)
 0x280|                                 00            |           .    |                  n: 0 (valid) 0x28b-0x28c (1)
-     |                                               |                |                  x[0:0]: 0x28c-0x28c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x28c-0x299 (13)
      |                                               |                |                  [0]{}: in 0x28c-0x298 (12)
 0x280|                                    02         |            .   |                    opcode: "block" (0x2) 0x28c-0x28d (1)
@@ -296,7 +296,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x29a-0x2a8 (14)
      |                                               |                |                t{}: 0x29a-0x29b (1)
 0x290|                              00               |          .     |                  n: 0 (valid) 0x29a-0x29b (1)
-     |                                               |                |                  x[0:0]: 0x29b-0x29b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x29b-0x2a8 (13)
      |                                               |                |                  [0]{}: in 0x29b-0x2a7 (12)
 0x290|                                 02            |           .    |                    opcode: "block" (0x2) 0x29b-0x29c (1)
@@ -324,7 +324,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2a9-0x2b7 (14)
      |                                               |                |                t{}: 0x2a9-0x2aa (1)
 0x2a0|                           00                  |         .      |                  n: 0 (valid) 0x2a9-0x2aa (1)
-     |                                               |                |                  x[0:0]: 0x2aa-0x2aa (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2aa-0x2b7 (13)
      |                                               |                |                  [0]{}: in 0x2aa-0x2b6 (12)
 0x2a0|                              02               |          .     |                    opcode: "block" (0x2) 0x2aa-0x2ab (1)
@@ -352,7 +352,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2b8-0x2c6 (14)
      |                                               |                |                t{}: 0x2b8-0x2b9 (1)
 0x2b0|                        00                     |        .       |                  n: 0 (valid) 0x2b8-0x2b9 (1)
-     |                                               |                |                  x[0:0]: 0x2b9-0x2b9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2b9-0x2c6 (13)
      |                                               |                |                  [0]{}: in 0x2b9-0x2c5 (12)
 0x2b0|                           02                  |         .      |                    opcode: "block" (0x2) 0x2b9-0x2ba (1)
@@ -380,7 +380,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2c7-0x2d5 (14)
      |                                               |                |                t{}: 0x2c7-0x2c8 (1)
 0x2c0|                     00                        |       .        |                  n: 0 (valid) 0x2c7-0x2c8 (1)
-     |                                               |                |                  x[0:0]: 0x2c8-0x2c8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2c8-0x2d5 (13)
      |                                               |                |                  [0]{}: in 0x2c8-0x2d4 (12)
 0x2c0|                        02                     |        .       |                    opcode: "block" (0x2) 0x2c8-0x2c9 (1)
@@ -408,7 +408,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2d6-0x2e3 (13)
      |                                               |                |                t{}: 0x2d6-0x2d7 (1)
 0x2d0|                  00                           |      .         |                  n: 0 (valid) 0x2d6-0x2d7 (1)
-     |                                               |                |                  x[0:0]: 0x2d7-0x2d7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2d7-0x2e3 (12)
      |                                               |                |                  [0]{}: in 0x2d7-0x2e2 (11)
 0x2d0|                     02                        |       .        |                    opcode: "block" (0x2) 0x2d7-0x2d8 (1)
@@ -434,7 +434,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2e4-0x2f1 (13)
      |                                               |                |                t{}: 0x2e4-0x2e5 (1)
 0x2e0|            00                                 |    .           |                  n: 0 (valid) 0x2e4-0x2e5 (1)
-     |                                               |                |                  x[0:0]: 0x2e5-0x2e5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2e5-0x2f1 (12)
      |                                               |                |                  [0]{}: in 0x2e5-0x2f0 (11)
 0x2e0|               02                              |     .          |                    opcode: "block" (0x2) 0x2e5-0x2e6 (1)
@@ -460,7 +460,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x2f2-0x2ff (13)
      |                                               |                |                t{}: 0x2f2-0x2f3 (1)
 0x2f0|      00                                       |  .             |                  n: 0 (valid) 0x2f2-0x2f3 (1)
-     |                                               |                |                  x[0:0]: 0x2f3-0x2f3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2f3-0x2ff (12)
      |                                               |                |                  [0]{}: in 0x2f3-0x2fe (11)
 0x2f0|         02                                    |   .            |                    opcode: "block" (0x2) 0x2f3-0x2f4 (1)
@@ -486,7 +486,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x300-0x30d (13)
      |                                               |                |                t{}: 0x300-0x301 (1)
 0x300|00                                             |.               |                  n: 0 (valid) 0x300-0x301 (1)
-     |                                               |                |                  x[0:0]: 0x301-0x301 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x301-0x30d (12)
      |                                               |                |                  [0]{}: in 0x301-0x30c (11)
 0x300|   02                                          | .              |                    opcode: "block" (0x2) 0x301-0x302 (1)
@@ -512,7 +512,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x30e-0x31b (13)
      |                                               |                |                t{}: 0x30e-0x30f (1)
 0x300|                                          00   |              . |                  n: 0 (valid) 0x30e-0x30f (1)
-     |                                               |                |                  x[0:0]: 0x30f-0x30f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x30f-0x31b (12)
      |                                               |                |                  [0]{}: in 0x30f-0x31a (11)
 0x300|                                             02|               .|                    opcode: "block" (0x2) 0x30f-0x310 (1)
@@ -538,7 +538,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x31c-0x329 (13)
      |                                               |                |                t{}: 0x31c-0x31d (1)
 0x310|                                    00         |            .   |                  n: 0 (valid) 0x31c-0x31d (1)
-     |                                               |                |                  x[0:0]: 0x31d-0x31d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x31d-0x329 (12)
      |                                               |                |                  [0]{}: in 0x31d-0x328 (11)
 0x310|                                       02      |             .  |                    opcode: "block" (0x2) 0x31d-0x31e (1)
@@ -564,7 +564,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x32a-0x335 (11)
      |                                               |                |                t{}: 0x32a-0x32b (1)
 0x320|                              00               |          .     |                  n: 0 (valid) 0x32a-0x32b (1)
-     |                                               |                |                  x[0:0]: 0x32b-0x32b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x32b-0x335 (10)
      |                                               |                |                  [0]{}: in 0x32b-0x32d (2)
 0x320|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x32b-0x32c (1)
@@ -586,7 +586,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x336-0x341 (11)
      |                                               |                |                t{}: 0x336-0x337 (1)
 0x330|                  00                           |      .         |                  n: 0 (valid) 0x336-0x337 (1)
-     |                                               |                |                  x[0:0]: 0x337-0x337 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x337-0x341 (10)
      |                                               |                |                  [0]{}: in 0x337-0x339 (2)
 0x330|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x337-0x338 (1)
@@ -608,7 +608,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x342-0x34d (11)
      |                                               |                |                t{}: 0x342-0x343 (1)
 0x340|      00                                       |  .             |                  n: 0 (valid) 0x342-0x343 (1)
-     |                                               |                |                  x[0:0]: 0x343-0x343 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x343-0x34d (10)
      |                                               |                |                  [0]{}: in 0x343-0x345 (2)
 0x340|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0x343-0x344 (1)
@@ -630,7 +630,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x34e-0x359 (11)
      |                                               |                |                t{}: 0x34e-0x34f (1)
 0x340|                                          00   |              . |                  n: 0 (valid) 0x34e-0x34f (1)
-     |                                               |                |                  x[0:0]: 0x34f-0x34f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x34f-0x359 (10)
      |                                               |                |                  [0]{}: in 0x34f-0x351 (2)
 0x340|                                             41|               A|                    opcode: "i32.const" (0x41) 0x34f-0x350 (1)
@@ -652,7 +652,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x35a-0x365 (11)
      |                                               |                |                t{}: 0x35a-0x35b (1)
 0x350|                              00               |          .     |                  n: 0 (valid) 0x35a-0x35b (1)
-     |                                               |                |                  x[0:0]: 0x35b-0x35b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x35b-0x365 (10)
      |                                               |                |                  [0]{}: in 0x35b-0x35d (2)
 0x350|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x35b-0x35c (1)
@@ -674,7 +674,7 @@ $ fq -d wasm dv simd_load_extend-1.wasm
      |                                               |                |              code{}: 0x366-0x371 (11)
      |                                               |                |                t{}: 0x366-0x367 (1)
 0x360|                  00                           |      .         |                  n: 0 (valid) 0x366-0x367 (1)
-     |                                               |                |                  x[0:0]: 0x367-0x367 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x367-0x371 (10)
      |                                               |                |                  [0]{}: in 0x367-0x369 (2)
 0x360|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x367-0x368 (1)

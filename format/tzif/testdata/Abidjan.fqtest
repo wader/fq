@@ -29,9 +29,9 @@ $ fq -d tzif dv Abidjan
 0x30|                                       4c 4d 54|             LMT|      [0]: "LMT" time_zone_designation 0x3d-0x41 (4)
 0x40|00                                             |.               |
 0x40|   47 4d 54 00                                 | GMT.           |      [1]: "GMT" time_zone_designation 0x41-0x45 (4)
-    |                                               |                |    leap_second_records[0:0]: 0x45-0x45 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x45-0x45 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x45-0x45 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x45-0x71 (44)
 0x40|               54 5a 69 66                     |     TZif       |    magic: 0x545a6966 (valid) 0x45-0x49 (4)
 0x40|                           32                  |         2      |    ver: "2" (0x32) (valid) 0x49-0x4a (1)
@@ -62,9 +62,9 @@ $ fq -d tzif dv Abidjan
     |                                               |                |    time_zone_designations[0:2]: 0x86-0x8e (8)
 0x80|                  4c 4d 54 00                  |      LMT.      |      [0]: "LMT" time_zone_designation 0x86-0x8a (4)
 0x80|                              47 4d 54 00      |          GMT.  |      [1]: "GMT" time_zone_designation 0x8a-0x8e (4)
-    |                                               |                |    leap_second_records[0:0]: 0x8e-0x8e (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x8e-0x8e (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x8e-0x8e (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0x8e-0x94 (6)
 0x80|                                          0a   |              . |    nl1: 10 (valid) 0x8e-0x8f (1)
 0x80|                                             47|               G|    tz_string: "GMT0" 0x8f-0x93 (4)

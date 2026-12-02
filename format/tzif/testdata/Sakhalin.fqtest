@@ -299,7 +299,7 @@ $ fq -d tzif dv Sakhalin
 0x2a0|         01                                    |   .            |      [6]: 1 standard_wall_indicator (valid) 0x2a3-0x2a4 (1)
 0x2a0|            01                                 |    .           |      [7]: 1 standard_wall_indicator (valid) 0x2a4-0x2a5 (1)
 0x2a0|               01                              |     .          |      [8]: 1 standard_wall_indicator (valid) 0x2a5-0x2a6 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2a6-0x2a6 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2a6-0x2d2 (44)
 0x2a0|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x2a6-0x2aa (4)
 0x2a0|                              32               |          2     |    ver: "2" (0x32) (valid) 0x2aa-0x2ab (1)
@@ -642,7 +642,7 @@ $ fq -d tzif dv Sakhalin
 0x6c0|   01                                          | .              |      [6]: 1 standard_wall_indicator (valid) 0x6c1-0x6c2 (1)
 0x6c0|      01                                       |  .             |      [7]: 1 standard_wall_indicator (valid) 0x6c2-0x6c3 (1)
 0x6c0|         01                                    |   .            |      [8]: 1 standard_wall_indicator (valid) 0x6c3-0x6c4 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6c4-0x6c4 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x6c4-0x6c6 (2)
 0x6c0|            0a                                 |    .           |    nl1: 10 (valid) 0x6c4-0x6c5 (1)
      |                                               |                |    tz_string: "" 0x6c5-0x6c5 (0)

@@ -306,7 +306,7 @@ $ fq -d tzif dv Tirane
 0x2e0|         4c 4d 54 00                           |   LMT.         |      [0]: "LMT" time_zone_designation 0x2e3-0x2e7 (4)
 0x2e0|                     43 45 54 00               |       CET.     |      [1]: "CET" time_zone_designation 0x2e7-0x2eb (4)
 0x2e0|                                 43 45 53 54 00|           CEST.|      [2]: "CEST" time_zone_designation 0x2eb-0x2f0 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x2f0-0x2f0 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x2f0-0x2f5 (5)
 0x2f0|00                                             |.               |      [0]: 0 standard_wall_indicator (valid) 0x2f0-0x2f1 (1)
 0x2f0|   00                                          | .              |      [1]: 0 standard_wall_indicator (valid) 0x2f1-0x2f2 (1)
@@ -693,7 +693,7 @@ $ fq -d tzif dv Tirane
 0x7f0|   4c 4d 54 00                                 | LMT.           |      [0]: "LMT" time_zone_designation 0x7f1-0x7f5 (4)
 0x7f0|               43 45 54 00                     |     CET.       |      [1]: "CET" time_zone_designation 0x7f5-0x7f9 (4)
 0x7f0|                           43 45 53 54 00      |         CEST.  |      [2]: "CEST" time_zone_designation 0x7f9-0x7fe (5)
-     |                                               |                |    leap_second_records[0:0]: 0x7fe-0x7fe (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x7fe-0x803 (5)
 0x7f0|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0x7fe-0x7ff (1)
 0x7f0|                                             00|               .|      [1]: 0 standard_wall_indicator (valid) 0x7ff-0x800 (1)

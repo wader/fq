@@ -370,7 +370,7 @@ $ fq dv libbbb.so
 0x03b0|                                    00         |            .   |          fvmlib: false 0x3bc.6-0x3bc.7 (0.1)
 0x03b0|                                    00         |            .   |          highvm: false 0x3bc.7-0x3bd (0.1)
 0x03b0|                                       00 00 00|             ...|          reserved1: raw bits 0x3bd-0x3c0 (3)
-      |                                               |                |      sections[0:0]: 0x3c0-0x3c0 (0)
+      |                                               |                |      sections[0:0]:
       |                                               |                |    [4]{}: load_command 0x3c0-0x3e8 (40)
 0x03c0|0d 00 00 00                                    |....            |      cmd: "id_dylib" (0xd) 0x3c0-0x3c4 (4)
 0x03c0|            28 00 00 00                        |    (...        |      cmdsize: 40 0x3c4-0x3c8 (4)

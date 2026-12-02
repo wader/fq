@@ -55,14 +55,14 @@ $ fq -d tzif dv Noumea
 0x070|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0x72-0x76 (4)
 0x070|                  2b 31 32 00                  |      +12.      |      [1]: "+12" time_zone_designation 0x76-0x7a (4)
 0x070|                              2b 31 31 00      |          +11.  |      [2]: "+11" time_zone_designation 0x7a-0x7e (4)
-     |                                               |                |    leap_second_records[0:0]: 0x7e-0x7e (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x7e-0x83 (5)
 0x070|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0x7e-0x7f (1)
 0x070|                                             00|               .|      [1]: 0 standard_wall_indicator (valid) 0x7f-0x80 (1)
 0x080|00                                             |.               |      [2]: 0 standard_wall_indicator (valid) 0x80-0x81 (1)
 0x080|   01                                          | .              |      [3]: 1 standard_wall_indicator (valid) 0x81-0x82 (1)
 0x080|      01                                       |  .             |      [4]: 1 standard_wall_indicator (valid) 0x82-0x83 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x83-0x83 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x83-0xaf (44)
 0x080|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0x83-0x87 (4)
 0x080|                     32                        |       2        |    ver: "2" (0x32) (valid) 0x87-0x88 (1)
@@ -126,14 +126,14 @@ $ fq -d tzif dv Noumea
 0x110|                           2b 31 32 00         |         +12.   |      [1]: "+12" time_zone_designation 0x119-0x11d (4)
 0x110|                                       2b 31 31|             +11|      [2]: "+11" time_zone_designation 0x11d-0x121 (4)
 0x120|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x121-0x121 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x121-0x126 (5)
 0x120|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0x121-0x122 (1)
 0x120|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0x122-0x123 (1)
 0x120|         00                                    |   .            |      [2]: 0 standard_wall_indicator (valid) 0x123-0x124 (1)
 0x120|            01                                 |    .           |      [3]: 1 standard_wall_indicator (valid) 0x124-0x125 (1)
 0x120|               01                              |     .          |      [4]: 1 standard_wall_indicator (valid) 0x125-0x126 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x126-0x126 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x126-0x130 (10)
 0x120|                  0a                           |      .         |    nl1: 10 (valid) 0x126-0x127 (1)
 0x120|                     3c 2b 31 31 3e 2d 31 31   |       <+11>-11 |    tz_string: "<+11>-11" 0x127-0x12f (8)

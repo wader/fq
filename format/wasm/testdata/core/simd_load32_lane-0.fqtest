@@ -258,7 +258,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x263-0x26e (11)
      |                                               |                |                t{}: 0x263-0x264 (1)
 0x260|         00                                    |   .            |                  n: 0 (valid) 0x263-0x264 (1)
-     |                                               |                |                  x[0:0]: 0x264-0x264 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x264-0x26e (10)
      |                                               |                |                  [0]{}: in 0x264-0x266 (2)
 0x260|            20                                 |                |                    opcode: "local.get" (0x20) 0x264-0x265 (1)
@@ -280,7 +280,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x26f-0x27a (11)
      |                                               |                |                t{}: 0x26f-0x270 (1)
 0x260|                                             00|               .|                  n: 0 (valid) 0x26f-0x270 (1)
-     |                                               |                |                  x[0:0]: 0x270-0x270 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x270-0x27a (10)
      |                                               |                |                  [0]{}: in 0x270-0x272 (2)
 0x270|20                                             |                |                    opcode: "local.get" (0x20) 0x270-0x271 (1)
@@ -302,7 +302,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x27b-0x286 (11)
      |                                               |                |                t{}: 0x27b-0x27c (1)
 0x270|                                 00            |           .    |                  n: 0 (valid) 0x27b-0x27c (1)
-     |                                               |                |                  x[0:0]: 0x27c-0x27c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x27c-0x286 (10)
      |                                               |                |                  [0]{}: in 0x27c-0x27e (2)
 0x270|                                    20         |                |                    opcode: "local.get" (0x20) 0x27c-0x27d (1)
@@ -324,7 +324,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x287-0x292 (11)
      |                                               |                |                t{}: 0x287-0x288 (1)
 0x280|                     00                        |       .        |                  n: 0 (valid) 0x287-0x288 (1)
-     |                                               |                |                  x[0:0]: 0x288-0x288 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x288-0x292 (10)
      |                                               |                |                  [0]{}: in 0x288-0x28a (2)
 0x280|                        20                     |                |                    opcode: "local.get" (0x20) 0x288-0x289 (1)
@@ -346,7 +346,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x293-0x29e (11)
      |                                               |                |                t{}: 0x293-0x294 (1)
 0x290|         00                                    |   .            |                  n: 0 (valid) 0x293-0x294 (1)
-     |                                               |                |                  x[0:0]: 0x294-0x294 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x294-0x29e (10)
      |                                               |                |                  [0]{}: in 0x294-0x296 (2)
 0x290|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x294-0x295 (1)
@@ -368,7 +368,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x29f-0x2aa (11)
      |                                               |                |                t{}: 0x29f-0x2a0 (1)
 0x290|                                             00|               .|                  n: 0 (valid) 0x29f-0x2a0 (1)
-     |                                               |                |                  x[0:0]: 0x2a0-0x2a0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2a0-0x2aa (10)
      |                                               |                |                  [0]{}: in 0x2a0-0x2a2 (2)
 0x2a0|41                                             |A               |                    opcode: "i32.const" (0x41) 0x2a0-0x2a1 (1)
@@ -390,7 +390,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2ab-0x2b6 (11)
      |                                               |                |                t{}: 0x2ab-0x2ac (1)
 0x2a0|                                 00            |           .    |                  n: 0 (valid) 0x2ab-0x2ac (1)
-     |                                               |                |                  x[0:0]: 0x2ac-0x2ac (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2ac-0x2b6 (10)
      |                                               |                |                  [0]{}: in 0x2ac-0x2ae (2)
 0x2a0|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x2ac-0x2ad (1)
@@ -412,7 +412,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2b7-0x2c2 (11)
      |                                               |                |                t{}: 0x2b7-0x2b8 (1)
 0x2b0|                     00                        |       .        |                  n: 0 (valid) 0x2b7-0x2b8 (1)
-     |                                               |                |                  x[0:0]: 0x2b8-0x2b8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2b8-0x2c2 (10)
      |                                               |                |                  [0]{}: in 0x2b8-0x2ba (2)
 0x2b0|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x2b8-0x2b9 (1)
@@ -434,7 +434,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2c3-0x2ce (11)
      |                                               |                |                t{}: 0x2c3-0x2c4 (1)
 0x2c0|         00                                    |   .            |                  n: 0 (valid) 0x2c3-0x2c4 (1)
-     |                                               |                |                  x[0:0]: 0x2c4-0x2c4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2c4-0x2ce (10)
      |                                               |                |                  [0]{}: in 0x2c4-0x2c6 (2)
 0x2c0|            20                                 |                |                    opcode: "local.get" (0x20) 0x2c4-0x2c5 (1)
@@ -456,7 +456,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2cf-0x2da (11)
      |                                               |                |                t{}: 0x2cf-0x2d0 (1)
 0x2c0|                                             00|               .|                  n: 0 (valid) 0x2cf-0x2d0 (1)
-     |                                               |                |                  x[0:0]: 0x2d0-0x2d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2d0-0x2da (10)
      |                                               |                |                  [0]{}: in 0x2d0-0x2d2 (2)
 0x2d0|20                                             |                |                    opcode: "local.get" (0x20) 0x2d0-0x2d1 (1)
@@ -478,7 +478,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2db-0x2e6 (11)
      |                                               |                |                t{}: 0x2db-0x2dc (1)
 0x2d0|                                 00            |           .    |                  n: 0 (valid) 0x2db-0x2dc (1)
-     |                                               |                |                  x[0:0]: 0x2dc-0x2dc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2dc-0x2e6 (10)
      |                                               |                |                  [0]{}: in 0x2dc-0x2de (2)
 0x2d0|                                    20         |                |                    opcode: "local.get" (0x20) 0x2dc-0x2dd (1)
@@ -500,7 +500,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2e7-0x2f2 (11)
      |                                               |                |                t{}: 0x2e7-0x2e8 (1)
 0x2e0|                     00                        |       .        |                  n: 0 (valid) 0x2e7-0x2e8 (1)
-     |                                               |                |                  x[0:0]: 0x2e8-0x2e8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2e8-0x2f2 (10)
      |                                               |                |                  [0]{}: in 0x2e8-0x2ea (2)
 0x2e0|                        20                     |                |                    opcode: "local.get" (0x20) 0x2e8-0x2e9 (1)
@@ -522,7 +522,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2f3-0x2fe (11)
      |                                               |                |                t{}: 0x2f3-0x2f4 (1)
 0x2f0|         00                                    |   .            |                  n: 0 (valid) 0x2f3-0x2f4 (1)
-     |                                               |                |                  x[0:0]: 0x2f4-0x2f4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x2f4-0x2fe (10)
      |                                               |                |                  [0]{}: in 0x2f4-0x2f6 (2)
 0x2f0|            20                                 |                |                    opcode: "local.get" (0x20) 0x2f4-0x2f5 (1)
@@ -544,7 +544,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x2ff-0x30a (11)
      |                                               |                |                t{}: 0x2ff-0x300 (1)
 0x2f0|                                             00|               .|                  n: 0 (valid) 0x2ff-0x300 (1)
-     |                                               |                |                  x[0:0]: 0x300-0x300 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x300-0x30a (10)
      |                                               |                |                  [0]{}: in 0x300-0x302 (2)
 0x300|20                                             |                |                    opcode: "local.get" (0x20) 0x300-0x301 (1)
@@ -566,7 +566,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x30b-0x316 (11)
      |                                               |                |                t{}: 0x30b-0x30c (1)
 0x300|                                 00            |           .    |                  n: 0 (valid) 0x30b-0x30c (1)
-     |                                               |                |                  x[0:0]: 0x30c-0x30c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x30c-0x316 (10)
      |                                               |                |                  [0]{}: in 0x30c-0x30e (2)
 0x300|                                    20         |                |                    opcode: "local.get" (0x20) 0x30c-0x30d (1)
@@ -588,7 +588,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x317-0x322 (11)
      |                                               |                |                t{}: 0x317-0x318 (1)
 0x310|                     00                        |       .        |                  n: 0 (valid) 0x317-0x318 (1)
-     |                                               |                |                  x[0:0]: 0x318-0x318 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x318-0x322 (10)
      |                                               |                |                  [0]{}: in 0x318-0x31a (2)
 0x310|                        20                     |                |                    opcode: "local.get" (0x20) 0x318-0x319 (1)
@@ -610,7 +610,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x323-0x32e (11)
      |                                               |                |                t{}: 0x323-0x324 (1)
 0x320|         00                                    |   .            |                  n: 0 (valid) 0x323-0x324 (1)
-     |                                               |                |                  x[0:0]: 0x324-0x324 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x324-0x32e (10)
      |                                               |                |                  [0]{}: in 0x324-0x326 (2)
 0x320|            20                                 |                |                    opcode: "local.get" (0x20) 0x324-0x325 (1)
@@ -632,7 +632,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x32f-0x33a (11)
      |                                               |                |                t{}: 0x32f-0x330 (1)
 0x320|                                             00|               .|                  n: 0 (valid) 0x32f-0x330 (1)
-     |                                               |                |                  x[0:0]: 0x330-0x330 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x330-0x33a (10)
      |                                               |                |                  [0]{}: in 0x330-0x332 (2)
 0x330|20                                             |                |                    opcode: "local.get" (0x20) 0x330-0x331 (1)
@@ -654,7 +654,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x33b-0x346 (11)
      |                                               |                |                t{}: 0x33b-0x33c (1)
 0x330|                                 00            |           .    |                  n: 0 (valid) 0x33b-0x33c (1)
-     |                                               |                |                  x[0:0]: 0x33c-0x33c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x33c-0x346 (10)
      |                                               |                |                  [0]{}: in 0x33c-0x33e (2)
 0x330|                                    20         |                |                    opcode: "local.get" (0x20) 0x33c-0x33d (1)
@@ -676,7 +676,7 @@ $ fq -d wasm dv simd_load32_lane-0.wasm
      |                                               |                |              code{}: 0x347-0x352 (11)
      |                                               |                |                t{}: 0x347-0x348 (1)
 0x340|                     00                        |       .        |                  n: 0 (valid) 0x347-0x348 (1)
-     |                                               |                |                  x[0:0]: 0x348-0x348 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x348-0x352 (10)
      |                                               |                |                  [0]{}: in 0x348-0x34a (2)
 0x340|                        20                     |                |                    opcode: "local.get" (0x20) 0x348-0x349 (1)

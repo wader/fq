@@ -390,7 +390,7 @@ $ fq -d tzif dv Havana
 0x3b0|                                 00            |           .    |      [3]: 0 standard_wall_indicator (valid) 0x3bb-0x3bc (1)
 0x3b0|                                    01         |            .   |      [4]: 1 standard_wall_indicator (valid) 0x3bc-0x3bd (1)
 0x3b0|                                       01      |             .  |      [5]: 1 standard_wall_indicator (valid) 0x3bd-0x3be (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x3be-0x3be (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x3be-0x3ea (44)
 0x3b0|                                          54 5a|              TZ|    magic: 0x545a6966 (valid) 0x3be-0x3c2 (4)
 0x3c0|69 66                                          |if              |
@@ -868,7 +868,7 @@ $ fq -d tzif dv Havana
 0x9e0|               00                              |     .          |      [3]: 0 standard_wall_indicator (valid) 0x9e5-0x9e6 (1)
 0x9e0|                  01                           |      .         |      [4]: 1 standard_wall_indicator (valid) 0x9e6-0x9e7 (1)
 0x9e0|                     01                        |       .        |      [5]: 1 standard_wall_indicator (valid) 0x9e7-0x9e8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x9e8-0x9e8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x9e8-0x9ea (2)
 0x9e0|                        0a                     |        .       |    nl1: 10 (valid) 0x9e8-0x9e9 (1)
      |                                               |                |    tz_string: "" 0x9e9-0x9e9 (0)

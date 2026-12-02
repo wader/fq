@@ -315,7 +315,7 @@ $ fq -d tzif dv Irkutsk
 0x2b0|                        01                     |        .       |      [9]: 1 standard_wall_indicator (valid) 0x2b8-0x2b9 (1)
 0x2b0|                           01                  |         .      |      [10]: 1 standard_wall_indicator (valid) 0x2b9-0x2ba (1)
 0x2b0|                              01               |          .     |      [11]: 1 standard_wall_indicator (valid) 0x2ba-0x2bb (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2bb-0x2bb (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2bb-0x2e7 (44)
 0x2b0|                                 54 5a 69 66   |           TZif |    magic: 0x545a6966 (valid) 0x2bb-0x2bf (4)
 0x2b0|                                             32|               2|    ver: "2" (0x32) (valid) 0x2bf-0x2c0 (1)
@@ -672,7 +672,7 @@ $ fq -d tzif dv Irkutsk
 0x6e0|                                 01            |           .    |      [9]: 1 standard_wall_indicator (valid) 0x6eb-0x6ec (1)
 0x6e0|                                    01         |            .   |      [10]: 1 standard_wall_indicator (valid) 0x6ec-0x6ed (1)
 0x6e0|                                       01      |             .  |      [11]: 1 standard_wall_indicator (valid) 0x6ed-0x6ee (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6ee-0x6ee (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x6ee-0x6f0 (2)
 0x6e0|                                          0a   |              . |    nl1: 10 (valid) 0x6ee-0x6ef (1)
      |                                               |                |    tz_string: "" 0x6ef-0x6ef (0)

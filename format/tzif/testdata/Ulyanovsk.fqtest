@@ -207,7 +207,7 @@ $ fq -d tzif dv Ulyanovsk
 0x1c0|                                             2b|               +|      [3]: "+04" time_zone_designation 0x1cf-0x1d3 (4)
 0x1d0|30 34 00                                       |04.             |
 0x1d0|         2b 30 32 00                           |   +02.         |      [4]: "+02" time_zone_designation 0x1d3-0x1d7 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x1d7-0x1d7 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:12]: 0x1d7-0x1e3 (12)
 0x1d0|                     00                        |       .        |      [0]: 0 standard_wall_indicator (valid) 0x1d7-0x1d8 (1)
 0x1d0|                        01                     |        .       |      [1]: 1 standard_wall_indicator (valid) 0x1d8-0x1d9 (1)
@@ -476,7 +476,7 @@ $ fq -d tzif dv Ulyanovsk
 0x4c0|                              2b 30 34 00      |          +04.  |      [3]: "+04" time_zone_designation 0x4ca-0x4ce (4)
 0x4c0|                                          2b 30|              +0|      [4]: "+02" time_zone_designation 0x4ce-0x4d2 (4)
 0x4d0|32 00                                          |2.              |
-     |                                               |                |    leap_second_records[0:0]: 0x4d2-0x4d2 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:12]: 0x4d2-0x4de (12)
 0x4d0|      00                                       |  .             |      [0]: 0 standard_wall_indicator (valid) 0x4d2-0x4d3 (1)
 0x4d0|         01                                    |   .            |      [1]: 1 standard_wall_indicator (valid) 0x4d3-0x4d4 (1)

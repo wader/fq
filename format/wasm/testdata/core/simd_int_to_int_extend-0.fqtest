@@ -158,7 +158,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x171-0x178 (7)
      |                                               |                |                t{}: 0x171-0x172 (1)
 0x170|   00                                          | .              |                  n: 0 (valid) 0x171-0x172 (1)
-     |                                               |                |                  x[0:0]: 0x172-0x172 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x172-0x178 (6)
      |                                               |                |                  [0]{}: in 0x172-0x174 (2)
 0x170|      20                                       |                |                    opcode: "local.get" (0x20) 0x172-0x173 (1)
@@ -173,7 +173,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x179-0x180 (7)
      |                                               |                |                t{}: 0x179-0x17a (1)
 0x170|                           00                  |         .      |                  n: 0 (valid) 0x179-0x17a (1)
-     |                                               |                |                  x[0:0]: 0x17a-0x17a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x17a-0x180 (6)
      |                                               |                |                  [0]{}: in 0x17a-0x17c (2)
 0x170|                              20               |                |                    opcode: "local.get" (0x20) 0x17a-0x17b (1)
@@ -188,7 +188,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x181-0x188 (7)
      |                                               |                |                t{}: 0x181-0x182 (1)
 0x180|   00                                          | .              |                  n: 0 (valid) 0x181-0x182 (1)
-     |                                               |                |                  x[0:0]: 0x182-0x182 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x182-0x188 (6)
      |                                               |                |                  [0]{}: in 0x182-0x184 (2)
 0x180|      20                                       |                |                    opcode: "local.get" (0x20) 0x182-0x183 (1)
@@ -203,7 +203,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x189-0x190 (7)
      |                                               |                |                t{}: 0x189-0x18a (1)
 0x180|                           00                  |         .      |                  n: 0 (valid) 0x189-0x18a (1)
-     |                                               |                |                  x[0:0]: 0x18a-0x18a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x18a-0x190 (6)
      |                                               |                |                  [0]{}: in 0x18a-0x18c (2)
 0x180|                              20               |                |                    opcode: "local.get" (0x20) 0x18a-0x18b (1)
@@ -218,7 +218,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x191-0x198 (7)
      |                                               |                |                t{}: 0x191-0x192 (1)
 0x190|   00                                          | .              |                  n: 0 (valid) 0x191-0x192 (1)
-     |                                               |                |                  x[0:0]: 0x192-0x192 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x192-0x198 (6)
      |                                               |                |                  [0]{}: in 0x192-0x194 (2)
 0x190|      20                                       |                |                    opcode: "local.get" (0x20) 0x192-0x193 (1)
@@ -233,7 +233,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x199-0x1a0 (7)
      |                                               |                |                t{}: 0x199-0x19a (1)
 0x190|                           00                  |         .      |                  n: 0 (valid) 0x199-0x19a (1)
-     |                                               |                |                  x[0:0]: 0x19a-0x19a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x19a-0x1a0 (6)
      |                                               |                |                  [0]{}: in 0x19a-0x19c (2)
 0x190|                              20               |                |                    opcode: "local.get" (0x20) 0x19a-0x19b (1)
@@ -248,7 +248,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1a1-0x1a8 (7)
      |                                               |                |                t{}: 0x1a1-0x1a2 (1)
 0x1a0|   00                                          | .              |                  n: 0 (valid) 0x1a1-0x1a2 (1)
-     |                                               |                |                  x[0:0]: 0x1a2-0x1a2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1a2-0x1a8 (6)
      |                                               |                |                  [0]{}: in 0x1a2-0x1a4 (2)
 0x1a0|      20                                       |                |                    opcode: "local.get" (0x20) 0x1a2-0x1a3 (1)
@@ -263,7 +263,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1a9-0x1b0 (7)
      |                                               |                |                t{}: 0x1a9-0x1aa (1)
 0x1a0|                           00                  |         .      |                  n: 0 (valid) 0x1a9-0x1aa (1)
-     |                                               |                |                  x[0:0]: 0x1aa-0x1aa (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1aa-0x1b0 (6)
      |                                               |                |                  [0]{}: in 0x1aa-0x1ac (2)
 0x1a0|                              20               |                |                    opcode: "local.get" (0x20) 0x1aa-0x1ab (1)
@@ -278,7 +278,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1b1-0x1b8 (7)
      |                                               |                |                t{}: 0x1b1-0x1b2 (1)
 0x1b0|   00                                          | .              |                  n: 0 (valid) 0x1b1-0x1b2 (1)
-     |                                               |                |                  x[0:0]: 0x1b2-0x1b2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1b2-0x1b8 (6)
      |                                               |                |                  [0]{}: in 0x1b2-0x1b4 (2)
 0x1b0|      20                                       |                |                    opcode: "local.get" (0x20) 0x1b2-0x1b3 (1)
@@ -293,7 +293,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1b9-0x1c0 (7)
      |                                               |                |                t{}: 0x1b9-0x1ba (1)
 0x1b0|                           00                  |         .      |                  n: 0 (valid) 0x1b9-0x1ba (1)
-     |                                               |                |                  x[0:0]: 0x1ba-0x1ba (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1ba-0x1c0 (6)
      |                                               |                |                  [0]{}: in 0x1ba-0x1bc (2)
 0x1b0|                              20               |                |                    opcode: "local.get" (0x20) 0x1ba-0x1bb (1)
@@ -308,7 +308,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1c1-0x1c8 (7)
      |                                               |                |                t{}: 0x1c1-0x1c2 (1)
 0x1c0|   00                                          | .              |                  n: 0 (valid) 0x1c1-0x1c2 (1)
-     |                                               |                |                  x[0:0]: 0x1c2-0x1c2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1c2-0x1c8 (6)
      |                                               |                |                  [0]{}: in 0x1c2-0x1c4 (2)
 0x1c0|      20                                       |                |                    opcode: "local.get" (0x20) 0x1c2-0x1c3 (1)
@@ -323,7 +323,7 @@ $ fq -d wasm dv simd_int_to_int_extend-0.wasm
      |                                               |                |              code{}: 0x1c9-0x1d0 (7)
      |                                               |                |                t{}: 0x1c9-0x1ca (1)
 0x1c0|                           00                  |         .      |                  n: 0 (valid) 0x1c9-0x1ca (1)
-     |                                               |                |                  x[0:0]: 0x1ca-0x1ca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1ca-0x1d0 (6)
      |                                               |                |                  [0]{}: in 0x1ca-0x1cc (2)
 0x1c0|                              20               |                |                    opcode: "local.get" (0x20) 0x1ca-0x1cb (1)

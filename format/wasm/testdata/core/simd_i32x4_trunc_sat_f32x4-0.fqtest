@@ -64,7 +64,7 @@ $ fq -d wasm dv simd_i32x4_trunc_sat_f32x4-0.wasm
     |                                               |                |              code{}: 0x50-0x57 (7)
     |                                               |                |                t{}: 0x50-0x51 (1)
 0x50|00                                             |.               |                  n: 0 (valid) 0x50-0x51 (1)
-    |                                               |                |                  x[0:0]: 0x51-0x51 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x51-0x57 (6)
     |                                               |                |                  [0]{}: in 0x51-0x53 (2)
 0x50|   20                                          |                |                    opcode: "local.get" (0x20) 0x51-0x52 (1)
@@ -79,7 +79,7 @@ $ fq -d wasm dv simd_i32x4_trunc_sat_f32x4-0.wasm
     |                                               |                |              code{}: 0x58-0x5f (7)
     |                                               |                |                t{}: 0x58-0x59 (1)
 0x50|                        00                     |        .       |                  n: 0 (valid) 0x58-0x59 (1)
-    |                                               |                |                  x[0:0]: 0x59-0x59 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x59-0x5f (6)
     |                                               |                |                  [0]{}: in 0x59-0x5b (2)
 0x50|                           20                  |                |                    opcode: "local.get" (0x20) 0x59-0x5a (1)

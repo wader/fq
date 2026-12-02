@@ -252,7 +252,7 @@ $ fq -d matroska dv mp3.mkv
 0x180|                        63 c0                  |        c.      |                  id: "targets" (0x63c0) (Specifies which other elements the metadata represented by the tag value applies to) 0x188-0x18a (2)
      |                                               |                |                  type: "master"
 0x180|                              80               |          .     |                  size: 0 0x18a-0x18b (1)
-     |                                               |                |                  elements[0:0]: 0x18b-0x18b (0)
+     |                                               |                |                  elements[0:0]:
      |                                               |                |                [1]{}: element 0x18b-0x1af (36)
 0x180|                                 67 c8         |           g.   |                  id: "simple_tag" (0x67c8) (Contains general information about the target) 0x18b-0x18d (2)
      |                                               |                |                  type: "master"

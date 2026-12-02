@@ -14,7 +14,7 @@ $ fq -d wasm dv float_literals-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv float_literals-0.wasm
 0x000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
      |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-     |                                               |                |                x[0:0]: 0x11-0x11 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x010|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
      |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -32,7 +32,7 @@ $ fq -d wasm dv float_literals-0.wasm
 0x010|         60                                    |   `            |              tag: 0x60 (valid) 0x13-0x14 (1)
      |                                               |                |              rt1{}: 0x14-0x15 (1)
 0x010|            00                                 |    .           |                n: 0 (valid) 0x14-0x15 (1)
-     |                                               |                |                x[0:0]: 0x15-0x15 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x15-0x17 (2)
 0x010|               01                              |     .          |                n: 1 (valid) 0x15-0x16 (1)
      |                                               |                |                x[0:1]: 0x16-0x17 (1)
@@ -41,7 +41,7 @@ $ fq -d wasm dv float_literals-0.wasm
 0x010|                     60                        |       `        |              tag: 0x60 (valid) 0x17-0x18 (1)
      |                                               |                |              rt1{}: 0x18-0x19 (1)
 0x010|                        00                     |        .       |                n: 0 (valid) 0x18-0x19 (1)
-     |                                               |                |                x[0:0]: 0x19-0x19 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x19-0x1b (2)
 0x010|                           01                  |         .      |                n: 1 (valid) 0x19-0x1a (1)
      |                                               |                |                x[0:1]: 0x1a-0x1b (1)
@@ -806,7 +806,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x675-0x67d (8)
      |                                               |                |                t{}: 0x675-0x676 (1)
 0x670|               00                              |     .          |                  n: 0 (valid) 0x675-0x676 (1)
-     |                                               |                |                  x[0:0]: 0x676-0x676 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x676-0x67d (7)
      |                                               |                |                  [0]{}: in 0x676-0x67b (5)
 0x670|                  43                           |      C         |                    opcode: "f32.const" (0x43) 0x676-0x677 (1)
@@ -820,7 +820,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x67e-0x686 (8)
      |                                               |                |                t{}: 0x67e-0x67f (1)
 0x670|                                          00   |              . |                  n: 0 (valid) 0x67e-0x67f (1)
-     |                                               |                |                  x[0:0]: 0x67f-0x67f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x67f-0x686 (7)
      |                                               |                |                  [0]{}: in 0x67f-0x684 (5)
 0x670|                                             43|               C|                    opcode: "f32.const" (0x43) 0x67f-0x680 (1)
@@ -834,7 +834,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x687-0x68f (8)
      |                                               |                |                t{}: 0x687-0x688 (1)
 0x680|                     00                        |       .        |                  n: 0 (valid) 0x687-0x688 (1)
-     |                                               |                |                  x[0:0]: 0x688-0x688 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x688-0x68f (7)
      |                                               |                |                  [0]{}: in 0x688-0x68d (5)
 0x680|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x688-0x689 (1)
@@ -848,7 +848,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x690-0x698 (8)
      |                                               |                |                t{}: 0x690-0x691 (1)
 0x690|00                                             |.               |                  n: 0 (valid) 0x690-0x691 (1)
-     |                                               |                |                  x[0:0]: 0x691-0x691 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x691-0x698 (7)
      |                                               |                |                  [0]{}: in 0x691-0x696 (5)
 0x690|   43                                          | C              |                    opcode: "f32.const" (0x43) 0x691-0x692 (1)
@@ -862,7 +862,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x699-0x6a1 (8)
      |                                               |                |                t{}: 0x699-0x69a (1)
 0x690|                           00                  |         .      |                  n: 0 (valid) 0x699-0x69a (1)
-     |                                               |                |                  x[0:0]: 0x69a-0x69a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x69a-0x6a1 (7)
      |                                               |                |                  [0]{}: in 0x69a-0x69f (5)
 0x690|                              43               |          C     |                    opcode: "f32.const" (0x43) 0x69a-0x69b (1)
@@ -876,7 +876,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6a2-0x6aa (8)
      |                                               |                |                t{}: 0x6a2-0x6a3 (1)
 0x6a0|      00                                       |  .             |                  n: 0 (valid) 0x6a2-0x6a3 (1)
-     |                                               |                |                  x[0:0]: 0x6a3-0x6a3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6a3-0x6aa (7)
      |                                               |                |                  [0]{}: in 0x6a3-0x6a8 (5)
 0x6a0|         43                                    |   C            |                    opcode: "f32.const" (0x43) 0x6a3-0x6a4 (1)
@@ -890,7 +890,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6ab-0x6b3 (8)
      |                                               |                |                t{}: 0x6ab-0x6ac (1)
 0x6a0|                                 00            |           .    |                  n: 0 (valid) 0x6ab-0x6ac (1)
-     |                                               |                |                  x[0:0]: 0x6ac-0x6ac (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6ac-0x6b3 (7)
      |                                               |                |                  [0]{}: in 0x6ac-0x6b1 (5)
 0x6a0|                                    43         |            C   |                    opcode: "f32.const" (0x43) 0x6ac-0x6ad (1)
@@ -905,7 +905,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6b4-0x6bc (8)
      |                                               |                |                t{}: 0x6b4-0x6b5 (1)
 0x6b0|            00                                 |    .           |                  n: 0 (valid) 0x6b4-0x6b5 (1)
-     |                                               |                |                  x[0:0]: 0x6b5-0x6b5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6b5-0x6bc (7)
      |                                               |                |                  [0]{}: in 0x6b5-0x6ba (5)
 0x6b0|               43                              |     C          |                    opcode: "f32.const" (0x43) 0x6b5-0x6b6 (1)
@@ -919,7 +919,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6bd-0x6c5 (8)
      |                                               |                |                t{}: 0x6bd-0x6be (1)
 0x6b0|                                       00      |             .  |                  n: 0 (valid) 0x6bd-0x6be (1)
-     |                                               |                |                  x[0:0]: 0x6be-0x6be (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6be-0x6c5 (7)
      |                                               |                |                  [0]{}: in 0x6be-0x6c3 (5)
 0x6b0|                                          43   |              C |                    opcode: "f32.const" (0x43) 0x6be-0x6bf (1)
@@ -934,7 +934,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6c6-0x6ce (8)
      |                                               |                |                t{}: 0x6c6-0x6c7 (1)
 0x6c0|                  00                           |      .         |                  n: 0 (valid) 0x6c6-0x6c7 (1)
-     |                                               |                |                  x[0:0]: 0x6c7-0x6c7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6c7-0x6ce (7)
      |                                               |                |                  [0]{}: in 0x6c7-0x6cc (5)
 0x6c0|                     43                        |       C        |                    opcode: "f32.const" (0x43) 0x6c7-0x6c8 (1)
@@ -948,7 +948,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6cf-0x6d7 (8)
      |                                               |                |                t{}: 0x6cf-0x6d0 (1)
 0x6c0|                                             00|               .|                  n: 0 (valid) 0x6cf-0x6d0 (1)
-     |                                               |                |                  x[0:0]: 0x6d0-0x6d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6d0-0x6d7 (7)
      |                                               |                |                  [0]{}: in 0x6d0-0x6d5 (5)
 0x6d0|43                                             |C               |                    opcode: "f32.const" (0x43) 0x6d0-0x6d1 (1)
@@ -962,7 +962,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6d8-0x6e0 (8)
      |                                               |                |                t{}: 0x6d8-0x6d9 (1)
 0x6d0|                        00                     |        .       |                  n: 0 (valid) 0x6d8-0x6d9 (1)
-     |                                               |                |                  x[0:0]: 0x6d9-0x6d9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6d9-0x6e0 (7)
      |                                               |                |                  [0]{}: in 0x6d9-0x6de (5)
 0x6d0|                           43                  |         C      |                    opcode: "f32.const" (0x43) 0x6d9-0x6da (1)
@@ -976,7 +976,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6e1-0x6e9 (8)
      |                                               |                |                t{}: 0x6e1-0x6e2 (1)
 0x6e0|   00                                          | .              |                  n: 0 (valid) 0x6e1-0x6e2 (1)
-     |                                               |                |                  x[0:0]: 0x6e2-0x6e2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6e2-0x6e9 (7)
      |                                               |                |                  [0]{}: in 0x6e2-0x6e7 (5)
 0x6e0|      43                                       |  C             |                    opcode: "f32.const" (0x43) 0x6e2-0x6e3 (1)
@@ -990,7 +990,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6ea-0x6f2 (8)
      |                                               |                |                t{}: 0x6ea-0x6eb (1)
 0x6e0|                              00               |          .     |                  n: 0 (valid) 0x6ea-0x6eb (1)
-     |                                               |                |                  x[0:0]: 0x6eb-0x6eb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6eb-0x6f2 (7)
      |                                               |                |                  [0]{}: in 0x6eb-0x6f0 (5)
 0x6e0|                                 43            |           C    |                    opcode: "f32.const" (0x43) 0x6eb-0x6ec (1)
@@ -1004,7 +1004,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6f3-0x6fb (8)
      |                                               |                |                t{}: 0x6f3-0x6f4 (1)
 0x6f0|         00                                    |   .            |                  n: 0 (valid) 0x6f3-0x6f4 (1)
-     |                                               |                |                  x[0:0]: 0x6f4-0x6f4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6f4-0x6fb (7)
      |                                               |                |                  [0]{}: in 0x6f4-0x6f9 (5)
 0x6f0|            43                                 |    C           |                    opcode: "f32.const" (0x43) 0x6f4-0x6f5 (1)
@@ -1018,7 +1018,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x6fc-0x704 (8)
      |                                               |                |                t{}: 0x6fc-0x6fd (1)
 0x6f0|                                    00         |            .   |                  n: 0 (valid) 0x6fc-0x6fd (1)
-     |                                               |                |                  x[0:0]: 0x6fd-0x6fd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x6fd-0x704 (7)
      |                                               |                |                  [0]{}: in 0x6fd-0x702 (5)
 0x6f0|                                       43      |             C  |                    opcode: "f32.const" (0x43) 0x6fd-0x6fe (1)
@@ -1033,7 +1033,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x705-0x70d (8)
      |                                               |                |                t{}: 0x705-0x706 (1)
 0x700|               00                              |     .          |                  n: 0 (valid) 0x705-0x706 (1)
-     |                                               |                |                  x[0:0]: 0x706-0x706 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x706-0x70d (7)
      |                                               |                |                  [0]{}: in 0x706-0x70b (5)
 0x700|                  43                           |      C         |                    opcode: "f32.const" (0x43) 0x706-0x707 (1)
@@ -1047,7 +1047,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x70e-0x716 (8)
      |                                               |                |                t{}: 0x70e-0x70f (1)
 0x700|                                          00   |              . |                  n: 0 (valid) 0x70e-0x70f (1)
-     |                                               |                |                  x[0:0]: 0x70f-0x70f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x70f-0x716 (7)
      |                                               |                |                  [0]{}: in 0x70f-0x714 (5)
 0x700|                                             43|               C|                    opcode: "f32.const" (0x43) 0x70f-0x710 (1)
@@ -1061,7 +1061,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x717-0x71f (8)
      |                                               |                |                t{}: 0x717-0x718 (1)
 0x710|                     00                        |       .        |                  n: 0 (valid) 0x717-0x718 (1)
-     |                                               |                |                  x[0:0]: 0x718-0x718 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x718-0x71f (7)
      |                                               |                |                  [0]{}: in 0x718-0x71d (5)
 0x710|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x718-0x719 (1)
@@ -1075,7 +1075,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x720-0x728 (8)
      |                                               |                |                t{}: 0x720-0x721 (1)
 0x720|00                                             |.               |                  n: 0 (valid) 0x720-0x721 (1)
-     |                                               |                |                  x[0:0]: 0x721-0x721 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x721-0x728 (7)
      |                                               |                |                  [0]{}: in 0x721-0x726 (5)
 0x720|   43                                          | C              |                    opcode: "f32.const" (0x43) 0x721-0x722 (1)
@@ -1089,7 +1089,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x729-0x731 (8)
      |                                               |                |                t{}: 0x729-0x72a (1)
 0x720|                           00                  |         .      |                  n: 0 (valid) 0x729-0x72a (1)
-     |                                               |                |                  x[0:0]: 0x72a-0x72a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x72a-0x731 (7)
      |                                               |                |                  [0]{}: in 0x72a-0x72f (5)
 0x720|                              43               |          C     |                    opcode: "f32.const" (0x43) 0x72a-0x72b (1)
@@ -1103,7 +1103,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x732-0x73a (8)
      |                                               |                |                t{}: 0x732-0x733 (1)
 0x730|      00                                       |  .             |                  n: 0 (valid) 0x732-0x733 (1)
-     |                                               |                |                  x[0:0]: 0x733-0x733 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x733-0x73a (7)
      |                                               |                |                  [0]{}: in 0x733-0x738 (5)
 0x730|         43                                    |   C            |                    opcode: "f32.const" (0x43) 0x733-0x734 (1)
@@ -1117,7 +1117,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x73b-0x743 (8)
      |                                               |                |                t{}: 0x73b-0x73c (1)
 0x730|                                 00            |           .    |                  n: 0 (valid) 0x73b-0x73c (1)
-     |                                               |                |                  x[0:0]: 0x73c-0x73c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x73c-0x743 (7)
      |                                               |                |                  [0]{}: in 0x73c-0x741 (5)
 0x730|                                    43         |            C   |                    opcode: "f32.const" (0x43) 0x73c-0x73d (1)
@@ -1132,7 +1132,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x744-0x74c (8)
      |                                               |                |                t{}: 0x744-0x745 (1)
 0x740|            00                                 |    .           |                  n: 0 (valid) 0x744-0x745 (1)
-     |                                               |                |                  x[0:0]: 0x745-0x745 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x745-0x74c (7)
      |                                               |                |                  [0]{}: in 0x745-0x74a (5)
 0x740|               43                              |     C          |                    opcode: "f32.const" (0x43) 0x745-0x746 (1)
@@ -1146,7 +1146,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x74d-0x755 (8)
      |                                               |                |                t{}: 0x74d-0x74e (1)
 0x740|                                       00      |             .  |                  n: 0 (valid) 0x74d-0x74e (1)
-     |                                               |                |                  x[0:0]: 0x74e-0x74e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x74e-0x755 (7)
      |                                               |                |                  [0]{}: in 0x74e-0x753 (5)
 0x740|                                          43   |              C |                    opcode: "f32.const" (0x43) 0x74e-0x74f (1)
@@ -1161,7 +1161,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x756-0x75e (8)
      |                                               |                |                t{}: 0x756-0x757 (1)
 0x750|                  00                           |      .         |                  n: 0 (valid) 0x756-0x757 (1)
-     |                                               |                |                  x[0:0]: 0x757-0x757 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x757-0x75e (7)
      |                                               |                |                  [0]{}: in 0x757-0x75c (5)
 0x750|                     43                        |       C        |                    opcode: "f32.const" (0x43) 0x757-0x758 (1)
@@ -1175,7 +1175,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x75f-0x767 (8)
      |                                               |                |                t{}: 0x75f-0x760 (1)
 0x750|                                             00|               .|                  n: 0 (valid) 0x75f-0x760 (1)
-     |                                               |                |                  x[0:0]: 0x760-0x760 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x760-0x767 (7)
      |                                               |                |                  [0]{}: in 0x760-0x765 (5)
 0x760|43                                             |C               |                    opcode: "f32.const" (0x43) 0x760-0x761 (1)
@@ -1189,7 +1189,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x768-0x770 (8)
      |                                               |                |                t{}: 0x768-0x769 (1)
 0x760|                        00                     |        .       |                  n: 0 (valid) 0x768-0x769 (1)
-     |                                               |                |                  x[0:0]: 0x769-0x769 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x769-0x770 (7)
      |                                               |                |                  [0]{}: in 0x769-0x76e (5)
 0x760|                           43                  |         C      |                    opcode: "f32.const" (0x43) 0x769-0x76a (1)
@@ -1203,7 +1203,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x771-0x779 (8)
      |                                               |                |                t{}: 0x771-0x772 (1)
 0x770|   00                                          | .              |                  n: 0 (valid) 0x771-0x772 (1)
-     |                                               |                |                  x[0:0]: 0x772-0x772 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x772-0x779 (7)
      |                                               |                |                  [0]{}: in 0x772-0x777 (5)
 0x770|      43                                       |  C             |                    opcode: "f32.const" (0x43) 0x772-0x773 (1)
@@ -1217,7 +1217,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x77a-0x782 (8)
      |                                               |                |                t{}: 0x77a-0x77b (1)
 0x770|                              00               |          .     |                  n: 0 (valid) 0x77a-0x77b (1)
-     |                                               |                |                  x[0:0]: 0x77b-0x77b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x77b-0x782 (7)
      |                                               |                |                  [0]{}: in 0x77b-0x780 (5)
 0x770|                                 43            |           C    |                    opcode: "f32.const" (0x43) 0x77b-0x77c (1)
@@ -1231,7 +1231,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x783-0x78b (8)
      |                                               |                |                t{}: 0x783-0x784 (1)
 0x780|         00                                    |   .            |                  n: 0 (valid) 0x783-0x784 (1)
-     |                                               |                |                  x[0:0]: 0x784-0x784 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x784-0x78b (7)
      |                                               |                |                  [0]{}: in 0x784-0x789 (5)
 0x780|            43                                 |    C           |                    opcode: "f32.const" (0x43) 0x784-0x785 (1)
@@ -1245,7 +1245,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x78c-0x798 (12)
      |                                               |                |                t{}: 0x78c-0x78d (1)
 0x780|                                    00         |            .   |                  n: 0 (valid) 0x78c-0x78d (1)
-     |                                               |                |                  x[0:0]: 0x78d-0x78d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x78d-0x798 (11)
      |                                               |                |                  [0]{}: in 0x78d-0x796 (9)
 0x780|                                       44      |             D  |                    opcode: "f64.const" (0x44) 0x78d-0x78e (1)
@@ -1260,7 +1260,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x799-0x7a5 (12)
      |                                               |                |                t{}: 0x799-0x79a (1)
 0x790|                           00                  |         .      |                  n: 0 (valid) 0x799-0x79a (1)
-     |                                               |                |                  x[0:0]: 0x79a-0x79a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x79a-0x7a5 (11)
      |                                               |                |                  [0]{}: in 0x79a-0x7a3 (9)
 0x790|                              44               |          D     |                    opcode: "f64.const" (0x44) 0x79a-0x79b (1)
@@ -1275,7 +1275,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7a6-0x7b2 (12)
      |                                               |                |                t{}: 0x7a6-0x7a7 (1)
 0x7a0|                  00                           |      .         |                  n: 0 (valid) 0x7a6-0x7a7 (1)
-     |                                               |                |                  x[0:0]: 0x7a7-0x7a7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7a7-0x7b2 (11)
      |                                               |                |                  [0]{}: in 0x7a7-0x7b0 (9)
 0x7a0|                     44                        |       D        |                    opcode: "f64.const" (0x44) 0x7a7-0x7a8 (1)
@@ -1289,7 +1289,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7b3-0x7bf (12)
      |                                               |                |                t{}: 0x7b3-0x7b4 (1)
 0x7b0|         00                                    |   .            |                  n: 0 (valid) 0x7b3-0x7b4 (1)
-     |                                               |                |                  x[0:0]: 0x7b4-0x7b4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7b4-0x7bf (11)
      |                                               |                |                  [0]{}: in 0x7b4-0x7bd (9)
 0x7b0|            44                                 |    D           |                    opcode: "f64.const" (0x44) 0x7b4-0x7b5 (1)
@@ -1303,7 +1303,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7c0-0x7cc (12)
      |                                               |                |                t{}: 0x7c0-0x7c1 (1)
 0x7c0|00                                             |.               |                  n: 0 (valid) 0x7c0-0x7c1 (1)
-     |                                               |                |                  x[0:0]: 0x7c1-0x7c1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7c1-0x7cc (11)
      |                                               |                |                  [0]{}: in 0x7c1-0x7ca (9)
 0x7c0|   44                                          | D              |                    opcode: "f64.const" (0x44) 0x7c1-0x7c2 (1)
@@ -1317,7 +1317,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7cd-0x7d9 (12)
      |                                               |                |                t{}: 0x7cd-0x7ce (1)
 0x7c0|                                       00      |             .  |                  n: 0 (valid) 0x7cd-0x7ce (1)
-     |                                               |                |                  x[0:0]: 0x7ce-0x7ce (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7ce-0x7d9 (11)
      |                                               |                |                  [0]{}: in 0x7ce-0x7d7 (9)
 0x7c0|                                          44   |              D |                    opcode: "f64.const" (0x44) 0x7ce-0x7cf (1)
@@ -1332,7 +1332,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7da-0x7e6 (12)
      |                                               |                |                t{}: 0x7da-0x7db (1)
 0x7d0|                              00               |          .     |                  n: 0 (valid) 0x7da-0x7db (1)
-     |                                               |                |                  x[0:0]: 0x7db-0x7db (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7db-0x7e6 (11)
      |                                               |                |                  [0]{}: in 0x7db-0x7e4 (9)
 0x7d0|                                 44            |           D    |                    opcode: "f64.const" (0x44) 0x7db-0x7dc (1)
@@ -1347,7 +1347,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7e7-0x7f3 (12)
      |                                               |                |                t{}: 0x7e7-0x7e8 (1)
 0x7e0|                     00                        |       .        |                  n: 0 (valid) 0x7e7-0x7e8 (1)
-     |                                               |                |                  x[0:0]: 0x7e8-0x7e8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7e8-0x7f3 (11)
      |                                               |                |                  [0]{}: in 0x7e8-0x7f1 (9)
 0x7e0|                        44                     |        D       |                    opcode: "f64.const" (0x44) 0x7e8-0x7e9 (1)
@@ -1362,7 +1362,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x7f4-0x800 (12)
      |                                               |                |                t{}: 0x7f4-0x7f5 (1)
 0x7f0|            00                                 |    .           |                  n: 0 (valid) 0x7f4-0x7f5 (1)
-     |                                               |                |                  x[0:0]: 0x7f5-0x7f5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x7f5-0x800 (11)
      |                                               |                |                  [0]{}: in 0x7f5-0x7fe (9)
 0x7f0|               44                              |     D          |                    opcode: "f64.const" (0x44) 0x7f5-0x7f6 (1)
@@ -1376,7 +1376,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x801-0x80d (12)
      |                                               |                |                t{}: 0x801-0x802 (1)
 0x800|   00                                          | .              |                  n: 0 (valid) 0x801-0x802 (1)
-     |                                               |                |                  x[0:0]: 0x802-0x802 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x802-0x80d (11)
      |                                               |                |                  [0]{}: in 0x802-0x80b (9)
 0x800|      44                                       |  D             |                    opcode: "f64.const" (0x44) 0x802-0x803 (1)
@@ -1390,7 +1390,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x80e-0x81a (12)
      |                                               |                |                t{}: 0x80e-0x80f (1)
 0x800|                                          00   |              . |                  n: 0 (valid) 0x80e-0x80f (1)
-     |                                               |                |                  x[0:0]: 0x80f-0x80f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x80f-0x81a (11)
      |                                               |                |                  [0]{}: in 0x80f-0x818 (9)
 0x800|                                             44|               D|                    opcode: "f64.const" (0x44) 0x80f-0x810 (1)
@@ -1404,7 +1404,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x81b-0x827 (12)
      |                                               |                |                t{}: 0x81b-0x81c (1)
 0x810|                                 00            |           .    |                  n: 0 (valid) 0x81b-0x81c (1)
-     |                                               |                |                  x[0:0]: 0x81c-0x81c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x81c-0x827 (11)
      |                                               |                |                  [0]{}: in 0x81c-0x825 (9)
 0x810|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x81c-0x81d (1)
@@ -1419,7 +1419,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x828-0x834 (12)
      |                                               |                |                t{}: 0x828-0x829 (1)
 0x820|                        00                     |        .       |                  n: 0 (valid) 0x828-0x829 (1)
-     |                                               |                |                  x[0:0]: 0x829-0x829 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x829-0x834 (11)
      |                                               |                |                  [0]{}: in 0x829-0x832 (9)
 0x820|                           44                  |         D      |                    opcode: "f64.const" (0x44) 0x829-0x82a (1)
@@ -1434,7 +1434,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x835-0x841 (12)
      |                                               |                |                t{}: 0x835-0x836 (1)
 0x830|               00                              |     .          |                  n: 0 (valid) 0x835-0x836 (1)
-     |                                               |                |                  x[0:0]: 0x836-0x836 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x836-0x841 (11)
      |                                               |                |                  [0]{}: in 0x836-0x83f (9)
 0x830|                  44                           |      D         |                    opcode: "f64.const" (0x44) 0x836-0x837 (1)
@@ -1448,7 +1448,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x842-0x84e (12)
      |                                               |                |                t{}: 0x842-0x843 (1)
 0x840|      00                                       |  .             |                  n: 0 (valid) 0x842-0x843 (1)
-     |                                               |                |                  x[0:0]: 0x843-0x843 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x843-0x84e (11)
      |                                               |                |                  [0]{}: in 0x843-0x84c (9)
 0x840|         44                                    |   D            |                    opcode: "f64.const" (0x44) 0x843-0x844 (1)
@@ -1462,7 +1462,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x84f-0x85b (12)
      |                                               |                |                t{}: 0x84f-0x850 (1)
 0x840|                                             00|               .|                  n: 0 (valid) 0x84f-0x850 (1)
-     |                                               |                |                  x[0:0]: 0x850-0x850 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x850-0x85b (11)
      |                                               |                |                  [0]{}: in 0x850-0x859 (9)
 0x850|44                                             |D               |                    opcode: "f64.const" (0x44) 0x850-0x851 (1)
@@ -1476,7 +1476,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x85c-0x868 (12)
      |                                               |                |                t{}: 0x85c-0x85d (1)
 0x850|                                    00         |            .   |                  n: 0 (valid) 0x85c-0x85d (1)
-     |                                               |                |                  x[0:0]: 0x85d-0x85d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x85d-0x868 (11)
      |                                               |                |                  [0]{}: in 0x85d-0x866 (9)
 0x850|                                       44      |             D  |                    opcode: "f64.const" (0x44) 0x85d-0x85e (1)
@@ -1491,7 +1491,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x869-0x875 (12)
      |                                               |                |                t{}: 0x869-0x86a (1)
 0x860|                           00                  |         .      |                  n: 0 (valid) 0x869-0x86a (1)
-     |                                               |                |                  x[0:0]: 0x86a-0x86a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x86a-0x875 (11)
      |                                               |                |                  [0]{}: in 0x86a-0x873 (9)
 0x860|                              44               |          D     |                    opcode: "f64.const" (0x44) 0x86a-0x86b (1)
@@ -1506,7 +1506,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x876-0x882 (12)
      |                                               |                |                t{}: 0x876-0x877 (1)
 0x870|                  00                           |      .         |                  n: 0 (valid) 0x876-0x877 (1)
-     |                                               |                |                  x[0:0]: 0x877-0x877 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x877-0x882 (11)
      |                                               |                |                  [0]{}: in 0x877-0x880 (9)
 0x870|                     44                        |       D        |                    opcode: "f64.const" (0x44) 0x877-0x878 (1)
@@ -1520,7 +1520,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x883-0x88f (12)
      |                                               |                |                t{}: 0x883-0x884 (1)
 0x880|         00                                    |   .            |                  n: 0 (valid) 0x883-0x884 (1)
-     |                                               |                |                  x[0:0]: 0x884-0x884 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x884-0x88f (11)
      |                                               |                |                  [0]{}: in 0x884-0x88d (9)
 0x880|            44                                 |    D           |                    opcode: "f64.const" (0x44) 0x884-0x885 (1)
@@ -1534,7 +1534,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x890-0x89c (12)
      |                                               |                |                t{}: 0x890-0x891 (1)
 0x890|00                                             |.               |                  n: 0 (valid) 0x890-0x891 (1)
-     |                                               |                |                  x[0:0]: 0x891-0x891 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x891-0x89c (11)
      |                                               |                |                  [0]{}: in 0x891-0x89a (9)
 0x890|   44                                          | D              |                    opcode: "f64.const" (0x44) 0x891-0x892 (1)
@@ -1548,7 +1548,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x89d-0x8a9 (12)
      |                                               |                |                t{}: 0x89d-0x89e (1)
 0x890|                                       00      |             .  |                  n: 0 (valid) 0x89d-0x89e (1)
-     |                                               |                |                  x[0:0]: 0x89e-0x89e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x89e-0x8a9 (11)
      |                                               |                |                  [0]{}: in 0x89e-0x8a7 (9)
 0x890|                                          44   |              D |                    opcode: "f64.const" (0x44) 0x89e-0x89f (1)
@@ -1563,7 +1563,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8aa-0x8b6 (12)
      |                                               |                |                t{}: 0x8aa-0x8ab (1)
 0x8a0|                              00               |          .     |                  n: 0 (valid) 0x8aa-0x8ab (1)
-     |                                               |                |                  x[0:0]: 0x8ab-0x8ab (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8ab-0x8b6 (11)
      |                                               |                |                  [0]{}: in 0x8ab-0x8b4 (9)
 0x8a0|                                 44            |           D    |                    opcode: "f64.const" (0x44) 0x8ab-0x8ac (1)
@@ -1578,7 +1578,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8b7-0x8c3 (12)
      |                                               |                |                t{}: 0x8b7-0x8b8 (1)
 0x8b0|                     00                        |       .        |                  n: 0 (valid) 0x8b7-0x8b8 (1)
-     |                                               |                |                  x[0:0]: 0x8b8-0x8b8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8b8-0x8c3 (11)
      |                                               |                |                  [0]{}: in 0x8b8-0x8c1 (9)
 0x8b0|                        44                     |        D       |                    opcode: "f64.const" (0x44) 0x8b8-0x8b9 (1)
@@ -1593,7 +1593,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8c4-0x8d0 (12)
      |                                               |                |                t{}: 0x8c4-0x8c5 (1)
 0x8c0|            00                                 |    .           |                  n: 0 (valid) 0x8c4-0x8c5 (1)
-     |                                               |                |                  x[0:0]: 0x8c5-0x8c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8c5-0x8d0 (11)
      |                                               |                |                  [0]{}: in 0x8c5-0x8ce (9)
 0x8c0|               44                              |     D          |                    opcode: "f64.const" (0x44) 0x8c5-0x8c6 (1)
@@ -1607,7 +1607,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8d1-0x8dd (12)
      |                                               |                |                t{}: 0x8d1-0x8d2 (1)
 0x8d0|   00                                          | .              |                  n: 0 (valid) 0x8d1-0x8d2 (1)
-     |                                               |                |                  x[0:0]: 0x8d2-0x8d2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8d2-0x8dd (11)
      |                                               |                |                  [0]{}: in 0x8d2-0x8db (9)
 0x8d0|      44                                       |  D             |                    opcode: "f64.const" (0x44) 0x8d2-0x8d3 (1)
@@ -1621,7 +1621,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8de-0x8ea (12)
      |                                               |                |                t{}: 0x8de-0x8df (1)
 0x8d0|                                          00   |              . |                  n: 0 (valid) 0x8de-0x8df (1)
-     |                                               |                |                  x[0:0]: 0x8df-0x8df (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8df-0x8ea (11)
      |                                               |                |                  [0]{}: in 0x8df-0x8e8 (9)
 0x8d0|                                             44|               D|                    opcode: "f64.const" (0x44) 0x8df-0x8e0 (1)
@@ -1635,7 +1635,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8eb-0x8f7 (12)
      |                                               |                |                t{}: 0x8eb-0x8ec (1)
 0x8e0|                                 00            |           .    |                  n: 0 (valid) 0x8eb-0x8ec (1)
-     |                                               |                |                  x[0:0]: 0x8ec-0x8ec (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8ec-0x8f7 (11)
      |                                               |                |                  [0]{}: in 0x8ec-0x8f5 (9)
 0x8e0|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x8ec-0x8ed (1)
@@ -1650,7 +1650,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x8f8-0x904 (12)
      |                                               |                |                t{}: 0x8f8-0x8f9 (1)
 0x8f0|                        00                     |        .       |                  n: 0 (valid) 0x8f8-0x8f9 (1)
-     |                                               |                |                  x[0:0]: 0x8f9-0x8f9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x8f9-0x904 (11)
      |                                               |                |                  [0]{}: in 0x8f9-0x902 (9)
 0x8f0|                           44                  |         D      |                    opcode: "f64.const" (0x44) 0x8f9-0x8fa (1)
@@ -1665,7 +1665,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x905-0x911 (12)
      |                                               |                |                t{}: 0x905-0x906 (1)
 0x900|               00                              |     .          |                  n: 0 (valid) 0x905-0x906 (1)
-     |                                               |                |                  x[0:0]: 0x906-0x906 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x906-0x911 (11)
      |                                               |                |                  [0]{}: in 0x906-0x90f (9)
 0x900|                  44                           |      D         |                    opcode: "f64.const" (0x44) 0x906-0x907 (1)
@@ -1679,7 +1679,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x912-0x91e (12)
      |                                               |                |                t{}: 0x912-0x913 (1)
 0x910|      00                                       |  .             |                  n: 0 (valid) 0x912-0x913 (1)
-     |                                               |                |                  x[0:0]: 0x913-0x913 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x913-0x91e (11)
      |                                               |                |                  [0]{}: in 0x913-0x91c (9)
 0x910|         44                                    |   D            |                    opcode: "f64.const" (0x44) 0x913-0x914 (1)
@@ -1693,7 +1693,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x91f-0x926 (7)
      |                                               |                |                t{}: 0x91f-0x920 (1)
 0x910|                                             00|               .|                  n: 0 (valid) 0x91f-0x920 (1)
-     |                                               |                |                  x[0:0]: 0x920-0x920 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x920-0x926 (6)
      |                                               |                |                  [0]{}: in 0x920-0x925 (5)
 0x920|43                                             |C               |                    opcode: "f32.const" (0x43) 0x920-0x921 (1)
@@ -1705,7 +1705,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x927-0x92e (7)
      |                                               |                |                t{}: 0x927-0x928 (1)
 0x920|                     00                        |       .        |                  n: 0 (valid) 0x927-0x928 (1)
-     |                                               |                |                  x[0:0]: 0x928-0x928 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x928-0x92e (6)
      |                                               |                |                  [0]{}: in 0x928-0x92d (5)
 0x920|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x928-0x929 (1)
@@ -1717,7 +1717,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x92f-0x936 (7)
      |                                               |                |                t{}: 0x92f-0x930 (1)
 0x920|                                             00|               .|                  n: 0 (valid) 0x92f-0x930 (1)
-     |                                               |                |                  x[0:0]: 0x930-0x930 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x930-0x936 (6)
      |                                               |                |                  [0]{}: in 0x930-0x935 (5)
 0x930|43                                             |C               |                    opcode: "f32.const" (0x43) 0x930-0x931 (1)
@@ -1729,7 +1729,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x937-0x93e (7)
      |                                               |                |                t{}: 0x937-0x938 (1)
 0x930|                     00                        |       .        |                  n: 0 (valid) 0x937-0x938 (1)
-     |                                               |                |                  x[0:0]: 0x938-0x938 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x938-0x93e (6)
      |                                               |                |                  [0]{}: in 0x938-0x93d (5)
 0x930|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x938-0x939 (1)
@@ -1741,7 +1741,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x93f-0x946 (7)
      |                                               |                |                t{}: 0x93f-0x940 (1)
 0x930|                                             00|               .|                  n: 0 (valid) 0x93f-0x940 (1)
-     |                                               |                |                  x[0:0]: 0x940-0x940 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x940-0x946 (6)
      |                                               |                |                  [0]{}: in 0x940-0x945 (5)
 0x940|43                                             |C               |                    opcode: "f32.const" (0x43) 0x940-0x941 (1)
@@ -1753,7 +1753,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x947-0x94e (7)
      |                                               |                |                t{}: 0x947-0x948 (1)
 0x940|                     00                        |       .        |                  n: 0 (valid) 0x947-0x948 (1)
-     |                                               |                |                  x[0:0]: 0x948-0x948 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x948-0x94e (6)
      |                                               |                |                  [0]{}: in 0x948-0x94d (5)
 0x940|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x948-0x949 (1)
@@ -1765,7 +1765,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x94f-0x956 (7)
      |                                               |                |                t{}: 0x94f-0x950 (1)
 0x940|                                             00|               .|                  n: 0 (valid) 0x94f-0x950 (1)
-     |                                               |                |                  x[0:0]: 0x950-0x950 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x950-0x956 (6)
      |                                               |                |                  [0]{}: in 0x950-0x955 (5)
 0x950|43                                             |C               |                    opcode: "f32.const" (0x43) 0x950-0x951 (1)
@@ -1777,7 +1777,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x957-0x95e (7)
      |                                               |                |                t{}: 0x957-0x958 (1)
 0x950|                     00                        |       .        |                  n: 0 (valid) 0x957-0x958 (1)
-     |                                               |                |                  x[0:0]: 0x958-0x958 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x958-0x95e (6)
      |                                               |                |                  [0]{}: in 0x958-0x95d (5)
 0x950|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x958-0x959 (1)
@@ -1789,7 +1789,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x95f-0x966 (7)
      |                                               |                |                t{}: 0x95f-0x960 (1)
 0x950|                                             00|               .|                  n: 0 (valid) 0x95f-0x960 (1)
-     |                                               |                |                  x[0:0]: 0x960-0x960 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x960-0x966 (6)
      |                                               |                |                  [0]{}: in 0x960-0x965 (5)
 0x960|43                                             |C               |                    opcode: "f32.const" (0x43) 0x960-0x961 (1)
@@ -1801,7 +1801,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x967-0x96e (7)
      |                                               |                |                t{}: 0x967-0x968 (1)
 0x960|                     00                        |       .        |                  n: 0 (valid) 0x967-0x968 (1)
-     |                                               |                |                  x[0:0]: 0x968-0x968 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x968-0x96e (6)
      |                                               |                |                  [0]{}: in 0x968-0x96d (5)
 0x960|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x968-0x969 (1)
@@ -1813,7 +1813,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x96f-0x97a (11)
      |                                               |                |                t{}: 0x96f-0x970 (1)
 0x960|                                             00|               .|                  n: 0 (valid) 0x96f-0x970 (1)
-     |                                               |                |                  x[0:0]: 0x970-0x970 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x970-0x97a (10)
      |                                               |                |                  [0]{}: in 0x970-0x979 (9)
 0x970|44                                             |D               |                    opcode: "f64.const" (0x44) 0x970-0x971 (1)
@@ -1825,7 +1825,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x97b-0x986 (11)
      |                                               |                |                t{}: 0x97b-0x97c (1)
 0x970|                                 00            |           .    |                  n: 0 (valid) 0x97b-0x97c (1)
-     |                                               |                |                  x[0:0]: 0x97c-0x97c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x97c-0x986 (10)
      |                                               |                |                  [0]{}: in 0x97c-0x985 (9)
 0x970|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x97c-0x97d (1)
@@ -1838,7 +1838,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x987-0x992 (11)
      |                                               |                |                t{}: 0x987-0x988 (1)
 0x980|                     00                        |       .        |                  n: 0 (valid) 0x987-0x988 (1)
-     |                                               |                |                  x[0:0]: 0x988-0x988 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x988-0x992 (10)
      |                                               |                |                  [0]{}: in 0x988-0x991 (9)
 0x980|                        44                     |        D       |                    opcode: "f64.const" (0x44) 0x988-0x989 (1)
@@ -1851,7 +1851,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x993-0x99e (11)
      |                                               |                |                t{}: 0x993-0x994 (1)
 0x990|         00                                    |   .            |                  n: 0 (valid) 0x993-0x994 (1)
-     |                                               |                |                  x[0:0]: 0x994-0x994 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x994-0x99e (10)
      |                                               |                |                  [0]{}: in 0x994-0x99d (9)
 0x990|            44                                 |    D           |                    opcode: "f64.const" (0x44) 0x994-0x995 (1)
@@ -1863,7 +1863,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x99f-0x9aa (11)
      |                                               |                |                t{}: 0x99f-0x9a0 (1)
 0x990|                                             00|               .|                  n: 0 (valid) 0x99f-0x9a0 (1)
-     |                                               |                |                  x[0:0]: 0x9a0-0x9a0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9a0-0x9aa (10)
      |                                               |                |                  [0]{}: in 0x9a0-0x9a9 (9)
 0x9a0|44                                             |D               |                    opcode: "f64.const" (0x44) 0x9a0-0x9a1 (1)
@@ -1875,7 +1875,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x9ab-0x9b6 (11)
      |                                               |                |                t{}: 0x9ab-0x9ac (1)
 0x9a0|                                 00            |           .    |                  n: 0 (valid) 0x9ab-0x9ac (1)
-     |                                               |                |                  x[0:0]: 0x9ac-0x9ac (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9ac-0x9b6 (10)
      |                                               |                |                  [0]{}: in 0x9ac-0x9b5 (9)
 0x9a0|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x9ac-0x9ad (1)
@@ -1888,7 +1888,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x9b7-0x9c2 (11)
      |                                               |                |                t{}: 0x9b7-0x9b8 (1)
 0x9b0|                     00                        |       .        |                  n: 0 (valid) 0x9b7-0x9b8 (1)
-     |                                               |                |                  x[0:0]: 0x9b8-0x9b8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9b8-0x9c2 (10)
      |                                               |                |                  [0]{}: in 0x9b8-0x9c1 (9)
 0x9b0|                        44                     |        D       |                    opcode: "f64.const" (0x44) 0x9b8-0x9b9 (1)
@@ -1901,7 +1901,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x9c3-0x9ce (11)
      |                                               |                |                t{}: 0x9c3-0x9c4 (1)
 0x9c0|         00                                    |   .            |                  n: 0 (valid) 0x9c3-0x9c4 (1)
-     |                                               |                |                  x[0:0]: 0x9c4-0x9c4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9c4-0x9ce (10)
      |                                               |                |                  [0]{}: in 0x9c4-0x9cd (9)
 0x9c0|            44                                 |    D           |                    opcode: "f64.const" (0x44) 0x9c4-0x9c5 (1)
@@ -1913,7 +1913,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x9cf-0x9da (11)
      |                                               |                |                t{}: 0x9cf-0x9d0 (1)
 0x9c0|                                             00|               .|                  n: 0 (valid) 0x9cf-0x9d0 (1)
-     |                                               |                |                  x[0:0]: 0x9d0-0x9d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9d0-0x9da (10)
      |                                               |                |                  [0]{}: in 0x9d0-0x9d9 (9)
 0x9d0|44                                             |D               |                    opcode: "f64.const" (0x44) 0x9d0-0x9d1 (1)
@@ -1925,7 +1925,7 @@ $ fq -d wasm dv float_literals-0.wasm
      |                                               |                |              code{}: 0x9db-0x9e6 (11)
      |                                               |                |                t{}: 0x9db-0x9dc (1)
 0x9d0|                                 00            |           .    |                  n: 0 (valid) 0x9db-0x9dc (1)
-     |                                               |                |                  x[0:0]: 0x9dc-0x9dc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x9dc-0x9e6 (10)
      |                                               |                |                  [0]{}: in 0x9dc-0x9e5 (9)
 0x9d0|                                    44         |            D   |                    opcode: "f64.const" (0x44) 0x9dc-0x9dd (1)

@@ -14,7 +14,7 @@ $ fq -d wasm dv linking-20.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -100,7 +100,7 @@ $ fq -d wasm dv linking-20.wasm
     |                                               |                |              code{}: 0x56-0x5d (7)
     |                                               |                |                t{}: 0x56-0x57 (1)
 0x50|                  00                           |      .         |                  n: 0 (valid) 0x56-0x57 (1)
-    |                                               |                |                  x[0:0]: 0x57-0x57 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x57-0x5d (6)
     |                                               |                |                  [0]{}: in 0x57-0x59 (2)
 0x50|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x57-0x58 (1)
@@ -117,7 +117,7 @@ $ fq -d wasm dv linking-20.wasm
     |                                               |                |              code{}: 0x5e-0x65 (7)
     |                                               |                |                t{}: 0x5e-0x5f (1)
 0x50|                                          00   |              . |                  n: 0 (valid) 0x5e-0x5f (1)
-    |                                               |                |                  x[0:0]: 0x5f-0x5f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x5f-0x65 (6)
     |                                               |                |                  [0]{}: in 0x5f-0x61 (2)
 0x50|                                             41|               A|                    opcode: "i32.const" (0x41) 0x5f-0x60 (1)

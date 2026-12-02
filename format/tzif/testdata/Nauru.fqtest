@@ -47,9 +47,9 @@ $ fq -d tzif dv Nauru
 0x60|   2b 31 31 33 30 00                           | +1130.         |      [1]: "+1130" time_zone_designation 0x61-0x67 (6)
 0x60|                     2b 30 39 00               |       +09.     |      [2]: "+09" time_zone_designation 0x67-0x6b (4)
 0x60|                                 2b 31 32 00   |           +12. |      [3]: "+12" time_zone_designation 0x6b-0x6f (4)
-    |                                               |                |    leap_second_records[0:0]: 0x6f-0x6f (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x6f-0x6f (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x6f-0x6f (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x6f-0x9b (44)
 0x60|                                             54|               T|    magic: 0x545a6966 (valid) 0x6f-0x73 (4)
 0x70|5a 69 66                                       |Zif             |
@@ -103,9 +103,9 @@ $ fq -d tzif dv Nauru
 0xe0|                              2b 30 39 00      |          +09.  |      [2]: "+09" time_zone_designation 0xea-0xee (4)
 0xe0|                                          2b 31|              +1|      [3]: "+12" time_zone_designation 0xee-0xf2 (4)
 0xf0|32 00                                          |2.              |
-    |                                               |                |    leap_second_records[0:0]: 0xf2-0xf2 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xf2-0xf2 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xf2-0xf2 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xf2-0xfc (10)
 0xf0|      0a                                       |  .             |    nl1: 10 (valid) 0xf2-0xf3 (1)
 0xf0|         3c 2b 31 32 3e 2d 31 32               |   <+12>-12     |    tz_string: "<+12>-12" 0xf3-0xfb (8)

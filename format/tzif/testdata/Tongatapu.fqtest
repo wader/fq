@@ -68,7 +68,7 @@ $ fq -d tzif dv Tongatapu
 0x090|00                                             |.               |
 0x090|   2b 31 33 00                                 | +13.           |      [2]: "+13" time_zone_designation 0x91-0x95 (4)
 0x090|               2b 31 34 00                     |     +14.       |      [3]: "+14" time_zone_designation 0x95-0x99 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x99-0x99 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x99-0x9f (6)
 0x090|                           00                  |         .      |      [0]: 0 standard_wall_indicator (valid) 0x99-0x9a (1)
 0x090|                              00               |          .     |      [1]: 0 standard_wall_indicator (valid) 0x9a-0x9b (1)
@@ -76,7 +76,7 @@ $ fq -d tzif dv Tongatapu
 0x090|                                    01         |            .   |      [3]: 1 standard_wall_indicator (valid) 0x9c-0x9d (1)
 0x090|                                       01      |             .  |      [4]: 1 standard_wall_indicator (valid) 0x9d-0x9e (1)
 0x090|                                          00   |              . |      [5]: 0 standard_wall_indicator (valid) 0x9e-0x9f (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x9f-0x9f (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x9f-0xcb (44)
 0x090|                                             54|               T|    magic: 0x545a6966 (valid) 0x9f-0xa3 (4)
 0x0a0|5a 69 66                                       |Zif             |
@@ -152,7 +152,7 @@ $ fq -d tzif dv Tongatapu
 0x150|                  2b 31 32 32 30 00            |      +1220.    |      [1]: "+1220" time_zone_designation 0x156-0x15c (6)
 0x150|                                    2b 31 33 00|            +13.|      [2]: "+13" time_zone_designation 0x15c-0x160 (4)
 0x160|2b 31 34 00                                    |+14.            |      [3]: "+14" time_zone_designation 0x160-0x164 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x164-0x164 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x164-0x16a (6)
 0x160|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x164-0x165 (1)
 0x160|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0x165-0x166 (1)
@@ -160,7 +160,7 @@ $ fq -d tzif dv Tongatapu
 0x160|                     01                        |       .        |      [3]: 1 standard_wall_indicator (valid) 0x167-0x168 (1)
 0x160|                        01                     |        .       |      [4]: 1 standard_wall_indicator (valid) 0x168-0x169 (1)
 0x160|                           00                  |         .      |      [5]: 0 standard_wall_indicator (valid) 0x169-0x16a (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x16a-0x16a (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x16a-0x174 (10)
 0x160|                              0a               |          .     |    nl1: 10 (valid) 0x16a-0x16b (1)
 0x160|                                 3c 2b 31 33 3e|           <+13>|    tz_string: "<+13>-13" 0x16b-0x173 (8)

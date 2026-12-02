@@ -112,9 +112,9 @@ $ fq -d tzif dv Khartoum
 0x100|54 00                                          |T.              |
 0x100|      43 41 54 00                              |  CAT.          |      [2]: "CAT" time_zone_designation 0x102-0x106 (4)
 0x100|                  45 41 54 00                  |      EAT.      |      [3]: "EAT" time_zone_designation 0x106-0x10a (4)
-     |                                               |                |    leap_second_records[0:0]: 0x10a-0x10a (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x10a-0x10a (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x10a-0x10a (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x10a-0x136 (44)
 0x100|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x10a-0x10e (4)
 0x100|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x10e-0x10f (1)
@@ -246,9 +246,9 @@ $ fq -d tzif dv Khartoum
 0x290|         43 41 53 54 00                        |   CAST.        |      [1]: "CAST" time_zone_designation 0x293-0x298 (5)
 0x290|                        43 41 54 00            |        CAT.    |      [2]: "CAT" time_zone_designation 0x298-0x29c (4)
 0x290|                                    45 41 54 00|            EAT.|      [3]: "EAT" time_zone_designation 0x29c-0x2a0 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2a0-0x2a0 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x2a0-0x2a0 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2a0-0x2a0 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x2a0-0x2a7 (7)
 0x2a0|0a                                             |.               |    nl1: 10 (valid) 0x2a0-0x2a1 (1)
 0x2a0|   43 41 54 2d 32                              | CAT-2          |    tz_string: "CAT-2" 0x2a1-0x2a6 (5)

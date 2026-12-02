@@ -340,7 +340,7 @@ $ fq -d tzif dv Riga
 0x310|                           4d 53 44 00         |         MSD.   |      [7]: "MSD" time_zone_designation 0x319-0x31d (4)
 0x310|                                       45 45 53|             EES|      [8]: "EEST" time_zone_designation 0x31d-0x322 (5)
 0x320|54 00                                          |T.              |
-     |                                               |                |    leap_second_records[0:0]: 0x322-0x322 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x322-0x331 (15)
 0x320|      00                                       |  .             |      [0]: 0 standard_wall_indicator (valid) 0x322-0x323 (1)
 0x320|         00                                    |   .            |      [1]: 0 standard_wall_indicator (valid) 0x323-0x324 (1)
@@ -776,7 +776,7 @@ $ fq -d tzif dv Riga
 0x850|00                                             |.               |
 0x850|   4d 53 44 00                                 | MSD.           |      [7]: "MSD" time_zone_designation 0x851-0x855 (4)
 0x850|               45 45 53 54 00                  |     EEST.      |      [8]: "EEST" time_zone_designation 0x855-0x85a (5)
-     |                                               |                |    leap_second_records[0:0]: 0x85a-0x85a (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:15]: 0x85a-0x869 (15)
 0x850|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x85a-0x85b (1)
 0x850|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x85b-0x85c (1)

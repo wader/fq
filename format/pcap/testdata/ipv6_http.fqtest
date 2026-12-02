@@ -481,8 +481,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x002e0|                                       00 00 00|             ...|                  ttl: 120 0x2ed-0x2f1 (4)
 0x002f0|78                                             |x               |
 0x002f0|   00 02                                       | ..             |                  rdlength: 2 0x2f1-0x2f3 (2)
-       |                                               |                |              answers[0:0]: 0x2cb-0x2cb (0)
-       |                                               |                |              additionals[0:0]: 0x2f5-0x2f5 (0)
+       |                                               |                |              answers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [6]{}: packet 0x2f5-0x3c5 (208)
 0x002f0|               eb 20 b6 46                     |     . .F       |      ts_sec: 1186341099 0x2f5-0x2f9 (4)
 0x002f0|                           a5 40 09 00         |         .@..   |      ts_usec: 606373 0x2f9-0x2fd (4)
@@ -527,7 +527,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00340|                           00 04               |         ..     |              an_count: 4 0x349-0x34b (2)
 0x00340|                                 00 00         |           ..   |              ns_count: 0 0x34b-0x34d (2)
 0x00340|                                       00 00   |             .. |              ar_count: 0 0x34d-0x34f (2)
-       |                                               |                |              questions[0:0]: 0x34f-0x34f (0)
+       |                                               |                |              questions[0:0]:
        |                                               |                |              answers[0:4]: 0x34f-0x3c5 (118)
        |                                               |                |                [0]{}: answer 0x34f-0x371 (34)
        |                                               |                |                  name{}: 0x34f-0x35c (13)
@@ -609,8 +609,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x003b0|         00 10                                 |   ..           |                  rdlength: 16 0x3b3-0x3b5 (2)
 0x003b0|               20 01 06 f8 10 2d 00 00 10 33 0c|      ....-...3.|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x3b5-0x3c5 (16)
 0x003c0|4c 7e 57 b1 9e                                 |L~W..           |
-       |                                               |                |              nameservers[0:0]: 0x3c5-0x3c5 (0)
-       |                                               |                |              additionals[0:0]: 0x3c5-0x3c5 (0)
+       |                                               |                |              nameservers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [7]{}: packet 0x3c5-0x4a8 (227)
 0x003c0|               eb 20 b6 46                     |     . .F       |      ts_sec: 1186341099 0x3c5-0x3c9 (4)
 0x003c0|                           d2 32 0d 00         |         .2..   |      ts_usec: 864978 0x3c9-0x3cd (4)
@@ -931,8 +931,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00490|                                          00 01|              ..|                  class: "in" (1) (Internet) 0x49e-0x4a0 (2)
 0x004a0|00 00 00 78                                    |...x            |                  ttl: 120 0x4a0-0x4a4 (4)
 0x004a0|            00 02                              |    ..          |                  rdlength: 2 0x4a4-0x4a6 (2)
-       |                                               |                |              answers[0:0]: 0x47e-0x47e (0)
-       |                                               |                |              additionals[0:0]: 0x4a8-0x4a8 (0)
+       |                                               |                |              answers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [8]{}: packet 0x4a8-0x58b (227)
 0x004a0|                        ec 20 b6 46            |        . .F    |      ts_sec: 1186341100 0x4a8-0x4ac (4)
 0x004a0|                                    13 c1 01 00|            ....|      ts_usec: 114963 0x4ac-0x4b0 (4)
@@ -1250,8 +1250,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00580|   00 01                                       | ..             |                  class: "in" (1) (Internet) 0x581-0x583 (2)
 0x00580|         00 00 00 78                           |   ...x         |                  ttl: 120 0x583-0x587 (4)
 0x00580|                     00 02                     |       ..       |                  rdlength: 2 0x587-0x589 (2)
-       |                                               |                |              answers[0:0]: 0x561-0x561 (0)
-       |                                               |                |              additionals[0:0]: 0x58b-0x58b (0)
+       |                                               |                |              answers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [9]{}: packet 0x58b-0x65b (208)
 0x00580|                                 ec 20 b6 46   |           . .F |      ts_sec: 1186341100 0x58b-0x58f (4)
 0x00580|                                             f3|               .|      ts_usec: 116211 0x58f-0x593 (4)
@@ -1296,7 +1296,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x005e0|04                                             |.               |
 0x005e0|   00 00                                       | ..             |              ns_count: 0 0x5e1-0x5e3 (2)
 0x005e0|         00 00                                 |   ..           |              ar_count: 0 0x5e3-0x5e5 (2)
-       |                                               |                |              questions[0:0]: 0x5e5-0x5e5 (0)
+       |                                               |                |              questions[0:0]:
        |                                               |                |              answers[0:4]: 0x5e5-0x65b (118)
        |                                               |                |                [0]{}: answer 0x5e5-0x607 (34)
        |                                               |                |                  name{}: 0x5e5-0x5f2 (13)
@@ -1382,8 +1382,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00640|                           00 10               |         ..     |                  rdlength: 16 0x649-0x64b (2)
 0x00640|                                 20 01 06 f8 10|            ....|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x64b-0x65b (16)
 0x00650|2d 00 00 10 33 0c 4c 7e 57 b1 9e               |-...3.L~W..     |
-       |                                               |                |              nameservers[0:0]: 0x65b-0x65b (0)
-       |                                               |                |              additionals[0:0]: 0x65b-0x65b (0)
+       |                                               |                |              nameservers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [10]{}: packet 0x65b-0x732 (215)
 0x00650|                                 ec 20 b6 46   |           . .F |      ts_sec: 1186341100 0x65b-0x65f (4)
 0x00650|                                             ce|               .|      ts_usec: 315598 0x65f-0x663 (4)
@@ -1428,7 +1428,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x006b0|02                                             |.               |
 0x006b0|   00 00                                       | ..             |              ns_count: 0 0x6b1-0x6b3 (2)
 0x006b0|         00 00                                 |   ..           |              ar_count: 0 0x6b3-0x6b5 (2)
-       |                                               |                |              questions[0:0]: 0x6b5-0x6b5 (0)
+       |                                               |                |              questions[0:0]:
        |                                               |                |              answers[0:2]: 0x6b5-0x732 (125)
        |                                               |                |                [0]{}: answer 0x6b5-0x716 (97)
        |                                               |                |                  name{}: 0x6b5-0x6ff (74)
@@ -1574,8 +1574,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00720|00 10                                          |..              |                  rdlength: 16 0x720-0x722 (2)
 0x00720|      20 01 06 f8 10 2d 00 00 09 99 39 d7 ce 98|   ....-....9...|                  rdata: " \x01\x06�\x10-\x00\x00\t�9�Θ\x06�" 0x722-0x732 (16)
 0x00730|06 e1                                          |..              |
-       |                                               |                |              nameservers[0:0]: 0x732-0x732 (0)
-       |                                               |                |              additionals[0:0]: 0x732-0x732 (0)
+       |                                               |                |              nameservers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [11]{}: packet 0x732-0x85d (299)
 0x00730|      ed 20 b6 46                              |  . .F          |      ts_sec: 1186341101 0x732-0x736 (4)
 0x00730|                  d1 e2 05 00                  |      ....      |      ts_usec: 385745 0x736-0x73a (4)
@@ -1618,7 +1618,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00780|                  00 05                        |      ..        |              an_count: 5 0x786-0x788 (2)
 0x00780|                        00 00                  |        ..      |              ns_count: 0 0x788-0x78a (2)
 0x00780|                              00 00            |          ..    |              ar_count: 0 0x78a-0x78c (2)
-       |                                               |                |              questions[0:0]: 0x78c-0x78c (0)
+       |                                               |                |              questions[0:0]:
        |                                               |                |              answers[0:5]: 0x78c-0x85d (209)
        |                                               |                |                [0]{}: answer 0x78c-0x7ed (97)
        |                                               |                |                  name{}: 0x78c-0x7d6 (74)
@@ -1826,8 +1826,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00840|                                 00 10         |           ..   |                  rdlength: 16 0x84b-0x84d (2)
 0x00840|                                       20 01 06|              ..|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x84d-0x85d (16)
 0x00850|f8 10 2d 00 00 10 33 0c 4c 7e 57 b1 9e         |..-...3.L~W..   |
-       |                                               |                |              nameservers[0:0]: 0x85d-0x85d (0)
-       |                                               |                |              additionals[0:0]: 0x85d-0x85d (0)
+       |                                               |                |              nameservers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [12]{}: packet 0x85d-0x988 (299)
 0x00850|                                       ef 20 b6|             . .|      ts_sec: 1186341103 0x85d-0x861 (4)
 0x00860|46                                             |F               |
@@ -1873,7 +1873,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x008b0|   00 05                                       | ..             |              an_count: 5 0x8b1-0x8b3 (2)
 0x008b0|         00 00                                 |   ..           |              ns_count: 0 0x8b3-0x8b5 (2)
 0x008b0|               00 00                           |     ..         |              ar_count: 0 0x8b5-0x8b7 (2)
-       |                                               |                |              questions[0:0]: 0x8b7-0x8b7 (0)
+       |                                               |                |              questions[0:0]:
        |                                               |                |              answers[0:5]: 0x8b7-0x988 (209)
        |                                               |                |                [0]{}: answer 0x8b7-0x918 (97)
        |                                               |                |                  name{}: 0x8b7-0x901 (74)
@@ -2083,8 +2083,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00970|                  00 10                        |      ..        |                  rdlength: 16 0x976-0x978 (2)
 0x00970|                        20 01 06 f8 10 2d 00 00|         ....-..|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x978-0x988 (16)
 0x00980|10 33 0c 4c 7e 57 b1 9e                        |.3.L~W..        |
-       |                                               |                |              nameservers[0:0]: 0x988-0x988 (0)
-       |                                               |                |              additionals[0:0]: 0x988-0x988 (0)
+       |                                               |                |              nameservers[0:0]:
+       |                                               |                |              additionals[0:0]:
        |                                               |                |    [13]{}: packet 0x988-0x9f2 (106)
 0x00980|                        ef 20 b6 46            |        . .F    |      ts_sec: 1186341103 0x988-0x98c (4)
 0x00980|                                    94 f3 0d 00|            ....|      ts_usec: 914324 0x98c-0x990 (4)
@@ -3480,7 +3480,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x023c0|         37 23                                 |   7#           |            checksum: 0x3723 0x23c3-0x23c5 (2)
 0x023c0|               00 00|                          |     ..|        |            urgent_pointer: 0 0x23c5-0x23c7 (2)
        |                                               |                |            payload: raw bits 0x23c7-0x23c7 (0)
-       |                                               |                |  ipv4_reassembled[0:0]: 0x23c7-0x23c7 (0)
+       |                                               |                |  ipv4_reassembled[0:0]:
        |                                               |                |  tcp_connections[0:1]: 0x23c7-0x23c7 (0)
        |                                               |                |    [0]{}: tcp_connection 0x23c7-0x23c7 (0)
        |                                               |                |      client{}: 0x23c7-0x23c7 (0)

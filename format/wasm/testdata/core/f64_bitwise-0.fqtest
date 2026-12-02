@@ -82,7 +82,7 @@ $ fq -d wasm dv f64_bitwise-0.wasm
     |                                               |                |              code{}: 0x3a-0x3f (5)
     |                                               |                |                t{}: 0x3a-0x3b (1)
 0x30|                              00               |          .     |                  n: 0 (valid) 0x3a-0x3b (1)
-    |                                               |                |                  x[0:0]: 0x3b-0x3b (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x3b-0x3f (4)
     |                                               |                |                  [0]{}: in 0x3b-0x3d (2)
 0x30|                                 20            |                |                    opcode: "local.get" (0x20) 0x3b-0x3c (1)
@@ -96,7 +96,7 @@ $ fq -d wasm dv f64_bitwise-0.wasm
     |                                               |                |              code{}: 0x40-0x45 (5)
     |                                               |                |                t{}: 0x40-0x41 (1)
 0x40|00                                             |.               |                  n: 0 (valid) 0x40-0x41 (1)
-    |                                               |                |                  x[0:0]: 0x41-0x41 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x41-0x45 (4)
     |                                               |                |                  [0]{}: in 0x41-0x43 (2)
 0x40|   20                                          |                |                    opcode: "local.get" (0x20) 0x41-0x42 (1)
@@ -110,7 +110,7 @@ $ fq -d wasm dv f64_bitwise-0.wasm
     |                                               |                |              code{}: 0x46-0x4d (7)
     |                                               |                |                t{}: 0x46-0x47 (1)
 0x40|                  00                           |      .         |                  n: 0 (valid) 0x46-0x47 (1)
-    |                                               |                |                  x[0:0]: 0x47-0x47 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x47-0x4d (6)
     |                                               |                |                  [0]{}: in 0x47-0x49 (2)
 0x40|                     20                        |                |                    opcode: "local.get" (0x20) 0x47-0x48 (1)

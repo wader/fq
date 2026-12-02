@@ -14,7 +14,7 @@ $ fq -d wasm dv simd_const-311.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -54,7 +54,7 @@ $ fq -d wasm dv simd_const-311.wasm
     |                                               |                |              code{}: 0x28-0x3c (20)
     |                                               |                |                t{}: 0x28-0x29 (1)
 0x20|                        00                     |        .       |                  n: 0 (valid) 0x28-0x29 (1)
-    |                                               |                |                  x[0:0]: 0x29-0x29 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x29-0x3c (19)
     |                                               |                |                  [0]{}: in 0x29-0x3b (18)
 0x20|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x29-0x2a (1)

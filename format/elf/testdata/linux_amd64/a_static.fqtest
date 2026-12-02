@@ -125,7 +125,7 @@ $ fq -d elf dv a_static
 0x00180|                        08 00 00 00 00 00 00 00|        ........|      align: 8 0x188-0x190 (8)
 0x00200|04 00 00 00 20 00 00 00 05 00 00 00 47 4e 55 00|.... .......GNU.|      data: raw bits 0x200-0x230 (48)
 *      |until 0x22f.7 (48)                             |                |
-       |                                               |                |    [6]{}: program_header 0x0-0x1c8 (456)
+       |                                               |                |    [6]{}: program_header 0x190-0x1c8 (56)
        |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x00190|51 e5 74 64                                    |Q.td            |      type: "gnu_stack" (1685382481) (GNU stack permission) 0x190-0x194 (4)
        |                                               |                |      flags{}: 0x194-0x198 (4)

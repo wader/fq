@@ -96,4 +96,4 @@ $ fq -d mp3 dv header-zeros-frames.mp3
 0x050|08 1c 58 1f 5e 1f 18 1c 46 04 1e 89 e5 b3 2e 5a|..X.^...F......Z|
 *    |until 0xff.7 (end) (187)                       |                |
      |                                               |                |      crc_calculated: "e5b0" (raw bits)
-     |                                               |                |  footers[0:0]: 0x100-0x100 (0)
+     |                                               |                |  footers[0:0]:

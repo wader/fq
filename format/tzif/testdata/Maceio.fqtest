@@ -198,8 +198,8 @@ $ fq -d tzif dv Maceio
      |                                               |                |      [26]{}: leap_second_record 0x1ec-0x1f4 (8)
 0x1e0|                                    58 68 46 9a|            XhF.|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x1ec-0x1f0 (4)
 0x1f0|00 00 00 1b                                    |....            |        corr: 27 0x1f0-0x1f4 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x1f4-0x1f4 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1f4-0x1f4 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1f4-0x220 (44)
 0x1f0|            54 5a 69 66                        |    TZif        |    magic: 0x545a6966 (valid) 0x1f4-0x1f8 (4)
 0x1f0|                        32                     |        2       |    ver: "2" (0x32) (valid) 0x1f8-0x1f9 (1)
@@ -403,8 +403,8 @@ $ fq -d tzif dv Maceio
      |                                               |                |      [26]{}: leap_second_record 0x4f0-0x4fc (12)
 0x4f0|00 00 00 00 58 68 46 9a                        |....XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x4f0-0x4f8 (8)
 0x4f0|                        00 00 00 1b            |        ....    |        corr: 27 0x4f8-0x4fc (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x4fc-0x4fc (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x4fc-0x4fc (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x4fc-0x4fe (2)
 0x4f0|                                    0a         |            .   |    nl1: 10 (valid) 0x4fc-0x4fd (1)
      |                                               |                |    tz_string: "" 0x4fd-0x4fd (0)

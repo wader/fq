@@ -737,7 +737,7 @@ $ fq -d zip dv test64.zip
 0x00470|                              c6 01 00 00 00 00|          ......|    size_of_central_directory: 454 0x47a-0x482 (8)
 0x00480|00 00                                          |..              |
 0x00480|      8c 02 00 00 00 00 00 00                  |  ........      |    offset_of_start_of_central_directory: 652 0x482-0x48a (8)
-       |                                               |                |    extensible_data[0:0]: 0x48a-0x48a (0)
+       |                                               |                |    extensible_data[0:0]:
        |                                               |                |  end_of_central_directory_locator{}: 0x48a-0x49e (20)
 0x00480|                              50 4b 06 07      |          PK..  |    signature: raw bits (valid) 0x48a-0x48e (4)
 0x00480|                                          00 00|              ..|    disk_nr: 0 0x48e-0x492 (4)

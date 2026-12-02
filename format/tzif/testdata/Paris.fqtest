@@ -446,7 +446,7 @@ $ fq -d tzif dv Paris
 0x420|                     43 45 53 54 00            |       CEST.    |      [5]: "CEST" time_zone_designation 0x427-0x42c (5)
 0x420|                                    57 45 4d 54|            WEMT|      [6]: "WEMT" time_zone_designation 0x42c-0x431 (5)
 0x430|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x431-0x431 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:13]: 0x431-0x43e (13)
 0x430|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0x431-0x432 (1)
 0x430|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0x432-0x433 (1)
@@ -1016,7 +1016,7 @@ $ fq -d tzif dv Paris
 0xb50|54 00                                          |T.              |
 0xb50|      43 45 53 54 00                           |  CEST.         |      [5]: "CEST" time_zone_designation 0xb52-0xb57 (5)
 0xb50|                     57 45 4d 54 00            |       WEMT.    |      [6]: "WEMT" time_zone_designation 0xb57-0xb5c (5)
-     |                                               |                |    leap_second_records[0:0]: 0xb5c-0xb5c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:13]: 0xb5c-0xb69 (13)
 0xb50|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0xb5c-0xb5d (1)
 0xb50|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0xb5d-0xb5e (1)

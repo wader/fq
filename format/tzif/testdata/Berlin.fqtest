@@ -345,7 +345,7 @@ $ fq -d tzif dv Berlin
 0x330|   43 45 53 54 00                              | CEST.          |      [1]: "CEST" time_zone_designation 0x331-0x336 (5)
 0x330|                  43 45 54 00                  |      CET.      |      [2]: "CET" time_zone_designation 0x336-0x33a (4)
 0x330|                              43 45 4d 54 00   |          CEMT. |      [3]: "CEMT" time_zone_designation 0x33a-0x33f (5)
-     |                                               |                |    leap_second_records[0:0]: 0x33f-0x33f (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x33f-0x348 (9)
 0x330|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x33f-0x340 (1)
 0x340|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x340-0x341 (1)
@@ -783,7 +783,7 @@ $ fq -d tzif dv Berlin
 0x8c0|53 54 00                                       |ST.             |
 0x8c0|         43 45 54 00                           |   CET.         |      [2]: "CET" time_zone_designation 0x8c3-0x8c7 (4)
 0x8c0|                     43 45 4d 54 00            |       CEMT.    |      [3]: "CEMT" time_zone_designation 0x8c7-0x8cc (5)
-     |                                               |                |    leap_second_records[0:0]: 0x8cc-0x8cc (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x8cc-0x8d5 (9)
 0x8c0|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x8cc-0x8cd (1)
 0x8c0|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x8cd-0x8ce (1)

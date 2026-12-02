@@ -258,7 +258,7 @@ $ fq -d tzif dv Almaty
 0x250|                                 01            |           .    |      [7]: 1 standard_wall_indicator (valid) 0x25b-0x25c (1)
 0x250|                                    01         |            .   |      [8]: 1 standard_wall_indicator (valid) 0x25c-0x25d (1)
 0x250|                                       01      |             .  |      [9]: 1 standard_wall_indicator (valid) 0x25d-0x25e (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x25e-0x25e (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x25e-0x28a (44)
 0x250|                                          54 5a|              TZ|    magic: 0x545a6966 (valid) 0x25e-0x262 (4)
 0x260|69 66                                          |if              |
@@ -567,7 +567,7 @@ $ fq -d tzif dv Almaty
 0x5f0|               01                              |     .          |      [7]: 1 standard_wall_indicator (valid) 0x5f5-0x5f6 (1)
 0x5f0|                  01                           |      .         |      [8]: 1 standard_wall_indicator (valid) 0x5f6-0x5f7 (1)
 0x5f0|                     01                        |       .        |      [9]: 1 standard_wall_indicator (valid) 0x5f7-0x5f8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x5f8-0x5f8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x5f8-0x5fa (2)
 0x5f0|                        0a                     |        .       |    nl1: 10 (valid) 0x5f8-0x5f9 (1)
      |                                               |                |    tz_string: "" 0x5f9-0x5f9 (0)

@@ -296,7 +296,7 @@ $ fq -d tzif dv Yerevan
 0x290|      01                                       |  .             |      [7]: 1 standard_wall_indicator (valid) 0x292-0x293 (1)
 0x290|         01                                    |   .            |      [8]: 1 standard_wall_indicator (valid) 0x293-0x294 (1)
 0x290|            01                                 |    .           |      [9]: 1 standard_wall_indicator (valid) 0x294-0x295 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x295-0x295 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x295-0x2c1 (44)
 0x290|               54 5a 69 66                     |     TZif       |    magic: 0x545a6966 (valid) 0x295-0x299 (4)
 0x290|                           32                  |         2      |    ver: "2" (0x32) (valid) 0x299-0x29a (1)
@@ -618,7 +618,7 @@ $ fq -d tzif dv Yerevan
 0x680|                                             01|               .|      [7]: 1 standard_wall_indicator (valid) 0x68f-0x690 (1)
 0x690|01                                             |.               |      [8]: 1 standard_wall_indicator (valid) 0x690-0x691 (1)
 0x690|   01                                          | .              |      [9]: 1 standard_wall_indicator (valid) 0x691-0x692 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x692-0x692 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x692-0x694 (2)
 0x690|      0a                                       |  .             |    nl1: 10 (valid) 0x692-0x693 (1)
      |                                               |                |    tz_string: "" 0x693-0x693 (0)

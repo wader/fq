@@ -34,10 +34,10 @@ $ fq -d wasm dv ref_is_null-0.wasm
 0x10|               60                              |     `          |              tag: 0x60 (valid) 0x15-0x16 (1)
     |                                               |                |              rt1{}: 0x16-0x17 (1)
 0x10|                  00                           |      .         |                n: 0 (valid) 0x16-0x17 (1)
-    |                                               |                |                x[0:0]: 0x17-0x17 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0x17-0x18 (1)
 0x10|                     00                        |       .        |                n: 0 (valid) 0x17-0x18 (1)
-    |                                               |                |                x[0:0]: 0x18-0x18 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [3]{}: ft 0x18-0x1c (4)
 0x10|                        60                     |        `       |              tag: 0x60 (valid) 0x18-0x19 (1)
     |                                               |                |              rt1{}: 0x19-0x1b (2)
@@ -46,7 +46,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
 0x10|                              6f               |          o     |                  [0]: "externref" (0x6f) t 0x1a-0x1b (1)
     |                                               |                |              rt2{}: 0x1b-0x1c (1)
 0x10|                                 00            |           .    |                n: 0 (valid) 0x1b-0x1c (1)
-    |                                               |                |                x[0:0]: 0x1c-0x1c (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [4]{}: ft 0x1c-0x21 (5)
 0x10|                                    60         |            `   |              tag: 0x60 (valid) 0x1c-0x1d (1)
     |                                               |                |              rt1{}: 0x1d-0x1f (2)
@@ -171,7 +171,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0x8a-0x8f (5)
     |                                               |                |                t{}: 0x8a-0x8b (1)
 0x80|                              00               |          .     |                  n: 0 (valid) 0x8a-0x8b (1)
-    |                                               |                |                  x[0:0]: 0x8b-0x8b (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x8b-0x8f (4)
     |                                               |                |                  [0]{}: in 0x8b-0x8d (2)
 0x80|                                 20            |                |                    opcode: "local.get" (0x20) 0x8b-0x8c (1)
@@ -185,7 +185,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0x90-0x95 (5)
     |                                               |                |                t{}: 0x90-0x91 (1)
 0x90|00                                             |.               |                  n: 0 (valid) 0x90-0x91 (1)
-    |                                               |                |                  x[0:0]: 0x91-0x91 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x91-0x95 (4)
     |                                               |                |                  [0]{}: in 0x91-0x93 (2)
 0x90|   20                                          |                |                    opcode: "local.get" (0x20) 0x91-0x92 (1)
@@ -199,7 +199,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0x96-0x98 (2)
     |                                               |                |                t{}: 0x96-0x97 (1)
 0x90|                  00                           |      .         |                  n: 0 (valid) 0x96-0x97 (1)
-    |                                               |                |                  x[0:0]: 0x97-0x97 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:1]: 0x97-0x98 (1)
     |                                               |                |                  [0]{}: in 0x97-0x98 (1)
 0x90|                     0b                        |       .        |                    opcode: "end" (0xb) 0x97-0x98 (1)
@@ -208,7 +208,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0x99-0xa1 (8)
     |                                               |                |                t{}: 0x99-0x9a (1)
 0x90|                           00                  |         .      |                  n: 0 (valid) 0x99-0x9a (1)
-    |                                               |                |                  x[0:0]: 0x9a-0x9a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x9a-0xa1 (7)
     |                                               |                |                  [0]{}: in 0x9a-0x9c (2)
 0x90|                              41               |          A     |                    opcode: "i32.const" (0x41) 0x9a-0x9b (1)
@@ -226,7 +226,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0xa2-0xb0 (14)
     |                                               |                |                t{}: 0xa2-0xa3 (1)
 0xa0|      00                                       |  .             |                  n: 0 (valid) 0xa2-0xa3 (1)
-    |                                               |                |                  x[0:0]: 0xa3-0xa3 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:7]: 0xa3-0xb0 (13)
     |                                               |                |                  [0]{}: in 0xa3-0xa5 (2)
 0xa0|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0xa3-0xa4 (1)
@@ -253,7 +253,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0xb1-0xb9 (8)
     |                                               |                |                t{}: 0xb1-0xb2 (1)
 0xb0|   00                                          | .              |                  n: 0 (valid) 0xb1-0xb2 (1)
-    |                                               |                |                  x[0:0]: 0xb2-0xb2 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0xb2-0xb9 (7)
     |                                               |                |                  [0]{}: in 0xb2-0xb4 (2)
 0xb0|      20                                       |                |                    opcode: "local.get" (0x20) 0xb2-0xb3 (1)
@@ -271,7 +271,7 @@ $ fq -d wasm dv ref_is_null-0.wasm
     |                                               |                |              code{}: 0xba-0xc2 (8)
     |                                               |                |                t{}: 0xba-0xbb (1)
 0xb0|                              00               |          .     |                  n: 0 (valid) 0xba-0xbb (1)
-    |                                               |                |                  x[0:0]: 0xbb-0xbb (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0xbb-0xc2 (7)
     |                                               |                |                  [0]{}: in 0xbb-0xbd (2)
 0xb0|                                 20            |                |                    opcode: "local.get" (0x20) 0xbb-0xbc (1)

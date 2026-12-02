@@ -147,7 +147,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x77-0x7e (7)
     |                                               |                |                t{}: 0x77-0x78 (1)
 0x70|                     00                        |       .        |                  n: 0 (valid) 0x77-0x78 (1)
-    |                                               |                |                  x[0:0]: 0x78-0x78 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x78-0x7e (6)
     |                                               |                |                  [0]{}: in 0x78-0x7a (2)
 0x70|                        20                     |                |                    opcode: "local.get" (0x20) 0x78-0x79 (1)
@@ -164,7 +164,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x7f-0x86 (7)
     |                                               |                |                t{}: 0x7f-0x80 (1)
 0x70|                                             00|               .|                  n: 0 (valid) 0x7f-0x80 (1)
-    |                                               |                |                  x[0:0]: 0x80-0x80 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x80-0x86 (6)
     |                                               |                |                  [0]{}: in 0x80-0x82 (2)
 0x80|20                                             |                |                    opcode: "local.get" (0x20) 0x80-0x81 (1)
@@ -181,7 +181,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x87-0x8e (7)
     |                                               |                |                t{}: 0x87-0x88 (1)
 0x80|                     00                        |       .        |                  n: 0 (valid) 0x87-0x88 (1)
-    |                                               |                |                  x[0:0]: 0x88-0x88 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x88-0x8e (6)
     |                                               |                |                  [0]{}: in 0x88-0x8a (2)
 0x80|                        20                     |                |                    opcode: "local.get" (0x20) 0x88-0x89 (1)
@@ -198,7 +198,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x8f-0x96 (7)
     |                                               |                |                t{}: 0x8f-0x90 (1)
 0x80|                                             00|               .|                  n: 0 (valid) 0x8f-0x90 (1)
-    |                                               |                |                  x[0:0]: 0x90-0x90 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x90-0x96 (6)
     |                                               |                |                  [0]{}: in 0x90-0x92 (2)
 0x90|20                                             |                |                    opcode: "local.get" (0x20) 0x90-0x91 (1)
@@ -215,7 +215,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x97-0x9c (5)
     |                                               |                |                t{}: 0x97-0x98 (1)
 0x90|                     00                        |       .        |                  n: 0 (valid) 0x97-0x98 (1)
-    |                                               |                |                  x[0:0]: 0x98-0x98 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x98-0x9c (4)
     |                                               |                |                  [0]{}: in 0x98-0x9a (2)
 0x90|                        20                     |                |                    opcode: "local.get" (0x20) 0x98-0x99 (1)
@@ -229,7 +229,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0x9d-0xa4 (7)
     |                                               |                |                t{}: 0x9d-0x9e (1)
 0x90|                                       00      |             .  |                  n: 0 (valid) 0x9d-0x9e (1)
-    |                                               |                |                  x[0:0]: 0x9e-0x9e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x9e-0xa4 (6)
     |                                               |                |                  [0]{}: in 0x9e-0xa0 (2)
 0x90|                                          20   |                |                    opcode: "local.get" (0x20) 0x9e-0x9f (1)
@@ -246,7 +246,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0xa5-0xac (7)
     |                                               |                |                t{}: 0xa5-0xa6 (1)
 0xa0|               00                              |     .          |                  n: 0 (valid) 0xa5-0xa6 (1)
-    |                                               |                |                  x[0:0]: 0xa6-0xa6 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0xa6-0xac (6)
     |                                               |                |                  [0]{}: in 0xa6-0xa8 (2)
 0xa0|                  20                           |                |                    opcode: "local.get" (0x20) 0xa6-0xa7 (1)
@@ -263,7 +263,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0xad-0xb2 (5)
     |                                               |                |                t{}: 0xad-0xae (1)
 0xa0|                                       00      |             .  |                  n: 0 (valid) 0xad-0xae (1)
-    |                                               |                |                  x[0:0]: 0xae-0xae (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0xae-0xb2 (4)
     |                                               |                |                  [0]{}: in 0xae-0xb0 (2)
 0xa0|                                          20   |                |                    opcode: "local.get" (0x20) 0xae-0xaf (1)
@@ -277,7 +277,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0xb3-0xb8 (5)
     |                                               |                |                t{}: 0xb3-0xb4 (1)
 0xb0|         00                                    |   .            |                  n: 0 (valid) 0xb3-0xb4 (1)
-    |                                               |                |                  x[0:0]: 0xb4-0xb4 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0xb4-0xb8 (4)
     |                                               |                |                  [0]{}: in 0xb4-0xb6 (2)
 0xb0|            20                                 |                |                    opcode: "local.get" (0x20) 0xb4-0xb5 (1)
@@ -291,7 +291,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0xb9-0xbe (5)
     |                                               |                |                t{}: 0xb9-0xba (1)
 0xb0|                           00                  |         .      |                  n: 0 (valid) 0xb9-0xba (1)
-    |                                               |                |                  x[0:0]: 0xba-0xba (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0xba-0xbe (4)
     |                                               |                |                  [0]{}: in 0xba-0xbc (2)
 0xb0|                              20               |                |                    opcode: "local.get" (0x20) 0xba-0xbb (1)
@@ -305,7 +305,7 @@ $ fq -d wasm dv f64-0.wasm
     |                                               |                |              code{}: 0xbf-0xc4 (5)
     |                                               |                |                t{}: 0xbf-0xc0 (1)
 0xb0|                                             00|               .|                  n: 0 (valid) 0xbf-0xc0 (1)
-    |                                               |                |                  x[0:0]: 0xc0-0xc0 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0xc0-0xc4 (4)
     |                                               |                |                  [0]{}: in 0xc0-0xc2 (2)
 0xc0|20                                             |                |                    opcode: "local.get" (0x20) 0xc0-0xc1 (1)

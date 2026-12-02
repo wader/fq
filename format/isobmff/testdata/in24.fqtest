@@ -284,7 +284,7 @@ $ fq dv in24.mp4
 0x3d0|                                       55 c4   |             U. |              language: "und" 0x3dd-0x3df (2)
 0x3d0|                                             4c|               L|              value: "Lavf58.76.100" 0x3df-0x3ec (13)
 0x3e0|61 76 66 35 38 2e 37 36 2e 31 30 30|           |avf58.76.100|   |
-     |                                               |                |  tracks[0:1]: 0x3ec-0x3ec (0)
-     |                                               |                |    [0]{}: track 0x3ec-0x3ec (0)
+     |                                               |                |  tracks[0:1]:
+     |                                               |                |    [0]{}: track
      |                                               |                |      id: 1
      |                                               |                |      data_format: "in24"

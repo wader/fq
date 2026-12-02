@@ -139,7 +139,7 @@ $ fq -d tzif dv Norfolk
 0x140|33 30 00                                       |30.             |
 0x140|         2b 31 31 00                           |   +11.         |      [4]: "+11" time_zone_designation 0x143-0x147 (4)
 0x140|                     2b 31 32 00               |       +12.     |      [5]: "+12" time_zone_designation 0x147-0x14b (4)
-     |                                               |                |    leap_second_records[0:0]: 0x14b-0x14b (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x14b-0x152 (7)
 0x140|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x14b-0x14c (1)
 0x140|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x14c-0x14d (1)
@@ -148,7 +148,7 @@ $ fq -d tzif dv Norfolk
 0x140|                                             01|               .|      [4]: 1 standard_wall_indicator (valid) 0x14f-0x150 (1)
 0x150|01                                             |.               |      [5]: 1 standard_wall_indicator (valid) 0x150-0x151 (1)
 0x150|   01                                          | .              |      [6]: 1 standard_wall_indicator (valid) 0x151-0x152 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x152-0x152 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x152-0x17e (44)
 0x150|      54 5a 69 66                              |  TZif          |    magic: 0x545a6966 (valid) 0x152-0x156 (4)
 0x150|                  32                           |      2         |    ver: "2" (0x32) (valid) 0x156-0x157 (1)
@@ -312,7 +312,7 @@ $ fq -d tzif dv Norfolk
 0x340|00                                             |.               |
 0x340|   2b 31 31 00                                 | +11.           |      [4]: "+11" time_zone_designation 0x341-0x345 (4)
 0x340|               2b 31 32 00                     |     +12.       |      [5]: "+12" time_zone_designation 0x345-0x349 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x349-0x349 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x349-0x350 (7)
 0x340|                           00                  |         .      |      [0]: 0 standard_wall_indicator (valid) 0x349-0x34a (1)
 0x340|                              00               |          .     |      [1]: 0 standard_wall_indicator (valid) 0x34a-0x34b (1)
@@ -321,7 +321,7 @@ $ fq -d tzif dv Norfolk
 0x340|                                       01      |             .  |      [4]: 1 standard_wall_indicator (valid) 0x34d-0x34e (1)
 0x340|                                          01   |              . |      [5]: 1 standard_wall_indicator (valid) 0x34e-0x34f (1)
 0x340|                                             01|               .|      [6]: 1 standard_wall_indicator (valid) 0x34f-0x350 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x350-0x350 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x350-0x370 (32)
 0x350|0a                                             |.               |    nl1: 10 (valid) 0x350-0x351 (1)
 0x350|   3c 2b 31 31 3e 2d 31 31 3c 2b 31 32 3e 2c 4d| <+11>-11<+12>,M|    tz_string: "<+11>-11<+12>,M10.1.0,M4.1.0/3" 0x351-0x36f (30)

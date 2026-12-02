@@ -14,10 +14,10 @@ $ fq -d wasm dv linking-10.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xe (1)
 0x00|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-    |                                               |                |                x[0:0]: 0xe-0xe (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xe-0x1c (14)
 0x00|                                          02   |              . |      id: "import_section" (2) 0xe-0xf (1)
 0x00|                                             0c|               .|      size: 12 (valid) 0xf-0x10 (1)
@@ -78,7 +78,7 @@ $ fq -d wasm dv linking-10.wasm
     |                                               |                |              code{}: 0x2d-0x2f (2)
     |                                               |                |                t{}: 0x2d-0x2e (1)
 0x20|                                       00      |             .  |                  n: 0 (valid) 0x2d-0x2e (1)
-    |                                               |                |                  x[0:0]: 0x2e-0x2e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:1]: 0x2e-0x2f (1)
     |                                               |                |                  [0]{}: in 0x2e-0x2f (1)
 0x20|                                          0b|  |              .||                    opcode: "end" (0xb) 0x2e-0x2f (1)

@@ -30,9 +30,9 @@ $ fq -d tzif dv Port_Moresby
     |                                               |                |    time_zone_designations[0:2]: 0x42-0x4a (8)
 0x40|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0x42-0x46 (4)
 0x40|                  2b 31 30 00                  |      +10.      |      [1]: "+10" time_zone_designation 0x46-0x4a (4)
-    |                                               |                |    leap_second_records[0:0]: 0x4a-0x4a (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0x4a-0x4a (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0x4a-0x4a (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  v2plusheader{}: 0x4a-0x76 (44)
 0x40|                              54 5a 69 66      |          TZif  |    magic: 0x545a6966 (valid) 0x4a-0x4e (4)
 0x40|                                          32   |              2 |    ver: "2" (0x32) (valid) 0x4e-0x4f (1)
@@ -74,9 +74,9 @@ $ fq -d tzif dv Port_Moresby
 0xa0|         4c 4d 54 00                           |   LMT.         |      [0]: "LMT" time_zone_designation 0xa3-0xa7 (4)
 0xa0|                     50 4d 4d 54 00            |       PMMT.    |      [1]: "PMMT" time_zone_designation 0xa7-0xac (5)
 0xa0|                                    2b 31 30 00|            +10.|      [2]: "+10" time_zone_designation 0xac-0xb0 (4)
-    |                                               |                |    leap_second_records[0:0]: 0xb0-0xb0 (0)
-    |                                               |                |    standard_wall_indicators[0:0]: 0xb0-0xb0 (0)
-    |                                               |                |    ut_local_indicators[0:0]: 0xb0-0xb0 (0)
+    |                                               |                |    leap_second_records[0:0]:
+    |                                               |                |    standard_wall_indicators[0:0]:
+    |                                               |                |    ut_local_indicators[0:0]:
     |                                               |                |  footer{}: 0xb0-0xba (10)
 0xb0|0a                                             |.               |    nl1: 10 (valid) 0xb0-0xb1 (1)
 0xb0|   3c 2b 31 30 3e 2d 31 30                     | <+10>-10       |    tz_string: "<+10>-10" 0xb1-0xb9 (8)

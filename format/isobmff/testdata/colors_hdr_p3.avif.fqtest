@@ -198,7 +198,7 @@ $ fq -d heif dv colors_hdr_p3.avif
 0x01b0|                     00                        |       .        |                    reserved0: 0 0x1b7-0x1b7.3 (0.3)
 0x01b0|                     00                        |       .        |                    initial_presentation_delay_present: false 0x1b7.3-0x1b7.4 (0.1)
 0x01b0|                     00                        |       .        |                    reserved1: 0 0x1b7.4-0x1b8 (0.4)
-      |                                               |                |                    config_obus[0:0]: 0x1b8-0x1b8 (0)
+      |                                               |                |                    config_obus[0:0]:
       |                                               |                |                [3]{}: box 0x1b8-0x1cb (19)
 0x01b0|                        00 00 00 13            |        ....    |                  size: 19 0x1b8-0x1bc (4)
 0x01b0|                                    63 6f 6c 72|            colr|                  type: "colr" (Specifies the colourspace of the image) 0x1bc-0x1c0 (4)
@@ -239,7 +239,7 @@ $ fq -d heif dv colors_hdr_p3.avif
 0x01f0|                              00               |          .     |                    reserved0: 0 0x1fa-0x1fa.3 (0.3)
 0x01f0|                              00               |          .     |                    initial_presentation_delay_present: false 0x1fa.3-0x1fa.4 (0.1)
 0x01f0|                              00               |          .     |                    reserved1: 0 0x1fa.4-0x1fb (0.4)
-      |                                               |                |                    config_obus[0:0]: 0x1fb-0x1fb (0)
+      |                                               |                |                    config_obus[0:0]:
       |                                               |                |                [7]{}: box 0x1fb-0x20e (19)
 0x01f0|                                 00 00 00 13   |           .... |                  size: 19 0x1fb-0x1ff (4)
 0x01f0|                                             63|               c|                  type: "colr" (Specifies the colourspace of the image) 0x1ff-0x203 (4)
@@ -349,7 +349,7 @@ $ fq -d heif dv colors_hdr_p3.avif
 0x02b0|00 0a 09 38 1d f1 f1 d8 c3 04 01 a4 32 f9 2c 44|...8........2.,D|
 *     |until 0x67a3.7 (end) (25845)                   |                |
       |                                               |                |  items[0:5]: 0x2af-0x67a4 (25845)
-      |                                               |                |    [0]{}: item 0x2af-0x67a4 (25845)
+      |                                               |                |    [0]{}: item 0x2af-0x1938 (5769)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      data[0:3]: (av1_frame) 0x2af-0x1938 (5769)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [0]{}: obu (av1_obu) 0x2af-0x2b1 (2)
       |                                               |                |          header{}: 0x2af-0x2b0 (1)
@@ -412,36 +412,36 @@ $ fq -d heif dv colors_hdr_p3.avif
       |                                               |                |      id: 1
       |                                               |                |      type: "av01"
       |                                               |                |      name: "Color"
-      |                                               |                |      properties[0:5]: 0x67a4-0x67a4 (0)
-      |                                               |                |        [0]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |      properties[0:5]:
+      |                                               |                |        [0]{}: property
       |                                               |                |          index: 1
       |                                               |                |          essential: false
       |                                               |                |          type: "ispe"
-      |                                               |                |        [1]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [1]{}: property
       |                                               |                |          index: 2
       |                                               |                |          essential: false
       |                                               |                |          type: "pixi"
-      |                                               |                |        [2]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [2]{}: property
       |                                               |                |          index: 4
       |                                               |                |          essential: false
       |                                               |                |          type: "colr"
-      |                                               |                |        [3]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [3]{}: property
       |                                               |                |          index: 3
       |                                               |                |          essential: true
       |                                               |                |          type: "av1C"
-      |                                               |                |        [4]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [4]{}: property
       |                                               |                |          index: 10
       |                                               |                |          essential: false
       |                                               |                |          type: "clli"
-      |                                               |                |    [1]{}: item 0x1938-0x67a4 (20076)
+      |                                               |                |    [1]{}: item 0x1938-0x1a0a (210)
 0x1930|                        00 00 00 00 49 49 2a 00|        ....II*.|      data: raw bits 0x1938-0x1a0a (210)
 0x1940|08 00 00 00 03 00 31 01 02 00 2e 00 00 00 32 00|......1.......2.|
 *     |until 0x1a09.7 (210)                           |                |
       |                                               |                |      id: 2
       |                                               |                |      type: "Exif"
       |                                               |                |      name: "Exif"
-      |                                               |                |      properties[0:0]: 0x67a4-0x67a4 (0)
-      |                                               |                |    [2]{}: item 0x1a0a-0x67a4 (19866)
+      |                                               |                |      properties[0:0]:
+      |                                               |                |    [2]{}: item 0x1a0a-0x4552 (11080)
 0x1a00|                              3c 3f 78 70 61 63|          <?xpac|      data: raw bits 0x1a0a-0x4552 (11080)
 0x1a10|6b 65 74 20 62 65 67 69 6e 3d 22 ef bb bf 22 20|ket begin="..." |
 *     |until 0x4551.7 (11080)                         |                |
@@ -449,8 +449,8 @@ $ fq -d heif dv colors_hdr_p3.avif
       |                                               |                |      type: "mime"
       |                                               |                |      content_type: "application/rdf+xml"
       |                                               |                |      name: "XMP"
-      |                                               |                |      properties[0:0]: 0x67a4-0x67a4 (0)
-      |                                               |                |    [3]{}: item 0x4552-0x67a4 (8786)
+      |                                               |                |      properties[0:0]:
+      |                                               |                |    [3]{}: item 0x4552-0x538b (3641)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      data[0:3]: (av1_frame) 0x4552-0x538b (3641)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [0]{}: obu (av1_obu) 0x4552-0x4554 (2)
       |                                               |                |          header{}: 0x4552-0x4553 (1)
@@ -513,24 +513,24 @@ $ fq -d heif dv colors_hdr_p3.avif
       |                                               |                |      id: 4
       |                                               |                |      type: "av01"
       |                                               |                |      name: "Color"
-      |                                               |                |      properties[0:5]: 0x67a4-0x67a4 (0)
-      |                                               |                |        [0]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |      properties[0:5]:
+      |                                               |                |        [0]{}: property
       |                                               |                |          index: 5
       |                                               |                |          essential: false
       |                                               |                |          type: "ispe"
-      |                                               |                |        [1]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [1]{}: property
       |                                               |                |          index: 6
       |                                               |                |          essential: false
       |                                               |                |          type: "pixi"
-      |                                               |                |        [2]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [2]{}: property
       |                                               |                |          index: 8
       |                                               |                |          essential: false
       |                                               |                |          type: "colr"
-      |                                               |                |        [3]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [3]{}: property
       |                                               |                |          index: 7
       |                                               |                |          essential: true
       |                                               |                |          type: "av1C"
-      |                                               |                |        [4]{}: property 0x67a4-0x67a4 (0)
+      |                                               |                |        [4]{}: property
       |                                               |                |          index: 9
       |                                               |                |          essential: false
       |                                               |                |          type: "auxC"
@@ -542,4 +542,4 @@ $ fq -d heif dv colors_hdr_p3.avif
       |                                               |                |      type: "mime"
       |                                               |                |      content_type: "application/rdf+xml"
       |                                               |                |      name: "XMP"
-      |                                               |                |      properties[0:0]: 0x67a4-0x67a4 (0)
+      |                                               |                |      properties[0:0]:

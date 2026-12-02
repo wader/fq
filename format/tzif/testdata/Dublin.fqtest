@@ -515,7 +515,7 @@ $ fq -d tzif dv Dublin
 0x4e0|54 00                                          |T.              |
 0x4e0|      42 53 54 00                              |  BST.          |      [3]: "BST" time_zone_designation 0x4e2-0x4e6 (4)
 0x4e0|                  47 4d 54 00                  |      GMT.      |      [4]: "GMT" time_zone_designation 0x4e6-0x4ea (4)
-     |                                               |                |    leap_second_records[0:0]: 0x4ea-0x4ea (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x4ea-0x4f3 (9)
 0x4e0|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x4ea-0x4eb (1)
 0x4e0|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x4eb-0x4ec (1)
@@ -1050,7 +1050,7 @@ $ fq -d tzif dv Dublin
 0xd60|                                          42 53|              BS|      [3]: "BST" time_zone_designation 0xd6e-0xd72 (4)
 0xd70|54 00                                          |T.              |
 0xd70|      47 4d 54 00                              |  GMT.          |      [4]: "GMT" time_zone_designation 0xd72-0xd76 (4)
-     |                                               |                |    leap_second_records[0:0]: 0xd76-0xd76 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0xd76-0xd7f (9)
 0xd70|                  00                           |      .         |      [0]: 0 standard_wall_indicator (valid) 0xd76-0xd77 (1)
 0xd70|                     00                        |       .        |      [1]: 0 standard_wall_indicator (valid) 0xd77-0xd78 (1)

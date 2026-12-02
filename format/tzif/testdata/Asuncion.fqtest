@@ -344,8 +344,8 @@ $ fq -d tzif dv Asuncion
 0x320|                           58 68 46 9a         |         XhF.   |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x329-0x32d (4)
 0x320|                                       00 00 00|             ...|        corr: 27 0x32d-0x331 (4)
 0x330|1b                                             |.               |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x331-0x331 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x331-0x331 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x331-0x35d (44)
 0x330|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x331-0x335 (4)
 0x330|               32                              |     2          |    ver: "2" (0x32) (valid) 0x335-0x336 (1)
@@ -748,8 +748,8 @@ $ fq -d tzif dv Asuncion
 0x850|                  00 00 00 00 58 68 46 9a      |      ....XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x856-0x85e (8)
 0x850|                                          00 00|              ..|        corr: 27 0x85e-0x862 (4)
 0x860|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x862-0x862 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x862-0x862 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x862-0x864 (2)
 0x860|      0a                                       |  .             |    nl1: 10 (valid) 0x862-0x863 (1)
      |                                               |                |    tz_string: "" 0x863-0x863 (0)

@@ -83,9 +83,9 @@ $ fq -d tzif dv Guam
 0x0b0|                              47 44 54 00      |          GDT.  |      [3]: "GDT" time_zone_designation 0xba-0xbe (4)
 0x0b0|                                          43 68|              Ch|      [4]: "ChST" time_zone_designation 0xbe-0xc3 (5)
 0x0c0|53 54 00                                       |ST.             |
-     |                                               |                |    leap_second_records[0:0]: 0xc3-0xc3 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0xc3-0xc3 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0xc3-0xc3 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xc3-0xef (44)
 0x0c0|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0xc3-0xc7 (4)
 0x0c0|                     32                        |       2        |    ver: "2" (0x32) (valid) 0xc7-0xc8 (1)
@@ -186,9 +186,9 @@ $ fq -d tzif dv Guam
 0x1d0|                        2b 30 39 00            |        +09.    |      [2]: "+09" time_zone_designation 0x1d8-0x1dc (4)
 0x1d0|                                    47 44 54 00|            GDT.|      [3]: "GDT" time_zone_designation 0x1dc-0x1e0 (4)
 0x1e0|43 68 53 54 00                                 |ChST.           |      [4]: "ChST" time_zone_designation 0x1e0-0x1e5 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x1e5-0x1e5 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x1e5-0x1e5 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1e5-0x1e5 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x1e5-0x1ee (9)
 0x1e0|               0a                              |     .          |    nl1: 10 (valid) 0x1e5-0x1e6 (1)
 0x1e0|                  43 68 53 54 2d 31 30         |      ChST-10   |    tz_string: "ChST-10" 0x1e6-0x1ed (7)

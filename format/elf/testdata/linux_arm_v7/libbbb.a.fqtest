@@ -131,7 +131,7 @@ $ fq -d ar dv libbbb.a
 0x330|                                    01 00 00 00|            ....|            info: 1 0x33c-0x340 (4)
 0x340|04 00 00 00                                    |....            |            addralign: 4 0x340-0x344 (4)
 0x340|            08 00 00 00                        |    ....        |            entsize: 8 0x344-0x348 (4)
-     |                                               |                |          [3]{}: section_header 0xec-0x370 (644)
+     |                                               |                |          [3]{}: section_header 0x348-0x370 (40)
      |                                               |                |            data: raw bits 0xec-0xec (0)
 0x340|                        25 00 00 00            |        %...    |            name: ".data" (37) 0x348-0x34c (4)
 0x340|                                    01 00 00 00|            ....|            type: "progbits" (0x1) (Information defined by the program) 0x34c-0x350 (4)
@@ -237,7 +237,7 @@ $ fq -d ar dv libbbb.a
 0x3d0|                                    00 00 00 00|            ....|            info: 0 0x3dc-0x3e0 (4)
 0x3e0|01 00 00 00                                    |....            |            addralign: 1 0x3e0-0x3e4 (4)
 0x3e0|            01 00 00 00                        |    ....        |            entsize: 1 0x3e4-0x3e8 (4)
-     |                                               |                |          [7]{}: section_header 0x129-0x410 (743)
+     |                                               |                |          [7]{}: section_header 0x3e8-0x410 (40)
      |                                               |                |            data: raw bits 0x129-0x129 (0)
 0x3e0|                        41 00 00 00            |        A...    |            name: ".note.GNU-stack" (65) 0x3e8-0x3ec (4)
 0x3e0|                                    01 00 00 00|            ....|            type: "progbits" (0x1) (Information defined by the program) 0x3ec-0x3f0 (4)
@@ -500,4 +500,4 @@ $ fq -d ar dv libbbb.a
 0x4a0|                        01 00 00 00            |        ....    |            addralign: 1 0x4a8-0x4ac (4)
 0x4a0|                                    00 00 00 00|            ....|            entsize: 0 0x4ac-0x4b0 (4)
 0x2c0|                                       00 00 00|             ...|        gap0: raw bits 0x2cd-0x2d0 (3)
-     |                                               |                |        program_headers[0:0]: 0x4b0-0x4b0 (0)
+     |                                               |                |        program_headers[0:0]:

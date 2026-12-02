@@ -359,7 +359,7 @@ $ fq -d matroska dv avc.mkv
 0x01c0|               63 c0                           |     c.         |                  id: "targets" (0x63c0) (Specifies which other elements the metadata represented by the tag value applies to) 0x1c5-0x1c7 (2)
       |                                               |                |                  type: "master"
 0x01c0|                     80                        |       .        |                  size: 0 0x1c7-0x1c8 (1)
-      |                                               |                |                  elements[0:0]: 0x1c8-0x1c8 (0)
+      |                                               |                |                  elements[0:0]:
       |                                               |                |                [1]{}: element 0x1c8-0x1ec (36)
 0x01c0|                        67 c8                  |        g.      |                  id: "simple_tag" (0x67c8) (Contains general information about the target) 0x1c8-0x1ca (2)
       |                                               |                |                  type: "master"

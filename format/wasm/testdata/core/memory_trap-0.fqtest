@@ -14,7 +14,7 @@ $ fq -d wasm dv memory_trap-0.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -28,7 +28,7 @@ $ fq -d wasm dv memory_trap-0.wasm
 0x10|      7f                                       |  .             |                  [1]: "i32" (0x7f) t 0x12-0x13 (1)
     |                                               |                |              rt2{}: 0x13-0x14 (1)
 0x10|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-    |                                               |                |                x[0:0]: 0x14-0x14 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [2]{}: ft 0x14-0x19 (5)
 0x10|            60                                 |    `           |              tag: 0x60 (valid) 0x14-0x15 (1)
     |                                               |                |              rt1{}: 0x15-0x17 (2)
@@ -102,7 +102,7 @@ $ fq -d wasm dv memory_trap-0.wasm
     |                                               |                |              code{}: 0x49-0x52 (9)
     |                                               |                |                t{}: 0x49-0x4a (1)
 0x40|                           00                  |         .      |                  n: 0 (valid) 0x49-0x4a (1)
-    |                                               |                |                  x[0:0]: 0x4a-0x4a (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x4a-0x52 (8)
     |                                               |                |                  [0]{}: in 0x4a-0x4c (2)
 0x40|                              3f               |          ?     |                    opcode: "memory.size" (0x3f) 0x4a-0x4b (1)
@@ -119,7 +119,7 @@ $ fq -d wasm dv memory_trap-0.wasm
     |                                               |                |              code{}: 0x53-0x5f (12)
     |                                               |                |                t{}: 0x53-0x54 (1)
 0x50|         00                                    |   .            |                  n: 0 (valid) 0x53-0x54 (1)
-    |                                               |                |                  x[0:0]: 0x54-0x54 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:6]: 0x54-0x5f (11)
     |                                               |                |                  [0]{}: in 0x54-0x56 (2)
 0x50|            10                                 |    .           |                    opcode: "call" (0x10) 0x54-0x55 (1)
@@ -144,7 +144,7 @@ $ fq -d wasm dv memory_trap-0.wasm
     |                                               |                |              code{}: 0x60-0x6a (10)
     |                                               |                |                t{}: 0x60-0x61 (1)
 0x60|00                                             |.               |                  n: 0 (valid) 0x60-0x61 (1)
-    |                                               |                |                  x[0:0]: 0x61-0x61 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x61-0x6a (9)
     |                                               |                |                  [0]{}: in 0x61-0x63 (2)
 0x60|   10                                          | .              |                    opcode: "call" (0x10) 0x61-0x62 (1)
@@ -166,7 +166,7 @@ $ fq -d wasm dv memory_trap-0.wasm
     |                                               |                |              code{}: 0x6b-0x71 (6)
     |                                               |                |                t{}: 0x6b-0x6c (1)
 0x60|                                 00            |           .    |                  n: 0 (valid) 0x6b-0x6c (1)
-    |                                               |                |                  x[0:0]: 0x6c-0x6c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x6c-0x71 (5)
     |                                               |                |                  [0]{}: in 0x6c-0x6e (2)
 0x60|                                    20         |                |                    opcode: "local.get" (0x20) 0x6c-0x6d (1)

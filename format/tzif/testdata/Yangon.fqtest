@@ -147,8 +147,8 @@ $ fq -d tzif dv Yangon
      |                                               |                |      [26]{}: leap_second_record 0x145-0x14d (8)
 0x140|               58 68 46 9a                     |     XhF.       |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x145-0x149 (4)
 0x140|                           00 00 00 1b         |         ....   |        corr: 27 0x149-0x14d (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x14d-0x14d (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x14d-0x14d (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x14d-0x179 (44)
 0x140|                                       54 5a 69|             TZi|    magic: 0x545a6966 (valid) 0x14d-0x151 (4)
 0x150|66                                             |f               |
@@ -308,8 +308,8 @@ $ fq -d tzif dv Yangon
 0x300|                                          00 00|              ..|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x30e-0x316 (8)
 0x310|00 00 58 68 46 9a                              |..XhF.          |
 0x310|                  00 00 00 1b                  |      ....      |        corr: 27 0x316-0x31a (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x31a-0x31a (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x31a-0x31a (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x31a-0x31c (2)
 0x310|                              0a               |          .     |    nl1: 10 (valid) 0x31a-0x31b (1)
      |                                               |                |    tz_string: "" 0x31b-0x31b (0)

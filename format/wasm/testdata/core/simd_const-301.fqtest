@@ -26,7 +26,7 @@ $ fq -d wasm dv simd_const-301.wasm
 0x010|      60                                       |  `             |              tag: 0x60 (valid) 0x12-0x13 (1)
      |                                               |                |              rt1{}: 0x13-0x14 (1)
 0x010|         00                                    |   .            |                n: 0 (valid) 0x13-0x14 (1)
-     |                                               |                |                x[0:0]: 0x14-0x14 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x14-0x16 (2)
 0x010|            01                                 |    .           |                n: 1 (valid) 0x14-0x15 (1)
      |                                               |                |                x[0:1]: 0x15-0x16 (1)
@@ -35,10 +35,10 @@ $ fq -d wasm dv simd_const-301.wasm
 0x010|                  60                           |      `         |              tag: 0x60 (valid) 0x16-0x17 (1)
      |                                               |                |              rt1{}: 0x17-0x18 (1)
 0x010|                     00                        |       .        |                n: 0 (valid) 0x17-0x18 (1)
-     |                                               |                |                x[0:0]: 0x18-0x18 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x18-0x19 (1)
 0x010|                        00                     |        .       |                n: 0 (valid) 0x18-0x19 (1)
-     |                                               |                |                x[0:0]: 0x19-0x19 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0x19-0x32 (25)
 0x010|                           03                  |         .      |      id: "function_section" (3) 0x19-0x1a (1)
 0x010|                              17               |          .     |      size: 23 (valid) 0x1a-0x1b (1)
@@ -291,7 +291,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x1cf-0x1e8 (25)
      |                                               |                |                t{}: 0x1cf-0x1d0 (1)
 0x1c0|                                             00|               .|                  n: 0 (valid) 0x1cf-0x1d0 (1)
-     |                                               |                |                  x[0:0]: 0x1d0-0x1d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1d0-0x1e8 (24)
      |                                               |                |                  [0]{}: in 0x1d0-0x1e7 (23)
 0x1d0|02                                             |.               |                    opcode: "block" (0x2) 0x1d0-0x1d1 (1)
@@ -313,7 +313,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x1e9-0x204 (27)
      |                                               |                |                t{}: 0x1e9-0x1ea (1)
 0x1e0|                           00                  |         .      |                  n: 0 (valid) 0x1e9-0x1ea (1)
-     |                                               |                |                  x[0:0]: 0x1ea-0x1ea (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1ea-0x204 (26)
      |                                               |                |                  [0]{}: in 0x1ea-0x203 (25)
 0x1e0|                              02               |          .     |                    opcode: "block" (0x2) 0x1ea-0x1eb (1)
@@ -338,7 +338,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x205-0x21a (21)
      |                                               |                |                t{}: 0x205-0x206 (1)
 0x200|               00                              |     .          |                  n: 0 (valid) 0x205-0x206 (1)
-     |                                               |                |                  x[0:0]: 0x206-0x206 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x206-0x21a (20)
      |                                               |                |                  [0]{}: in 0x206-0x218 (18)
 0x200|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x206-0x207 (1)
@@ -354,7 +354,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x21b-0x247 (44)
      |                                               |                |                t{}: 0x21b-0x21c (1)
 0x210|                                 00            |           .    |                  n: 0 (valid) 0x21b-0x21c (1)
-     |                                               |                |                  x[0:0]: 0x21c-0x21c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x21c-0x247 (43)
      |                                               |                |                  [0]{}: in 0x21c-0x21e (2)
 0x210|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x21c-0x21d (1)
@@ -383,7 +383,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x248-0x274 (44)
      |                                               |                |                t{}: 0x248-0x249 (1)
 0x240|                        00                     |        .       |                  n: 0 (valid) 0x248-0x249 (1)
-     |                                               |                |                  x[0:0]: 0x249-0x249 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x249-0x274 (43)
      |                                               |                |                  [0]{}: in 0x249-0x24b (2)
 0x240|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x249-0x24a (1)
@@ -412,7 +412,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x275-0x289 (20)
      |                                               |                |                t{}: 0x275-0x276 (1)
 0x270|               00                              |     .          |                  n: 0 (valid) 0x275-0x276 (1)
-     |                                               |                |                  x[0:0]: 0x276-0x276 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x276-0x289 (19)
      |                                               |                |                  [0]{}: in 0x276-0x288 (18)
 0x270|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x276-0x277 (1)
@@ -426,7 +426,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x28a-0x2c4 (58)
      |                                               |                |                t{}: 0x28a-0x28b (1)
 0x280|                              00               |          .     |                  n: 0 (valid) 0x28a-0x28b (1)
-     |                                               |                |                  x[0:0]: 0x28b-0x28b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x28b-0x2c4 (57)
      |                                               |                |                  [0]{}: in 0x28b-0x29d (18)
 0x280|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x28b-0x28c (1)
@@ -453,7 +453,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x2c5-0x2dc (23)
      |                                               |                |                t{}: 0x2c5-0x2c6 (1)
 0x2c0|               00                              |     .          |                  n: 0 (valid) 0x2c5-0x2c6 (1)
-     |                                               |                |                  x[0:0]: 0x2c6-0x2c6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2c6-0x2dc (22)
      |                                               |                |                  [0]{}: in 0x2c6-0x2db (21)
 0x2c0|                  02                           |      .         |                    opcode: "block" (0x2) 0x2c6-0x2c7 (1)
@@ -472,7 +472,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x2dd-0x2f4 (23)
      |                                               |                |                t{}: 0x2dd-0x2de (1)
 0x2d0|                                       00      |             .  |                  n: 0 (valid) 0x2dd-0x2de (1)
-     |                                               |                |                  x[0:0]: 0x2de-0x2de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2de-0x2f4 (22)
      |                                               |                |                  [0]{}: in 0x2de-0x2f3 (21)
 0x2d0|                                          03   |              . |                    opcode: "loop" (0x3) 0x2de-0x2df (1)
@@ -491,7 +491,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x2f5-0x30a (21)
      |                                               |                |                t{}: 0x2f5-0x2f6 (1)
 0x2f0|               00                              |     .          |                  n: 0 (valid) 0x2f5-0x2f6 (1)
-     |                                               |                |                  x[0:0]: 0x2f6-0x2f6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2f6-0x30a (20)
      |                                               |                |                  [0]{}: in 0x2f6-0x308 (18)
 0x2f0|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x2f6-0x2f7 (1)
@@ -507,7 +507,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x30b-0x324 (25)
      |                                               |                |                t{}: 0x30b-0x30c (1)
 0x300|                                 00            |           .    |                  n: 0 (valid) 0x30b-0x30c (1)
-     |                                               |                |                  x[0:0]: 0x30c-0x30c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x30c-0x324 (24)
      |                                               |                |                  [0]{}: in 0x30c-0x323 (23)
 0x300|                                    02         |            .   |                    opcode: "block" (0x2) 0x30c-0x30d (1)
@@ -528,7 +528,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x325-0x340 (27)
      |                                               |                |                t{}: 0x325-0x326 (1)
 0x320|               00                              |     .          |                  n: 0 (valid) 0x325-0x326 (1)
-     |                                               |                |                  x[0:0]: 0x326-0x326 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x326-0x340 (26)
      |                                               |                |                  [0]{}: in 0x326-0x33f (25)
 0x320|                  02                           |      .         |                    opcode: "block" (0x2) 0x326-0x327 (1)
@@ -553,7 +553,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x341-0x356 (21)
      |                                               |                |                t{}: 0x341-0x342 (1)
 0x340|   00                                          | .              |                  n: 0 (valid) 0x341-0x342 (1)
-     |                                               |                |                  x[0:0]: 0x342-0x342 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x342-0x356 (20)
      |                                               |                |                  [0]{}: in 0x342-0x354 (18)
 0x340|      fd                                       |  .             |                    opcode: "vector" (0xfd) 0x342-0x343 (1)
@@ -569,7 +569,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x357-0x383 (44)
      |                                               |                |                t{}: 0x357-0x358 (1)
 0x350|                     00                        |       .        |                  n: 0 (valid) 0x357-0x358 (1)
-     |                                               |                |                  x[0:0]: 0x358-0x358 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x358-0x383 (43)
      |                                               |                |                  [0]{}: in 0x358-0x35a (2)
 0x350|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x358-0x359 (1)
@@ -598,7 +598,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x384-0x3b0 (44)
      |                                               |                |                t{}: 0x384-0x385 (1)
 0x380|            00                                 |    .           |                  n: 0 (valid) 0x384-0x385 (1)
-     |                                               |                |                  x[0:0]: 0x385-0x385 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x385-0x3b0 (43)
      |                                               |                |                  [0]{}: in 0x385-0x387 (2)
 0x380|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x385-0x386 (1)
@@ -627,7 +627,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x3b1-0x3c5 (20)
      |                                               |                |                t{}: 0x3b1-0x3b2 (1)
 0x3b0|   00                                          | .              |                  n: 0 (valid) 0x3b1-0x3b2 (1)
-     |                                               |                |                  x[0:0]: 0x3b2-0x3b2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x3b2-0x3c5 (19)
      |                                               |                |                  [0]{}: in 0x3b2-0x3c4 (18)
 0x3b0|      fd                                       |  .             |                    opcode: "vector" (0xfd) 0x3b2-0x3b3 (1)
@@ -641,7 +641,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x3c6-0x400 (58)
      |                                               |                |                t{}: 0x3c6-0x3c7 (1)
 0x3c0|                  00                           |      .         |                  n: 0 (valid) 0x3c6-0x3c7 (1)
-     |                                               |                |                  x[0:0]: 0x3c7-0x3c7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x3c7-0x400 (57)
      |                                               |                |                  [0]{}: in 0x3c7-0x3d9 (18)
 0x3c0|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x3c7-0x3c8 (1)
@@ -668,7 +668,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x401-0x43e (61)
      |                                               |                |                t{}: 0x401-0x402 (1)
 0x400|   00                                          | .              |                  n: 0 (valid) 0x401-0x402 (1)
-     |                                               |                |                  x[0:0]: 0x402-0x402 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x402-0x43e (60)
      |                                               |                |                  [0]{}: in 0x402-0x414 (18)
 0x400|      fd                                       |  .             |                    opcode: "vector" (0xfd) 0x402-0x403 (1)
@@ -699,7 +699,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x43f-0x47c (61)
      |                                               |                |                t{}: 0x43f-0x440 (1)
 0x430|                                             00|               .|                  n: 0 (valid) 0x43f-0x440 (1)
-     |                                               |                |                  x[0:0]: 0x440-0x440 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x440-0x47c (60)
      |                                               |                |                  [0]{}: in 0x440-0x452 (18)
 0x440|fd                                             |.               |                    opcode: "vector" (0xfd) 0x440-0x441 (1)
@@ -730,7 +730,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x47d-0x494 (23)
      |                                               |                |                t{}: 0x47d-0x47e (1)
 0x470|                                       00      |             .  |                  n: 0 (valid) 0x47d-0x47e (1)
-     |                                               |                |                  x[0:0]: 0x47e-0x47e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x47e-0x494 (22)
      |                                               |                |                  [0]{}: in 0x47e-0x493 (21)
 0x470|                                          02   |              . |                    opcode: "block" (0x2) 0x47e-0x47f (1)
@@ -749,7 +749,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x495-0x4ac (23)
      |                                               |                |                t{}: 0x495-0x496 (1)
 0x490|               00                              |     .          |                  n: 0 (valid) 0x495-0x496 (1)
-     |                                               |                |                  x[0:0]: 0x496-0x496 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x496-0x4ac (22)
      |                                               |                |                  [0]{}: in 0x496-0x4ab (21)
 0x490|                  03                           |      .         |                    opcode: "loop" (0x3) 0x496-0x497 (1)
@@ -768,7 +768,7 @@ $ fq -d wasm dv simd_const-301.wasm
      |                                               |                |              code{}: 0x4ad-0x4c2 (21)
      |                                               |                |                t{}: 0x4ad-0x4ae (1)
 0x4a0|                                       00      |             .  |                  n: 0 (valid) 0x4ad-0x4ae (1)
-     |                                               |                |                  x[0:0]: 0x4ae-0x4ae (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x4ae-0x4c2 (20)
      |                                               |                |                  [0]{}: in 0x4ae-0x4c0 (18)
 0x4a0|                                          fd   |              . |                    opcode: "vector" (0xfd) 0x4ae-0x4af (1)

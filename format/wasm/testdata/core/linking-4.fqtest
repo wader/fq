@@ -14,7 +14,7 @@ $ fq -d wasm dv linking-4.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -27,7 +27,7 @@ $ fq -d wasm dv linking-4.wasm
 0x10|   7f                                          | .              |                  [0]: "i32" (0x7f) t 0x11-0x12 (1)
     |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x10|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-    |                                               |                |                x[0:0]: 0x13-0x13 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x13-0x53 (64)
 0x10|         02                                    |   .            |      id: "import_section" (2) 0x13-0x14 (1)
 0x10|            3e                                 |    >           |      size: 62 (valid) 0x14-0x15 (1)
@@ -186,7 +186,7 @@ $ fq -d wasm dv linking-4.wasm
     |                                               |                |              code{}: 0xae-0xb2 (4)
     |                                               |                |                t{}: 0xae-0xaf (1)
 0xa0|                                          00   |              . |                  n: 0 (valid) 0xae-0xaf (1)
-    |                                               |                |                  x[0:0]: 0xaf-0xaf (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0xaf-0xb2 (3)
     |                                               |                |                  [0]{}: in 0xaf-0xb1 (2)
 0xa0|                                             23|               #|                    opcode: "global.get" (0x23) 0xaf-0xb0 (1)

@@ -210,7 +210,7 @@ $ fq -d tzif dv Dushanbe
 0x1c0|                  01                           |      .         |      [5]: 1 standard_wall_indicator (valid) 0x1c6-0x1c7 (1)
 0x1c0|                     01                        |       .        |      [6]: 1 standard_wall_indicator (valid) 0x1c7-0x1c8 (1)
 0x1c0|                        01                     |        .       |      [7]: 1 standard_wall_indicator (valid) 0x1c8-0x1c9 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1c9-0x1c9 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1c9-0x1f5 (44)
 0x1c0|                           54 5a 69 66         |         TZif   |    magic: 0x545a6966 (valid) 0x1c9-0x1cd (4)
 0x1c0|                                       32      |             2  |    ver: "2" (0x32) (valid) 0x1cd-0x1ce (1)
@@ -440,7 +440,7 @@ $ fq -d tzif dv Dushanbe
 0x450|                                             01|               .|      [5]: 1 standard_wall_indicator (valid) 0x45f-0x460 (1)
 0x460|01                                             |.               |      [6]: 1 standard_wall_indicator (valid) 0x460-0x461 (1)
 0x460|   01                                          | .              |      [7]: 1 standard_wall_indicator (valid) 0x461-0x462 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x462-0x462 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x462-0x464 (2)
 0x460|      0a                                       |  .             |    nl1: 10 (valid) 0x462-0x463 (1)
      |                                               |                |    tz_string: "" 0x463-0x463 (0)

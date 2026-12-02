@@ -321,13 +321,13 @@ $ fq -d tzif dv Broken_Hill
 0x300|                                          41 43|              AC|      [1]: "ACDT" time_zone_designation 0x30e-0x313 (5)
 0x310|44 54 00                                       |DT.             |
 0x310|         41 43 53 54 00                        |   ACST.        |      [2]: "ACST" time_zone_designation 0x313-0x318 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x318-0x318 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x318-0x31c (4)
 0x310|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x318-0x319 (1)
 0x310|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0x319-0x31a (1)
 0x310|                              01               |          .     |      [2]: 1 standard_wall_indicator (valid) 0x31a-0x31b (1)
 0x310|                                 00            |           .    |      [3]: 0 standard_wall_indicator (valid) 0x31b-0x31c (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x31c-0x31c (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x31c-0x348 (44)
 0x310|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x31c-0x320 (4)
 0x320|32                                             |2               |    ver: "2" (0x32) (valid) 0x320-0x321 (1)
@@ -660,7 +660,7 @@ $ fq -d tzif dv Broken_Hill
 0x880|41 45 53 54 00                                 |AEST.           |      [1]: "AEST" time_zone_designation 0x880-0x885 (5)
 0x880|               41 43 53 54 00                  |     ACST.      |      [2]: "ACST" time_zone_designation 0x885-0x88a (5)
 0x880|                              41 43 44 54 00   |          ACDT. |      [3]: "ACDT" time_zone_designation 0x88a-0x88f (5)
-     |                                               |                |    leap_second_records[0:0]: 0x88f-0x88f (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x88f-0x895 (6)
 0x880|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x88f-0x890 (1)
 0x890|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x890-0x891 (1)
@@ -668,7 +668,7 @@ $ fq -d tzif dv Broken_Hill
 0x890|      01                                       |  .             |      [3]: 1 standard_wall_indicator (valid) 0x892-0x893 (1)
 0x890|         01                                    |   .            |      [4]: 1 standard_wall_indicator (valid) 0x893-0x894 (1)
 0x890|            00                                 |    .           |      [5]: 0 standard_wall_indicator (valid) 0x894-0x895 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x895-0x895 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x895-0x8b5 (32)
 0x890|               0a                              |     .          |    nl1: 10 (valid) 0x895-0x896 (1)
 0x890|                  41 43 53 54 2d 39 3a 33 30 41|      ACST-9:30A|    tz_string: "ACST-9:30ACDT,M10.1.0,M4.1.0/3" 0x896-0x8b4 (30)

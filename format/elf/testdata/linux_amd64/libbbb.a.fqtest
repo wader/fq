@@ -145,7 +145,7 @@ $ fq -d ar dv libbbb.a
 0x3a0|                                    08 00 00 00|            ....|            addralign: 8 0x3ac-0x3b4 (8)
 0x3b0|00 00 00 00                                    |....            |
 0x3b0|            18 00 00 00 00 00 00 00            |    ........    |            entsize: 24 0x3b4-0x3bc (8)
-     |                                               |                |          [3]{}: section_header 0xe7-0x3fc (789)
+     |                                               |                |          [3]{}: section_header 0x3bc-0x3fc (64)
      |                                               |                |            data: raw bits 0xe7-0xe7 (0)
 0x3b0|                                    26 00 00 00|            &...|            name: ".data" (38) 0x3bc-0x3c0 (4)
 0x3c0|01 00 00 00                                    |....            |            type: "progbits" (0x1) (Information defined by the program) 0x3c0-0x3c4 (4)
@@ -267,7 +267,7 @@ $ fq -d ar dv libbbb.a
 0x4a0|                                    01 00 00 00|            ....|            addralign: 1 0x4ac-0x4b4 (8)
 0x4b0|00 00 00 00                                    |....            |
 0x4b0|            01 00 00 00 00 00 00 00            |    ........    |            entsize: 1 0x4b4-0x4bc (8)
-     |                                               |                |          [7]{}: section_header 0x124-0x4fc (984)
+     |                                               |                |          [7]{}: section_header 0x4bc-0x4fc (64)
      |                                               |                |            data: raw bits 0x124-0x124 (0)
 0x4b0|                                    42 00 00 00|            B...|            name: ".note.GNU-stack" (66) 0x4bc-0x4c0 (4)
 0x4c0|01 00 00 00                                    |....            |            type: "progbits" (0x1) (Information defined by the program) 0x4c0-0x4c4 (4)
@@ -549,4 +549,4 @@ $ fq -d ar dv libbbb.a
 0x670|            00 00 00 00 00 00 00 00|           |    ........|   |            entsize: 0 0x674-0x67c (8)
 0x230|                  00 00 00 00 00 00            |      ......    |        gap0: raw bits 0x236-0x23c (6)
 0x2f0|                        00 00 00 00            |        ....    |        gap1: raw bits 0x2f8-0x2fc (4)
-     |                                               |                |        program_headers[0:0]: 0x67c-0x67c (0)
+     |                                               |                |        program_headers[0:0]:

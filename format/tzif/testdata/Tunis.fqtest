@@ -114,7 +114,7 @@ $ fq -d tzif dv Tunis
 0x100|54 00                                          |T.              |
 0x100|      43 45 53 54 00                           |  CEST.         |      [2]: "CEST" time_zone_designation 0x102-0x107 (5)
 0x100|                     43 45 54 00               |       CET.     |      [3]: "CET" time_zone_designation 0x107-0x10b (4)
-     |                                               |                |    leap_second_records[0:0]: 0x10b-0x10b (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x10b-0x111 (6)
 0x100|                                 00            |           .    |      [0]: 0 standard_wall_indicator (valid) 0x10b-0x10c (1)
 0x100|                                    00         |            .   |      [1]: 0 standard_wall_indicator (valid) 0x10c-0x10d (1)
@@ -122,7 +122,7 @@ $ fq -d tzif dv Tunis
 0x100|                                          01   |              . |      [3]: 1 standard_wall_indicator (valid) 0x10e-0x10f (1)
 0x100|                                             00|               .|      [4]: 0 standard_wall_indicator (valid) 0x10f-0x110 (1)
 0x110|00                                             |.               |      [5]: 0 standard_wall_indicator (valid) 0x110-0x111 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x111-0x111 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x111-0x13d (44)
 0x110|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x111-0x115 (4)
 0x110|               32                              |     2          |    ver: "2" (0x32) (valid) 0x115-0x116 (1)
@@ -255,7 +255,7 @@ $ fq -d tzif dv Tunis
 0x290|                     50 4d 54 00               |       PMT.     |      [1]: "PMT" time_zone_designation 0x297-0x29b (4)
 0x290|                                 43 45 53 54 00|           CEST.|      [2]: "CEST" time_zone_designation 0x29b-0x2a0 (5)
 0x2a0|43 45 54 00                                    |CET.            |      [3]: "CET" time_zone_designation 0x2a0-0x2a4 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2a4-0x2a4 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x2a4-0x2aa (6)
 0x2a0|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x2a4-0x2a5 (1)
 0x2a0|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0x2a5-0x2a6 (1)
@@ -263,7 +263,7 @@ $ fq -d tzif dv Tunis
 0x2a0|                     01                        |       .        |      [3]: 1 standard_wall_indicator (valid) 0x2a7-0x2a8 (1)
 0x2a0|                        00                     |        .       |      [4]: 0 standard_wall_indicator (valid) 0x2a8-0x2a9 (1)
 0x2a0|                           00                  |         .      |      [5]: 0 standard_wall_indicator (valid) 0x2a9-0x2aa (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2aa-0x2aa (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x2aa-0x2b1 (7)
 0x2a0|                              0a               |          .     |    nl1: 10 (valid) 0x2aa-0x2ab (1)
 0x2a0|                                 43 45 54 2d 31|           CET-1|    tz_string: "CET-1" 0x2ab-0x2b0 (5)

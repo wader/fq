@@ -251,8 +251,8 @@ $ fq -d tzif dv Choibalsan
 0x230|                                          58 68|              Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x23e-0x242 (4)
 0x240|46 9a                                          |F.              |
 0x240|      00 00 00 1b                              |  ....          |        corr: 27 0x242-0x246 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x246-0x246 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x246-0x246 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x246-0x272 (44)
 0x240|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x246-0x24a (4)
 0x240|                              32               |          2     |    ver: "2" (0x32) (valid) 0x24a-0x24b (1)
@@ -524,8 +524,8 @@ $ fq -d tzif dv Choibalsan
 0x5b0|                                    00 00 00 00|            ....|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x5bc-0x5c4 (8)
 0x5c0|58 68 46 9a                                    |XhF.            |
 0x5c0|            00 00 00 1b                        |    ....        |        corr: 27 0x5c4-0x5c8 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x5c8-0x5c8 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x5c8-0x5c8 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x5c8-0x5ca (2)
 0x5c0|                        0a                     |        .       |    nl1: 10 (valid) 0x5c8-0x5c9 (1)
      |                                               |                |    tz_string: "" 0x5c9-0x5c9 (0)

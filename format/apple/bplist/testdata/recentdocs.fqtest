@@ -382,7 +382,7 @@ $ fq dv recentdocs.sfl2
 0x0150|                              a0               |          .     |                    type: "array" (10) (Array) 0x15a-0x15a.4 (0.4)
 0x0150|                              a0               |          .     |                    size_bits: 0 0x15a.4-0x15b (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x15b-0x15b (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x15c (183)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -395,7 +395,7 @@ $ fq dv recentdocs.sfl2
 0x0150|                                 a0            |           .    |                    type: "array" (10) (Array) 0x15b-0x15b.4 (0.4)
 0x0150|                                 a0            |           .    |                    size_bits: 0 0x15b.4-0x15c (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x15c-0x15c (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x15a (170)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -581,7 +581,7 @@ $ fq dv recentdocs.sfl2
 0x04e0|   a0                                          | .              |                    type: "array" (10) (Array) 0x4e1-0x4e1.4 (0.4)
 0x04e0|   a0                                          | .              |                    size_bits: 0 0x4e1.4-0x4e2 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x4e2-0x4e2 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x4e3 (1086)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -594,7 +594,7 @@ $ fq dv recentdocs.sfl2
 0x04e0|      a0                                       |  .             |                    type: "array" (10) (Array) 0x4e2-0x4e2.4 (0.4)
 0x04e0|      a0                                       |  .             |                    size_bits: 0 0x4e2.4-0x4e3 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x4e3-0x4e3 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x4e1 (1073)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -733,7 +733,7 @@ $ fq dv recentdocs.sfl2
 0x08e0|                  a0                           |      .         |                    type: "array" (10) (Array) 0x8e6-0x8e6.4 (0.4)
 0x08e0|                  a0                           |      .         |                    size_bits: 0 0x8e6.4-0x8e7 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x8e7-0x8e7 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x8e8 (2115)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -746,7 +746,7 @@ $ fq dv recentdocs.sfl2
 0x08e0|                     a0                        |       .        |                    type: "array" (10) (Array) 0x8e7-0x8e7.4 (0.4)
 0x08e0|                     a0                        |       .        |                    size_bits: 0 0x8e7.4-0x8e8 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x8e8-0x8e8 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x8e6 (2102)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -885,7 +885,7 @@ $ fq dv recentdocs.sfl2
 0x0c10|                     a0                        |       .        |                    type: "array" (10) (Array) 0xc17-0xc17.4 (0.4)
 0x0c10|                     a0                        |       .        |                    size_bits: 0 0xc17.4-0xc18 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0xc18-0xc18 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0xc19 (2932)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -898,7 +898,7 @@ $ fq dv recentdocs.sfl2
 0x0c10|                        a0                     |        .       |                    type: "array" (10) (Array) 0xc18-0xc18.4 (0.4)
 0x0c10|                        a0                     |        .       |                    size_bits: 0 0xc18.4-0xc19 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0xc19-0xc19 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0xc17 (2919)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1037,7 +1037,7 @@ $ fq dv recentdocs.sfl2
 0x1000|            a0                                 |    .           |                    type: "array" (10) (Array) 0x1004-0x1004.4 (0.4)
 0x1000|            a0                                 |    .           |                    size_bits: 0 0x1004.4-0x1005 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x1005-0x1005 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x1006 (3937)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1050,7 +1050,7 @@ $ fq dv recentdocs.sfl2
 0x1000|               a0                              |     .          |                    type: "array" (10) (Array) 0x1005-0x1005.4 (0.4)
 0x1000|               a0                              |     .          |                    size_bits: 0 0x1005.4-0x1006 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x1006-0x1006 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x1004 (3924)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1205,7 +1205,7 @@ $ fq dv recentdocs.sfl2
 0x13f0|                                    a0         |            .   |                    type: "array" (10) (Array) 0x13fc-0x13fc.4 (0.4)
 0x13f0|                                    a0         |            .   |                    size_bits: 0 0x13fc.4-0x13fd (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x13fd-0x13fd (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x13fe (4953)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1218,7 +1218,7 @@ $ fq dv recentdocs.sfl2
 0x13f0|                                       a0      |             .  |                    type: "array" (10) (Array) 0x13fd-0x13fd.4 (0.4)
 0x13f0|                                       a0      |             .  |                    size_bits: 0 0x13fd.4-0x13fe (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x13fe-0x13fe (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x13fc (4940)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1364,7 +1364,7 @@ $ fq dv recentdocs.sfl2
 0x1710|                              a0               |          .     |                    type: "array" (10) (Array) 0x171a-0x171a.4 (0.4)
 0x1710|                              a0               |          .     |                    size_bits: 0 0x171a.4-0x171b (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x171b-0x171b (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x171c (5751)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1377,7 +1377,7 @@ $ fq dv recentdocs.sfl2
 0x1710|                                 a0            |           .    |                    type: "array" (10) (Array) 0x171b-0x171b.4 (0.4)
 0x1710|                                 a0            |           .    |                    size_bits: 0 0x171b.4-0x171c (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x171c-0x171c (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x171a (5738)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1526,7 +1526,7 @@ $ fq dv recentdocs.sfl2
 0x1cc0|               a0                              |     .          |                    type: "array" (10) (Array) 0x1cc5-0x1cc5.4 (0.4)
 0x1cc0|               a0                              |     .          |                    size_bits: 0 0x1cc5.4-0x1cc6 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x1cc6-0x1cc6 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x1cc7 (7202)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1539,7 +1539,7 @@ $ fq dv recentdocs.sfl2
 0x1cc0|                  a0                           |      .         |                    type: "array" (10) (Array) 0x1cc6-0x1cc6.4 (0.4)
 0x1cc0|                  a0                           |      .         |                    size_bits: 0 0x1cc6.4-0x1cc7 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x1cc7-0x1cc7 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x1cc5 (7189)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1685,7 +1685,7 @@ $ fq dv recentdocs.sfl2
 0x2000|                        a0                     |        .       |                    type: "array" (10) (Array) 0x2008-0x2008.4 (0.4)
 0x2000|                        a0                     |        .       |                    size_bits: 0 0x2008.4-0x2009 (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x2009-0x2009 (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x200a (8037)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1698,7 +1698,7 @@ $ fq dv recentdocs.sfl2
 0x2000|                           a0                  |         .      |                    type: "array" (10) (Array) 0x2009-0x2009.4 (0.4)
 0x2000|                           a0                  |         .      |                    size_bits: 0 0x2009.4-0x200a (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x200a-0x200a (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x2008 (8024)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)
@@ -1836,7 +1836,7 @@ $ fq dv recentdocs.sfl2
 0x2350|                           a0                  |         .      |                    type: "array" (10) (Array) 0x2359-0x2359.4 (0.4)
 0x2350|                           a0                  |         .      |                    size_bits: 0 0x2359.4-0x235a (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x235a-0x235a (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [1]{}: entry 0xa5-0x235b (8886)
       |                                               |                |                  key{}: 0xa5-0xb0 (11)
 0x00a0|               5a                              |     Z          |                    type: "ascii_string" (5) (ASCII encoded string) 0xa5-0xa5.4 (0.4)
@@ -1849,7 +1849,7 @@ $ fq dv recentdocs.sfl2
 0x2350|                              a0               |          .     |                    type: "array" (10) (Array) 0x235a-0x235a.4 (0.4)
 0x2350|                              a0               |          .     |                    size_bits: 0 0x235a.4-0x235b (0.4)
       |                                               |                |                    size: 0
-      |                                               |                |                    entries[0:0]: 0x235b-0x235b (0)
+      |                                               |                |                    entries[0:0]:
       |                                               |                |                [2]{}: entry 0xb0-0x2359 (8873)
       |                                               |                |                  key{}: 0xb0-0xb7 (7)
 0x00b0|56                                             |V               |                    type: "ascii_string" (5) (ASCII encoded string) 0xb0-0xb0.4 (0.4)

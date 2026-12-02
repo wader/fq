@@ -395,8 +395,8 @@ $ fq -d tzif dv Bermuda
 0x3a0|                                          58 68|              Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x3ae-0x3b2 (4)
 0x3b0|46 9a                                          |F.              |
 0x3b0|      00 00 00 1b                              |  ....          |        corr: 27 0x3b2-0x3b6 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x3b6-0x3b6 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x3b6-0x3b6 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x3b6-0x3e2 (44)
 0x3b0|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x3b6-0x3ba (4)
 0x3b0|                              32               |          2     |    ver: "2" (0x32) (valid) 0x3ba-0x3bb (1)
@@ -850,8 +850,8 @@ $ fq -d tzif dv Bermuda
 0x9c0|                                    00 00 00 00|            ....|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x9cc-0x9d4 (8)
 0x9d0|58 68 46 9a                                    |XhF.            |
 0x9d0|            00 00 00 1b                        |    ....        |        corr: 27 0x9d4-0x9d8 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x9d8-0x9d8 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x9d8-0x9d8 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x9d8-0x9da (2)
 0x9d0|                        0a                     |        .       |    nl1: 10 (valid) 0x9d8-0x9d9 (1)
      |                                               |                |    tz_string: "" 0x9d9-0x9d9 (0)

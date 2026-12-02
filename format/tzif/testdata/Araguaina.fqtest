@@ -231,8 +231,8 @@ $ fq -d tzif dv Araguaina
 0x210|                                          58 68|              Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x21e-0x222 (4)
 0x220|46 9a                                          |F.              |
 0x220|      00 00 00 1b                              |  ....          |        corr: 27 0x222-0x226 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x226-0x226 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x226-0x226 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x226-0x252 (44)
 0x220|                  54 5a 69 66                  |      TZif      |    magic: 0x545a6966 (valid) 0x226-0x22a (4)
 0x220|                              32               |          2     |    ver: "2" (0x32) (valid) 0x22a-0x22b (1)
@@ -485,8 +485,8 @@ $ fq -d tzif dv Araguaina
 0x570|                                    00 00 00 00|            ....|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x57c-0x584 (8)
 0x580|58 68 46 9a                                    |XhF.            |
 0x580|            00 00 00 1b                        |    ....        |        corr: 27 0x584-0x588 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x588-0x588 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x588-0x588 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x588-0x58a (2)
 0x580|                        0a                     |        .       |    nl1: 10 (valid) 0x588-0x589 (1)
      |                                               |                |    tz_string: "" 0x589-0x589 (0)

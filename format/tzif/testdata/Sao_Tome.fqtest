@@ -48,7 +48,7 @@ $ fq -d tzif dv Sao_Tome
 0x60|54 00                                          |T.              |
 0x60|      47 4d 54 00                              |  GMT.          |      [1]: "GMT" time_zone_designation 0x62-0x66 (4)
 0x60|                  57 41 54 00                  |      WAT.      |      [2]: "WAT" time_zone_designation 0x66-0x6a (4)
-    |                                               |                |    leap_second_records[0:0]: 0x6a-0x6a (0)
+    |                                               |                |    leap_second_records[0:0]:
     |                                               |                |    standard_wall_indicators[0:5]: 0x6a-0x6f (5)
 0x60|                              00               |          .     |      [0]: 0 standard_wall_indicator (valid) 0x6a-0x6b (1)
 0x60|                                 00            |           .    |      [1]: 0 standard_wall_indicator (valid) 0x6b-0x6c (1)
@@ -108,7 +108,7 @@ $ fq -d tzif dv Sao_Tome
 0xe0|      4c 4d 54 00                              |  LMT.          |      [0]: "LMT" time_zone_designation 0xe2-0xe6 (4)
 0xe0|                  47 4d 54 00                  |      GMT.      |      [1]: "GMT" time_zone_designation 0xe6-0xea (4)
 0xe0|                              57 41 54 00      |          WAT.  |      [2]: "WAT" time_zone_designation 0xea-0xee (4)
-    |                                               |                |    leap_second_records[0:0]: 0xee-0xee (0)
+    |                                               |                |    leap_second_records[0:0]:
     |                                               |                |    standard_wall_indicators[0:5]: 0xee-0xf3 (5)
 0xe0|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0xee-0xef (1)
 0xe0|                                             00|               .|      [1]: 0 standard_wall_indicator (valid) 0xef-0xf0 (1)

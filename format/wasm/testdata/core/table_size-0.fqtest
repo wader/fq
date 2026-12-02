@@ -14,7 +14,7 @@ $ fq -d wasm dv table_size-0.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -27,7 +27,7 @@ $ fq -d wasm dv table_size-0.wasm
 0x10|   7f                                          | .              |                  [0]: "i32" (0x7f) t 0x11-0x12 (1)
     |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x10|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-    |                                               |                |                x[0:0]: 0x13-0x13 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x13-0x1e (11)
 0x10|         03                                    |   .            |      id: "function_section" (3) 0x13-0x14 (1)
 0x10|            09                                 |    .           |      size: 9 (valid) 0x14-0x15 (1)
@@ -150,7 +150,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0x86-0x8b (5)
     |                                               |                |                t{}: 0x86-0x87 (1)
 0x80|                  00                           |      .         |                  n: 0 (valid) 0x86-0x87 (1)
-    |                                               |                |                  x[0:0]: 0x87-0x87 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x87-0x8b (4)
     |                                               |                |                  [0]{}: in 0x87-0x8a (3)
 0x80|                     fc                        |       .        |                    opcode: "prefix" (0xfc) 0x87-0x88 (1)
@@ -163,7 +163,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0x8c-0x91 (5)
     |                                               |                |                t{}: 0x8c-0x8d (1)
 0x80|                                    00         |            .   |                  n: 0 (valid) 0x8c-0x8d (1)
-    |                                               |                |                  x[0:0]: 0x8d-0x8d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x8d-0x91 (4)
     |                                               |                |                  [0]{}: in 0x8d-0x90 (3)
 0x80|                                       fc      |             .  |                    opcode: "prefix" (0xfc) 0x8d-0x8e (1)
@@ -176,7 +176,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0x92-0x97 (5)
     |                                               |                |                t{}: 0x92-0x93 (1)
 0x90|      00                                       |  .             |                  n: 0 (valid) 0x92-0x93 (1)
-    |                                               |                |                  x[0:0]: 0x93-0x93 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x93-0x97 (4)
     |                                               |                |                  [0]{}: in 0x93-0x96 (3)
 0x90|         fc                                    |   .            |                    opcode: "prefix" (0xfc) 0x93-0x94 (1)
@@ -189,7 +189,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0x98-0x9d (5)
     |                                               |                |                t{}: 0x98-0x99 (1)
 0x90|                        00                     |        .       |                  n: 0 (valid) 0x98-0x99 (1)
-    |                                               |                |                  x[0:0]: 0x99-0x99 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x99-0x9d (4)
     |                                               |                |                  [0]{}: in 0x99-0x9c (3)
 0x90|                           fc                  |         .      |                    opcode: "prefix" (0xfc) 0x99-0x9a (1)
@@ -202,7 +202,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0x9e-0xa8 (10)
     |                                               |                |                t{}: 0x9e-0x9f (1)
 0x90|                                          00   |              . |                  n: 0 (valid) 0x9e-0x9f (1)
-    |                                               |                |                  x[0:0]: 0x9f-0x9f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x9f-0xa8 (9)
     |                                               |                |                  [0]{}: in 0x9f-0xa1 (2)
 0x90|                                             d0|               .|                    opcode: "ref.null" (0xd0) 0x9f-0xa0 (1)
@@ -223,7 +223,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0xa9-0xb3 (10)
     |                                               |                |                t{}: 0xa9-0xaa (1)
 0xa0|                           00                  |         .      |                  n: 0 (valid) 0xa9-0xaa (1)
-    |                                               |                |                  x[0:0]: 0xaa-0xaa (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xaa-0xb3 (9)
     |                                               |                |                  [0]{}: in 0xaa-0xac (2)
 0xa0|                              d0               |          .     |                    opcode: "ref.null" (0xd0) 0xaa-0xab (1)
@@ -244,7 +244,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0xb4-0xbe (10)
     |                                               |                |                t{}: 0xb4-0xb5 (1)
 0xb0|            00                                 |    .           |                  n: 0 (valid) 0xb4-0xb5 (1)
-    |                                               |                |                  x[0:0]: 0xb5-0xb5 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xb5-0xbe (9)
     |                                               |                |                  [0]{}: in 0xb5-0xb7 (2)
 0xb0|               d0                              |     .          |                    opcode: "ref.null" (0xd0) 0xb5-0xb6 (1)
@@ -265,7 +265,7 @@ $ fq -d wasm dv table_size-0.wasm
     |                                               |                |              code{}: 0xbf-0xc9 (10)
     |                                               |                |                t{}: 0xbf-0xc0 (1)
 0xb0|                                             00|               .|                  n: 0 (valid) 0xbf-0xc0 (1)
-    |                                               |                |                  x[0:0]: 0xc0-0xc0 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0xc0-0xc9 (9)
     |                                               |                |                  [0]{}: in 0xc0-0xc2 (2)
 0xc0|d0                                             |.               |                    opcode: "ref.null" (0xd0) 0xc0-0xc1 (1)

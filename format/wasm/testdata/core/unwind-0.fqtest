@@ -14,15 +14,15 @@ $ fq -d wasm dv unwind-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xe (1)
 0x000|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-     |                                               |                |                x[0:0]: 0xe-0xe (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0xe-0x12 (4)
 0x000|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
      |                                               |                |              rt1{}: 0xf-0x10 (1)
 0x000|                                             00|               .|                n: 0 (valid) 0xf-0x10 (1)
-     |                                               |                |                x[0:0]: 0x10-0x10 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x10-0x12 (2)
 0x010|01                                             |.               |                n: 1 (valid) 0x10-0x11 (1)
      |                                               |                |                x[0:1]: 0x11-0x12 (1)
@@ -514,7 +514,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x562-0x569 (7)
      |                                               |                |                t{}: 0x562-0x563 (1)
 0x560|      00                                       |  .             |                  n: 0 (valid) 0x562-0x563 (1)
-     |                                               |                |                  x[0:0]: 0x563-0x563 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x563-0x569 (6)
      |                                               |                |                  [0]{}: in 0x563-0x565 (2)
 0x560|         41                                    |   A            |                    opcode: "i32.const" (0x41) 0x563-0x564 (1)
@@ -531,7 +531,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x56a-0x572 (8)
      |                                               |                |                t{}: 0x56a-0x56b (1)
 0x560|                              00               |          .     |                  n: 0 (valid) 0x56a-0x56b (1)
-     |                                               |                |                  x[0:0]: 0x56b-0x56b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x56b-0x572 (7)
      |                                               |                |                  [0]{}: in 0x56b-0x56d (2)
 0x560|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x56b-0x56c (1)
@@ -549,7 +549,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x573-0x57d (10)
      |                                               |                |                t{}: 0x573-0x574 (1)
 0x570|         00                                    |   .            |                  n: 0 (valid) 0x573-0x574 (1)
-     |                                               |                |                  x[0:0]: 0x574-0x574 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x574-0x57d (9)
      |                                               |                |                  [0]{}: in 0x574-0x576 (2)
 0x570|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x574-0x575 (1)
@@ -570,7 +570,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x57e-0x58a (12)
      |                                               |                |                t{}: 0x57e-0x57f (1)
 0x570|                                          00   |              . |                  n: 0 (valid) 0x57e-0x57f (1)
-     |                                               |                |                  x[0:0]: 0x57f-0x57f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x57f-0x58a (11)
      |                                               |                |                  [0]{}: in 0x57f-0x581 (2)
 0x570|                                             41|               A|                    opcode: "i32.const" (0x41) 0x57f-0x580 (1)
@@ -595,7 +595,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x58b-0x599 (14)
      |                                               |                |                t{}: 0x58b-0x58c (1)
 0x580|                                 00            |           .    |                  n: 0 (valid) 0x58b-0x58c (1)
-     |                                               |                |                  x[0:0]: 0x58c-0x58c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:8]: 0x58c-0x599 (13)
      |                                               |                |                  [0]{}: in 0x58c-0x58e (2)
 0x580|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x58c-0x58d (1)
@@ -623,7 +623,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x59a-0x5a5 (11)
      |                                               |                |                t{}: 0x59a-0x59b (1)
 0x590|                              00               |          .     |                  n: 0 (valid) 0x59a-0x59b (1)
-     |                                               |                |                  x[0:0]: 0x59b-0x59b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x59b-0x5a5 (10)
      |                                               |                |                  [0]{}: in 0x59b-0x59d (2)
 0x590|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x59b-0x59c (1)
@@ -638,7 +638,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x5a0|   0e                                          | .              |                    opcode: "br_table" (0xe) 0x5a1-0x5a2 (1)
      |                                               |                |                    l{}: 0x5a2-0x5a3 (1)
 0x5a0|      00                                       |  .             |                      n: 0 (valid) 0x5a2-0x5a3 (1)
-     |                                               |                |                      x[0:0]: 0x5a3-0x5a3 (0)
+     |                                               |                |                      x[0:0]:
 0x5a0|         00                                    |   .            |                    lN: 0 (valid) 0x5a3-0x5a4 (1)
      |                                               |                |                  [4]{}: in 0x5a4-0x5a5 (1)
 0x5a0|            0b                                 |    .           |                    opcode: "end" (0xb) 0x5a4-0x5a5 (1)
@@ -647,7 +647,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5a6-0x5b3 (13)
      |                                               |                |                t{}: 0x5a6-0x5a7 (1)
 0x5a0|                  00                           |      .         |                  n: 0 (valid) 0x5a6-0x5a7 (1)
-     |                                               |                |                  x[0:0]: 0x5a7-0x5a7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x5a7-0x5b3 (12)
      |                                               |                |                  [0]{}: in 0x5a7-0x5a9 (2)
 0x5a0|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x5a7-0x5a8 (1)
@@ -665,7 +665,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x5a0|                                             0e|               .|                    opcode: "br_table" (0xe) 0x5af-0x5b0 (1)
      |                                               |                |                    l{}: 0x5b0-0x5b1 (1)
 0x5b0|00                                             |.               |                      n: 0 (valid) 0x5b0-0x5b1 (1)
-     |                                               |                |                      x[0:0]: 0x5b1-0x5b1 (0)
+     |                                               |                |                      x[0:0]:
 0x5b0|   00                                          | .              |                    lN: 0 (valid) 0x5b1-0x5b2 (1)
      |                                               |                |                  [5]{}: in 0x5b2-0x5b3 (1)
 0x5b0|      0b                                       |  .             |                    opcode: "end" (0xb) 0x5b2-0x5b3 (1)
@@ -674,7 +674,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5b4-0x5bd (9)
      |                                               |                |                t{}: 0x5b4-0x5b5 (1)
 0x5b0|            00                                 |    .           |                  n: 0 (valid) 0x5b4-0x5b5 (1)
-     |                                               |                |                  x[0:0]: 0x5b5-0x5b5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x5b5-0x5bd (8)
      |                                               |                |                  [0]{}: in 0x5b5-0x5b7 (2)
 0x5b0|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x5b5-0x5b6 (1)
@@ -694,7 +694,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5be-0x5c8 (10)
      |                                               |                |                t{}: 0x5be-0x5bf (1)
 0x5b0|                                          00   |              . |                  n: 0 (valid) 0x5be-0x5bf (1)
-     |                                               |                |                  x[0:0]: 0x5bf-0x5bf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x5bf-0x5c8 (9)
      |                                               |                |                  [0]{}: in 0x5bf-0x5c7 (8)
 0x5b0|                                             02|               .|                    opcode: "block" (0x2) 0x5bf-0x5c0 (1)
@@ -716,7 +716,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5c9-0x5d6 (13)
      |                                               |                |                t{}: 0x5c9-0x5ca (1)
 0x5c0|                           00                  |         .      |                  n: 0 (valid) 0x5c9-0x5ca (1)
-     |                                               |                |                  x[0:0]: 0x5ca-0x5ca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5ca-0x5d6 (12)
      |                                               |                |                  [0]{}: in 0x5ca-0x5d3 (9)
 0x5c0|                              02               |          .     |                    opcode: "block" (0x2) 0x5ca-0x5cb (1)
@@ -742,7 +742,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5d7-0x5e4 (13)
      |                                               |                |                t{}: 0x5d7-0x5d8 (1)
 0x5d0|                     00                        |       .        |                  n: 0 (valid) 0x5d7-0x5d8 (1)
-     |                                               |                |                  x[0:0]: 0x5d8-0x5d8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x5d8-0x5e4 (12)
      |                                               |                |                  [0]{}: in 0x5d8-0x5e3 (11)
 0x5d0|                        02                     |        .       |                    opcode: "block" (0x2) 0x5d8-0x5d9 (1)
@@ -768,7 +768,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5e5-0x5f6 (17)
      |                                               |                |                t{}: 0x5e5-0x5e6 (1)
 0x5e0|               00                              |     .          |                  n: 0 (valid) 0x5e5-0x5e6 (1)
-     |                                               |                |                  x[0:0]: 0x5e6-0x5e6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x5e6-0x5f6 (16)
      |                                               |                |                  [0]{}: in 0x5e6-0x5f3 (13)
 0x5e0|                  02                           |      .         |                    opcode: "block" (0x2) 0x5e6-0x5e7 (1)
@@ -801,7 +801,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x5f7-0x608 (17)
      |                                               |                |                t{}: 0x5f7-0x5f8 (1)
 0x5f0|                     00                        |       .        |                  n: 0 (valid) 0x5f7-0x5f8 (1)
-     |                                               |                |                  x[0:0]: 0x5f8-0x5f8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x5f8-0x608 (16)
      |                                               |                |                  [0]{}: in 0x5f8-0x607 (15)
 0x5f0|                        02                     |        .       |                    opcode: "block" (0x2) 0x5f8-0x5f9 (1)
@@ -834,7 +834,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x609-0x619 (16)
      |                                               |                |                t{}: 0x609-0x60a (1)
 0x600|                           00                  |         .      |                  n: 0 (valid) 0x609-0x60a (1)
-     |                                               |                |                  x[0:0]: 0x60a-0x60a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x60a-0x619 (15)
      |                                               |                |                  [0]{}: in 0x60a-0x616 (12)
 0x600|                              02               |          .     |                    opcode: "block" (0x2) 0x60a-0x60b (1)
@@ -853,7 +853,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x610|      0e                                       |  .             |                        opcode: "br_table" (0xe) 0x612-0x613 (1)
      |                                               |                |                        l{}: 0x613-0x614 (1)
 0x610|         00                                    |   .            |                          n: 0 (valid) 0x613-0x614 (1)
-     |                                               |                |                          x[0:0]: 0x614-0x614 (0)
+     |                                               |                |                          x[0:0]:
 0x610|            00                                 |    .           |                        lN: 0 (valid) 0x614-0x615 (1)
 0x610|               0b                              |     .          |                    end: 0xb (valid) 0x615-0x616 (1)
      |                                               |                |                  [1]{}: in 0x616-0x618 (2)
@@ -866,7 +866,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x61a-0x62a (16)
      |                                               |                |                t{}: 0x61a-0x61b (1)
 0x610|                              00               |          .     |                  n: 0 (valid) 0x61a-0x61b (1)
-     |                                               |                |                  x[0:0]: 0x61b-0x61b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x61b-0x62a (15)
      |                                               |                |                  [0]{}: in 0x61b-0x629 (14)
 0x610|                                 02            |           .    |                    opcode: "block" (0x2) 0x61b-0x61c (1)
@@ -888,7 +888,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x620|               0e                              |     .          |                        opcode: "br_table" (0xe) 0x625-0x626 (1)
      |                                               |                |                        l{}: 0x626-0x627 (1)
 0x620|                  00                           |      .         |                          n: 0 (valid) 0x626-0x627 (1)
-     |                                               |                |                          x[0:0]: 0x627-0x627 (0)
+     |                                               |                |                          x[0:0]:
 0x620|                     00                        |       .        |                        lN: 0 (valid) 0x627-0x628 (1)
 0x620|                        0b                     |        .       |                    end: 0xb (valid) 0x628-0x629 (1)
      |                                               |                |                  [1]{}: in 0x629-0x62a (1)
@@ -898,7 +898,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x62b-0x637 (12)
      |                                               |                |                t{}: 0x62b-0x62c (1)
 0x620|                                 00            |           .    |                  n: 0 (valid) 0x62b-0x62c (1)
-     |                                               |                |                  x[0:0]: 0x62c-0x62c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x62c-0x637 (11)
      |                                               |                |                  [0]{}: in 0x62c-0x636 (10)
 0x620|                                    02         |            .   |                    opcode: "block" (0x2) 0x62c-0x62d (1)
@@ -923,7 +923,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x638-0x645 (13)
      |                                               |                |                t{}: 0x638-0x639 (1)
 0x630|                        00                     |        .       |                  n: 0 (valid) 0x638-0x639 (1)
-     |                                               |                |                  x[0:0]: 0x639-0x639 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x639-0x645 (12)
      |                                               |                |                  [0]{}: in 0x639-0x644 (11)
 0x630|                           02                  |         .      |                    opcode: "block" (0x2) 0x639-0x63a (1)
@@ -950,7 +950,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x646-0x657 (17)
      |                                               |                |                t{}: 0x646-0x647 (1)
 0x640|                  00                           |      .         |                  n: 0 (valid) 0x646-0x647 (1)
-     |                                               |                |                  x[0:0]: 0x647-0x647 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x647-0x657 (16)
      |                                               |                |                  [0]{}: in 0x647-0x654 (13)
 0x640|                     02                        |       .        |                    opcode: "block" (0x2) 0x647-0x648 (1)
@@ -983,7 +983,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x658-0x668 (16)
      |                                               |                |                t{}: 0x658-0x659 (1)
 0x650|                        00                     |        .       |                  n: 0 (valid) 0x658-0x659 (1)
-     |                                               |                |                  x[0:0]: 0x659-0x659 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x659-0x668 (15)
      |                                               |                |                  [0]{}: in 0x659-0x667 (14)
 0x650|                           02                  |         .      |                    opcode: "block" (0x2) 0x659-0x65a (1)
@@ -1014,7 +1014,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x669-0x67d (20)
      |                                               |                |                t{}: 0x669-0x66a (1)
 0x660|                           00                  |         .      |                  n: 0 (valid) 0x669-0x66a (1)
-     |                                               |                |                  x[0:0]: 0x66a-0x66a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x66a-0x67d (19)
      |                                               |                |                  [0]{}: in 0x66a-0x67a (16)
 0x660|                              02               |          .     |                    opcode: "block" (0x2) 0x66a-0x66b (1)
@@ -1052,7 +1052,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x67e-0x692 (20)
      |                                               |                |                t{}: 0x67e-0x67f (1)
 0x670|                                          00   |              . |                  n: 0 (valid) 0x67e-0x67f (1)
-     |                                               |                |                  x[0:0]: 0x67f-0x67f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x67f-0x692 (19)
      |                                               |                |                  [0]{}: in 0x67f-0x691 (18)
 0x670|                                             02|               .|                    opcode: "block" (0x2) 0x67f-0x680 (1)
@@ -1090,7 +1090,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x693-0x6a7 (20)
      |                                               |                |                t{}: 0x693-0x694 (1)
 0x690|         00                                    |   .            |                  n: 0 (valid) 0x693-0x694 (1)
-     |                                               |                |                  x[0:0]: 0x694-0x694 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x694-0x6a7 (19)
      |                                               |                |                  [0]{}: in 0x694-0x6a4 (16)
 0x690|            02                                 |    .           |                    opcode: "block" (0x2) 0x694-0x695 (1)
@@ -1113,7 +1113,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x690|                                          0e   |              . |                            opcode: "br_table" (0xe) 0x69e-0x69f (1)
      |                                               |                |                            l{}: 0x69f-0x6a0 (1)
 0x690|                                             00|               .|                              n: 0 (valid) 0x69f-0x6a0 (1)
-     |                                               |                |                              x[0:0]: 0x6a0-0x6a0 (0)
+     |                                               |                |                              x[0:0]:
 0x6a0|01                                             |.               |                            lN: 1 (valid) 0x6a0-0x6a1 (1)
 0x6a0|   0b                                          | .              |                        end: 0xb (valid) 0x6a1-0x6a2 (1)
      |                                               |                |                      [2]{}: instr 0x6a2-0x6a3 (1)
@@ -1129,7 +1129,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6a8-0x6bb (19)
      |                                               |                |                t{}: 0x6a8-0x6a9 (1)
 0x6a0|                        00                     |        .       |                  n: 0 (valid) 0x6a8-0x6a9 (1)
-     |                                               |                |                  x[0:0]: 0x6a9-0x6a9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x6a9-0x6bb (18)
      |                                               |                |                  [0]{}: in 0x6a9-0x6ba (17)
 0x6a0|                           02                  |         .      |                    opcode: "block" (0x2) 0x6a9-0x6aa (1)
@@ -1155,7 +1155,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x6b0|               0e                              |     .          |                            opcode: "br_table" (0xe) 0x6b5-0x6b6 (1)
      |                                               |                |                            l{}: 0x6b6-0x6b7 (1)
 0x6b0|                  00                           |      .         |                              n: 0 (valid) 0x6b6-0x6b7 (1)
-     |                                               |                |                              x[0:0]: 0x6b7-0x6b7 (0)
+     |                                               |                |                              x[0:0]:
 0x6b0|                     01                        |       .        |                            lN: 1 (valid) 0x6b7-0x6b8 (1)
 0x6b0|                        0b                     |        .       |                        end: 0xb (valid) 0x6b8-0x6b9 (1)
 0x6b0|                           0b                  |         .      |                    end: 0xb (valid) 0x6b9-0x6ba (1)
@@ -1166,7 +1166,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6bc-0x6cb (15)
      |                                               |                |                t{}: 0x6bc-0x6bd (1)
 0x6b0|                                    00         |            .   |                  n: 0 (valid) 0x6bc-0x6bd (1)
-     |                                               |                |                  x[0:0]: 0x6bd-0x6bd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x6bd-0x6cb (14)
      |                                               |                |                  [0]{}: in 0x6bd-0x6ca (13)
 0x6b0|                                       02      |             .  |                    opcode: "block" (0x2) 0x6bd-0x6be (1)
@@ -1196,7 +1196,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6cc-0x6d5 (9)
      |                                               |                |                t{}: 0x6cc-0x6cd (1)
 0x6c0|                                    00         |            .   |                  n: 0 (valid) 0x6cc-0x6cd (1)
-     |                                               |                |                  x[0:0]: 0x6cd-0x6cd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x6cd-0x6d5 (8)
      |                                               |                |                  [0]{}: in 0x6cd-0x6d2 (5)
 0x6c0|                                       43      |             C  |                    opcode: "f32.const" (0x43) 0x6cd-0x6ce (1)
@@ -1213,7 +1213,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6d6-0x6e5 (15)
      |                                               |                |                t{}: 0x6d6-0x6d7 (1)
 0x6d0|                  00                           |      .         |                  n: 0 (valid) 0x6d6-0x6d7 (1)
-     |                                               |                |                  x[0:0]: 0x6d7-0x6d7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x6d7-0x6e5 (14)
      |                                               |                |                  [0]{}: in 0x6d7-0x6e4 (13)
 0x6d0|                     02                        |       .        |                    opcode: "block" (0x2) 0x6d7-0x6d8 (1)
@@ -1238,7 +1238,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6e6-0x6f5 (15)
      |                                               |                |                t{}: 0x6e6-0x6e7 (1)
 0x6e0|                  00                           |      .         |                  n: 0 (valid) 0x6e6-0x6e7 (1)
-     |                                               |                |                  x[0:0]: 0x6e7-0x6e7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x6e7-0x6f5 (14)
      |                                               |                |                  [0]{}: in 0x6e7-0x6f4 (13)
 0x6e0|                     02                        |       .        |                    opcode: "block" (0x2) 0x6e7-0x6e8 (1)
@@ -1268,7 +1268,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x6f6-0x709 (19)
      |                                               |                |                t{}: 0x6f6-0x6f7 (1)
 0x6f0|                  00                           |      .         |                  n: 0 (valid) 0x6f6-0x6f7 (1)
-     |                                               |                |                  x[0:0]: 0x6f7-0x6f7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x6f7-0x709 (18)
      |                                               |                |                  [0]{}: in 0x6f7-0x708 (17)
 0x6f0|                     02                        |       .        |                    opcode: "block" (0x2) 0x6f7-0x6f8 (1)
@@ -1300,7 +1300,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x70a-0x715 (11)
      |                                               |                |                t{}: 0x70a-0x70b (1)
 0x700|                              00               |          .     |                  n: 0 (valid) 0x70a-0x70b (1)
-     |                                               |                |                  x[0:0]: 0x70b-0x70b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x70b-0x715 (10)
      |                                               |                |                  [0]{}: in 0x70b-0x710 (5)
 0x700|                                 43            |           C    |                    opcode: "f32.const" (0x43) 0x70b-0x70c (1)
@@ -1319,7 +1319,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x716-0x728 (18)
      |                                               |                |                t{}: 0x716-0x717 (1)
 0x710|                  00                           |      .         |                  n: 0 (valid) 0x716-0x717 (1)
-     |                                               |                |                  x[0:0]: 0x717-0x717 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x717-0x728 (17)
      |                                               |                |                  [0]{}: in 0x717-0x71c (5)
 0x710|                     43                        |       C        |                    opcode: "f32.const" (0x43) 0x717-0x718 (1)
@@ -1339,7 +1339,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x729-0x741 (24)
      |                                               |                |                t{}: 0x729-0x72a (1)
 0x720|                           00                  |         .      |                  n: 0 (valid) 0x729-0x72a (1)
-     |                                               |                |                  x[0:0]: 0x72a-0x72a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x72a-0x741 (23)
      |                                               |                |                  [0]{}: in 0x72a-0x740 (22)
 0x720|                              02               |          .     |                    opcode: "block" (0x2) 0x72a-0x72b (1)
@@ -1368,7 +1368,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x742-0x753 (17)
      |                                               |                |                t{}: 0x742-0x743 (1)
 0x740|      00                                       |  .             |                  n: 0 (valid) 0x742-0x743 (1)
-     |                                               |                |                  x[0:0]: 0x743-0x743 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x743-0x753 (16)
      |                                               |                |                  [0]{}: in 0x743-0x752 (15)
 0x740|         02                                    |   .            |                    opcode: "block" (0x2) 0x743-0x744 (1)
@@ -1401,7 +1401,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x754-0x76f (27)
      |                                               |                |                t{}: 0x754-0x755 (1)
 0x750|            00                                 |    .           |                  n: 0 (valid) 0x754-0x755 (1)
-     |                                               |                |                  x[0:0]: 0x755-0x755 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x755-0x76f (26)
      |                                               |                |                  [0]{}: in 0x755-0x76e (25)
 0x750|               02                              |     .          |                    opcode: "block" (0x2) 0x755-0x756 (1)
@@ -1424,7 +1424,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x760|                           0e                  |         .      |                        opcode: "br_table" (0xe) 0x769-0x76a (1)
      |                                               |                |                        l{}: 0x76a-0x76b (1)
 0x760|                              00               |          .     |                          n: 0 (valid) 0x76a-0x76b (1)
-     |                                               |                |                          x[0:0]: 0x76b-0x76b (0)
+     |                                               |                |                          x[0:0]:
 0x760|                                 00            |           .    |                        lN: 0 (valid) 0x76b-0x76c (1)
      |                                               |                |                      [5]{}: instr 0x76c-0x76d (1)
 0x760|                                    51         |            Q   |                        opcode: "i64.eq" (0x51) 0x76c-0x76d (1)
@@ -1436,7 +1436,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x770-0x784 (20)
      |                                               |                |                t{}: 0x770-0x771 (1)
 0x770|00                                             |.               |                  n: 0 (valid) 0x770-0x771 (1)
-     |                                               |                |                  x[0:0]: 0x771-0x771 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x771-0x784 (19)
      |                                               |                |                  [0]{}: in 0x771-0x776 (5)
 0x770|   43                                          | C              |                    opcode: "f32.const" (0x43) 0x771-0x772 (1)
@@ -1458,7 +1458,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x785-0x799 (20)
      |                                               |                |                t{}: 0x785-0x786 (1)
 0x780|               00                              |     .          |                  n: 0 (valid) 0x785-0x786 (1)
-     |                                               |                |                  x[0:0]: 0x786-0x786 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x786-0x799 (19)
      |                                               |                |                  [0]{}: in 0x786-0x78b (5)
 0x780|                  43                           |      C         |                    opcode: "f32.const" (0x43) 0x786-0x787 (1)
@@ -1481,7 +1481,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x79a-0x7b4 (26)
      |                                               |                |                t{}: 0x79a-0x79b (1)
 0x790|                              00               |          .     |                  n: 0 (valid) 0x79a-0x79b (1)
-     |                                               |                |                  x[0:0]: 0x79b-0x79b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x79b-0x7b4 (25)
      |                                               |                |                  [0]{}: in 0x79b-0x7b3 (24)
 0x790|                                 02            |           .    |                    opcode: "block" (0x2) 0x79b-0x79c (1)
@@ -1513,7 +1513,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x7b5-0x7c8 (19)
      |                                               |                |                t{}: 0x7b5-0x7b6 (1)
 0x7b0|               00                              |     .          |                  n: 0 (valid) 0x7b5-0x7b6 (1)
-     |                                               |                |                  x[0:0]: 0x7b6-0x7b6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x7b6-0x7c8 (18)
      |                                               |                |                  [0]{}: in 0x7b6-0x7c7 (17)
 0x7b0|                  02                           |      .         |                    opcode: "block" (0x2) 0x7b6-0x7b7 (1)
@@ -1549,7 +1549,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x7c9-0x7e6 (29)
      |                                               |                |                t{}: 0x7c9-0x7ca (1)
 0x7c0|                           00                  |         .      |                  n: 0 (valid) 0x7c9-0x7ca (1)
-     |                                               |                |                  x[0:0]: 0x7ca-0x7ca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x7ca-0x7e6 (28)
      |                                               |                |                  [0]{}: in 0x7ca-0x7e5 (27)
 0x7c0|                              02               |          .     |                    opcode: "block" (0x2) 0x7ca-0x7cb (1)
@@ -1575,7 +1575,7 @@ $ fq -d wasm dv unwind-0.wasm
 0x7e0|0e                                             |.               |                        opcode: "br_table" (0xe) 0x7e0-0x7e1 (1)
      |                                               |                |                        l{}: 0x7e1-0x7e2 (1)
 0x7e0|   00                                          | .              |                          n: 0 (valid) 0x7e1-0x7e2 (1)
-     |                                               |                |                          x[0:0]: 0x7e2-0x7e2 (0)
+     |                                               |                |                          x[0:0]:
 0x7e0|      00                                       |  .             |                        lN: 0 (valid) 0x7e2-0x7e3 (1)
      |                                               |                |                      [6]{}: instr 0x7e3-0x7e4 (1)
 0x7e0|         1b                                    |   .            |                        opcode: "select" (0x1b) 0x7e3-0x7e4 (1)
@@ -1587,7 +1587,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x7e7-0x7fd (22)
      |                                               |                |                t{}: 0x7e7-0x7e8 (1)
 0x7e0|                     00                        |       .        |                  n: 0 (valid) 0x7e7-0x7e8 (1)
-     |                                               |                |                  x[0:0]: 0x7e8-0x7e8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0x7e8-0x7fd (21)
      |                                               |                |                  [0]{}: in 0x7e8-0x7ed (5)
 0x7e0|                        43                     |        C       |                    opcode: "f32.const" (0x43) 0x7e8-0x7e9 (1)
@@ -1613,7 +1613,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x7fe-0x809 (11)
      |                                               |                |                t{}: 0x7fe-0x7ff (1)
 0x7f0|                                          00   |              . |                  n: 0 (valid) 0x7fe-0x7ff (1)
-     |                                               |                |                  x[0:0]: 0x7ff-0x7ff (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x7ff-0x809 (10)
      |                                               |                |                  [0]{}: in 0x7ff-0x808 (9)
 0x7f0|                                             02|               .|                    opcode: "block" (0x2) 0x7ff-0x800 (1)
@@ -1632,7 +1632,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x80a-0x818 (14)
      |                                               |                |                t{}: 0x80a-0x80b (1)
 0x800|                              00               |          .     |                  n: 0 (valid) 0x80a-0x80b (1)
-     |                                               |                |                  x[0:0]: 0x80b-0x80b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x80b-0x818 (13)
      |                                               |                |                  [0]{}: in 0x80b-0x817 (12)
 0x800|                                 02            |           .    |                    opcode: "block" (0x2) 0x80b-0x80c (1)
@@ -1656,7 +1656,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x819-0x827 (14)
      |                                               |                |                t{}: 0x819-0x81a (1)
 0x810|                           00                  |         .      |                  n: 0 (valid) 0x819-0x81a (1)
-     |                                               |                |                  x[0:0]: 0x81a-0x81a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x81a-0x827 (13)
      |                                               |                |                  [0]{}: in 0x81a-0x826 (12)
 0x810|                              02               |          .     |                    opcode: "block" (0x2) 0x81a-0x81b (1)
@@ -1684,7 +1684,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x828-0x83a (18)
      |                                               |                |                t{}: 0x828-0x829 (1)
 0x820|                        00                     |        .       |                  n: 0 (valid) 0x828-0x829 (1)
-     |                                               |                |                  x[0:0]: 0x829-0x829 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x829-0x83a (17)
      |                                               |                |                  [0]{}: in 0x829-0x839 (16)
 0x820|                           02                  |         .      |                    opcode: "block" (0x2) 0x829-0x82a (1)
@@ -1714,7 +1714,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x83b-0x848 (13)
      |                                               |                |                t{}: 0x83b-0x83c (1)
 0x830|                                 00            |           .    |                  n: 0 (valid) 0x83b-0x83c (1)
-     |                                               |                |                  x[0:0]: 0x83c-0x83c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x83c-0x848 (12)
      |                                               |                |                  [0]{}: in 0x83c-0x847 (11)
 0x830|                                    02         |            .   |                    opcode: "block" (0x2) 0x83c-0x83d (1)
@@ -1737,7 +1737,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x849-0x854 (11)
      |                                               |                |                t{}: 0x849-0x84a (1)
 0x840|                           00                  |         .      |                  n: 0 (valid) 0x849-0x84a (1)
-     |                                               |                |                  x[0:0]: 0x84a-0x84a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x84a-0x854 (10)
      |                                               |                |                  [0]{}: in 0x84a-0x853 (9)
 0x840|                              03               |          .     |                    opcode: "loop" (0x3) 0x84a-0x84b (1)
@@ -1757,7 +1757,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x855-0x866 (17)
      |                                               |                |                t{}: 0x855-0x856 (1)
 0x850|               00                              |     .          |                  n: 0 (valid) 0x855-0x856 (1)
-     |                                               |                |                  x[0:0]: 0x856-0x856 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x856-0x866 (16)
      |                                               |                |                  [0]{}: in 0x856-0x865 (15)
 0x850|                  02                           |      .         |                    opcode: "block" (0x2) 0x856-0x857 (1)
@@ -1785,7 +1785,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x867-0x878 (17)
      |                                               |                |                t{}: 0x867-0x868 (1)
 0x860|                     00                        |       .        |                  n: 0 (valid) 0x867-0x868 (1)
-     |                                               |                |                  x[0:0]: 0x868-0x868 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x868-0x878 (16)
      |                                               |                |                  [0]{}: in 0x868-0x877 (15)
 0x860|                        02                     |        .       |                    opcode: "block" (0x2) 0x868-0x869 (1)
@@ -1818,7 +1818,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x879-0x88e (21)
      |                                               |                |                t{}: 0x879-0x87a (1)
 0x870|                           00                  |         .      |                  n: 0 (valid) 0x879-0x87a (1)
-     |                                               |                |                  x[0:0]: 0x87a-0x87a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x87a-0x88e (20)
      |                                               |                |                  [0]{}: in 0x87a-0x88d (19)
 0x870|                              02               |          .     |                    opcode: "block" (0x2) 0x87a-0x87b (1)
@@ -1854,7 +1854,7 @@ $ fq -d wasm dv unwind-0.wasm
      |                                               |                |              code{}: 0x88f-0x89c (13)
      |                                               |                |                t{}: 0x88f-0x890 (1)
 0x880|                                             00|               .|                  n: 0 (valid) 0x88f-0x890 (1)
-     |                                               |                |                  x[0:0]: 0x890-0x890 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x890-0x89c (12)
      |                                               |                |                  [0]{}: in 0x890-0x89b (11)
 0x890|03                                             |.               |                    opcode: "loop" (0x3) 0x890-0x891 (1)

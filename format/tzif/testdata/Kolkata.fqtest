@@ -148,8 +148,8 @@ $ fq -d tzif dv Kolkata
 0x140|                           58 68 46 9a         |         XhF.   |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x149-0x14d (4)
 0x140|                                       00 00 00|             ...|        corr: 27 0x14d-0x151 (4)
 0x150|1b                                             |.               |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x151-0x151 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x151-0x151 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x151-0x17d (44)
 0x150|   54 5a 69 66                                 | TZif           |    magic: 0x545a6966 (valid) 0x151-0x155 (4)
 0x150|               32                              |     2          |    ver: "2" (0x32) (valid) 0x155-0x156 (1)
@@ -316,8 +316,8 @@ $ fq -d tzif dv Kolkata
      |                                               |                |      [26]{}: leap_second_record 0x331-0x33d (12)
 0x330|   00 00 00 00 58 68 46 9a                     | ....XhF.       |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x331-0x339 (8)
 0x330|                           00 00 00 1b         |         ....   |        corr: 27 0x339-0x33d (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x33d-0x33d (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x33d-0x33d (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x33d-0x33f (2)
 0x330|                                       0a      |             .  |    nl1: 10 (valid) 0x33d-0x33e (1)
      |                                               |                |    tz_string: "" 0x33e-0x33e (0)

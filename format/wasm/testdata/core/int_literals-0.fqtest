@@ -14,7 +14,7 @@ $ fq -d wasm dv int_literals-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -23,7 +23,7 @@ $ fq -d wasm dv int_literals-0.wasm
 0x000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
      |                                               |                |              rt1{}: 0x10-0x11 (1)
 0x010|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-     |                                               |                |                x[0:0]: 0x11-0x11 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0x11-0x13 (2)
 0x010|   01                                          | .              |                n: 1 (valid) 0x11-0x12 (1)
      |                                               |                |                x[0:1]: 0x12-0x13 (1)
@@ -308,7 +308,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x1f3-0x1fc (9)
      |                                               |                |                t{}: 0x1f3-0x1f4 (1)
 0x1f0|         00                                    |   .            |                  n: 0 (valid) 0x1f3-0x1f4 (1)
-     |                                               |                |                  x[0:0]: 0x1f4-0x1f4 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1f4-0x1fc (8)
      |                                               |                |                  [0]{}: in 0x1f4-0x1fa (6)
 0x1f0|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x1f4-0x1f5 (1)
@@ -322,7 +322,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x1fd-0x202 (5)
      |                                               |                |                t{}: 0x1fd-0x1fe (1)
 0x1f0|                                       00      |             .  |                  n: 0 (valid) 0x1fd-0x1fe (1)
-     |                                               |                |                  x[0:0]: 0x1fe-0x1fe (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x1fe-0x202 (4)
      |                                               |                |                  [0]{}: in 0x1fe-0x200 (2)
 0x1f0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x1fe-0x1ff (1)
@@ -336,7 +336,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x203-0x20c (9)
      |                                               |                |                t{}: 0x203-0x204 (1)
 0x200|         00                                    |   .            |                  n: 0 (valid) 0x203-0x204 (1)
-     |                                               |                |                  x[0:0]: 0x204-0x204 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x204-0x20c (8)
      |                                               |                |                  [0]{}: in 0x204-0x20a (6)
 0x200|            41                                 |    A           |                    opcode: "i32.const" (0x41) 0x204-0x205 (1)
@@ -350,7 +350,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x20d-0x216 (9)
      |                                               |                |                t{}: 0x20d-0x20e (1)
 0x200|                                       00      |             .  |                  n: 0 (valid) 0x20d-0x20e (1)
-     |                                               |                |                  x[0:0]: 0x20e-0x20e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x20e-0x216 (8)
      |                                               |                |                  [0]{}: in 0x20e-0x214 (6)
 0x200|                                          41   |              A |                    opcode: "i32.const" (0x41) 0x20e-0x20f (1)
@@ -365,7 +365,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x217-0x220 (9)
      |                                               |                |                t{}: 0x217-0x218 (1)
 0x210|                     00                        |       .        |                  n: 0 (valid) 0x217-0x218 (1)
-     |                                               |                |                  x[0:0]: 0x218-0x218 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x218-0x220 (8)
      |                                               |                |                  [0]{}: in 0x218-0x21e (6)
 0x210|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x218-0x219 (1)
@@ -379,7 +379,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x221-0x22a (9)
      |                                               |                |                t{}: 0x221-0x222 (1)
 0x220|   00                                          | .              |                  n: 0 (valid) 0x221-0x222 (1)
-     |                                               |                |                  x[0:0]: 0x222-0x222 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x222-0x22a (8)
      |                                               |                |                  [0]{}: in 0x222-0x228 (6)
 0x220|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x222-0x223 (1)
@@ -393,7 +393,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x22b-0x237 (12)
      |                                               |                |                t{}: 0x22b-0x22c (1)
 0x220|                                 00            |           .    |                  n: 0 (valid) 0x22b-0x22c (1)
-     |                                               |                |                  x[0:0]: 0x22c-0x22c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x22c-0x237 (11)
      |                                               |                |                  [0]{}: in 0x22c-0x232 (6)
 0x220|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x22c-0x22d (1)
@@ -413,7 +413,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x238-0x23d (5)
      |                                               |                |                t{}: 0x238-0x239 (1)
 0x230|                        00                     |        .       |                  n: 0 (valid) 0x238-0x239 (1)
-     |                                               |                |                  x[0:0]: 0x239-0x239 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x239-0x23d (4)
      |                                               |                |                  [0]{}: in 0x239-0x23b (2)
 0x230|                           41                  |         A      |                    opcode: "i32.const" (0x41) 0x239-0x23a (1)
@@ -427,7 +427,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x23e-0x243 (5)
      |                                               |                |                t{}: 0x23e-0x23f (1)
 0x230|                                          00   |              . |                  n: 0 (valid) 0x23e-0x23f (1)
-     |                                               |                |                  x[0:0]: 0x23f-0x23f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x23f-0x243 (4)
      |                                               |                |                  [0]{}: in 0x23f-0x241 (2)
 0x230|                                             41|               A|                    opcode: "i32.const" (0x41) 0x23f-0x240 (1)
@@ -441,7 +441,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x244-0x249 (5)
      |                                               |                |                t{}: 0x244-0x245 (1)
 0x240|            00                                 |    .           |                  n: 0 (valid) 0x244-0x245 (1)
-     |                                               |                |                  x[0:0]: 0x245-0x245 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x245-0x249 (4)
      |                                               |                |                  [0]{}: in 0x245-0x247 (2)
 0x240|               41                              |     A          |                    opcode: "i32.const" (0x41) 0x245-0x246 (1)
@@ -455,7 +455,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x24a-0x24f (5)
      |                                               |                |                t{}: 0x24a-0x24b (1)
 0x240|                              00               |          .     |                  n: 0 (valid) 0x24a-0x24b (1)
-     |                                               |                |                  x[0:0]: 0x24b-0x24b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x24b-0x24f (4)
      |                                               |                |                  [0]{}: in 0x24b-0x24d (2)
 0x240|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x24b-0x24c (1)
@@ -469,7 +469,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x250-0x25d (13)
      |                                               |                |                t{}: 0x250-0x251 (1)
 0x250|00                                             |.               |                  n: 0 (valid) 0x250-0x251 (1)
-     |                                               |                |                  x[0:0]: 0x251-0x251 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x251-0x25d (12)
      |                                               |                |                  [0]{}: in 0x251-0x25b (10)
 0x250|   42                                          | B              |                    opcode: "i64.const" (0x42) 0x251-0x252 (1)
@@ -483,7 +483,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x25e-0x263 (5)
      |                                               |                |                t{}: 0x25e-0x25f (1)
 0x250|                                          00   |              . |                  n: 0 (valid) 0x25e-0x25f (1)
-     |                                               |                |                  x[0:0]: 0x25f-0x25f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x25f-0x263 (4)
      |                                               |                |                  [0]{}: in 0x25f-0x261 (2)
 0x250|                                             42|               B|                    opcode: "i64.const" (0x42) 0x25f-0x260 (1)
@@ -497,7 +497,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x264-0x272 (14)
      |                                               |                |                t{}: 0x264-0x265 (1)
 0x260|            00                                 |    .           |                  n: 0 (valid) 0x264-0x265 (1)
-     |                                               |                |                  x[0:0]: 0x265-0x265 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x265-0x272 (13)
      |                                               |                |                  [0]{}: in 0x265-0x270 (11)
 0x260|               42                              |     B          |                    opcode: "i64.const" (0x42) 0x265-0x266 (1)
@@ -511,7 +511,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x273-0x281 (14)
      |                                               |                |                t{}: 0x273-0x274 (1)
 0x270|         00                                    |   .            |                  n: 0 (valid) 0x273-0x274 (1)
-     |                                               |                |                  x[0:0]: 0x274-0x274 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x274-0x281 (13)
      |                                               |                |                  [0]{}: in 0x274-0x27f (11)
 0x270|            42                                 |    B           |                    opcode: "i64.const" (0x42) 0x274-0x275 (1)
@@ -525,7 +525,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x282-0x290 (14)
      |                                               |                |                t{}: 0x282-0x283 (1)
 0x280|      00                                       |  .             |                  n: 0 (valid) 0x282-0x283 (1)
-     |                                               |                |                  x[0:0]: 0x283-0x283 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x283-0x290 (13)
      |                                               |                |                  [0]{}: in 0x283-0x28e (11)
 0x280|         42                                    |   B            |                    opcode: "i64.const" (0x42) 0x283-0x284 (1)
@@ -539,7 +539,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x291-0x29f (14)
      |                                               |                |                t{}: 0x291-0x292 (1)
 0x290|   00                                          | .              |                  n: 0 (valid) 0x291-0x292 (1)
-     |                                               |                |                  x[0:0]: 0x292-0x292 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x292-0x29f (13)
      |                                               |                |                  [0]{}: in 0x292-0x29d (11)
 0x290|      42                                       |  B             |                    opcode: "i64.const" (0x42) 0x292-0x293 (1)
@@ -553,7 +553,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2a0-0x2b1 (17)
      |                                               |                |                t{}: 0x2a0-0x2a1 (1)
 0x2a0|00                                             |.               |                  n: 0 (valid) 0x2a0-0x2a1 (1)
-     |                                               |                |                  x[0:0]: 0x2a1-0x2a1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x2a1-0x2b1 (16)
      |                                               |                |                  [0]{}: in 0x2a1-0x2ac (11)
 0x2a0|   42                                          | B              |                    opcode: "i64.const" (0x42) 0x2a1-0x2a2 (1)
@@ -572,7 +572,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2b2-0x2b7 (5)
      |                                               |                |                t{}: 0x2b2-0x2b3 (1)
 0x2b0|      00                                       |  .             |                  n: 0 (valid) 0x2b2-0x2b3 (1)
-     |                                               |                |                  x[0:0]: 0x2b3-0x2b3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2b3-0x2b7 (4)
      |                                               |                |                  [0]{}: in 0x2b3-0x2b5 (2)
 0x2b0|         42                                    |   B            |                    opcode: "i64.const" (0x42) 0x2b3-0x2b4 (1)
@@ -586,7 +586,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2b8-0x2bd (5)
      |                                               |                |                t{}: 0x2b8-0x2b9 (1)
 0x2b0|                        00                     |        .       |                  n: 0 (valid) 0x2b8-0x2b9 (1)
-     |                                               |                |                  x[0:0]: 0x2b9-0x2b9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2b9-0x2bd (4)
      |                                               |                |                  [0]{}: in 0x2b9-0x2bb (2)
 0x2b0|                           42                  |         B      |                    opcode: "i64.const" (0x42) 0x2b9-0x2ba (1)
@@ -600,7 +600,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2be-0x2c3 (5)
      |                                               |                |                t{}: 0x2be-0x2bf (1)
 0x2b0|                                          00   |              . |                  n: 0 (valid) 0x2be-0x2bf (1)
-     |                                               |                |                  x[0:0]: 0x2bf-0x2bf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2bf-0x2c3 (4)
      |                                               |                |                  [0]{}: in 0x2bf-0x2c1 (2)
 0x2b0|                                             42|               B|                    opcode: "i64.const" (0x42) 0x2bf-0x2c0 (1)
@@ -614,7 +614,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2c4-0x2c9 (5)
      |                                               |                |                t{}: 0x2c4-0x2c5 (1)
 0x2c0|            00                                 |    .           |                  n: 0 (valid) 0x2c4-0x2c5 (1)
-     |                                               |                |                  x[0:0]: 0x2c5-0x2c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2c5-0x2c9 (4)
      |                                               |                |                  [0]{}: in 0x2c5-0x2c7 (2)
 0x2c0|               42                              |     B          |                    opcode: "i64.const" (0x42) 0x2c5-0x2c6 (1)
@@ -628,7 +628,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2ca-0x2d0 (6)
      |                                               |                |                t{}: 0x2ca-0x2cb (1)
 0x2c0|                              00               |          .     |                  n: 0 (valid) 0x2ca-0x2cb (1)
-     |                                               |                |                  x[0:0]: 0x2cb-0x2cb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2cb-0x2d0 (5)
      |                                               |                |                  [0]{}: in 0x2cb-0x2cf (4)
 0x2c0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0x2cb-0x2cc (1)
@@ -640,7 +640,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2d1-0x2d6 (5)
      |                                               |                |                t{}: 0x2d1-0x2d2 (1)
 0x2d0|   00                                          | .              |                  n: 0 (valid) 0x2d1-0x2d2 (1)
-     |                                               |                |                  x[0:0]: 0x2d2-0x2d2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2d2-0x2d6 (4)
      |                                               |                |                  [0]{}: in 0x2d2-0x2d5 (3)
 0x2d0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x2d2-0x2d3 (1)
@@ -652,7 +652,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2d7-0x2df (8)
      |                                               |                |                t{}: 0x2d7-0x2d8 (1)
 0x2d0|                     00                        |       .        |                  n: 0 (valid) 0x2d7-0x2d8 (1)
-     |                                               |                |                  x[0:0]: 0x2d8-0x2d8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2d8-0x2df (7)
      |                                               |                |                  [0]{}: in 0x2d8-0x2de (6)
 0x2d0|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0x2d8-0x2d9 (1)
@@ -664,7 +664,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2e0-0x2e6 (6)
      |                                               |                |                t{}: 0x2e0-0x2e1 (1)
 0x2e0|00                                             |.               |                  n: 0 (valid) 0x2e0-0x2e1 (1)
-     |                                               |                |                  x[0:0]: 0x2e1-0x2e1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2e1-0x2e6 (5)
      |                                               |                |                  [0]{}: in 0x2e1-0x2e5 (4)
 0x2e0|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x2e1-0x2e2 (1)
@@ -676,7 +676,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2e7-0x2ed (6)
      |                                               |                |                t{}: 0x2e7-0x2e8 (1)
 0x2e0|                     00                        |       .        |                  n: 0 (valid) 0x2e7-0x2e8 (1)
-     |                                               |                |                  x[0:0]: 0x2e8-0x2e8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2e8-0x2ed (5)
      |                                               |                |                  [0]{}: in 0x2e8-0x2ec (4)
 0x2e0|                        42                     |        B       |                    opcode: "i64.const" (0x42) 0x2e8-0x2e9 (1)
@@ -688,7 +688,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2ee-0x2f3 (5)
      |                                               |                |                t{}: 0x2ee-0x2ef (1)
 0x2e0|                                          00   |              . |                  n: 0 (valid) 0x2ee-0x2ef (1)
-     |                                               |                |                  x[0:0]: 0x2ef-0x2ef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2ef-0x2f3 (4)
      |                                               |                |                  [0]{}: in 0x2ef-0x2f2 (3)
 0x2e0|                                             42|               B|                    opcode: "i64.const" (0x42) 0x2ef-0x2f0 (1)
@@ -700,7 +700,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x2f4-0x2ff (11)
      |                                               |                |                t{}: 0x2f4-0x2f5 (1)
 0x2f0|            00                                 |    .           |                  n: 0 (valid) 0x2f4-0x2f5 (1)
-     |                                               |                |                  x[0:0]: 0x2f5-0x2f5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2f5-0x2ff (10)
      |                                               |                |                  [0]{}: in 0x2f5-0x2fe (9)
 0x2f0|               42                              |     B          |                    opcode: "i64.const" (0x42) 0x2f5-0x2f6 (1)
@@ -712,7 +712,7 @@ $ fq -d wasm dv int_literals-0.wasm
      |                                               |                |              code{}: 0x300-0x306 (6)
      |                                               |                |                t{}: 0x300-0x301 (1)
 0x300|00                                             |.               |                  n: 0 (valid) 0x300-0x301 (1)
-     |                                               |                |                  x[0:0]: 0x301-0x301 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x301-0x306 (5)
      |                                               |                |                  [0]{}: in 0x301-0x305 (4)
 0x300|   42                                          | B              |                    opcode: "i64.const" (0x42) 0x301-0x302 (1)

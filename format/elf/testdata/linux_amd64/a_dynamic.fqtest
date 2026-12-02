@@ -192,7 +192,7 @@ $ fq -d elf dv a_dynamic
 0x2000|            01 1b 03 3b 28 00 00 00 04 00 00 00|    ...;(.......|      data: raw bits 0x2004-0x2030 (44)
 0x2010|0c f0 ff ff 44 00 00 00 4c f0 ff ff 6c 00 00 00|....D...L...l...|
 0x2020|01 f2 ff ff 84 00 00 00 14 f2 ff ff a4 00 00 00|................|
-      |                                               |                |    [10]{}: program_header 0x0-0x2a8 (680)
+      |                                               |                |    [10]{}: program_header 0x270-0x2a8 (56)
       |                                               |                |      data: raw bits 0x0-0x0 (0)
 0x0270|51 e5 74 64                                    |Q.td            |      type: "gnu_stack" (1685382481) (GNU stack permission) 0x270-0x274 (4)
       |                                               |                |      flags{}: 0x274-0x278 (4)

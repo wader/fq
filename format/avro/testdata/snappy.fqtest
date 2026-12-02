@@ -27,7 +27,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
 0x00400|                           73 6e 61 70 70 79   |         snappy |              data: "snappy" 0x409-0x40f (6)
        |                                               |                |      [1]{}: block 0x40f-0x410 (1)
 0x00400|                                             00|               .|        count: 0 0x40f-0x410 (1)
-       |                                               |                |        data[0:0]: 0x410-0x410 (0)
+       |                                               |                |        data[0:0]:
 0x00410|cc cc 61 31 fd 14 d0 61 16 b6 0f 9d 30 f4 1b f0|..a1...a....0...|    sync: raw bits 0x410-0x420 (16)
        |                                               |                |  blocks[0:1]: 0x420-0x639 (537)
        |                                               |                |    [0]{}: block 0x420-0x639 (537)
@@ -49,7 +49,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
        |                                               |                |          array[0:1]: 0x15-0x16 (1)
        |                                               |                |            [0]{}: block 0x15-0x16 (1)
   0x001|               00                              |     .          |              count: 0 0x15-0x16 (1)
-       |                                               |                |              data[0:0]: 0x16-0x16 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x16-0x24 (14)
        |                                               |                |            [0]{}: block 0x16-0x23 (13)
   0x001|                  06                           |      .         |              count: 3 0x16-0x17 (1)
@@ -77,7 +77,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x002|      43                                       |  C             |                    data: "C" 0x22-0x23 (1)
        |                                               |                |            [1]{}: block 0x23-0x24 (1)
   0x002|         00                                    |   .            |              count: 0 0x23-0x24 (1)
-       |                                               |                |              data[0:0]: 0x24-0x24 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x24-0x27 (3)
   0x002|            02                                 |    .           |            type: 1 0x24-0x25 (1)
        |                                               |                |            value{}: 0x25-0x27 (2)
@@ -115,7 +115,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x006|      61                                       |  a             |                  data: "a" 0x62-0x63 (1)
        |                                               |                |            [1]{}: block 0x63-0x64 (1)
   0x006|         00                                    |   .            |              count: 0 0x63-0x64 (1)
-       |                                               |                |              data[0:0]: 0x64-0x64 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x64-0x72 (14)
        |                                               |                |            [0]{}: block 0x64-0x71 (13)
   0x006|            06                                 |    .           |              count: 3 0x64-0x65 (1)
@@ -143,7 +143,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x007|43                                             |C               |                    data: "C" 0x70-0x71 (1)
        |                                               |                |            [1]{}: block 0x71-0x72 (1)
   0x007|   00                                          | .              |              count: 0 0x71-0x72 (1)
-       |                                               |                |              data[0:0]: 0x72-0x72 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x72-0x75 (3)
   0x007|      02                                       |  .             |            type: 1 0x72-0x73 (1)
        |                                               |                |            value{}: 0x73-0x75 (2)
@@ -183,7 +183,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x00b|      62                                       |  b             |                  data: "b" 0xb2-0xb3 (1)
        |                                               |                |            [1]{}: block 0xb3-0xb4 (1)
   0x00b|         00                                    |   .            |              count: 0 0xb3-0xb4 (1)
-       |                                               |                |              data[0:0]: 0xb4-0xb4 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0xb4-0xc2 (14)
        |                                               |                |            [0]{}: block 0xb4-0xc1 (13)
   0x00b|            06                                 |    .           |              count: 3 0xb4-0xb5 (1)
@@ -211,7 +211,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x00c|43                                             |C               |                    data: "C" 0xc0-0xc1 (1)
        |                                               |                |            [1]{}: block 0xc1-0xc2 (1)
   0x00c|   00                                          | .              |              count: 0 0xc1-0xc2 (1)
-       |                                               |                |              data[0:0]: 0xc2-0xc2 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0xc2-0xc5 (3)
   0x00c|      02                                       |  .             |            type: 1 0xc2-0xc3 (1)
        |                                               |                |            value{}: 0xc3-0xc5 (2)
@@ -242,7 +242,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
        |                                               |                |          array[0:1]: 0xfe-0xff (1)
        |                                               |                |            [0]{}: block 0xfe-0xff (1)
   0x00f|                                          00   |              . |              count: 0 0xfe-0xff (1)
-       |                                               |                |              data[0:0]: 0xff-0xff (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0xff-0x10d (14)
        |                                               |                |            [0]{}: block 0xff-0x10c (13)
   0x00f|                                             06|               .|              count: 3 0xff-0x100 (1)
@@ -270,7 +270,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x010|                                 43            |           C    |                    data: "C" 0x10b-0x10c (1)
        |                                               |                |            [1]{}: block 0x10c-0x10d (1)
   0x010|                                    00         |            .   |              count: 0 0x10c-0x10d (1)
-       |                                               |                |              data[0:0]: 0x10d-0x10d (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x10d-0x110 (3)
   0x010|                                       02      |             .  |            type: 1 0x10d-0x10e (1)
        |                                               |                |            value{}: 0x10e-0x110 (2)
@@ -307,7 +307,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x014|                                    61         |            a   |                  data: "a" 0x14c-0x14d (1)
        |                                               |                |            [1]{}: block 0x14d-0x14e (1)
   0x014|                                       00      |             .  |              count: 0 0x14d-0x14e (1)
-       |                                               |                |              data[0:0]: 0x14e-0x14e (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x14e-0x15c (14)
        |                                               |                |            [0]{}: block 0x14e-0x15b (13)
   0x014|                                          06   |              . |              count: 3 0x14e-0x14f (1)
@@ -335,7 +335,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x015|                              43               |          C     |                    data: "C" 0x15a-0x15b (1)
        |                                               |                |            [1]{}: block 0x15b-0x15c (1)
   0x015|                                 00            |           .    |              count: 0 0x15b-0x15c (1)
-       |                                               |                |              data[0:0]: 0x15c-0x15c (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x15c-0x15f (3)
   0x015|                                    02         |            .   |            type: 1 0x15c-0x15d (1)
        |                                               |                |            value{}: 0x15d-0x15f (2)
@@ -376,7 +376,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x019|                                       62      |             b  |                  data: "b" 0x19d-0x19e (1)
        |                                               |                |            [1]{}: block 0x19e-0x19f (1)
   0x019|                                          00   |              . |              count: 0 0x19e-0x19f (1)
-       |                                               |                |              data[0:0]: 0x19f-0x19f (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x19f-0x1ad (14)
        |                                               |                |            [0]{}: block 0x19f-0x1ac (13)
   0x019|                                             06|               .|              count: 3 0x19f-0x1a0 (1)
@@ -404,7 +404,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x01a|                                 43            |           C    |                    data: "C" 0x1ab-0x1ac (1)
        |                                               |                |            [1]{}: block 0x1ac-0x1ad (1)
   0x01a|                                    00         |            .   |              count: 0 0x1ac-0x1ad (1)
-       |                                               |                |              data[0:0]: 0x1ad-0x1ad (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x1ad-0x1b0 (3)
   0x01a|                                       02      |             .  |            type: 1 0x1ad-0x1ae (1)
        |                                               |                |            value{}: 0x1ae-0x1b0 (2)
@@ -435,7 +435,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
        |                                               |                |          array[0:1]: 0x1ea-0x1eb (1)
        |                                               |                |            [0]{}: block 0x1ea-0x1eb (1)
   0x01e|                              00               |          .     |              count: 0 0x1ea-0x1eb (1)
-       |                                               |                |              data[0:0]: 0x1eb-0x1eb (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x1eb-0x1f9 (14)
        |                                               |                |            [0]{}: block 0x1eb-0x1f8 (13)
   0x01e|                                 06            |           .    |              count: 3 0x1eb-0x1ec (1)
@@ -463,7 +463,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x01f|                     43                        |       C        |                    data: "C" 0x1f7-0x1f8 (1)
        |                                               |                |            [1]{}: block 0x1f8-0x1f9 (1)
   0x01f|                        00                     |        .       |              count: 0 0x1f8-0x1f9 (1)
-       |                                               |                |              data[0:0]: 0x1f9-0x1f9 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x1f9-0x1fc (3)
   0x01f|                           02                  |         .      |            type: 1 0x1f9-0x1fa (1)
        |                                               |                |            value{}: 0x1fa-0x1fc (2)
@@ -499,7 +499,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x023|                        61                     |        a       |                  data: "a" 0x238-0x239 (1)
        |                                               |                |            [1]{}: block 0x239-0x23a (1)
   0x023|                           00                  |         .      |              count: 0 0x239-0x23a (1)
-       |                                               |                |              data[0:0]: 0x23a-0x23a (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x23a-0x248 (14)
        |                                               |                |            [0]{}: block 0x23a-0x247 (13)
   0x023|                              06               |          .     |              count: 3 0x23a-0x23b (1)
@@ -527,7 +527,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x024|                  43                           |      C         |                    data: "C" 0x246-0x247 (1)
        |                                               |                |            [1]{}: block 0x247-0x248 (1)
   0x024|                     00                        |       .        |              count: 0 0x247-0x248 (1)
-       |                                               |                |              data[0:0]: 0x248-0x248 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x248-0x24b (3)
   0x024|                        02                     |        .       |            type: 1 0x248-0x249 (1)
        |                                               |                |            value{}: 0x249-0x24b (2)
@@ -567,7 +567,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x028|                     62                        |       b        |                  data: "b" 0x287-0x288 (1)
        |                                               |                |            [1]{}: block 0x288-0x289 (1)
   0x028|                        00                     |        .       |              count: 0 0x288-0x289 (1)
-       |                                               |                |              data[0:0]: 0x289-0x289 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x289-0x297 (14)
        |                                               |                |            [0]{}: block 0x289-0x296 (13)
   0x028|                           06                  |         .      |              count: 3 0x289-0x28a (1)
@@ -595,7 +595,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x029|               43                              |     C          |                    data: "C" 0x295-0x296 (1)
        |                                               |                |            [1]{}: block 0x296-0x297 (1)
   0x029|                  00                           |      .         |              count: 0 0x296-0x297 (1)
-       |                                               |                |              data[0:0]: 0x297-0x297 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x297-0x29a (3)
   0x029|                     02                        |       .        |            type: 1 0x297-0x298 (1)
        |                                               |                |            value{}: 0x298-0x29a (2)
@@ -625,7 +625,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
        |                                               |                |          array[0:1]: 0x2d2-0x2d3 (1)
        |                                               |                |            [0]{}: block 0x2d2-0x2d3 (1)
   0x02d|      00                                       |  .             |              count: 0 0x2d2-0x2d3 (1)
-       |                                               |                |              data[0:0]: 0x2d3-0x2d3 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          map[0:2]: 0x2d3-0x2e1 (14)
        |                                               |                |            [0]{}: block 0x2d3-0x2e0 (13)
   0x02d|         06                                    |   .            |              count: 3 0x2d3-0x2d4 (1)
@@ -653,7 +653,7 @@ $ fq 'dv({array_truncate: 25})' snappy.avro
   0x02d|                                             43|               C|                    data: "C" 0x2df-0x2e0 (1)
        |                                               |                |            [1]{}: block 0x2e0-0x2e1 (1)
   0x02e|00                                             |.               |              count: 0 0x2e0-0x2e1 (1)
-       |                                               |                |              data[0:0]: 0x2e1-0x2e1 (0)
+       |                                               |                |              data[0:0]:
        |                                               |                |          union{}: 0x2e1-0x2e4 (3)
   0x02e|   02                                          | .              |            type: 1 0x2e1-0x2e2 (1)
        |                                               |                |            value{}: 0x2e2-0x2e4 (2)

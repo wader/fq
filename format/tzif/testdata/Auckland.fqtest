@@ -361,7 +361,7 @@ $ fq -d tzif dv Auckland
 0x360|                  4e 5a 53 54 00               |      NZST.     |      [1]: "NZST" time_zone_designation 0x366-0x36b (5)
 0x360|                                 4e 5a 4d 54 00|           NZMT.|      [2]: "NZMT" time_zone_designation 0x36b-0x370 (5)
 0x370|4e 5a 44 54 00                                 |NZDT.           |      [3]: "NZDT" time_zone_designation 0x370-0x375 (5)
-     |                                               |                |    leap_second_records[0:0]: 0x375-0x375 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x375-0x37c (7)
 0x370|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0x375-0x376 (1)
 0x370|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0x376-0x377 (1)
@@ -370,7 +370,7 @@ $ fq -d tzif dv Auckland
 0x370|                           01                  |         .      |      [4]: 1 standard_wall_indicator (valid) 0x379-0x37a (1)
 0x370|                              01               |          .     |      [5]: 1 standard_wall_indicator (valid) 0x37a-0x37b (1)
 0x370|                                 00            |           .    |      [6]: 0 standard_wall_indicator (valid) 0x37b-0x37c (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x37c-0x37c (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x37c-0x3a8 (44)
 0x370|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x37c-0x380 (4)
 0x380|32                                             |2               |    ver: "2" (0x32) (valid) 0x380-0x381 (1)
@@ -732,7 +732,7 @@ $ fq -d tzif dv Auckland
 0x950|                     4e 5a 4d 54 00            |       NZMT.    |      [2]: "NZMT" time_zone_designation 0x957-0x95c (5)
 0x950|                                    4e 5a 44 54|            NZDT|      [3]: "NZDT" time_zone_designation 0x95c-0x961 (5)
 0x960|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x961-0x961 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:7]: 0x961-0x968 (7)
 0x960|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0x961-0x962 (1)
 0x960|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0x962-0x963 (1)
@@ -741,7 +741,7 @@ $ fq -d tzif dv Auckland
 0x960|               01                              |     .          |      [4]: 1 standard_wall_indicator (valid) 0x965-0x966 (1)
 0x960|                  01                           |      .         |      [5]: 1 standard_wall_indicator (valid) 0x966-0x967 (1)
 0x960|                     00                        |       .        |      [6]: 0 standard_wall_indicator (valid) 0x967-0x968 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x968-0x968 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x968-0x985 (29)
 0x960|                        0a                     |        .       |    nl1: 10 (valid) 0x968-0x969 (1)
 0x960|                           4e 5a 53 54 2d 31 32|         NZST-12|    tz_string: "NZST-12NZDT,M9.5.0,M4.1.0/3" 0x969-0x984 (27)

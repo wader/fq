@@ -126,8 +126,8 @@ $ fq -d tzif dv Urumqi
 0x110|                              58 68 46 9a      |          XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x11a-0x11e (4)
 0x110|                                          00 00|              ..|        corr: 27 0x11e-0x122 (4)
 0x120|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x122-0x122 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x122-0x122 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x122-0x14e (44)
 0x120|      54 5a 69 66                              |  TZif          |    magic: 0x545a6966 (valid) 0x122-0x126 (4)
 0x120|                  32                           |      2         |    ver: "2" (0x32) (valid) 0x126-0x127 (1)
@@ -249,8 +249,8 @@ $ fq -d tzif dv Urumqi
 0x2a0|                                    00 00 00 00|            ....|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x2ac-0x2b4 (8)
 0x2b0|58 68 46 9a                                    |XhF.            |
 0x2b0|            00 00 00 1b                        |    ....        |        corr: 27 0x2b4-0x2b8 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x2b8-0x2b8 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2b8-0x2b8 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x2b8-0x2ba (2)
 0x2b0|                        0a                     |        .       |    nl1: 10 (valid) 0x2b8-0x2b9 (1)
      |                                               |                |    tz_string: "" 0x2b9-0x2b9 (0)

@@ -319,7 +319,7 @@ $ fq -d flac dv mono24.flac
       |                                               |                |          lpc_order: 0
 0x27e0|                  10                           |      .         |          wasted_bits_flag: 0 0x27e6.7-0x27e7 (0.1)
       |                                               |                |          subframe_sample_size: 24
-      |                                               |                |          warmup_samples[0:0]: 0x27e7-0x27e7 (0)
+      |                                               |                |          warmup_samples[0:0]:
 0x27e0|                     56                        |       V        |          residual_coding_method: 5 (1) (rice2) 0x27e7-0x27e7.2 (0.2)
 0x27e0|                     56                        |       V        |          partition_order: 5 0x27e7.2-0x27e7.6 (0.4)
       |                                               |                |          rice_partitions: 32
@@ -729,7 +729,7 @@ $ fq -d flac dv mono24.flac
       |                                               |                |          lpc_order: 0
 0xaab0|                              10               |          .     |          wasted_bits_flag: 0 0xaaba.7-0xaabb (0.1)
       |                                               |                |          subframe_sample_size: 24
-      |                                               |                |          warmup_samples[0:0]: 0xaabb-0xaabb (0)
+      |                                               |                |          warmup_samples[0:0]:
 0xaab0|                                 42            |           B    |          residual_coding_method: 5 (1) (rice2) 0xaabb-0xaabb.2 (0.2)
 0xaab0|                                 42            |           B    |          partition_order: 0 0xaabb.2-0xaabb.6 (0.4)
       |                                               |                |          rice_partitions: 1

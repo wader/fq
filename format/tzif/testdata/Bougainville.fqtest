@@ -47,9 +47,9 @@ $ fq -d tzif dv Bougainville
 0x060|   2b 31 30 00                                 | +10.           |      [1]: "+10" time_zone_designation 0x61-0x65 (4)
 0x060|               2b 30 39 00                     |     +09.       |      [2]: "+09" time_zone_designation 0x65-0x69 (4)
 0x060|                           2b 31 31 00         |         +11.   |      [3]: "+11" time_zone_designation 0x69-0x6d (4)
-     |                                               |                |    leap_second_records[0:0]: 0x6d-0x6d (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x6d-0x6d (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6d-0x6d (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x6d-0x99 (44)
 0x060|                                       54 5a 69|             TZi|    magic: 0x545a6966 (valid) 0x6d-0x71 (4)
 0x070|66                                             |f               |
@@ -111,9 +111,9 @@ $ fq -d tzif dv Bougainville
 0x0f0|                              2b 30 39 00      |          +09.  |      [3]: "+09" time_zone_designation 0xfa-0xfe (4)
 0x0f0|                                          2b 31|              +1|      [4]: "+11" time_zone_designation 0xfe-0x102 (4)
 0x100|31 00                                          |1.              |
-     |                                               |                |    leap_second_records[0:0]: 0x102-0x102 (0)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x102-0x102 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x102-0x102 (0)
+     |                                               |                |    leap_second_records[0:0]:
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x102-0x10c (10)
 0x100|      0a                                       |  .             |    nl1: 10 (valid) 0x102-0x103 (1)
 0x100|         3c 2b 31 31 3e 2d 31 31               |   <+11>-11     |    tz_string: "<+11>-11" 0x103-0x10b (8)

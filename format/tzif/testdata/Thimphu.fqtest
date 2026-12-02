@@ -134,8 +134,8 @@ $ fq -d tzif dv Thimphu
 0x120|                                 58 68 46 9a   |           XhF. |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x12b-0x12f (4)
 0x120|                                             00|               .|        corr: 27 0x12f-0x133 (4)
 0x130|00 00 1b                                       |...             |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x133-0x133 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x133-0x133 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x133-0x15f (44)
 0x130|         54 5a 69 66                           |   TZif         |    magic: 0x545a6966 (valid) 0x133-0x137 (4)
 0x130|                     32                        |       2        |    ver: "2" (0x32) (valid) 0x137-0x138 (1)
@@ -278,8 +278,8 @@ $ fq -d tzif dv Thimphu
      |                                               |                |      [26]{}: leap_second_record 0x2d2-0x2de (12)
 0x2d0|      00 00 00 00 58 68 46 9a                  |  ....XhF.      |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x2d2-0x2da (8)
 0x2d0|                              00 00 00 1b      |          ....  |        corr: 27 0x2da-0x2de (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x2de-0x2de (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2de-0x2de (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x2de-0x2e0 (2)
 0x2d0|                                          0a   |              . |    nl1: 10 (valid) 0x2de-0x2df (1)
      |                                               |                |    tz_string: "" 0x2df-0x2df (0)

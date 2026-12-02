@@ -400,7 +400,7 @@ $ fq -d tzif dv Warsaw
 0x3b0|                        45 45 53 54 00         |        EEST.   |      [4]: "EEST" time_zone_designation 0x3b8-0x3bd (5)
 0x3b0|                                       45 45 54|             EET|      [5]: "EET" time_zone_designation 0x3bd-0x3c1 (4)
 0x3c0|00                                             |.               |
-     |                                               |                |    leap_second_records[0:0]: 0x3c1-0x3c1 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x3c1-0x3cc (11)
 0x3c0|   00                                          | .              |      [0]: 0 standard_wall_indicator (valid) 0x3c1-0x3c2 (1)
 0x3c0|      00                                       |  .             |      [1]: 0 standard_wall_indicator (valid) 0x3c2-0x3c3 (1)
@@ -907,7 +907,7 @@ $ fq -d tzif dv Warsaw
 0xa20|45 54 00                                       |ET.             |
 0xa20|         45 45 53 54 00                        |   EEST.        |      [4]: "EEST" time_zone_designation 0xa23-0xa28 (5)
 0xa20|                        45 45 54 00            |        EET.    |      [5]: "EET" time_zone_designation 0xa28-0xa2c (4)
-     |                                               |                |    leap_second_records[0:0]: 0xa2c-0xa2c (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0xa2c-0xa37 (11)
 0xa20|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0xa2c-0xa2d (1)
 0xa20|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0xa2d-0xa2e (1)

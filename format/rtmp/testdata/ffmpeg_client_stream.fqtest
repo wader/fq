@@ -107,7 +107,7 @@ $ fq -d rtmp dv ffmpeg_client_stream
       |                                               |                |              value: "" 0xd1-0xd1 (0)
       |                                               |                |            value{}: 0xd1-0xd2 (1)
   0x0d|   09|                                         | .|             |              type: "object_end" (9) 0xd1-0xd2 (1)
-      |                                               |                |      arguments[0:0]: 0xd2-0xd2 (0)
+      |                                               |                |      arguments[0:0]:
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [1]{}: message 0x0-0x4 (4)
       |                                               |                |      message_stream_id: 0
       |                                               |                |      message_type_id: "window_acknowledgement_size" (5)
@@ -125,7 +125,7 @@ $ fq -d rtmp dv ffmpeg_client_stream
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      command_object{}: (amf0) 0x18-0x19 (1)
   0x01|                        05|                    |        .|      |        type: "null" (5) 0x18-0x19 (1)
       |                                               |                |        value: null
-      |                                               |                |      arguments[0:0]: 0x19-0x19 (0)
+      |                                               |                |      arguments[0:0]:
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [3]{}: message 0x0-0x15 (21)
       |                                               |                |      message_stream_id: 0
       |                                               |                |      message_type_id: "command_message" (20)
@@ -140,7 +140,7 @@ $ fq -d rtmp dv ffmpeg_client_stream
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      command_object{}: (amf0) 0x14-0x15 (1)
   0x01|            05|                                |    .|          |        type: "null" (5) 0x14-0x15 (1)
       |                                               |                |        value: null
-      |                                               |                |      arguments[0:0]: 0x15-0x15 (0)
+      |                                               |                |      arguments[0:0]:
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    [4]{}: message 0x0-0x1f (31)
       |                                               |                |      message_stream_id: 0
       |                                               |                |      message_type_id: "command_message" (20)

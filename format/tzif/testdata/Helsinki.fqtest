@@ -281,7 +281,7 @@ $ fq -d tzif dv Helsinki
 0x2a0|      48 4d 54 00                              |  HMT.          |      [1]: "HMT" time_zone_designation 0x2a2-0x2a6 (4)
 0x2a0|                  45 45 53 54 00               |      EEST.     |      [2]: "EEST" time_zone_designation 0x2a6-0x2ab (5)
 0x2a0|                                 45 45 54 00   |           EET. |      [3]: "EET" time_zone_designation 0x2ab-0x2af (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2af-0x2af (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x2af-0x2b5 (6)
 0x2a0|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x2af-0x2b0 (1)
 0x2b0|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x2b0-0x2b1 (1)
@@ -639,7 +639,7 @@ $ fq -d tzif dv Helsinki
 0x730|                           45 45 53 54 00      |         EEST.  |      [2]: "EEST" time_zone_designation 0x739-0x73e (5)
 0x730|                                          45 45|              EE|      [3]: "EET" time_zone_designation 0x73e-0x742 (4)
 0x740|54 00                                          |T.              |
-     |                                               |                |    leap_second_records[0:0]: 0x742-0x742 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:6]: 0x742-0x748 (6)
 0x740|      00                                       |  .             |      [0]: 0 standard_wall_indicator (valid) 0x742-0x743 (1)
 0x740|         00                                    |   .            |      [1]: 0 standard_wall_indicator (valid) 0x743-0x744 (1)

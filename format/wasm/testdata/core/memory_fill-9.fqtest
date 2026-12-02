@@ -32,7 +32,7 @@ $ fq -d wasm dv memory_fill-9.wasm
 0x10|                  7f                           |      .         |                  [2]: "i32" (0x7f) t 0x16-0x17 (1)
     |                                               |                |              rt2{}: 0x17-0x18 (1)
 0x10|                     00                        |       .        |                n: 0 (valid) 0x17-0x18 (1)
-    |                                               |                |                x[0:0]: 0x18-0x18 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0x18-0x1d (5)
 0x10|                        03                     |        .       |      id: "function_section" (3) 0x18-0x19 (1)
 0x10|                           03                  |         .      |      size: 3 (valid) 0x19-0x1a (1)
@@ -88,7 +88,7 @@ $ fq -d wasm dv memory_fill-9.wasm
     |                                               |                |              code{}: 0x3d-0x64 (39)
     |                                               |                |                t{}: 0x3d-0x3e (1)
 0x30|                                       00      |             .  |                  n: 0 (valid) 0x3d-0x3e (1)
-    |                                               |                |                  x[0:0]: 0x3e-0x3e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:4]: 0x3e-0x64 (38)
     |                                               |                |                  [0]{}: in 0x3e-0x60 (34)
 0x30|                                          03   |              . |                    opcode: "loop" (0x3) 0x3e-0x3f (1)
@@ -157,7 +157,7 @@ $ fq -d wasm dv memory_fill-9.wasm
     |                                               |                |              code{}: 0x65-0x70 (11)
     |                                               |                |                t{}: 0x65-0x66 (1)
 0x60|               00                              |     .          |                  n: 0 (valid) 0x65-0x66 (1)
-    |                                               |                |                  x[0:0]: 0x66-0x66 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x66-0x70 (10)
     |                                               |                |                  [0]{}: in 0x66-0x68 (2)
 0x60|                  20                           |                |                    opcode: "local.get" (0x20) 0x66-0x67 (1)

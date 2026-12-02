@@ -90,7 +90,7 @@ $ fq dv zip64-offset-not-ffffffff.zip
 0x50|                                             00|               .|      relative_offset_of_local_file_header: 0 0x5f-0x63 (4)
 0x60|00 00 00                                       |...             |
 0x60|         2d                                    |   -            |      file_name: "-" 0x63-0x64 (1)
-    |                                               |                |      extra_fields[0:0]: 0x64-0x64 (0)
+    |                                               |                |      extra_fields[0:0]:
     |                                               |                |      file_comment: "" 0x64-0x64 (0)
     |                                               |                |  end_of_central_directory_record_zip64{}: 0x64-0x9c (56)
 0x60|            50 4b 06 06                        |    PK..        |    signature: raw bits (valid) 0x64-0x68 (4)
@@ -105,7 +105,7 @@ $ fq dv zip64-offset-not-ffffffff.zip
 0x80|                                    2f 00 00 00|            /...|    size_of_central_directory: 47 0x8c-0x94 (8)
 0x90|00 00 00 00                                    |....            |
 0x90|            35 00 00 00 00 00 00 00            |    5.......    |    offset_of_start_of_central_directory: 53 0x94-0x9c (8)
-    |                                               |                |    extensible_data[0:0]: 0x9c-0x9c (0)
+    |                                               |                |    extensible_data[0:0]:
     |                                               |                |  end_of_central_directory_locator{}: 0x9c-0xb0 (20)
 0x90|                                    50 4b 06 07|            PK..|    signature: raw bits (valid) 0x9c-0xa0 (4)
 0xa0|00 00 00 00                                    |....            |    disk_nr: 0 0xa0-0xa4 (4)

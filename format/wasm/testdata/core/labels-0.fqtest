@@ -14,7 +14,7 @@ $ fq -d wasm dv labels-0.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -207,7 +207,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0xcb-0xd6 (11)
      |                                               |                |                t{}: 0xcb-0xcc (1)
 0x0c0|                                 00            |           .    |                  n: 0 (valid) 0xcb-0xcc (1)
-     |                                               |                |                  x[0:0]: 0xcc-0xcc (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0xcc-0xd6 (10)
      |                                               |                |                  [0]{}: in 0xcc-0xd5 (9)
 0x0c0|                                    02         |            .   |                    opcode: "block" (0x2) 0xcc-0xcd (1)
@@ -501,7 +501,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x178-0x182 (10)
      |                                               |                |                t{}: 0x178-0x179 (1)
 0x170|                        00                     |        .       |                  n: 0 (valid) 0x178-0x179 (1)
-     |                                               |                |                  x[0:0]: 0x179-0x179 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x179-0x182 (9)
      |                                               |                |                  [0]{}: in 0x179-0x17e (5)
 0x170|                           03                  |         .      |                    opcode: "loop" (0x3) 0x179-0x17a (1)
@@ -523,7 +523,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x183-0x18e (11)
      |                                               |                |                t{}: 0x183-0x184 (1)
 0x180|         00                                    |   .            |                  n: 0 (valid) 0x183-0x184 (1)
-     |                                               |                |                  x[0:0]: 0x184-0x184 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x184-0x18e (10)
      |                                               |                |                  [0]{}: in 0x184-0x18d (9)
 0x180|            03                                 |    .           |                    opcode: "loop" (0x3) 0x184-0x185 (1)
@@ -943,7 +943,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x29b-0x2c8 (45)
      |                                               |                |                t{}: 0x29b-0x29c (1)
 0x290|                                 00            |           .    |                  n: 0 (valid) 0x29b-0x29c (1)
-     |                                               |                |                  x[0:0]: 0x29c-0x29c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x29c-0x2c8 (44)
      |                                               |                |                  [0]{}: in 0x29c-0x2c7 (43)
 0x290|                                    02         |            .   |                    opcode: "block" (0x2) 0x29c-0x29d (1)
@@ -1020,7 +1020,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x2c9-0x2e1 (24)
      |                                               |                |                t{}: 0x2c9-0x2ca (1)
 0x2c0|                           00                  |         .      |                  n: 0 (valid) 0x2c9-0x2ca (1)
-     |                                               |                |                  x[0:0]: 0x2ca-0x2ca (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x2ca-0x2e1 (23)
      |                                               |                |                  [0]{}: in 0x2ca-0x2de (20)
 0x2c0|                              02               |          .     |                    opcode: "block" (0x2) 0x2ca-0x2cb (1)
@@ -1206,7 +1206,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x339-0x34c (19)
      |                                               |                |                t{}: 0x339-0x33a (1)
 0x330|                           00                  |         .      |                  n: 0 (valid) 0x339-0x33a (1)
-     |                                               |                |                  x[0:0]: 0x33a-0x33a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x33a-0x34c (18)
      |                                               |                |                  [0]{}: in 0x33a-0x34b (17)
 0x330|                              02               |          .     |                    opcode: "block" (0x2) 0x33a-0x33b (1)
@@ -1242,7 +1242,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x34d-0x365 (24)
      |                                               |                |                t{}: 0x34d-0x34e (1)
 0x340|                                       00      |             .  |                  n: 0 (valid) 0x34d-0x34e (1)
-     |                                               |                |                  x[0:0]: 0x34e-0x34e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x34e-0x365 (23)
      |                                               |                |                  [0]{}: in 0x34e-0x364 (22)
 0x340|                                          02   |              . |                    opcode: "block" (0x2) 0x34e-0x34f (1)
@@ -1349,7 +1349,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x38b-0x3ac (33)
      |                                               |                |                t{}: 0x38b-0x38c (1)
 0x380|                                 00            |           .    |                  n: 0 (valid) 0x38b-0x38c (1)
-     |                                               |                |                  x[0:0]: 0x38c-0x38c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x38c-0x3ac (32)
      |                                               |                |                  [0]{}: in 0x38c-0x3ab (31)
 0x380|                                    02         |            .   |                    opcode: "block" (0x2) 0x38c-0x38d (1)
@@ -1408,7 +1408,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x3ad-0x3b9 (12)
      |                                               |                |                t{}: 0x3ad-0x3ae (1)
 0x3a0|                                       00      |             .  |                  n: 0 (valid) 0x3ad-0x3ae (1)
-     |                                               |                |                  x[0:0]: 0x3ae-0x3ae (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x3ae-0x3b9 (11)
      |                                               |                |                  [0]{}: in 0x3ae-0x3b8 (10)
 0x3a0|                                          02   |              . |                    opcode: "block" (0x2) 0x3ae-0x3af (1)
@@ -1433,7 +1433,7 @@ $ fq -d wasm dv labels-0.wasm
      |                                               |                |              code{}: 0x3ba-0x3cc (18)
      |                                               |                |                t{}: 0x3ba-0x3bb (1)
 0x3b0|                              00               |          .     |                  n: 0 (valid) 0x3ba-0x3bb (1)
-     |                                               |                |                  x[0:0]: 0x3bb-0x3bb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x3bb-0x3cc (17)
      |                                               |                |                  [0]{}: in 0x3bb-0x3cb (16)
 0x3b0|                                 02            |           .    |                    opcode: "block" (0x2) 0x3bb-0x3bc (1)

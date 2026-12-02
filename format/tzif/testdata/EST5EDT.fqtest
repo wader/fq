@@ -340,7 +340,7 @@ $ fq -d tzif dv EST5EDT
 0x330|                                 45 57 54 00   |           EWT. |      [2]: "EWT" time_zone_designation 0x33b-0x33f (4)
 0x330|                                             45|               E|      [3]: "EPT" time_zone_designation 0x33f-0x343 (4)
 0x340|50 54 00                                       |PT.             |
-     |                                               |                |    leap_second_records[0:0]: 0x343-0x343 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x343-0x348 (5)
 0x340|         00                                    |   .            |      [0]: 0 standard_wall_indicator (valid) 0x343-0x344 (1)
 0x340|            00                                 |    .           |      [1]: 0 standard_wall_indicator (valid) 0x344-0x345 (1)
@@ -769,7 +769,7 @@ $ fq -d tzif dv EST5EDT
 0x8d0|                        45 53 54 00            |        EST.    |      [1]: "EST" time_zone_designation 0x8d8-0x8dc (4)
 0x8d0|                                    45 57 54 00|            EWT.|      [2]: "EWT" time_zone_designation 0x8dc-0x8e0 (4)
 0x8e0|45 50 54 00                                    |EPT.            |      [3]: "EPT" time_zone_designation 0x8e0-0x8e4 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x8e4-0x8e4 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:5]: 0x8e4-0x8e9 (5)
 0x8e0|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x8e4-0x8e5 (1)
 0x8e0|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0x8e5-0x8e6 (1)

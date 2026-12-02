@@ -345,13 +345,13 @@ $ fq -d tzif dv Hobart
 0x340|                              41 45 44 54 00   |          AEDT. |      [1]: "AEDT" time_zone_designation 0x34a-0x34f (5)
 0x340|                                             41|               A|      [2]: "AEST" time_zone_designation 0x34f-0x354 (5)
 0x350|45 53 54 00                                    |EST.            |
-     |                                               |                |    leap_second_records[0:0]: 0x354-0x354 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x354-0x358 (4)
 0x350|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x354-0x355 (1)
 0x350|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x355-0x356 (1)
 0x350|                  01                           |      .         |      [2]: 1 standard_wall_indicator (valid) 0x356-0x357 (1)
 0x350|                     00                        |       .        |      [3]: 0 standard_wall_indicator (valid) 0x357-0x358 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x358-0x358 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x358-0x384 (44)
 0x350|                        54 5a 69 66            |        TZif    |    magic: 0x545a6966 (valid) 0x358-0x35c (4)
 0x350|                                    32         |            2   |    ver: "2" (0x32) (valid) 0x35c-0x35d (1)
@@ -774,13 +774,13 @@ $ fq -d tzif dv Hobart
 0x900|                              41 45 44 54 00   |          AEDT. |      [1]: "AEDT" time_zone_designation 0x90a-0x90f (5)
 0x900|                                             41|               A|      [2]: "AEST" time_zone_designation 0x90f-0x914 (5)
 0x910|45 53 54 00                                    |EST.            |
-     |                                               |                |    leap_second_records[0:0]: 0x914-0x914 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x914-0x918 (4)
 0x910|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x914-0x915 (1)
 0x910|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x915-0x916 (1)
 0x910|                  01                           |      .         |      [2]: 1 standard_wall_indicator (valid) 0x916-0x917 (1)
 0x910|                     00                        |       .        |      [3]: 0 standard_wall_indicator (valid) 0x917-0x918 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x918-0x918 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x918-0x936 (30)
 0x910|                        0a                     |        .       |    nl1: 10 (valid) 0x918-0x919 (1)
 0x910|                           41 45 53 54 2d 31 30|         AEST-10|    tz_string: "AEST-10AEDT,M10.1.0,M4.1.0/3" 0x919-0x935 (28)

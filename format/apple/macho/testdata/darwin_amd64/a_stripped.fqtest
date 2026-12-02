@@ -60,7 +60,7 @@ $ fq dv a_stripped
 0x0060|            00                                 |    .           |          fvmlib: false 0x64.6-0x64.7 (0.1)
 0x0060|            00                                 |    .           |          highvm: false 0x64.7-0x65 (0.1)
 0x0060|               00 00 00                        |     ...        |          reserved1: raw bits 0x65-0x68 (3)
-      |                                               |                |      sections[0:0]: 0x68-0x68 (0)
+      |                                               |                |      sections[0:0]:
       |                                               |                |    [1]{}: load_command 0x68-0x3ff4 (16268)
 0x0060|                        19 00 00 00            |        ....    |      cmd: "segment_64" (0x19) 0x68-0x6c (4)
 0x0060|                                    d8 01 00 00|            ....|      cmdsize: 472 0x6c-0x70 (4)
@@ -359,7 +359,7 @@ $ fq dv a_stripped
 0x03b0|                                    00         |            .   |          fvmlib: false 0x3bc.6-0x3bc.7 (0.1)
 0x03b0|                                    00         |            .   |          highvm: false 0x3bc.7-0x3bd (0.1)
 0x03b0|                                       00 00 00|             ...|          reserved1: raw bits 0x3bd-0x3c0 (3)
-      |                                               |                |      sections[0:0]: 0x3c0-0x3c0 (0)
+      |                                               |                |      sections[0:0]:
       |                                               |                |    [4]{}: load_command 0x3c0-0x3f0 (48)
 0x03c0|22 00 00 80                                    |"...            |      cmd: "dyld_info_only" (0x80000022) 0x3c0-0x3c4 (4)
 0x03c0|            30 00 00 00                        |    0...        |      cmdsize: 48 0x3c4-0x3c8 (4)

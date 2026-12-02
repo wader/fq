@@ -606,7 +606,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5ba-0x5c3 (9)
      |                                               |                |                t{}: 0x5ba-0x5bb (1)
 0x5b0|                              00               |          .     |                  n: 0 (valid) 0x5ba-0x5bb (1)
-     |                                               |                |                  x[0:0]: 0x5bb-0x5bb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5bb-0x5c3 (8)
      |                                               |                |                  [0]{}: in 0x5bb-0x5bd (2)
 0x5b0|                                 20            |                |                    opcode: "local.get" (0x20) 0x5bb-0x5bc (1)
@@ -625,7 +625,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5c4-0x5cd (9)
      |                                               |                |                t{}: 0x5c4-0x5c5 (1)
 0x5c0|            00                                 |    .           |                  n: 0 (valid) 0x5c4-0x5c5 (1)
-     |                                               |                |                  x[0:0]: 0x5c5-0x5c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5c5-0x5cd (8)
      |                                               |                |                  [0]{}: in 0x5c5-0x5c7 (2)
 0x5c0|               20                              |                |                    opcode: "local.get" (0x20) 0x5c5-0x5c6 (1)
@@ -644,7 +644,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5ce-0x5d7 (9)
      |                                               |                |                t{}: 0x5ce-0x5cf (1)
 0x5c0|                                          00   |              . |                  n: 0 (valid) 0x5ce-0x5cf (1)
-     |                                               |                |                  x[0:0]: 0x5cf-0x5cf (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5cf-0x5d7 (8)
      |                                               |                |                  [0]{}: in 0x5cf-0x5d1 (2)
 0x5c0|                                             20|                |                    opcode: "local.get" (0x20) 0x5cf-0x5d0 (1)
@@ -663,7 +663,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5d8-0x5e1 (9)
      |                                               |                |                t{}: 0x5d8-0x5d9 (1)
 0x5d0|                        00                     |        .       |                  n: 0 (valid) 0x5d8-0x5d9 (1)
-     |                                               |                |                  x[0:0]: 0x5d9-0x5d9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5d9-0x5e1 (8)
      |                                               |                |                  [0]{}: in 0x5d9-0x5db (2)
 0x5d0|                           20                  |                |                    opcode: "local.get" (0x20) 0x5d9-0x5da (1)
@@ -682,7 +682,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5e2-0x5eb (9)
      |                                               |                |                t{}: 0x5e2-0x5e3 (1)
 0x5e0|      00                                       |  .             |                  n: 0 (valid) 0x5e2-0x5e3 (1)
-     |                                               |                |                  x[0:0]: 0x5e3-0x5e3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5e3-0x5eb (8)
      |                                               |                |                  [0]{}: in 0x5e3-0x5e5 (2)
 0x5e0|         20                                    |                |                    opcode: "local.get" (0x20) 0x5e3-0x5e4 (1)
@@ -701,7 +701,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5ec-0x5f5 (9)
      |                                               |                |                t{}: 0x5ec-0x5ed (1)
 0x5e0|                                    00         |            .   |                  n: 0 (valid) 0x5ec-0x5ed (1)
-     |                                               |                |                  x[0:0]: 0x5ed-0x5ed (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5ed-0x5f5 (8)
      |                                               |                |                  [0]{}: in 0x5ed-0x5ef (2)
 0x5e0|                                       20      |                |                    opcode: "local.get" (0x20) 0x5ed-0x5ee (1)
@@ -720,7 +720,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x5f6-0x5ff (9)
      |                                               |                |                t{}: 0x5f6-0x5f7 (1)
 0x5f0|                  00                           |      .         |                  n: 0 (valid) 0x5f6-0x5f7 (1)
-     |                                               |                |                  x[0:0]: 0x5f7-0x5f7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x5f7-0x5ff (8)
      |                                               |                |                  [0]{}: in 0x5f7-0x5f9 (2)
 0x5f0|                     20                        |                |                    opcode: "local.get" (0x20) 0x5f7-0x5f8 (1)
@@ -739,7 +739,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x600-0x609 (9)
      |                                               |                |                t{}: 0x600-0x601 (1)
 0x600|00                                             |.               |                  n: 0 (valid) 0x600-0x601 (1)
-     |                                               |                |                  x[0:0]: 0x601-0x601 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x601-0x609 (8)
      |                                               |                |                  [0]{}: in 0x601-0x603 (2)
 0x600|   20                                          |                |                    opcode: "local.get" (0x20) 0x601-0x602 (1)
@@ -758,7 +758,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x60a-0x616 (12)
      |                                               |                |                t{}: 0x60a-0x60b (1)
 0x600|                              00               |          .     |                  n: 0 (valid) 0x60a-0x60b (1)
-     |                                               |                |                  x[0:0]: 0x60b-0x60b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x60b-0x616 (11)
      |                                               |                |                  [0]{}: in 0x60b-0x60d (2)
 0x600|                                 20            |                |                    opcode: "local.get" (0x20) 0x60b-0x60c (1)
@@ -782,7 +782,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x617-0x620 (9)
      |                                               |                |                t{}: 0x617-0x618 (1)
 0x610|                     00                        |       .        |                  n: 0 (valid) 0x617-0x618 (1)
-     |                                               |                |                  x[0:0]: 0x618-0x618 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x618-0x620 (8)
      |                                               |                |                  [0]{}: in 0x618-0x61a (2)
 0x610|                        20                     |                |                    opcode: "local.get" (0x20) 0x618-0x619 (1)
@@ -801,7 +801,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x621-0x62a (9)
      |                                               |                |                t{}: 0x621-0x622 (1)
 0x620|   00                                          | .              |                  n: 0 (valid) 0x621-0x622 (1)
-     |                                               |                |                  x[0:0]: 0x622-0x622 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x622-0x62a (8)
      |                                               |                |                  [0]{}: in 0x622-0x624 (2)
 0x620|      20                                       |                |                    opcode: "local.get" (0x20) 0x622-0x623 (1)
@@ -820,7 +820,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x62b-0x634 (9)
      |                                               |                |                t{}: 0x62b-0x62c (1)
 0x620|                                 00            |           .    |                  n: 0 (valid) 0x62b-0x62c (1)
-     |                                               |                |                  x[0:0]: 0x62c-0x62c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x62c-0x634 (8)
      |                                               |                |                  [0]{}: in 0x62c-0x62e (2)
 0x620|                                    20         |                |                    opcode: "local.get" (0x20) 0x62c-0x62d (1)
@@ -839,7 +839,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x635-0x63e (9)
      |                                               |                |                t{}: 0x635-0x636 (1)
 0x630|               00                              |     .          |                  n: 0 (valid) 0x635-0x636 (1)
-     |                                               |                |                  x[0:0]: 0x636-0x636 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x636-0x63e (8)
      |                                               |                |                  [0]{}: in 0x636-0x638 (2)
 0x630|                  20                           |                |                    opcode: "local.get" (0x20) 0x636-0x637 (1)
@@ -858,7 +858,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x63f-0x651 (18)
      |                                               |                |                t{}: 0x63f-0x640 (1)
 0x630|                                             00|               .|                  n: 0 (valid) 0x63f-0x640 (1)
-     |                                               |                |                  x[0:0]: 0x640-0x640 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:9]: 0x640-0x651 (17)
      |                                               |                |                  [0]{}: in 0x640-0x642 (2)
 0x640|20                                             |                |                    opcode: "local.get" (0x20) 0x640-0x641 (1)
@@ -891,7 +891,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x652-0x66d (27)
      |                                               |                |                t{}: 0x652-0x653 (1)
 0x650|      00                                       |  .             |                  n: 0 (valid) 0x652-0x653 (1)
-     |                                               |                |                  x[0:0]: 0x653-0x653 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:12]: 0x653-0x66d (26)
      |                                               |                |                  [0]{}: in 0x653-0x655 (2)
 0x650|         20                                    |                |                    opcode: "local.get" (0x20) 0x653-0x654 (1)
@@ -933,7 +933,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x66e-0x689 (27)
      |                                               |                |                t{}: 0x66e-0x66f (1)
 0x660|                                          00   |              . |                  n: 0 (valid) 0x66e-0x66f (1)
-     |                                               |                |                  x[0:0]: 0x66f-0x66f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:12]: 0x66f-0x689 (26)
      |                                               |                |                  [0]{}: in 0x66f-0x671 (2)
 0x660|                                             20|                |                    opcode: "local.get" (0x20) 0x66f-0x670 (1)
@@ -975,7 +975,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x68a-0x6a5 (27)
      |                                               |                |                t{}: 0x68a-0x68b (1)
 0x680|                              00               |          .     |                  n: 0 (valid) 0x68a-0x68b (1)
-     |                                               |                |                  x[0:0]: 0x68b-0x68b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:12]: 0x68b-0x6a5 (26)
      |                                               |                |                  [0]{}: in 0x68b-0x68d (2)
 0x680|                                 20            |                |                    opcode: "local.get" (0x20) 0x68b-0x68c (1)
@@ -1018,7 +1018,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6a6-0x6c1 (27)
      |                                               |                |                t{}: 0x6a6-0x6a7 (1)
 0x6a0|                  00                           |      .         |                  n: 0 (valid) 0x6a6-0x6a7 (1)
-     |                                               |                |                  x[0:0]: 0x6a7-0x6a7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:12]: 0x6a7-0x6c1 (26)
      |                                               |                |                  [0]{}: in 0x6a7-0x6a9 (2)
 0x6a0|                     20                        |                |                    opcode: "local.get" (0x20) 0x6a7-0x6a8 (1)
@@ -1060,7 +1060,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6c2-0x6ce (12)
      |                                               |                |                t{}: 0x6c2-0x6c3 (1)
 0x6c0|      00                                       |  .             |                  n: 0 (valid) 0x6c2-0x6c3 (1)
-     |                                               |                |                  x[0:0]: 0x6c3-0x6c3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6c3-0x6ce (11)
      |                                               |                |                  [0]{}: in 0x6c3-0x6c5 (2)
 0x6c0|         20                                    |                |                    opcode: "local.get" (0x20) 0x6c3-0x6c4 (1)
@@ -1084,7 +1084,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6cf-0x6dc (13)
      |                                               |                |                t{}: 0x6cf-0x6d0 (1)
 0x6c0|                                             00|               .|                  n: 0 (valid) 0x6cf-0x6d0 (1)
-     |                                               |                |                  x[0:0]: 0x6d0-0x6d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6d0-0x6dc (12)
      |                                               |                |                  [0]{}: in 0x6d0-0x6d2 (2)
 0x6d0|20                                             |                |                    opcode: "local.get" (0x20) 0x6d0-0x6d1 (1)
@@ -1108,7 +1108,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6dd-0x6e9 (12)
      |                                               |                |                t{}: 0x6dd-0x6de (1)
 0x6d0|                                       00      |             .  |                  n: 0 (valid) 0x6dd-0x6de (1)
-     |                                               |                |                  x[0:0]: 0x6de-0x6de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6de-0x6e9 (11)
      |                                               |                |                  [0]{}: in 0x6de-0x6e0 (2)
 0x6d0|                                          20   |                |                    opcode: "local.get" (0x20) 0x6de-0x6df (1)
@@ -1132,7 +1132,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6ea-0x6f7 (13)
      |                                               |                |                t{}: 0x6ea-0x6eb (1)
 0x6e0|                              00               |          .     |                  n: 0 (valid) 0x6ea-0x6eb (1)
-     |                                               |                |                  x[0:0]: 0x6eb-0x6eb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x6eb-0x6f7 (12)
      |                                               |                |                  [0]{}: in 0x6eb-0x6ed (2)
 0x6e0|                                 20            |                |                    opcode: "local.get" (0x20) 0x6eb-0x6ec (1)
@@ -1156,7 +1156,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x6f8-0x702 (10)
      |                                               |                |                t{}: 0x6f8-0x6f9 (1)
 0x6f0|                        00                     |        .       |                  n: 0 (valid) 0x6f8-0x6f9 (1)
-     |                                               |                |                  x[0:0]: 0x6f9-0x6f9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x6f9-0x702 (9)
      |                                               |                |                  [0]{}: in 0x6f9-0x6fb (2)
 0x6f0|                           20                  |                |                    opcode: "local.get" (0x20) 0x6f9-0x6fa (1)
@@ -1177,7 +1177,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x703-0x70e (11)
      |                                               |                |                t{}: 0x703-0x704 (1)
 0x700|         00                                    |   .            |                  n: 0 (valid) 0x703-0x704 (1)
-     |                                               |                |                  x[0:0]: 0x704-0x704 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x704-0x70e (10)
      |                                               |                |                  [0]{}: in 0x704-0x706 (2)
 0x700|            20                                 |                |                    opcode: "local.get" (0x20) 0x704-0x705 (1)
@@ -1198,7 +1198,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x70f-0x71a (11)
      |                                               |                |                t{}: 0x70f-0x710 (1)
 0x700|                                             00|               .|                  n: 0 (valid) 0x70f-0x710 (1)
-     |                                               |                |                  x[0:0]: 0x710-0x710 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:5]: 0x710-0x71a (10)
      |                                               |                |                  [0]{}: in 0x710-0x712 (2)
 0x710|20                                             |                |                    opcode: "local.get" (0x20) 0x710-0x711 (1)
@@ -1219,7 +1219,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x71b-0x727 (12)
      |                                               |                |                t{}: 0x71b-0x71c (1)
 0x710|                                 00            |           .    |                  n: 0 (valid) 0x71b-0x71c (1)
-     |                                               |                |                  x[0:0]: 0x71c-0x71c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x71c-0x727 (11)
      |                                               |                |                  [0]{}: in 0x71c-0x71e (2)
 0x710|                                    20         |                |                    opcode: "local.get" (0x20) 0x71c-0x71d (1)
@@ -1243,7 +1243,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x728-0x734 (12)
      |                                               |                |                t{}: 0x728-0x729 (1)
 0x720|                        00                     |        .       |                  n: 0 (valid) 0x728-0x729 (1)
-     |                                               |                |                  x[0:0]: 0x729-0x729 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x729-0x734 (11)
      |                                               |                |                  [0]{}: in 0x729-0x72b (2)
 0x720|                           20                  |                |                    opcode: "local.get" (0x20) 0x729-0x72a (1)
@@ -1267,7 +1267,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x735-0x741 (12)
      |                                               |                |                t{}: 0x735-0x736 (1)
 0x730|               00                              |     .          |                  n: 0 (valid) 0x735-0x736 (1)
-     |                                               |                |                  x[0:0]: 0x736-0x736 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x736-0x741 (11)
      |                                               |                |                  [0]{}: in 0x736-0x738 (2)
 0x730|                  20                           |                |                    opcode: "local.get" (0x20) 0x736-0x737 (1)
@@ -1291,7 +1291,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x742-0x74a (8)
      |                                               |                |                t{}: 0x742-0x743 (1)
 0x740|      00                                       |  .             |                  n: 0 (valid) 0x742-0x743 (1)
-     |                                               |                |                  x[0:0]: 0x743-0x743 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x743-0x74a (7)
      |                                               |                |                  [0]{}: in 0x743-0x745 (2)
 0x740|         20                                    |                |                    opcode: "local.get" (0x20) 0x743-0x744 (1)
@@ -1309,7 +1309,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x74b-0x754 (9)
      |                                               |                |                t{}: 0x74b-0x74c (1)
 0x740|                                 00            |           .    |                  n: 0 (valid) 0x74b-0x74c (1)
-     |                                               |                |                  x[0:0]: 0x74c-0x74c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x74c-0x754 (8)
      |                                               |                |                  [0]{}: in 0x74c-0x74e (2)
 0x740|                                    20         |                |                    opcode: "local.get" (0x20) 0x74c-0x74d (1)
@@ -1327,7 +1327,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x755-0x75e (9)
      |                                               |                |                t{}: 0x755-0x756 (1)
 0x750|               00                              |     .          |                  n: 0 (valid) 0x755-0x756 (1)
-     |                                               |                |                  x[0:0]: 0x756-0x756 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x756-0x75e (8)
      |                                               |                |                  [0]{}: in 0x756-0x758 (2)
 0x750|                  20                           |                |                    opcode: "local.get" (0x20) 0x756-0x757 (1)
@@ -1345,7 +1345,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x75f-0x768 (9)
      |                                               |                |                t{}: 0x75f-0x760 (1)
 0x750|                                             00|               .|                  n: 0 (valid) 0x75f-0x760 (1)
-     |                                               |                |                  x[0:0]: 0x760-0x760 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x760-0x768 (8)
      |                                               |                |                  [0]{}: in 0x760-0x762 (2)
 0x760|20                                             |                |                    opcode: "local.get" (0x20) 0x760-0x761 (1)
@@ -1363,7 +1363,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x769-0x775 (12)
      |                                               |                |                t{}: 0x769-0x76a (1)
 0x760|                           00                  |         .      |                  n: 0 (valid) 0x769-0x76a (1)
-     |                                               |                |                  x[0:0]: 0x76a-0x76a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x76a-0x775 (11)
      |                                               |                |                  [0]{}: in 0x76a-0x76c (2)
 0x760|                              20               |                |                    opcode: "local.get" (0x20) 0x76a-0x76b (1)
@@ -1387,7 +1387,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x776-0x782 (12)
      |                                               |                |                t{}: 0x776-0x777 (1)
 0x770|                  00                           |      .         |                  n: 0 (valid) 0x776-0x777 (1)
-     |                                               |                |                  x[0:0]: 0x777-0x777 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x777-0x782 (11)
      |                                               |                |                  [0]{}: in 0x777-0x779 (2)
 0x770|                     20                        |                |                    opcode: "local.get" (0x20) 0x777-0x778 (1)
@@ -1411,7 +1411,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x783-0x78f (12)
      |                                               |                |                t{}: 0x783-0x784 (1)
 0x780|         00                                    |   .            |                  n: 0 (valid) 0x783-0x784 (1)
-     |                                               |                |                  x[0:0]: 0x784-0x784 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x784-0x78f (11)
      |                                               |                |                  [0]{}: in 0x784-0x786 (2)
 0x780|            20                                 |                |                    opcode: "local.get" (0x20) 0x784-0x785 (1)
@@ -1435,7 +1435,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x790-0x79c (12)
      |                                               |                |                t{}: 0x790-0x791 (1)
 0x790|00                                             |.               |                  n: 0 (valid) 0x790-0x791 (1)
-     |                                               |                |                  x[0:0]: 0x791-0x791 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x791-0x79c (11)
      |                                               |                |                  [0]{}: in 0x791-0x793 (2)
 0x790|   20                                          |                |                    opcode: "local.get" (0x20) 0x791-0x792 (1)
@@ -1459,7 +1459,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x79d-0x7a9 (12)
      |                                               |                |                t{}: 0x79d-0x79e (1)
 0x790|                                       00      |             .  |                  n: 0 (valid) 0x79d-0x79e (1)
-     |                                               |                |                  x[0:0]: 0x79e-0x79e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x79e-0x7a9 (11)
      |                                               |                |                  [0]{}: in 0x79e-0x7a0 (2)
 0x790|                                          20   |                |                    opcode: "local.get" (0x20) 0x79e-0x79f (1)
@@ -1483,7 +1483,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7aa-0x7b6 (12)
      |                                               |                |                t{}: 0x7aa-0x7ab (1)
 0x7a0|                              00               |          .     |                  n: 0 (valid) 0x7aa-0x7ab (1)
-     |                                               |                |                  x[0:0]: 0x7ab-0x7ab (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x7ab-0x7b6 (11)
      |                                               |                |                  [0]{}: in 0x7ab-0x7ad (2)
 0x7a0|                                 20            |                |                    opcode: "local.get" (0x20) 0x7ab-0x7ac (1)
@@ -1507,7 +1507,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7b7-0x7c0 (9)
      |                                               |                |                t{}: 0x7b7-0x7b8 (1)
 0x7b0|                     00                        |       .        |                  n: 0 (valid) 0x7b7-0x7b8 (1)
-     |                                               |                |                  x[0:0]: 0x7b8-0x7b8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7b8-0x7c0 (8)
      |                                               |                |                  [0]{}: in 0x7b8-0x7ba (2)
 0x7b0|                        20                     |                |                    opcode: "local.get" (0x20) 0x7b8-0x7b9 (1)
@@ -1525,7 +1525,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7c1-0x7ce (13)
      |                                               |                |                t{}: 0x7c1-0x7c2 (1)
 0x7c0|   00                                          | .              |                  n: 0 (valid) 0x7c1-0x7c2 (1)
-     |                                               |                |                  x[0:0]: 0x7c2-0x7c2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x7c2-0x7ce (12)
      |                                               |                |                  [0]{}: in 0x7c2-0x7c4 (2)
 0x7c0|      20                                       |                |                    opcode: "local.get" (0x20) 0x7c2-0x7c3 (1)
@@ -1549,7 +1549,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7cf-0x7dc (13)
      |                                               |                |                t{}: 0x7cf-0x7d0 (1)
 0x7c0|                                             00|               .|                  n: 0 (valid) 0x7cf-0x7d0 (1)
-     |                                               |                |                  x[0:0]: 0x7d0-0x7d0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:6]: 0x7d0-0x7dc (12)
      |                                               |                |                  [0]{}: in 0x7d0-0x7d2 (2)
 0x7d0|20                                             |                |                    opcode: "local.get" (0x20) 0x7d0-0x7d1 (1)
@@ -1573,7 +1573,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7dd-0x7e6 (9)
      |                                               |                |                t{}: 0x7dd-0x7de (1)
 0x7d0|                                       00      |             .  |                  n: 0 (valid) 0x7dd-0x7de (1)
-     |                                               |                |                  x[0:0]: 0x7de-0x7de (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7de-0x7e6 (8)
      |                                               |                |                  [0]{}: in 0x7de-0x7e0 (2)
 0x7d0|                                          20   |                |                    opcode: "local.get" (0x20) 0x7de-0x7df (1)
@@ -1591,7 +1591,7 @@ $ fq -d wasm dv simd_splat-2.wasm
      |                                               |                |              code{}: 0x7e7-0x7f0 (9)
      |                                               |                |                t{}: 0x7e7-0x7e8 (1)
 0x7e0|                     00                        |       .        |                  n: 0 (valid) 0x7e7-0x7e8 (1)
-     |                                               |                |                  x[0:0]: 0x7e8-0x7e8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x7e8-0x7f0 (8)
      |                                               |                |                  [0]{}: in 0x7e8-0x7ea (2)
 0x7e0|                        20                     |                |                    opcode: "local.get" (0x20) 0x7e8-0x7e9 (1)

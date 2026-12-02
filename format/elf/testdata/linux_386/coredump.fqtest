@@ -118,7 +118,7 @@ $ fq -d elf dv coredump
 0x00cd0|                        0c 00 00 00 84 9c f9 f7|        ........|          desc: raw bits 0xcd8-0xd08 (48)
 0x00ce0|ff ff 0f 00 51 00 00 00 0d 00 00 00 00 00 00 00|....Q...........|
 *      |until 0xd07.7 (48)                             |                |
-       |                                               |                |    [1]{}: program_header 0x54-0x1000 (4012)
+       |                                               |                |    [1]{}: program_header 0x54-0x74 (32)
 0x00050|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x54-0x58 (4)
 0x00050|                        00 10 00 00            |        ....    |      offset: 0x1000 0x58-0x5c (4)
 0x00050|                                    00 b0 5b 56|            ..[V|      vaddr: 0x565bb000 0x5c-0x60 (4)
@@ -133,7 +133,7 @@ $ fq -d elf dv coredump
 0x00060|                                       00 00 00|             ...|        unused1: 0 0x6d-0x70 (3)
 0x00070|00 10 00 00                                    |....            |      align: 4096 0x70-0x74 (4)
        |                                               |                |      data: raw bits 0x1000-0x1000 (0)
-       |                                               |                |    [2]{}: program_header 0x74-0x1000 (3980)
+       |                                               |                |    [2]{}: program_header 0x74-0x94 (32)
 0x00070|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x74-0x78 (4)
 0x00070|                        00 10 00 00            |        ....    |      offset: 0x1000 0x78-0x7c (4)
 0x00070|                                    00 c0 5b 56|            ..[V|      vaddr: 0x565bc000 0x7c-0x80 (4)
@@ -148,7 +148,7 @@ $ fq -d elf dv coredump
 0x00080|                                       00 00 00|             ...|        unused1: 0 0x8d-0x90 (3)
 0x00090|00 10 00 00                                    |....            |      align: 4096 0x90-0x94 (4)
        |                                               |                |      data: raw bits 0x1000-0x1000 (0)
-       |                                               |                |    [3]{}: program_header 0x94-0x1000 (3948)
+       |                                               |                |    [3]{}: program_header 0x94-0xb4 (32)
 0x00090|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x94-0x98 (4)
 0x00090|                        00 10 00 00            |        ....    |      offset: 0x1000 0x98-0x9c (4)
 0x00090|                                    00 d0 5b 56|            ..[V|      vaddr: 0x565bd000 0x9c-0xa0 (4)
@@ -195,7 +195,7 @@ $ fq -d elf dv coredump
 0x000f0|00 10 00 00                                    |....            |      align: 4096 0xf0-0xf4 (4)
 0x02000|00 f0 5b 56 00 00 00 00 00 00 00 00 00 00 00 00|..[V............|      data: raw bits 0x2000-0x3000 (4096)
 *      |until 0x2fff.7 (4096)                          |                |
-       |                                               |                |    [6]{}: program_header 0xf4-0x3000 (12044)
+       |                                               |                |    [6]{}: program_header 0xf4-0x114 (32)
 0x000f0|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0xf4-0xf8 (4)
 0x000f0|                        00 30 00 00            |        .0..    |      offset: 0x3000 0xf8-0xfc (4)
 0x000f0|                                    00 f0 de 56|            ...V|      vaddr: 0x56def000 0xfc-0x100 (4)
@@ -258,7 +258,7 @@ $ fq -d elf dv coredump
 0x00170|00 10 00 00                                    |....            |      align: 4096 0x170-0x174 (4)
 0x08000|7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00|.ELF............|      data: raw bits 0x8000-0xa000 (8192)
 *      |until 0x9fff.7 (8192)                          |                |
-       |                                               |                |    [10]{}: program_header 0x174-0xa000 (40588)
+       |                                               |                |    [10]{}: program_header 0x174-0x194 (32)
 0x00170|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x174-0x178 (4)
 0x00170|                        00 a0 00 00            |        ....    |      offset: 0xa000 0x178-0x17c (4)
 0x00170|                                    00 20 f0 f7|            . ..|      vaddr: 0xf7f02000 0x17c-0x180 (4)
@@ -273,7 +273,7 @@ $ fq -d elf dv coredump
 0x00180|                                       00 00 00|             ...|        unused1: 0 0x18d-0x190 (3)
 0x00190|00 10 00 00                                    |....            |      align: 4096 0x190-0x194 (4)
        |                                               |                |      data: raw bits 0xa000-0xa000 (0)
-       |                                               |                |    [11]{}: program_header 0x194-0xa000 (40556)
+       |                                               |                |    [11]{}: program_header 0x194-0x1b4 (32)
 0x00190|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x194-0x198 (4)
 0x00190|                        00 a0 00 00            |        ....    |      offset: 0xa000 0x198-0x19c (4)
 0x00190|                                    00 40 f1 f7|            .@..|      vaddr: 0xf7f14000 0x19c-0x1a0 (4)
@@ -288,7 +288,7 @@ $ fq -d elf dv coredump
 0x001a0|                                       00 00 00|             ...|        unused1: 0 0x1ad-0x1b0 (3)
 0x001b0|00 10 00 00                                    |....            |      align: 4096 0x1b0-0x1b4 (4)
        |                                               |                |      data: raw bits 0xa000-0xa000 (0)
-       |                                               |                |    [12]{}: program_header 0x1b4-0xa000 (40524)
+       |                                               |                |    [12]{}: program_header 0x1b4-0x1d4 (32)
 0x001b0|            01 00 00 00                        |    ....        |      type: "load" (1) (Loadable segment) 0x1b4-0x1b8 (4)
 0x001b0|                        00 a0 00 00            |        ....    |      offset: 0xa000 0x1b8-0x1bc (4)
 0x001b0|                                    00 30 f6 f7|            .0..|      vaddr: 0xf7f63000 0x1bc-0x1c0 (4)
@@ -367,7 +367,7 @@ $ fq -d elf dv coredump
 0x00250|00 10 00 00                                    |....            |      align: 4096 0x250-0x254 (4)
 0x0e000|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|      data: raw bits 0xe000-0x2f000 (135168)
 *      |until 0x2efff.7 (end) (135168)                 |                |
-       |                                               |                |  section_headers[0:0]: 0x254-0x254 (0)
+       |                                               |                |  section_headers[0:0]:
 0x00d00|                        00 00 00 00 00 00 00 00|        ........|  gap0: raw bits 0xd08-0x1000 (760)
 0x00d10|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
 *      |until 0xfff.7 (760)                            |                |

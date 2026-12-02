@@ -130,8 +130,8 @@ $ fq -d tzif dv Caracas
      |                                               |                |      [26]{}: leap_second_record 0x144-0x14c (8)
 0x140|            58 68 46 9a                        |    XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x144-0x148 (4)
 0x140|                        00 00 00 1b            |        ....    |        corr: 27 0x148-0x14c (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x14c-0x14c (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x14c-0x14c (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x14c-0x178 (44)
 0x140|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x14c-0x150 (4)
 0x150|32                                             |2               |    ver: "2" (0x32) (valid) 0x150-0x151 (1)
@@ -269,8 +269,8 @@ $ fq -d tzif dv Caracas
      |                                               |                |      [26]{}: leap_second_record 0x310-0x31c (12)
 0x310|00 00 00 00 58 68 46 9a                        |....XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x310-0x318 (8)
 0x310|                        00 00 00 1b            |        ....    |        corr: 27 0x318-0x31c (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x31c-0x31c (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x31c-0x31c (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x31c-0x31e (2)
 0x310|                                    0a         |            .   |    nl1: 10 (valid) 0x31c-0x31d (1)
      |                                               |                |    tz_string: "" 0x31d-0x31d (0)

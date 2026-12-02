@@ -291,13 +291,13 @@ $ fq -d tzif dv Cairo
 0x2c0|4d 54 00                                       |MT.             |
 0x2c0|         45 45 53 54 00                        |   EEST.        |      [1]: "EEST" time_zone_designation 0x2c3-0x2c8 (5)
 0x2c0|                        45 45 54 00            |        EET.    |      [2]: "EET" time_zone_designation 0x2c8-0x2cc (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2cc-0x2cc (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x2cc-0x2d0 (4)
 0x2c0|                                    00         |            .   |      [0]: 0 standard_wall_indicator (valid) 0x2cc-0x2cd (1)
 0x2c0|                                       00      |             .  |      [1]: 0 standard_wall_indicator (valid) 0x2cd-0x2ce (1)
 0x2c0|                                          00   |              . |      [2]: 0 standard_wall_indicator (valid) 0x2ce-0x2cf (1)
 0x2c0|                                             01|               .|      [3]: 1 standard_wall_indicator (valid) 0x2cf-0x2d0 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2d0-0x2d0 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2d0-0x2fc (44)
 0x2d0|54 5a 69 66                                    |TZif            |    magic: 0x545a6966 (valid) 0x2d0-0x2d4 (4)
 0x2d0|            32                                 |    2           |    ver: "2" (0x32) (valid) 0x2d4-0x2d5 (1)
@@ -653,13 +653,13 @@ $ fq -d tzif dv Cairo
 0x780|                                             45|               E|      [1]: "EEST" time_zone_designation 0x78f-0x794 (5)
 0x790|45 53 54 00                                    |EST.            |
 0x790|            45 45 54 00                        |    EET.        |      [2]: "EET" time_zone_designation 0x794-0x798 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x798-0x798 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x798-0x79c (4)
 0x790|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x798-0x799 (1)
 0x790|                           00                  |         .      |      [1]: 0 standard_wall_indicator (valid) 0x799-0x79a (1)
 0x790|                              00               |          .     |      [2]: 0 standard_wall_indicator (valid) 0x79a-0x79b (1)
 0x790|                                 01            |           .    |      [3]: 1 standard_wall_indicator (valid) 0x79b-0x79c (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x79c-0x79c (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x79c-0x7a3 (7)
 0x790|                                    0a         |            .   |    nl1: 10 (valid) 0x79c-0x79d (1)
 0x790|                                       45 45 54|             EET|    tz_string: "EET-2" 0x79d-0x7a2 (5)

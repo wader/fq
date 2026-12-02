@@ -317,8 +317,8 @@ $ fq -d tzif dv Grand_Turk
      |                                               |                |      [26]{}: leap_second_record 0x2e7-0x2ef (8)
 0x2e0|                     58 68 46 9a               |       XhF.     |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x2e7-0x2eb (4)
 0x2e0|                                 00 00 00 1b   |           .... |        corr: 27 0x2eb-0x2ef (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x2ef-0x2ef (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2ef-0x2ef (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2ef-0x31b (44)
 0x2e0|                                             54|               T|    magic: 0x545a6966 (valid) 0x2ef-0x2f3 (4)
 0x2f0|5a 69 66                                       |Zif             |
@@ -688,8 +688,8 @@ $ fq -d tzif dv Grand_Turk
 0x790|                              00 00 00 00 58 68|          ....Xh|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x79a-0x7a2 (8)
 0x7a0|46 9a                                          |F.              |
 0x7a0|      00 00 00 1b                              |  ....          |        corr: 27 0x7a2-0x7a6 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x7a6-0x7a6 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x7a6-0x7a6 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x7a6-0x7a8 (2)
 0x7a0|                  0a                           |      .         |    nl1: 10 (valid) 0x7a6-0x7a7 (1)
      |                                               |                |    tz_string: "" 0x7a7-0x7a7 (0)

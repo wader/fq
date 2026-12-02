@@ -96,8 +96,8 @@ $ fq -d hevc_dcr dv hevc_dcr_regression0
   0x01|   00                                          | .              |                [4]: 0 reserved_zero_2bits 0x11.2-0x11.4 (0.2)
   0x01|   00                                          | .              |                [5]: 0 reserved_zero_2bits 0x11.4-0x11.6 (0.2)
   0x01|   00                                          | .              |                [6]: 0 reserved_zero_2bits 0x11.6-0x12 (0.2)
-      |                                               |                |              sub_layers[0:1]: 0x12-0x12 (0)
-      |                                               |                |                [0]{}: sub_layer 0x12-0x12 (0)
+      |                                               |                |              sub_layers[0:1]:
+      |                                               |                |                [0]{}: sub_layer
   0x01|      15                                       |  .             |              vps_sub_layer_ordering_info_present_flag: false 0x12-0x12.1 (0.1)
       |                                               |                |              vps_sub_layer_ordering_infos[0:1]: 0x12.1-0x13.2 (1.1)
       |                                               |                |                [0]{}: sps_sub_layer_ordering_info 0x12.1-0x13.2 (1.1)
@@ -186,8 +186,8 @@ $ fq -d hevc_dcr dv hevc_dcr_regression0
   0x00|                                          00   |              . |                [4]: 0 reserved_zero_2bits 0xe.2-0xe.4 (0.2)
   0x00|                                          00   |              . |                [5]: 0 reserved_zero_2bits 0xe.4-0xe.6 (0.2)
   0x00|                                          00   |              . |                [6]: 0 reserved_zero_2bits 0xe.6-0xf (0.2)
-      |                                               |                |              sub_layers[0:1]: 0xf-0xf (0)
-      |                                               |                |                [0]{}: sub_layer 0xf-0xf (0)
+      |                                               |                |              sub_layers[0:1]:
+      |                                               |                |                [0]{}: sub_layer
   0x00|                                             a0|               .|              sps_seq_parameter_set_id: 0 0xf-0xf.1 (0.1)
   0x00|                                             a0|               .|              chroma_format_idc: "4:2:0" (1) 0xf.1-0xf.4 (0.3)
   0x00|                                             a0|               .|              pic_width_in_luma_samples: 1920 0xf.4-0x12.1 (2.5)

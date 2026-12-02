@@ -144,8 +144,8 @@ $ fq -d tzif dv Dhaka
      |                                               |                |      [26]{}: leap_second_record 0x164-0x16c (8)
 0x160|            58 68 46 9a                        |    XhF.        |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x164-0x168 (4)
 0x160|                        00 00 00 1b            |        ....    |        corr: 27 0x168-0x16c (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x16c-0x16c (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x16c-0x16c (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x16c-0x198 (44)
 0x160|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0x16c-0x170 (4)
 0x170|32                                             |2               |    ver: "2" (0x32) (valid) 0x170-0x171 (1)
@@ -298,8 +298,8 @@ $ fq -d tzif dv Dhaka
      |                                               |                |      [26]{}: leap_second_record 0x358-0x364 (12)
 0x350|                        00 00 00 00 58 68 46 9a|        ....XhF.|        occur: "2017-01-01T00:00:26Z" (1483228826) 0x358-0x360 (8)
 0x360|00 00 00 1b                                    |....            |        corr: 27 0x360-0x364 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x364-0x364 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x364-0x364 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x364-0x366 (2)
 0x360|            0a                                 |    .           |    nl1: 10 (valid) 0x364-0x365 (1)
      |                                               |                |    tz_string: "" 0x365-0x365 (0)

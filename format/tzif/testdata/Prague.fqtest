@@ -340,7 +340,7 @@ $ fq -d tzif dv Prague
 0x320|                                 43 45 53 54 00|           CEST.|      [1]: "CEST" time_zone_designation 0x32b-0x330 (5)
 0x330|43 45 54 00                                    |CET.            |      [2]: "CET" time_zone_designation 0x330-0x334 (4)
 0x330|            47 4d 54 00                        |    GMT.        |      [3]: "GMT" time_zone_designation 0x334-0x338 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x338-0x338 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:8]: 0x338-0x340 (8)
 0x330|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0x338-0x339 (1)
 0x330|                           00                  |         .      |      [1]: 0 standard_wall_indicator (valid) 0x339-0x33a (1)
@@ -778,7 +778,7 @@ $ fq -d tzif dv Prague
 0x8c0|      43 45 53 54 00                           |  CEST.         |      [2]: "CEST" time_zone_designation 0x8c2-0x8c7 (5)
 0x8c0|                     43 45 54 00               |       CET.     |      [3]: "CET" time_zone_designation 0x8c7-0x8cb (4)
 0x8c0|                                 47 4d 54 00   |           GMT. |      [4]: "GMT" time_zone_designation 0x8cb-0x8cf (4)
-     |                                               |                |    leap_second_records[0:0]: 0x8cf-0x8cf (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:9]: 0x8cf-0x8d8 (9)
 0x8c0|                                             00|               .|      [0]: 0 standard_wall_indicator (valid) 0x8cf-0x8d0 (1)
 0x8d0|00                                             |.               |      [1]: 0 standard_wall_indicator (valid) 0x8d0-0x8d1 (1)

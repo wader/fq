@@ -364,7 +364,7 @@ $ fq dv libbbb.so
 0x04370|            00                                 |    .           |              fvmlib: false 0x4374.6-0x4374.7 (0.1)
 0x04370|            00                                 |    .           |              highvm: false 0x4374.7-0x4375 (0.1)
 0x04370|               00 00 00                        |     ...        |              reserved1: raw bits 0x4375-0x4378 (3)
-       |                                               |                |          sections[0:0]: 0x4378-0x4378 (0)
+       |                                               |                |          sections[0:0]:
        |                                               |                |        [3]{}: load_command 0x4378-0x43a0 (40)
 0x04370|                        0d 00 00 00            |        ....    |          cmd: "id_dylib" (0xd) 0x4378-0x437c (4)
 0x04370|                                    28 00 00 00|            (...|          cmdsize: 40 0x437c-0x4380 (4)
@@ -858,7 +858,7 @@ $ fq dv libbbb.so
 0x103b0|                                    00         |            .   |              fvmlib: false 0x103bc.6-0x103bc.7 (0.1)
 0x103b0|                                    00         |            .   |              highvm: false 0x103bc.7-0x103bd (0.1)
 0x103b0|                                       00 00 00|             ...|              reserved1: raw bits 0x103bd-0x103c0 (3)
-       |                                               |                |          sections[0:0]: 0x103c0-0x103c0 (0)
+       |                                               |                |          sections[0:0]:
        |                                               |                |        [4]{}: load_command 0x103c0-0x103e8 (40)
 0x103c0|0d 00 00 00                                    |....            |          cmd: "id_dylib" (0xd) 0x103c0-0x103c4 (4)
 0x103c0|            28 00 00 00                        |    (...        |          cmdsize: 40 0x103c4-0x103c8 (4)

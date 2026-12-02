@@ -20,7 +20,7 @@ $ fq -d wasm dv memory_copy-17.wasm
 0x00|                                             7f|               .|                  [2]: "i32" (0x7f) t 0xf-0x10 (1)
     |                                               |                |              rt2{}: 0x10-0x11 (1)
 0x10|00                                             |.               |                n: 0 (valid) 0x10-0x11 (1)
-    |                                               |                |                x[0:0]: 0x11-0x11 (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [1]{}: ft 0x11-0x16 (5)
 0x10|   60                                          | `              |              tag: 0x60 (valid) 0x11-0x12 (1)
     |                                               |                |              rt1{}: 0x12-0x14 (2)
@@ -91,7 +91,7 @@ $ fq -d wasm dv memory_copy-17.wasm
     |                                               |                |              code{}: 0x3d-0x49 (12)
     |                                               |                |                t{}: 0x3d-0x3e (1)
 0x30|                                       00      |             .  |                  n: 0 (valid) 0x3d-0x3e (1)
-    |                                               |                |                  x[0:0]: 0x3e-0x3e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x3e-0x49 (11)
     |                                               |                |                  [0]{}: in 0x3e-0x40 (2)
 0x30|                                          20   |                |                    opcode: "local.get" (0x20) 0x3e-0x3f (1)
@@ -114,7 +114,7 @@ $ fq -d wasm dv memory_copy-17.wasm
     |                                               |                |              code{}: 0x4a-0x51 (7)
     |                                               |                |                t{}: 0x4a-0x4b (1)
 0x40|                              00               |          .     |                  n: 0 (valid) 0x4a-0x4b (1)
-    |                                               |                |                  x[0:0]: 0x4b-0x4b (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x4b-0x51 (6)
     |                                               |                |                  [0]{}: in 0x4b-0x4d (2)
 0x40|                                 20            |                |                    opcode: "local.get" (0x20) 0x4b-0x4c (1)

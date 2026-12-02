@@ -76,13 +76,13 @@ $ fq -d tzif dv Eucla
 0x0a0|                                    2b 30 39 34|            +094|      [1]: "+0945" time_zone_designation 0xac-0xb2 (6)
 0x0b0|35 00                                          |5.              |
 0x0b0|      2b 30 38 34 35 00                        |  +0845.        |      [2]: "+0845" time_zone_designation 0xb2-0xb8 (6)
-     |                                               |                |    leap_second_records[0:0]: 0xb8-0xb8 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0xb8-0xbc (4)
 0x0b0|                        00                     |        .       |      [0]: 0 standard_wall_indicator (valid) 0xb8-0xb9 (1)
 0x0b0|                           01                  |         .      |      [1]: 1 standard_wall_indicator (valid) 0xb9-0xba (1)
 0x0b0|                              01               |          .     |      [2]: 1 standard_wall_indicator (valid) 0xba-0xbb (1)
 0x0b0|                                 00            |           .    |      [3]: 0 standard_wall_indicator (valid) 0xbb-0xbc (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0xbc-0xbc (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0xbc-0xe8 (44)
 0x0b0|                                    54 5a 69 66|            TZif|    magic: 0x545a6966 (valid) 0xbc-0xc0 (4)
 0x0c0|32                                             |2               |    ver: "2" (0x32) (valid) 0xc0-0xc1 (1)
@@ -159,13 +159,13 @@ $ fq -d tzif dv Eucla
 0x1b0|                        2b 30 39 34 35 00      |        +0945.  |      [1]: "+0945" time_zone_designation 0x1b8-0x1be (6)
 0x1b0|                                          2b 30|              +0|      [2]: "+0845" time_zone_designation 0x1be-0x1c4 (6)
 0x1c0|38 34 35 00                                    |845.            |
-     |                                               |                |    leap_second_records[0:0]: 0x1c4-0x1c4 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x1c4-0x1c8 (4)
 0x1c0|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0x1c4-0x1c5 (1)
 0x1c0|               01                              |     .          |      [1]: 1 standard_wall_indicator (valid) 0x1c5-0x1c6 (1)
 0x1c0|                  01                           |      .         |      [2]: 1 standard_wall_indicator (valid) 0x1c6-0x1c7 (1)
 0x1c0|                     00                        |       .        |      [3]: 0 standard_wall_indicator (valid) 0x1c7-0x1c8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1c8-0x1c8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x1c8-0x1d6 (14)
 0x1c0|                        0a                     |        .       |    nl1: 10 (valid) 0x1c8-0x1c9 (1)
 0x1c0|                           3c 2b 30 38 34 35 3e|         <+0845>|    tz_string: "<+0845>-8:45" 0x1c9-0x1d5 (12)

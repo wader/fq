@@ -124,7 +124,7 @@ $ fq -d wasm dv simd_splat-1.wasm
      |                                               |                |              code{}: 0xb1-0xc3 (18)
      |                                               |                |                t{}: 0xb1-0xb2 (1)
 0x0b0|   00                                          | .              |                  n: 0 (valid) 0xb1-0xb2 (1)
-     |                                               |                |                  x[0:0]: 0xb2-0xb2 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xb2-0xc3 (17)
      |                                               |                |                  [0]{}: in 0xb2-0xb4 (2)
 0x0b0|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0xb2-0xb3 (1)
@@ -157,7 +157,7 @@ $ fq -d wasm dv simd_splat-1.wasm
      |                                               |                |              code{}: 0xc4-0xd6 (18)
      |                                               |                |                t{}: 0xc4-0xc5 (1)
 0x0c0|            00                                 |    .           |                  n: 0 (valid) 0xc4-0xc5 (1)
-     |                                               |                |                  x[0:0]: 0xc5-0xc5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xc5-0xd6 (17)
      |                                               |                |                  [0]{}: in 0xc5-0xc7 (2)
 0x0c0|               41                              |     A          |                    opcode: "i32.const" (0x41) 0xc5-0xc6 (1)
@@ -190,7 +190,7 @@ $ fq -d wasm dv simd_splat-1.wasm
      |                                               |                |              code{}: 0xd7-0xe9 (18)
      |                                               |                |                t{}: 0xd7-0xd8 (1)
 0x0d0|                     00                        |       .        |                  n: 0 (valid) 0xd7-0xd8 (1)
-     |                                               |                |                  x[0:0]: 0xd8-0xd8 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xd8-0xe9 (17)
      |                                               |                |                  [0]{}: in 0xd8-0xda (2)
 0x0d0|                        41                     |        A       |                    opcode: "i32.const" (0x41) 0xd8-0xd9 (1)
@@ -223,7 +223,7 @@ $ fq -d wasm dv simd_splat-1.wasm
      |                                               |                |              code{}: 0xea-0xfc (18)
      |                                               |                |                t{}: 0xea-0xeb (1)
 0x0e0|                              00               |          .     |                  n: 0 (valid) 0xea-0xeb (1)
-     |                                               |                |                  x[0:0]: 0xeb-0xeb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xeb-0xfc (17)
      |                                               |                |                  [0]{}: in 0xeb-0xed (2)
 0x0e0|                                 41            |           A    |                    opcode: "i32.const" (0x41) 0xeb-0xec (1)
@@ -256,7 +256,7 @@ $ fq -d wasm dv simd_splat-1.wasm
      |                                               |                |              code{}: 0xfd-0x10f (18)
      |                                               |                |                t{}: 0xfd-0xfe (1)
 0x0f0|                                       00      |             .  |                  n: 0 (valid) 0xfd-0xfe (1)
-     |                                               |                |                  x[0:0]: 0xfe-0xfe (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:7]: 0xfe-0x10f (17)
      |                                               |                |                  [0]{}: in 0xfe-0x100 (2)
 0x0f0|                                          41   |              A |                    opcode: "i32.const" (0x41) 0xfe-0xff (1)

@@ -290,7 +290,7 @@ $ fq -d tzif dv Barnaul
 0x2a0|                                 01            |           .    |      [7]: 1 standard_wall_indicator (valid) 0x2ab-0x2ac (1)
 0x2a0|                                    00         |            .   |      [8]: 0 standard_wall_indicator (valid) 0x2ac-0x2ad (1)
 0x2a0|                                       01      |             .  |      [9]: 1 standard_wall_indicator (valid) 0x2ad-0x2ae (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2ae-0x2ae (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2ae-0x2da (44)
 0x2a0|                                          54 5a|              TZ|    magic: 0x545a6966 (valid) 0x2ae-0x2b2 (4)
 0x2b0|69 66                                          |if              |
@@ -639,7 +639,7 @@ $ fq -d tzif dv Barnaul
 0x6d0|               01                              |     .          |      [7]: 1 standard_wall_indicator (valid) 0x6d5-0x6d6 (1)
 0x6d0|                  00                           |      .         |      [8]: 0 standard_wall_indicator (valid) 0x6d6-0x6d7 (1)
 0x6d0|                     01                        |       .        |      [9]: 1 standard_wall_indicator (valid) 0x6d7-0x6d8 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x6d8-0x6d8 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x6d8-0x6da (2)
 0x6d0|                        0a                     |        .       |    nl1: 10 (valid) 0x6d8-0x6d9 (1)
      |                                               |                |    tz_string: "" 0x6d9-0x6d9 (0)

@@ -14,10 +14,10 @@ $ fq -d wasm dv memory_copy-3.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xe (1)
 0x00|                                       00      |             .  |                n: 0 (valid) 0xd-0xe (1)
-    |                                               |                |                x[0:0]: 0xe-0xe (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |            [1]{}: ft 0xe-0x13 (5)
 0x00|                                          60   |              ` |              tag: 0x60 (valid) 0xe-0xf (1)
     |                                               |                |              rt1{}: 0xf-0x11 (2)
@@ -89,7 +89,7 @@ $ fq -d wasm dv memory_copy-3.wasm
     |                                               |                |              code{}: 0x40-0x4c (12)
     |                                               |                |                t{}: 0x40-0x41 (1)
 0x40|00                                             |.               |                  n: 0 (valid) 0x40-0x41 (1)
-    |                                               |                |                  x[0:0]: 0x41-0x41 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:5]: 0x41-0x4c (11)
     |                                               |                |                  [0]{}: in 0x41-0x43 (2)
 0x40|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x41-0x42 (1)
@@ -112,7 +112,7 @@ $ fq -d wasm dv memory_copy-3.wasm
     |                                               |                |              code{}: 0x4d-0x54 (7)
     |                                               |                |                t{}: 0x4d-0x4e (1)
 0x40|                                       00      |             .  |                  n: 0 (valid) 0x4d-0x4e (1)
-    |                                               |                |                  x[0:0]: 0x4e-0x4e (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:3]: 0x4e-0x54 (6)
     |                                               |                |                  [0]{}: in 0x4e-0x50 (2)
 0x40|                                          20   |                |                    opcode: "local.get" (0x20) 0x4e-0x4f (1)

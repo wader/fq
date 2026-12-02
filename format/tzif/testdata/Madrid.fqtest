@@ -393,7 +393,7 @@ $ fq -d tzif dv Madrid
 0x3a0|                              43 45 53 54 00   |          CEST. |      [4]: "CEST" time_zone_designation 0x3aa-0x3af (5)
 0x3a0|                                             43|               C|      [5]: "CET" time_zone_designation 0x3af-0x3b3 (4)
 0x3b0|45 54 00                                       |ET.             |
-     |                                               |                |    leap_second_records[0:0]: 0x3b3-0x3b3 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0x3b3-0x3be (11)
 0x3b0|         00                                    |   .            |      [0]: 0 standard_wall_indicator (valid) 0x3b3-0x3b4 (1)
 0x3b0|            00                                 |    .           |      [1]: 0 standard_wall_indicator (valid) 0x3b4-0x3b5 (1)
@@ -895,7 +895,7 @@ $ fq -d tzif dv Madrid
 0x9f0|                  57 45 4d 54 00               |      WEMT.     |      [3]: "WEMT" time_zone_designation 0x9f6-0x9fb (5)
 0x9f0|                                 43 45 53 54 00|           CEST.|      [4]: "CEST" time_zone_designation 0x9fb-0xa00 (5)
 0xa00|43 45 54 00                                    |CET.            |      [5]: "CET" time_zone_designation 0xa00-0xa04 (4)
-     |                                               |                |    leap_second_records[0:0]: 0xa04-0xa04 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:11]: 0xa04-0xa0f (11)
 0xa00|            00                                 |    .           |      [0]: 0 standard_wall_indicator (valid) 0xa04-0xa05 (1)
 0xa00|               00                              |     .          |      [1]: 0 standard_wall_indicator (valid) 0xa05-0xa06 (1)

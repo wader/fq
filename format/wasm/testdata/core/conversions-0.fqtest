@@ -453,7 +453,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x304-0x309 (5)
      |                                               |                |                t{}: 0x304-0x305 (1)
 0x300|            00                                 |    .           |                  n: 0 (valid) 0x304-0x305 (1)
-     |                                               |                |                  x[0:0]: 0x305-0x305 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x305-0x309 (4)
      |                                               |                |                  [0]{}: in 0x305-0x307 (2)
 0x300|               20                              |                |                    opcode: "local.get" (0x20) 0x305-0x306 (1)
@@ -467,7 +467,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x30a-0x30f (5)
      |                                               |                |                t{}: 0x30a-0x30b (1)
 0x300|                              00               |          .     |                  n: 0 (valid) 0x30a-0x30b (1)
-     |                                               |                |                  x[0:0]: 0x30b-0x30b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x30b-0x30f (4)
      |                                               |                |                  [0]{}: in 0x30b-0x30d (2)
 0x300|                                 20            |                |                    opcode: "local.get" (0x20) 0x30b-0x30c (1)
@@ -481,7 +481,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x310-0x315 (5)
      |                                               |                |                t{}: 0x310-0x311 (1)
 0x310|00                                             |.               |                  n: 0 (valid) 0x310-0x311 (1)
-     |                                               |                |                  x[0:0]: 0x311-0x311 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x311-0x315 (4)
      |                                               |                |                  [0]{}: in 0x311-0x313 (2)
 0x310|   20                                          |                |                    opcode: "local.get" (0x20) 0x311-0x312 (1)
@@ -495,7 +495,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x316-0x31b (5)
      |                                               |                |                t{}: 0x316-0x317 (1)
 0x310|                  00                           |      .         |                  n: 0 (valid) 0x316-0x317 (1)
-     |                                               |                |                  x[0:0]: 0x317-0x317 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x317-0x31b (4)
      |                                               |                |                  [0]{}: in 0x317-0x319 (2)
 0x310|                     20                        |                |                    opcode: "local.get" (0x20) 0x317-0x318 (1)
@@ -509,7 +509,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x31c-0x321 (5)
      |                                               |                |                t{}: 0x31c-0x31d (1)
 0x310|                                    00         |            .   |                  n: 0 (valid) 0x31c-0x31d (1)
-     |                                               |                |                  x[0:0]: 0x31d-0x31d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x31d-0x321 (4)
      |                                               |                |                  [0]{}: in 0x31d-0x31f (2)
 0x310|                                       20      |                |                    opcode: "local.get" (0x20) 0x31d-0x31e (1)
@@ -523,7 +523,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x322-0x327 (5)
      |                                               |                |                t{}: 0x322-0x323 (1)
 0x320|      00                                       |  .             |                  n: 0 (valid) 0x322-0x323 (1)
-     |                                               |                |                  x[0:0]: 0x323-0x323 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x323-0x327 (4)
      |                                               |                |                  [0]{}: in 0x323-0x325 (2)
 0x320|         20                                    |                |                    opcode: "local.get" (0x20) 0x323-0x324 (1)
@@ -537,7 +537,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x328-0x32d (5)
      |                                               |                |                t{}: 0x328-0x329 (1)
 0x320|                        00                     |        .       |                  n: 0 (valid) 0x328-0x329 (1)
-     |                                               |                |                  x[0:0]: 0x329-0x329 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x329-0x32d (4)
      |                                               |                |                  [0]{}: in 0x329-0x32b (2)
 0x320|                           20                  |                |                    opcode: "local.get" (0x20) 0x329-0x32a (1)
@@ -551,7 +551,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x32e-0x333 (5)
      |                                               |                |                t{}: 0x32e-0x32f (1)
 0x320|                                          00   |              . |                  n: 0 (valid) 0x32e-0x32f (1)
-     |                                               |                |                  x[0:0]: 0x32f-0x32f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x32f-0x333 (4)
      |                                               |                |                  [0]{}: in 0x32f-0x331 (2)
 0x320|                                             20|                |                    opcode: "local.get" (0x20) 0x32f-0x330 (1)
@@ -565,7 +565,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x334-0x339 (5)
      |                                               |                |                t{}: 0x334-0x335 (1)
 0x330|            00                                 |    .           |                  n: 0 (valid) 0x334-0x335 (1)
-     |                                               |                |                  x[0:0]: 0x335-0x335 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x335-0x339 (4)
      |                                               |                |                  [0]{}: in 0x335-0x337 (2)
 0x330|               20                              |                |                    opcode: "local.get" (0x20) 0x335-0x336 (1)
@@ -579,7 +579,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x33a-0x33f (5)
      |                                               |                |                t{}: 0x33a-0x33b (1)
 0x330|                              00               |          .     |                  n: 0 (valid) 0x33a-0x33b (1)
-     |                                               |                |                  x[0:0]: 0x33b-0x33b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x33b-0x33f (4)
      |                                               |                |                  [0]{}: in 0x33b-0x33d (2)
 0x330|                                 20            |                |                    opcode: "local.get" (0x20) 0x33b-0x33c (1)
@@ -593,7 +593,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x340-0x345 (5)
      |                                               |                |                t{}: 0x340-0x341 (1)
 0x340|00                                             |.               |                  n: 0 (valid) 0x340-0x341 (1)
-     |                                               |                |                  x[0:0]: 0x341-0x341 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x341-0x345 (4)
      |                                               |                |                  [0]{}: in 0x341-0x343 (2)
 0x340|   20                                          |                |                    opcode: "local.get" (0x20) 0x341-0x342 (1)
@@ -607,7 +607,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x346-0x34c (6)
      |                                               |                |                t{}: 0x346-0x347 (1)
 0x340|                  00                           |      .         |                  n: 0 (valid) 0x346-0x347 (1)
-     |                                               |                |                  x[0:0]: 0x347-0x347 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x347-0x34c (5)
      |                                               |                |                  [0]{}: in 0x347-0x349 (2)
 0x340|                     20                        |                |                    opcode: "local.get" (0x20) 0x347-0x348 (1)
@@ -622,7 +622,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x34d-0x353 (6)
      |                                               |                |                t{}: 0x34d-0x34e (1)
 0x340|                                       00      |             .  |                  n: 0 (valid) 0x34d-0x34e (1)
-     |                                               |                |                  x[0:0]: 0x34e-0x34e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x34e-0x353 (5)
      |                                               |                |                  [0]{}: in 0x34e-0x350 (2)
 0x340|                                          20   |                |                    opcode: "local.get" (0x20) 0x34e-0x34f (1)
@@ -637,7 +637,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x354-0x35a (6)
      |                                               |                |                t{}: 0x354-0x355 (1)
 0x350|            00                                 |    .           |                  n: 0 (valid) 0x354-0x355 (1)
-     |                                               |                |                  x[0:0]: 0x355-0x355 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x355-0x35a (5)
      |                                               |                |                  [0]{}: in 0x355-0x357 (2)
 0x350|               20                              |                |                    opcode: "local.get" (0x20) 0x355-0x356 (1)
@@ -652,7 +652,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x35b-0x361 (6)
      |                                               |                |                t{}: 0x35b-0x35c (1)
 0x350|                                 00            |           .    |                  n: 0 (valid) 0x35b-0x35c (1)
-     |                                               |                |                  x[0:0]: 0x35c-0x35c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x35c-0x361 (5)
      |                                               |                |                  [0]{}: in 0x35c-0x35e (2)
 0x350|                                    20         |                |                    opcode: "local.get" (0x20) 0x35c-0x35d (1)
@@ -667,7 +667,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x362-0x368 (6)
      |                                               |                |                t{}: 0x362-0x363 (1)
 0x360|      00                                       |  .             |                  n: 0 (valid) 0x362-0x363 (1)
-     |                                               |                |                  x[0:0]: 0x363-0x363 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x363-0x368 (5)
      |                                               |                |                  [0]{}: in 0x363-0x365 (2)
 0x360|         20                                    |                |                    opcode: "local.get" (0x20) 0x363-0x364 (1)
@@ -682,7 +682,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x369-0x36f (6)
      |                                               |                |                t{}: 0x369-0x36a (1)
 0x360|                           00                  |         .      |                  n: 0 (valid) 0x369-0x36a (1)
-     |                                               |                |                  x[0:0]: 0x36a-0x36a (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x36a-0x36f (5)
      |                                               |                |                  [0]{}: in 0x36a-0x36c (2)
 0x360|                              20               |                |                    opcode: "local.get" (0x20) 0x36a-0x36b (1)
@@ -697,7 +697,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x370-0x376 (6)
      |                                               |                |                t{}: 0x370-0x371 (1)
 0x370|00                                             |.               |                  n: 0 (valid) 0x370-0x371 (1)
-     |                                               |                |                  x[0:0]: 0x371-0x371 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x371-0x376 (5)
      |                                               |                |                  [0]{}: in 0x371-0x373 (2)
 0x370|   20                                          |                |                    opcode: "local.get" (0x20) 0x371-0x372 (1)
@@ -712,7 +712,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x377-0x37d (6)
      |                                               |                |                t{}: 0x377-0x378 (1)
 0x370|                     00                        |       .        |                  n: 0 (valid) 0x377-0x378 (1)
-     |                                               |                |                  x[0:0]: 0x378-0x378 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x378-0x37d (5)
      |                                               |                |                  [0]{}: in 0x378-0x37a (2)
 0x370|                        20                     |                |                    opcode: "local.get" (0x20) 0x378-0x379 (1)
@@ -727,7 +727,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x37e-0x383 (5)
      |                                               |                |                t{}: 0x37e-0x37f (1)
 0x370|                                          00   |              . |                  n: 0 (valid) 0x37e-0x37f (1)
-     |                                               |                |                  x[0:0]: 0x37f-0x37f (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x37f-0x383 (4)
      |                                               |                |                  [0]{}: in 0x37f-0x381 (2)
 0x370|                                             20|                |                    opcode: "local.get" (0x20) 0x37f-0x380 (1)
@@ -741,7 +741,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x384-0x389 (5)
      |                                               |                |                t{}: 0x384-0x385 (1)
 0x380|            00                                 |    .           |                  n: 0 (valid) 0x384-0x385 (1)
-     |                                               |                |                  x[0:0]: 0x385-0x385 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x385-0x389 (4)
      |                                               |                |                  [0]{}: in 0x385-0x387 (2)
 0x380|               20                              |                |                    opcode: "local.get" (0x20) 0x385-0x386 (1)
@@ -755,7 +755,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x38a-0x38f (5)
      |                                               |                |                t{}: 0x38a-0x38b (1)
 0x380|                              00               |          .     |                  n: 0 (valid) 0x38a-0x38b (1)
-     |                                               |                |                  x[0:0]: 0x38b-0x38b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x38b-0x38f (4)
      |                                               |                |                  [0]{}: in 0x38b-0x38d (2)
 0x380|                                 20            |                |                    opcode: "local.get" (0x20) 0x38b-0x38c (1)
@@ -769,7 +769,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x390-0x395 (5)
      |                                               |                |                t{}: 0x390-0x391 (1)
 0x390|00                                             |.               |                  n: 0 (valid) 0x390-0x391 (1)
-     |                                               |                |                  x[0:0]: 0x391-0x391 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x391-0x395 (4)
      |                                               |                |                  [0]{}: in 0x391-0x393 (2)
 0x390|   20                                          |                |                    opcode: "local.get" (0x20) 0x391-0x392 (1)
@@ -783,7 +783,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x396-0x39b (5)
      |                                               |                |                t{}: 0x396-0x397 (1)
 0x390|                  00                           |      .         |                  n: 0 (valid) 0x396-0x397 (1)
-     |                                               |                |                  x[0:0]: 0x397-0x397 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x397-0x39b (4)
      |                                               |                |                  [0]{}: in 0x397-0x399 (2)
 0x390|                     20                        |                |                    opcode: "local.get" (0x20) 0x397-0x398 (1)
@@ -797,7 +797,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x39c-0x3a1 (5)
      |                                               |                |                t{}: 0x39c-0x39d (1)
 0x390|                                    00         |            .   |                  n: 0 (valid) 0x39c-0x39d (1)
-     |                                               |                |                  x[0:0]: 0x39d-0x39d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x39d-0x3a1 (4)
      |                                               |                |                  [0]{}: in 0x39d-0x39f (2)
 0x390|                                       20      |                |                    opcode: "local.get" (0x20) 0x39d-0x39e (1)
@@ -811,7 +811,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3a2-0x3a7 (5)
      |                                               |                |                t{}: 0x3a2-0x3a3 (1)
 0x3a0|      00                                       |  .             |                  n: 0 (valid) 0x3a2-0x3a3 (1)
-     |                                               |                |                  x[0:0]: 0x3a3-0x3a3 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3a3-0x3a7 (4)
      |                                               |                |                  [0]{}: in 0x3a3-0x3a5 (2)
 0x3a0|         20                                    |                |                    opcode: "local.get" (0x20) 0x3a3-0x3a4 (1)
@@ -825,7 +825,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3a8-0x3ad (5)
      |                                               |                |                t{}: 0x3a8-0x3a9 (1)
 0x3a0|                        00                     |        .       |                  n: 0 (valid) 0x3a8-0x3a9 (1)
-     |                                               |                |                  x[0:0]: 0x3a9-0x3a9 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3a9-0x3ad (4)
      |                                               |                |                  [0]{}: in 0x3a9-0x3ab (2)
 0x3a0|                           20                  |                |                    opcode: "local.get" (0x20) 0x3a9-0x3aa (1)
@@ -839,7 +839,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3ae-0x3b3 (5)
      |                                               |                |                t{}: 0x3ae-0x3af (1)
 0x3a0|                                          00   |              . |                  n: 0 (valid) 0x3ae-0x3af (1)
-     |                                               |                |                  x[0:0]: 0x3af-0x3af (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3af-0x3b3 (4)
      |                                               |                |                  [0]{}: in 0x3af-0x3b1 (2)
 0x3a0|                                             20|                |                    opcode: "local.get" (0x20) 0x3af-0x3b0 (1)
@@ -853,7 +853,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3b4-0x3b9 (5)
      |                                               |                |                t{}: 0x3b4-0x3b5 (1)
 0x3b0|            00                                 |    .           |                  n: 0 (valid) 0x3b4-0x3b5 (1)
-     |                                               |                |                  x[0:0]: 0x3b5-0x3b5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3b5-0x3b9 (4)
      |                                               |                |                  [0]{}: in 0x3b5-0x3b7 (2)
 0x3b0|               20                              |                |                    opcode: "local.get" (0x20) 0x3b5-0x3b6 (1)
@@ -867,7 +867,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3ba-0x3bf (5)
      |                                               |                |                t{}: 0x3ba-0x3bb (1)
 0x3b0|                              00               |          .     |                  n: 0 (valid) 0x3ba-0x3bb (1)
-     |                                               |                |                  x[0:0]: 0x3bb-0x3bb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3bb-0x3bf (4)
      |                                               |                |                  [0]{}: in 0x3bb-0x3bd (2)
 0x3b0|                                 20            |                |                    opcode: "local.get" (0x20) 0x3bb-0x3bc (1)
@@ -881,7 +881,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3c0-0x3c5 (5)
      |                                               |                |                t{}: 0x3c0-0x3c1 (1)
 0x3c0|00                                             |.               |                  n: 0 (valid) 0x3c0-0x3c1 (1)
-     |                                               |                |                  x[0:0]: 0x3c1-0x3c1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3c1-0x3c5 (4)
      |                                               |                |                  [0]{}: in 0x3c1-0x3c3 (2)
 0x3c0|   20                                          |                |                    opcode: "local.get" (0x20) 0x3c1-0x3c2 (1)
@@ -895,7 +895,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3c6-0x3cb (5)
      |                                               |                |                t{}: 0x3c6-0x3c7 (1)
 0x3c0|                  00                           |      .         |                  n: 0 (valid) 0x3c6-0x3c7 (1)
-     |                                               |                |                  x[0:0]: 0x3c7-0x3c7 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3c7-0x3cb (4)
      |                                               |                |                  [0]{}: in 0x3c7-0x3c9 (2)
 0x3c0|                     20                        |                |                    opcode: "local.get" (0x20) 0x3c7-0x3c8 (1)
@@ -909,7 +909,7 @@ $ fq -d wasm dv conversions-0.wasm
      |                                               |                |              code{}: 0x3cc-0x3d1 (5)
      |                                               |                |                t{}: 0x3cc-0x3cd (1)
 0x3c0|                                    00         |            .   |                  n: 0 (valid) 0x3cc-0x3cd (1)
-     |                                               |                |                  x[0:0]: 0x3cd-0x3cd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:3]: 0x3cd-0x3d1 (4)
      |                                               |                |                  [0]{}: in 0x3cd-0x3cf (2)
 0x3c0|                                       20      |                |                    opcode: "local.get" (0x20) 0x3cd-0x3ce (1)

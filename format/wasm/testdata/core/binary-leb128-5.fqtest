@@ -32,4 +32,4 @@ $ fq -d wasm dv binary-leb128-5.wasm
 0x10|            0b                                 |    .           |                  opcode: "end" (0xb) 0x14-0x15 (1)
     |                                               |                |              y{}: 0x15-0x16 (1)
 0x10|               00|                             |     .|         |                n: 0 (valid) 0x15-0x16 (1)
-    |                                               |                |                x[0:0]: 0x16-0x16 (0)
+    |                                               |                |                x[0:0]:

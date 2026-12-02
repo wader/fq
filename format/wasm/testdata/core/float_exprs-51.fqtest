@@ -55,7 +55,7 @@ $ fq -d wasm dv float_exprs-51.wasm
     |                                               |                |              code{}: 0x2a-0x3c (18)
     |                                               |                |                t{}: 0x2a-0x2b (1)
 0x20|                              00               |          .     |                  n: 0 (valid) 0x2a-0x2b (1)
-    |                                               |                |                  x[0:0]: 0x2b-0x2b (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:7]: 0x2b-0x3c (17)
     |                                               |                |                  [0]{}: in 0x2b-0x2d (2)
 0x20|                                 20            |                |                    opcode: "local.get" (0x20) 0x2b-0x2c (1)

@@ -18,7 +18,7 @@ $ fq -d wasm dv binary-leb128-11.wasm
 0x00|                                       7f      |             .  |                  [0]: "i32" (0x7f) t 0xd-0xe (1)
     |                                               |                |              rt2{}: 0xe-0xf (1)
 0x00|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-    |                                               |                |                x[0:0]: 0xf-0xf (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |    [1]{}: section 0xf-0x27 (24)
 0x00|                                             02|               .|      id: "import_section" (2) 0xf-0x10 (1)
 0x10|16                                             |.               |      size: 22 (valid) 0x10-0x11 (1)

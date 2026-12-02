@@ -307,13 +307,13 @@ $ fq -d tzif dv MET
 0x2e0|                                    4d 45 53 54|            MEST|      [0]: "MEST" time_zone_designation 0x2ec-0x2f1 (5)
 0x2f0|00                                             |.               |
 0x2f0|   4d 45 54 00                                 | MET.           |      [1]: "MET" time_zone_designation 0x2f1-0x2f5 (4)
-     |                                               |                |    leap_second_records[0:0]: 0x2f5-0x2f5 (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x2f5-0x2f9 (4)
 0x2f0|               00                              |     .          |      [0]: 0 standard_wall_indicator (valid) 0x2f5-0x2f6 (1)
 0x2f0|                  00                           |      .         |      [1]: 0 standard_wall_indicator (valid) 0x2f6-0x2f7 (1)
 0x2f0|                     01                        |       .        |      [2]: 1 standard_wall_indicator (valid) 0x2f7-0x2f8 (1)
 0x2f0|                        01                     |        .       |      [3]: 1 standard_wall_indicator (valid) 0x2f8-0x2f9 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x2f9-0x2f9 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x2f9-0x325 (44)
 0x2f0|                           54 5a 69 66         |         TZif   |    magic: 0x545a6966 (valid) 0x2f9-0x2fd (4)
 0x2f0|                                       32      |             2  |    ver: "2" (0x32) (valid) 0x2fd-0x2fe (1)
@@ -692,13 +692,13 @@ $ fq -d tzif dv MET
      |                                               |                |    time_zone_designations[0:2]: 0x805-0x80e (9)
 0x800|               4d 45 53 54 00                  |     MEST.      |      [0]: "MEST" time_zone_designation 0x805-0x80a (5)
 0x800|                              4d 45 54 00      |          MET.  |      [1]: "MET" time_zone_designation 0x80a-0x80e (4)
-     |                                               |                |    leap_second_records[0:0]: 0x80e-0x80e (0)
+     |                                               |                |    leap_second_records[0:0]:
      |                                               |                |    standard_wall_indicators[0:4]: 0x80e-0x812 (4)
 0x800|                                          00   |              . |      [0]: 0 standard_wall_indicator (valid) 0x80e-0x80f (1)
 0x800|                                             00|               .|      [1]: 0 standard_wall_indicator (valid) 0x80f-0x810 (1)
 0x810|01                                             |.               |      [2]: 1 standard_wall_indicator (valid) 0x810-0x811 (1)
 0x810|   01                                          | .              |      [3]: 1 standard_wall_indicator (valid) 0x811-0x812 (1)
-     |                                               |                |    ut_local_indicators[0:0]: 0x812-0x812 (0)
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x812-0x82e (28)
 0x810|      0a                                       |  .             |    nl1: 10 (valid) 0x812-0x813 (1)
 0x810|         4d 45 54 2d 31 4d 45 53 54 2c 4d 33 2e|   MET-1MEST,M3.|    tz_string: "MET-1MEST,M3.5.0,M10.5.0/3" 0x813-0x82d (26)

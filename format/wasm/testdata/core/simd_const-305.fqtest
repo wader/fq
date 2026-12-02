@@ -14,7 +14,7 @@ $ fq -d wasm dv simd_const-305.wasm
 0x000|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
      |                                               |                |              rt1{}: 0xc-0xd (1)
 0x000|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-     |                                               |                |                x[0:0]: 0xd-0xd (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |              rt2{}: 0xd-0xf (2)
 0x000|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
      |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -220,7 +220,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x15b-0x16f (20)
      |                                               |                |                t{}: 0x15b-0x15c (1)
 0x150|                                 00            |           .    |                  n: 0 (valid) 0x15b-0x15c (1)
-     |                                               |                |                  x[0:0]: 0x15c-0x15c (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x15c-0x16f (19)
      |                                               |                |                  [0]{}: in 0x15c-0x16e (18)
 0x150|                                    fd         |            .   |                    opcode: "vector" (0xfd) 0x15c-0x15d (1)
@@ -234,7 +234,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x170-0x184 (20)
      |                                               |                |                t{}: 0x170-0x171 (1)
 0x170|00                                             |.               |                  n: 0 (valid) 0x170-0x171 (1)
-     |                                               |                |                  x[0:0]: 0x171-0x171 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x171-0x184 (19)
      |                                               |                |                  [0]{}: in 0x171-0x183 (18)
 0x170|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x171-0x172 (1)
@@ -248,7 +248,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x185-0x199 (20)
      |                                               |                |                t{}: 0x185-0x186 (1)
 0x180|               00                              |     .          |                  n: 0 (valid) 0x185-0x186 (1)
-     |                                               |                |                  x[0:0]: 0x186-0x186 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x186-0x199 (19)
      |                                               |                |                  [0]{}: in 0x186-0x198 (18)
 0x180|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x186-0x187 (1)
@@ -262,7 +262,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x19a-0x1ae (20)
      |                                               |                |                t{}: 0x19a-0x19b (1)
 0x190|                              00               |          .     |                  n: 0 (valid) 0x19a-0x19b (1)
-     |                                               |                |                  x[0:0]: 0x19b-0x19b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x19b-0x1ae (19)
      |                                               |                |                  [0]{}: in 0x19b-0x1ad (18)
 0x190|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x19b-0x19c (1)
@@ -276,7 +276,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x1af-0x1c3 (20)
      |                                               |                |                t{}: 0x1af-0x1b0 (1)
 0x1a0|                                             00|               .|                  n: 0 (valid) 0x1af-0x1b0 (1)
-     |                                               |                |                  x[0:0]: 0x1b0-0x1b0 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1b0-0x1c3 (19)
      |                                               |                |                  [0]{}: in 0x1b0-0x1c2 (18)
 0x1b0|fd                                             |.               |                    opcode: "vector" (0xfd) 0x1b0-0x1b1 (1)
@@ -290,7 +290,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x1c4-0x1d8 (20)
      |                                               |                |                t{}: 0x1c4-0x1c5 (1)
 0x1c0|            00                                 |    .           |                  n: 0 (valid) 0x1c4-0x1c5 (1)
-     |                                               |                |                  x[0:0]: 0x1c5-0x1c5 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1c5-0x1d8 (19)
      |                                               |                |                  [0]{}: in 0x1c5-0x1d7 (18)
 0x1c0|               fd                              |     .          |                    opcode: "vector" (0xfd) 0x1c5-0x1c6 (1)
@@ -304,7 +304,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x1d9-0x1ed (20)
      |                                               |                |                t{}: 0x1d9-0x1da (1)
 0x1d0|                           00                  |         .      |                  n: 0 (valid) 0x1d9-0x1da (1)
-     |                                               |                |                  x[0:0]: 0x1da-0x1da (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1da-0x1ed (19)
      |                                               |                |                  [0]{}: in 0x1da-0x1ec (18)
 0x1d0|                              fd               |          .     |                    opcode: "vector" (0xfd) 0x1da-0x1db (1)
@@ -318,7 +318,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x1ee-0x202 (20)
      |                                               |                |                t{}: 0x1ee-0x1ef (1)
 0x1e0|                                          00   |              . |                  n: 0 (valid) 0x1ee-0x1ef (1)
-     |                                               |                |                  x[0:0]: 0x1ef-0x1ef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x1ef-0x202 (19)
      |                                               |                |                  [0]{}: in 0x1ef-0x201 (18)
 0x1e0|                                             fd|               .|                    opcode: "vector" (0xfd) 0x1ef-0x1f0 (1)
@@ -332,7 +332,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x203-0x217 (20)
      |                                               |                |                t{}: 0x203-0x204 (1)
 0x200|         00                                    |   .            |                  n: 0 (valid) 0x203-0x204 (1)
-     |                                               |                |                  x[0:0]: 0x204-0x204 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x204-0x217 (19)
      |                                               |                |                  [0]{}: in 0x204-0x216 (18)
 0x200|            fd                                 |    .           |                    opcode: "vector" (0xfd) 0x204-0x205 (1)
@@ -346,7 +346,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x218-0x22c (20)
      |                                               |                |                t{}: 0x218-0x219 (1)
 0x210|                        00                     |        .       |                  n: 0 (valid) 0x218-0x219 (1)
-     |                                               |                |                  x[0:0]: 0x219-0x219 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x219-0x22c (19)
      |                                               |                |                  [0]{}: in 0x219-0x22b (18)
 0x210|                           fd                  |         .      |                    opcode: "vector" (0xfd) 0x219-0x21a (1)
@@ -360,7 +360,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x22d-0x241 (20)
      |                                               |                |                t{}: 0x22d-0x22e (1)
 0x220|                                       00      |             .  |                  n: 0 (valid) 0x22d-0x22e (1)
-     |                                               |                |                  x[0:0]: 0x22e-0x22e (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x22e-0x241 (19)
      |                                               |                |                  [0]{}: in 0x22e-0x240 (18)
 0x220|                                          fd   |              . |                    opcode: "vector" (0xfd) 0x22e-0x22f (1)
@@ -373,7 +373,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x242-0x256 (20)
      |                                               |                |                t{}: 0x242-0x243 (1)
 0x240|      00                                       |  .             |                  n: 0 (valid) 0x242-0x243 (1)
-     |                                               |                |                  x[0:0]: 0x243-0x243 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x243-0x256 (19)
      |                                               |                |                  [0]{}: in 0x243-0x255 (18)
 0x240|         fd                                    |   .            |                    opcode: "vector" (0xfd) 0x243-0x244 (1)
@@ -387,7 +387,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x257-0x26b (20)
      |                                               |                |                t{}: 0x257-0x258 (1)
 0x250|                     00                        |       .        |                  n: 0 (valid) 0x257-0x258 (1)
-     |                                               |                |                  x[0:0]: 0x258-0x258 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x258-0x26b (19)
      |                                               |                |                  [0]{}: in 0x258-0x26a (18)
 0x250|                        fd                     |        .       |                    opcode: "vector" (0xfd) 0x258-0x259 (1)
@@ -401,7 +401,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x26c-0x280 (20)
      |                                               |                |                t{}: 0x26c-0x26d (1)
 0x260|                                    00         |            .   |                  n: 0 (valid) 0x26c-0x26d (1)
-     |                                               |                |                  x[0:0]: 0x26d-0x26d (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x26d-0x280 (19)
      |                                               |                |                  [0]{}: in 0x26d-0x27f (18)
 0x260|                                       fd      |             .  |                    opcode: "vector" (0xfd) 0x26d-0x26e (1)
@@ -415,7 +415,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x281-0x295 (20)
      |                                               |                |                t{}: 0x281-0x282 (1)
 0x280|   00                                          | .              |                  n: 0 (valid) 0x281-0x282 (1)
-     |                                               |                |                  x[0:0]: 0x282-0x282 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x282-0x295 (19)
      |                                               |                |                  [0]{}: in 0x282-0x294 (18)
 0x280|      fd                                       |  .             |                    opcode: "vector" (0xfd) 0x282-0x283 (1)
@@ -429,7 +429,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x296-0x2aa (20)
      |                                               |                |                t{}: 0x296-0x297 (1)
 0x290|                  00                           |      .         |                  n: 0 (valid) 0x296-0x297 (1)
-     |                                               |                |                  x[0:0]: 0x297-0x297 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x297-0x2aa (19)
      |                                               |                |                  [0]{}: in 0x297-0x2a9 (18)
 0x290|                     fd                        |       .        |                    opcode: "vector" (0xfd) 0x297-0x298 (1)
@@ -443,7 +443,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x2ab-0x2bf (20)
      |                                               |                |                t{}: 0x2ab-0x2ac (1)
 0x2a0|                                 00            |           .    |                  n: 0 (valid) 0x2ab-0x2ac (1)
-     |                                               |                |                  x[0:0]: 0x2ac-0x2ac (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2ac-0x2bf (19)
      |                                               |                |                  [0]{}: in 0x2ac-0x2be (18)
 0x2a0|                                    fd         |            .   |                    opcode: "vector" (0xfd) 0x2ac-0x2ad (1)
@@ -457,7 +457,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x2c0-0x2d4 (20)
      |                                               |                |                t{}: 0x2c0-0x2c1 (1)
 0x2c0|00                                             |.               |                  n: 0 (valid) 0x2c0-0x2c1 (1)
-     |                                               |                |                  x[0:0]: 0x2c1-0x2c1 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2c1-0x2d4 (19)
      |                                               |                |                  [0]{}: in 0x2c1-0x2d3 (18)
 0x2c0|   fd                                          | .              |                    opcode: "vector" (0xfd) 0x2c1-0x2c2 (1)
@@ -471,7 +471,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x2d5-0x2e9 (20)
      |                                               |                |                t{}: 0x2d5-0x2d6 (1)
 0x2d0|               00                              |     .          |                  n: 0 (valid) 0x2d5-0x2d6 (1)
-     |                                               |                |                  x[0:0]: 0x2d6-0x2d6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2d6-0x2e9 (19)
      |                                               |                |                  [0]{}: in 0x2d6-0x2e8 (18)
 0x2d0|                  fd                           |      .         |                    opcode: "vector" (0xfd) 0x2d6-0x2d7 (1)
@@ -485,7 +485,7 @@ $ fq -d wasm dv simd_const-305.wasm
      |                                               |                |              code{}: 0x2ea-0x2fe (20)
      |                                               |                |                t{}: 0x2ea-0x2eb (1)
 0x2e0|                              00               |          .     |                  n: 0 (valid) 0x2ea-0x2eb (1)
-     |                                               |                |                  x[0:0]: 0x2eb-0x2eb (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:2]: 0x2eb-0x2fe (19)
      |                                               |                |                  [0]{}: in 0x2eb-0x2fd (18)
 0x2e0|                                 fd            |           .    |                    opcode: "vector" (0xfd) 0x2eb-0x2ec (1)

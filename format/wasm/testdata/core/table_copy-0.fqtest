@@ -14,7 +14,7 @@ $ fq -d wasm dv table_copy-0.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -85,7 +85,7 @@ $ fq -d wasm dv table_copy-0.wasm
     |                                               |                |              code{}: 0x3c-0x40 (4)
     |                                               |                |                t{}: 0x3c-0x3d (1)
 0x30|                                    00         |            .   |                  n: 0 (valid) 0x3c-0x3d (1)
-    |                                               |                |                  x[0:0]: 0x3d-0x3d (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x3d-0x40 (3)
     |                                               |                |                  [0]{}: in 0x3d-0x3f (2)
 0x30|                                       41      |             A  |                    opcode: "i32.const" (0x41) 0x3d-0x3e (1)
@@ -97,7 +97,7 @@ $ fq -d wasm dv table_copy-0.wasm
     |                                               |                |              code{}: 0x41-0x45 (4)
     |                                               |                |                t{}: 0x41-0x42 (1)
 0x40|   00                                          | .              |                  n: 0 (valid) 0x41-0x42 (1)
-    |                                               |                |                  x[0:0]: 0x42-0x42 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x42-0x45 (3)
     |                                               |                |                  [0]{}: in 0x42-0x44 (2)
 0x40|      41                                       |  A             |                    opcode: "i32.const" (0x41) 0x42-0x43 (1)
@@ -109,7 +109,7 @@ $ fq -d wasm dv table_copy-0.wasm
     |                                               |                |              code{}: 0x46-0x4a (4)
     |                                               |                |                t{}: 0x46-0x47 (1)
 0x40|                  00                           |      .         |                  n: 0 (valid) 0x46-0x47 (1)
-    |                                               |                |                  x[0:0]: 0x47-0x47 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x47-0x4a (3)
     |                                               |                |                  [0]{}: in 0x47-0x49 (2)
 0x40|                     41                        |       A        |                    opcode: "i32.const" (0x41) 0x47-0x48 (1)
@@ -121,7 +121,7 @@ $ fq -d wasm dv table_copy-0.wasm
     |                                               |                |              code{}: 0x4b-0x4f (4)
     |                                               |                |                t{}: 0x4b-0x4c (1)
 0x40|                                 00            |           .    |                  n: 0 (valid) 0x4b-0x4c (1)
-    |                                               |                |                  x[0:0]: 0x4c-0x4c (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x4c-0x4f (3)
     |                                               |                |                  [0]{}: in 0x4c-0x4e (2)
 0x40|                                    41         |            A   |                    opcode: "i32.const" (0x41) 0x4c-0x4d (1)
@@ -133,7 +133,7 @@ $ fq -d wasm dv table_copy-0.wasm
     |                                               |                |              code{}: 0x50-0x54 (4)
     |                                               |                |                t{}: 0x50-0x51 (1)
 0x50|00                                             |.               |                  n: 0 (valid) 0x50-0x51 (1)
-    |                                               |                |                  x[0:0]: 0x51-0x51 (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x51-0x54 (3)
     |                                               |                |                  [0]{}: in 0x51-0x53 (2)
 0x50|   41                                          | A              |                    opcode: "i32.const" (0x41) 0x51-0x52 (1)

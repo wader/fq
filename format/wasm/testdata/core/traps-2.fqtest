@@ -18,7 +18,7 @@ $ fq -d wasm dv traps-2.wasm
 0x000|                                       7d      |             }  |                  [0]: "f32" (0x7d) t 0xd-0xe (1)
      |                                               |                |              rt2{}: 0xe-0xf (1)
 0x000|                                          00   |              . |                n: 0 (valid) 0xe-0xf (1)
-     |                                               |                |                x[0:0]: 0xf-0xf (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |            [1]{}: ft 0xf-0x13 (4)
 0x000|                                             60|               `|              tag: 0x60 (valid) 0xf-0x10 (1)
      |                                               |                |              rt1{}: 0x10-0x12 (2)
@@ -27,7 +27,7 @@ $ fq -d wasm dv traps-2.wasm
 0x010|   7c                                          | |              |                  [0]: "f64" (0x7c) t 0x11-0x12 (1)
      |                                               |                |              rt2{}: 0x12-0x13 (1)
 0x010|      00                                       |  .             |                n: 0 (valid) 0x12-0x13 (1)
-     |                                               |                |                x[0:0]: 0x13-0x13 (0)
+     |                                               |                |                x[0:0]:
      |                                               |                |    [1]{}: section 0x13-0x1e (11)
 0x010|         03                                    |   .            |      id: "function_section" (3) 0x13-0x14 (1)
 0x010|            09                                 |    .           |      size: 9 (valid) 0x14-0x15 (1)
@@ -129,7 +129,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0xee-0xf4 (6)
      |                                               |                |                t{}: 0xee-0xef (1)
 0x0e0|                                          00   |              . |                  n: 0 (valid) 0xee-0xef (1)
-     |                                               |                |                  x[0:0]: 0xef-0xef (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0xef-0xf4 (5)
      |                                               |                |                  [0]{}: in 0xef-0xf1 (2)
 0x0e0|                                             20|                |                    opcode: "local.get" (0x20) 0xef-0xf0 (1)
@@ -145,7 +145,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0xf5-0xfb (6)
      |                                               |                |                t{}: 0xf5-0xf6 (1)
 0x0f0|               00                              |     .          |                  n: 0 (valid) 0xf5-0xf6 (1)
-     |                                               |                |                  x[0:0]: 0xf6-0xf6 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0xf6-0xfb (5)
      |                                               |                |                  [0]{}: in 0xf6-0xf8 (2)
 0x0f0|                  20                           |                |                    opcode: "local.get" (0x20) 0xf6-0xf7 (1)
@@ -161,7 +161,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0xfc-0x102 (6)
      |                                               |                |                t{}: 0xfc-0xfd (1)
 0x0f0|                                    00         |            .   |                  n: 0 (valid) 0xfc-0xfd (1)
-     |                                               |                |                  x[0:0]: 0xfd-0xfd (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0xfd-0x102 (5)
      |                                               |                |                  [0]{}: in 0xfd-0xff (2)
 0x0f0|                                       20      |                |                    opcode: "local.get" (0x20) 0xfd-0xfe (1)
@@ -177,7 +177,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0x103-0x109 (6)
      |                                               |                |                t{}: 0x103-0x104 (1)
 0x100|         00                                    |   .            |                  n: 0 (valid) 0x103-0x104 (1)
-     |                                               |                |                  x[0:0]: 0x104-0x104 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x104-0x109 (5)
      |                                               |                |                  [0]{}: in 0x104-0x106 (2)
 0x100|            20                                 |                |                    opcode: "local.get" (0x20) 0x104-0x105 (1)
@@ -193,7 +193,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0x10a-0x110 (6)
      |                                               |                |                t{}: 0x10a-0x10b (1)
 0x100|                              00               |          .     |                  n: 0 (valid) 0x10a-0x10b (1)
-     |                                               |                |                  x[0:0]: 0x10b-0x10b (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x10b-0x110 (5)
      |                                               |                |                  [0]{}: in 0x10b-0x10d (2)
 0x100|                                 20            |                |                    opcode: "local.get" (0x20) 0x10b-0x10c (1)
@@ -209,7 +209,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0x111-0x117 (6)
      |                                               |                |                t{}: 0x111-0x112 (1)
 0x110|   00                                          | .              |                  n: 0 (valid) 0x111-0x112 (1)
-     |                                               |                |                  x[0:0]: 0x112-0x112 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x112-0x117 (5)
      |                                               |                |                  [0]{}: in 0x112-0x114 (2)
 0x110|      20                                       |                |                    opcode: "local.get" (0x20) 0x112-0x113 (1)
@@ -225,7 +225,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0x118-0x11e (6)
      |                                               |                |                t{}: 0x118-0x119 (1)
 0x110|                        00                     |        .       |                  n: 0 (valid) 0x118-0x119 (1)
-     |                                               |                |                  x[0:0]: 0x119-0x119 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x119-0x11e (5)
      |                                               |                |                  [0]{}: in 0x119-0x11b (2)
 0x110|                           20                  |                |                    opcode: "local.get" (0x20) 0x119-0x11a (1)
@@ -241,7 +241,7 @@ $ fq -d wasm dv traps-2.wasm
      |                                               |                |              code{}: 0x11f-0x125 (6)
      |                                               |                |                t{}: 0x11f-0x120 (1)
 0x110|                                             00|               .|                  n: 0 (valid) 0x11f-0x120 (1)
-     |                                               |                |                  x[0:0]: 0x120-0x120 (0)
+     |                                               |                |                  x[0:0]:
      |                                               |                |                e[0:4]: 0x120-0x125 (5)
      |                                               |                |                  [0]{}: in 0x120-0x122 (2)
 0x120|20                                             |                |                    opcode: "local.get" (0x20) 0x120-0x121 (1)

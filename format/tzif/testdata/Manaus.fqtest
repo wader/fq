@@ -192,8 +192,8 @@ $ fq -d tzif dv Manaus
 0x1b0|                              58 68 46 9a      |          XhF.  |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x1ba-0x1be (4)
 0x1b0|                                          00 00|              ..|        corr: 27 0x1be-0x1c2 (4)
 0x1c0|00 1b                                          |..              |
-     |                                               |                |    standard_wall_indicators[0:0]: 0x1c2-0x1c2 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x1c2-0x1c2 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  v2plusheader{}: 0x1c2-0x1ee (44)
 0x1c0|      54 5a 69 66                              |  TZif          |    magic: 0x545a6966 (valid) 0x1c2-0x1c6 (4)
 0x1c0|                  32                           |      2         |    ver: "2" (0x32) (valid) 0x1c6-0x1c7 (1)
@@ -396,8 +396,8 @@ $ fq -d tzif dv Manaus
      |                                               |                |      [26]{}: leap_second_record 0x464-0x470 (12)
 0x460|            00 00 00 00 58 68 46 9a            |    ....XhF.    |        occur: "2017-01-01T00:00:26Z" (1483228826) 0x464-0x46c (8)
 0x460|                                    00 00 00 1b|            ....|        corr: 27 0x46c-0x470 (4)
-     |                                               |                |    standard_wall_indicators[0:0]: 0x470-0x470 (0)
-     |                                               |                |    ut_local_indicators[0:0]: 0x470-0x470 (0)
+     |                                               |                |    standard_wall_indicators[0:0]:
+     |                                               |                |    ut_local_indicators[0:0]:
      |                                               |                |  footer{}: 0x470-0x472 (2)
 0x470|0a                                             |.               |    nl1: 10 (valid) 0x470-0x471 (1)
      |                                               |                |    tz_string: "" 0x471-0x471 (0)

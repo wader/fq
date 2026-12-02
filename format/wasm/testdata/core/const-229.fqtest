@@ -14,7 +14,7 @@ $ fq -d wasm dv const-229.wasm
 0x00|                                 60            |           `    |              tag: 0x60 (valid) 0xb-0xc (1)
     |                                               |                |              rt1{}: 0xc-0xd (1)
 0x00|                                    00         |            .   |                n: 0 (valid) 0xc-0xd (1)
-    |                                               |                |                x[0:0]: 0xd-0xd (0)
+    |                                               |                |                x[0:0]:
     |                                               |                |              rt2{}: 0xd-0xf (2)
 0x00|                                       01      |             .  |                n: 1 (valid) 0xd-0xe (1)
     |                                               |                |                x[0:1]: 0xe-0xf (1)
@@ -53,7 +53,7 @@ $ fq -d wasm dv const-229.wasm
     |                                               |                |              code{}: 0x1e-0x25 (7)
     |                                               |                |                t{}: 0x1e-0x1f (1)
 0x10|                                          00   |              . |                  n: 0 (valid) 0x1e-0x1f (1)
-    |                                               |                |                  x[0:0]: 0x1f-0x1f (0)
+    |                                               |                |                  x[0:0]:
     |                                               |                |                e[0:2]: 0x1f-0x25 (6)
     |                                               |                |                  [0]{}: in 0x1f-0x24 (5)
 0x10|                                             43|               C|                    opcode: "f32.const" (0x43) 0x1f-0x20 (1)

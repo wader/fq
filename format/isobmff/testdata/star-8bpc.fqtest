@@ -255,7 +255,7 @@ $ fq dv star-8bpc.avifs
 0x01a0|                                    ff         |            .   |            audio_profile_level: 255 0x1ac-0x1ad (1)
 0x01a0|                                       fe      |             .  |            video_profile_level: 254 0x1ad-0x1ae (1)
 0x01a0|                                          ff   |              . |            graphics_profile_level: 255 0x1ae-0x1af (1)
-      |                                               |                |            descriptors[0:0]: 0x1af-0x1af (0)
+      |                                               |                |            descriptors[0:0]:
       |                                               |                |        [2]{}: box 0x1af-0x413 (612)
 0x01a0|                                             00|               .|          size: 612 0x1af-0x1b3 (4)
 0x01b0|00 02 64                                       |..d             |
@@ -470,8 +470,8 @@ $ fq dv star-8bpc.avifs
 0x3cf0|                                             49|               I|      data: raw bits 0x3cff-0x3d3f (64)
 0x3d00|73 6f 4d 65 64 69 61 20 46 69 6c 65 20 50 72 6f|soMedia File Pro|
 *     |until 0x3d3e.7 (end) (64)                      |                |
-      |                                               |                |  items[0:1]: 0x41b-0x3d3f (14628)
-      |                                               |                |    [0]{}: item 0x41b-0x3d3f (14628)
+      |                                               |                |  items[0:1]: 0x41b-0x1155 (3386)
+      |                                               |                |    [0]{}: item 0x41b-0x1155 (3386)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      data[0:2]: (av1_frame) 0x41b-0x1155 (3386)
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [0]{}: obu (av1_obu) 0x41b-0x428 (13)
       |                                               |                |          header{}: 0x41b-0x41c (1)
@@ -543,20 +543,20 @@ $ fq dv star-8bpc.avifs
       |                                               |                |      id: 1
       |                                               |                |      type: "av01"
       |                                               |                |      name: "Image"
-      |                                               |                |      properties[0:4]: 0x3d3f-0x3d3f (0)
-      |                                               |                |        [0]{}: property 0x3d3f-0x3d3f (0)
+      |                                               |                |      properties[0:4]:
+      |                                               |                |        [0]{}: property
       |                                               |                |          index: 1
       |                                               |                |          essential: false
       |                                               |                |          type: "ispe"
-      |                                               |                |        [1]{}: property 0x3d3f-0x3d3f (0)
+      |                                               |                |        [1]{}: property
       |                                               |                |          index: 2
       |                                               |                |          essential: false
       |                                               |                |          type: "pasp"
-      |                                               |                |        [2]{}: property 0x3d3f-0x3d3f (0)
+      |                                               |                |        [2]{}: property
       |                                               |                |          index: 3
       |                                               |                |          essential: true
       |                                               |                |          type: "av1C"
-      |                                               |                |        [3]{}: property 0x3d3f-0x3d3f (0)
+      |                                               |                |        [3]{}: property
       |                                               |                |          index: 4
       |                                               |                |          essential: true
       |                                               |                |          type: "pixi"
