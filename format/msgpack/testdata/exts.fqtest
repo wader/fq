@@ -1,0 +1,32 @@
+# array with ext8, ext16, ext32 and fixext1 values (length field is 8, 16 and 32 bits)
+$ fq -d msgpack 'dv,torepr' exts.msgpack
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: exts.msgpack (msgpack) 0x0-0x17 (23)
+0x00|94                                             |.               |  type: "fixarray" (0x94) 0x0-0x1 (1)
+0x00|94                                             |.               |  length: 4 0x0.4-0x1 (0.4)
+    |                                               |                |  elements[0:4]: 0x1-0x17 (22)
+    |                                               |                |    [0]{}: element 0x1-0x6 (5)
+0x00|   c7                                          | .              |      type: "ext8" (0xc7) 0x1-0x2 (1)
+0x00|      02                                       |  .             |      length: 2 0x2-0x3 (1)
+0x00|         05                                    |   .            |      fixtype: 5 0x3-0x4 (1)
+0x00|            41 42                              |    AB          |      value: raw bits 0x4-0x6 (2)
+    |                                               |                |    [1]{}: element 0x6-0xc (6)
+0x00|                  c8                           |      .         |      type: "ext16" (0xc8) 0x6-0x7 (1)
+0x00|                     00 02                     |       ..       |      length: 2 0x7-0x9 (2)
+0x00|                           06                  |         .      |      fixtype: 6 0x9-0xa (1)
+0x00|                              43 44            |          CD    |      value: raw bits 0xa-0xc (2)
+    |                                               |                |    [2]{}: element 0xc-0x14 (8)
+0x00|                                    c9         |            .   |      type: "ext32" (0xc9) 0xc-0xd (1)
+0x00|                                       00 00 00|             ...|      length: 2 0xd-0x11 (4)
+0x10|02                                             |.               |
+0x10|   ff                                          | .              |      fixtype: -1 0x11-0x12 (1)
+0x10|      45 46                                    |  EF            |      value: raw bits 0x12-0x14 (2)
+    |                                               |                |    [3]{}: element 0x14-0x17 (3)
+0x10|            d4                                 |    .           |      type: "fixext1" (0xd4) 0x14-0x15 (1)
+0x10|               01                              |     .          |      fixtype: 1 0x15-0x16 (1)
+0x10|                  47|                          |      G|        |      value: raw bits 0x16-0x17 (1)
+[
+  "AB",
+  "CD",
+  "EF",
+  "G"
+]
