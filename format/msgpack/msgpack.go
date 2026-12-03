@@ -82,7 +82,7 @@ func decodeMsgPackValue(d *decode.D) {
 	}
 	extFn := func(lengthBits int) func(d *decode.D) {
 		return func(d *decode.D) {
-			length := d.FieldU8("length")
+			length := d.FieldU("length", lengthBits)
 			d.FieldS8("fixtype")
 			d.FieldRawLen("value", int64(length)*8)
 		}
