@@ -266,6 +266,14 @@ Currently in edge testing but should work fine in stable also.
 apk add -X http://dl-cdn.alpinelinux.org/alpine/edge/testing fq
 ```
 
+### openSUSE
+
+`fq` can be installed from the [openSUSE package repository](https://software.opensuse.org/package/fq) using [zypper](https://en.opensuse.org/Portal:Zypper):
+
+```sh
+sudo zypper install fq
+```
+
 ### Build from source
 
 Make sure you have [go](https://go.dev) 1.22 or later installed.
