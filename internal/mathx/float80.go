@@ -86,6 +86,20 @@ func (f Float80) Float64() float64 {
 	}
 	// 63 bits: fraction
 	frac := m & 0x7FFFFFFFFFFFFFFF
+	switch {
+	case exp == 0x7FFF:
+		if frac != 0 {
+			// NaN, make sure it stays NaN even if only low payload bits are set
+			return math.Float64frombits(sign<<63 | 0x7FF<<52 | 1<<51 | frac>>11)
+		}
+	case exp == 0 || exp64 <= 0:
+		// zero, or too small to be a normal float64: result is subnormal or zero
+		return math.Copysign(math.Ldexp(float64(m), int(exp)-16383-63), float64(1-2*int64(sign)))
+	case exp64 >= 0x7FF:
+		// too large for float64
+		exp64 = 0x7FF
+		frac = 0
+	}
 	// Sign, exponent and fraction of binary64.
 	//
 	//    1 bit:   sign
