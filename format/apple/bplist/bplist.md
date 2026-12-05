@@ -4,17 +4,16 @@ $ fq d Info.plist
 ```
 
 ### Timestamps
-Timestamps in Apple Binary Property Lists are encoded as Cocoa Core Data
-timestamps, where the raw value is the floating point number of seconds since
-January 1, 2001. By default, `fq` will render the raw floating point value. In
-order to get the raw value or the string description, use the `tovalue` or
-`todescription` functions:
+Apple Binary Property Lists store dates as a floating-point number of seconds
+since January 1, 2001 at 00:00:00 UTC. By default, `torepr` returns that number.
+Set `date_strings` to format dates as RFC 3339 strings in UTC. Values outside
+the range of RFC 3339 stay numeric.
 
 ```sh
-$ fq 'torepr.SomeTimeStamp | tovalue' Info.plist
+$ fq 'torepr.BuildMachineOSBuild' Info.plist
 685135328
 
-$ fq 'torepr.SomeTimeStamp | todescription' Info.plist
+$ fq -o date_strings=true 'torepr.BuildMachineOSBuild' Info.plist
 "2022-09-17T19:22:08Z"
 ```
 
