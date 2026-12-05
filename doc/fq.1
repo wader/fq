@@ -2432,16 +2432,16 @@ $ fq d Info.plist
 .sp
 Timestamps
 .RS 4
-Timestamps in Apple Binary Property Lists are encoded as Cocoa Core Data timestamps, where the raw value is the floating point number of seconds since January 1, 2001. By default, \f(CRfq\fP will render the raw floating point value. In order to get the raw value or the string description, use the \f(CRtovalue\fP or \f(CRtodescription\fP functions:
+Apple Binary Property Lists store dates as a floating\-point number of seconds since January 1, 2001 at 00:00:00 UTC. By default, \f(CRtorepr\fP returns that number. Set \f(CRdate_strings\fP to format dates as RFC 3339 strings in UTC. Values outside the range of RFC 3339 stay numeric.
 .RE
 .sp
 .if n .RS 4
 .nf
 .fam C
-$ fq \*(Aqtorepr.SomeTimeStamp | tovalue\*(Aq Info.plist
+$ fq \*(Aqtorepr.BuildMachineOSBuild\*(Aq Info.plist
 685135328
 
-$ fq \*(Aqtorepr.SomeTimeStamp | todescription\*(Aq Info.plist
+$ fq \-o date_strings=true \*(Aqtorepr.BuildMachineOSBuild\*(Aq Info.plist
 "2022\-09\-17T19:22:08Z"
 .fam
 .fi
@@ -2531,6 +2531,14 @@ References
 .\}
 .URL "https://opensource.apple.com/source/CF/CF\-550/CFBinaryPList.c" "" ""
 .RE
+.RE
+.sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o date_strings=false\fP\fP
+.RS 4
+Represent dates as RFC 3339 strings
 .RE
 .RE
 .sp

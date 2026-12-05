@@ -20,11 +20,12 @@ func init() {
 	interp.RegisterFormat(
 		format.Bplist,
 		&decode.Format{
-			ProbeOrder:  format.ProbeOrderBinUnique,
-			Description: "Apple Binary Property List",
-			Groups:      []*decode.Group{format.Probe},
-			DecodeFn:    bplistDecode,
-			Functions:   []string{"torepr"},
+			ProbeOrder:   format.ProbeOrderBinUnique,
+			Description:  "Apple Binary Property List",
+			Groups:       []*decode.Group{format.Probe},
+			DecodeFn:     bplistDecode,
+			DefaultInArg: format.Bplist_In{},
+			Functions:    []string{"torepr"},
 		})
 	interp.RegisterFS(bplistFS)
 }
@@ -64,6 +65,19 @@ var elementTypeMap = scalar.UintMap{
 }
 
 var cocoaTimeEpochDate = time.Date(2001, time.January, 1, 0, 0, 0, 0, time.UTC)
+
+func dateString(s scalar.Flt) (scalar.Flt, error) {
+	// RFC 3339 uses four-digit years. Keep other values in their original form.
+	minSeconds := time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC).Unix() - cocoaTimeEpochDate.Unix()
+	maxSeconds := time.Date(10000, 1, 1, 0, 0, 0, 0, time.UTC).Unix() - cocoaTimeEpochDate.Unix()
+	if s.Actual >= float64(minSeconds) && s.Actual < float64(maxSeconds) {
+		seconds, fraction := math.Modf(s.Actual)
+		ts := time.Unix(cocoaTimeEpochDate.Unix()+int64(seconds), int64(math.Round(fraction*float64(time.Second))))
+		s.Description = ts.UTC().Format(time.RFC3339Nano)
+		s.Sym = s.Description
+	}
+	return s, nil
+}
 
 // decodes the number of bits required to store the following object
 func decodeSize(d *decode.D, sms ...scalar.UintMapper) uint64 {
@@ -130,7 +144,7 @@ func decodeItem(d *decode.D, p *plist) bool {
 	case elementTypeDate:
 		n := 1 << decodeSize(d, d.UintAssert(4, 8))
 		d.FieldSynUint("size", uint64(n))
-		d.FieldF("value", n*8, scalar.FltActualDateDescription(cocoaTimeEpochDate, time.Second, time.RFC3339))
+		d.FieldF("value", n*8, p.dateMapper)
 	case elementTypeData:
 		n := decodeSize(d)
 		d.FieldSynUint("size", n)
@@ -222,10 +236,11 @@ type trailer struct {
 }
 
 type plist struct {
-	t        trailer
-	o        []uint64
-	consumed map[uint64]bool
-	pld      apple.PosLoopDetector[uint64]
+	dateMapper scalar.FltMapper
+	t          trailer
+	o          []uint64
+	consumed   map[uint64]bool
+	pld        apple.PosLoopDetector[uint64]
 }
 
 func bplistDecode(d *decode.D) any {
@@ -236,6 +251,12 @@ func bplistDecode(d *decode.D) any {
 
 	p := new(plist)
 	p.consumed = make(map[uint64]bool)
+	var in format.Bplist_In
+	d.ArgAs(&in)
+	p.dateMapper = scalar.FltActualDateDescription(cocoaTimeEpochDate, time.Second, time.RFC3339)
+	if in.DateStrings {
+		p.dateMapper = scalar.FltFn(dateString)
+	}
 
 	d.SeekAbs(d.Len()-32*8, func(d *decode.D) {
 		d.FieldStruct("trailer", func(d *decode.D) {
