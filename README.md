@@ -8,6 +8,28 @@ Basic usage is `fq . file`, `fq d file` or `fq 'some query' file ...`.
 
 For details see [the manual](https://wader.github.io/fq/), also available as `man fq` and as [AsciiDoc](doc/fq.1.adoc).
 
+### Basic query syntax
+
+fq uses the jq expression language. Start with `.` for the whole decoded value,
+use `|` to pass a result to the next expression, `[]` to iterate over an array,
+and `select(condition)` to keep matching items.
+
+For example, given JSON input:
+
+```json
+{"items": [{"name": "a", "size": 1}, {"name": "b", "size": 2}]}
+```
+
+this command prints the name of every item larger than one:
+
+```sh
+printf '%s' '{"items":[{"name":"a","size":1},{"name":"b","size":2}]}' |
+  fq -d json '.items[] | select(.size > 1) | .name'
+```
+
+The output is `"b"`. Use `fq -d FORMAT` to select a decoder explicitly; without
+`-d`, fq probes the input format.
+
 ### Background
 
 fq is a tool, language, and decoders for working with binary formats and data.
