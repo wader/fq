@@ -425,7 +425,8 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 				d.FieldS64("segment_duration")
 				d.FieldS64("media_time", mediaTimeNames)
 			default:
-				return
+				// would never advance i and loop forever
+				d.Fatalf("unknown elst version %d", version)
 			}
 			d.FieldFP32("media_rate")
 			i++
