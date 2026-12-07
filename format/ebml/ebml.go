@@ -203,12 +203,15 @@ var Header = &Master{
 
 // FindParentID find id walking parents of startID
 func FindParentID(idToElement map[ID]Element, startID ID, id ID) (Element, bool) {
-	current := idToElement[startID]
+	current, ok := idToElement[startID]
+	if !ok {
+		// startID might not be a known element, for example a child of the EBML header
+		return nil, false
+	}
 	for {
 		if current.GetID() == id {
 			return current, true
 		}
-		var ok bool
 		current, ok = idToElement[current.GetParentID()]
 		if !ok {
 			break
