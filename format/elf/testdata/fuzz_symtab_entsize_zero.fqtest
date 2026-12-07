@@ -1,0 +1,6 @@
+# fuzz input: symtab section with entsize 0 used to panic with integer divide by zero
+$ fq -d elf '.section_headers[31] | .type, .entsize' fuzz_symtab_entsize_zero.elf
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x4140|                                    02 00 00 00|            ....|.section_headers[31].type: "symtab" (0x2) (Symbol table)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x4160|                                    00 00 00 00|            ....|.section_headers[31].entsize: 0
