@@ -1,0 +1,4 @@
+# fuzz input: unknown size master with an unknown start id used to panic in ebml FindParentID
+$ fq -d matroska '.elements[0].id' fuzz_ebml_unknown_start_id.mkv
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x0|1a 45 df a3                                    |.E..            |.elements[0].id: "ebml" (0x1a45dfa3)
