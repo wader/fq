@@ -628,8 +628,20 @@ type symbol struct {
 	value uint64
 }
 
+// symbolCount returns how many entries fit in size, zero if entSize is zero
+func symbolCount(size, entSize int64) int {
+	if entSize == 0 {
+		return 0
+	}
+	return int(size / entSize)
+}
+
 func elfReadSymbolTable(d *decode.D, ec *elfContext, sh sectionHeader) []symbol {
 	var ss []symbol
+
+	if sh.entSize == 0 {
+		return nil
+	}
 
 	for range int(sh.size / sh.entSize) {
 		var name uint64
@@ -1080,11 +1092,11 @@ func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 		d.FieldStruct("symbol_hash_table", elfDecodeSymbolHashTable)
 	case SHT_SYMTAB:
 		d.FieldArray("symbol_table", func(d *decode.D) {
-			elfDecodeSymbolTable(d, ec, int(size/entSize), ec.strTabMap[STRTAB_STRTAB])
+			elfDecodeSymbolTable(d, ec, symbolCount(size, entSize), ec.strTabMap[STRTAB_STRTAB])
 		})
 	case SHT_DYNSYM:
 		d.FieldArray("symbol_table", func(d *decode.D) {
-			elfDecodeSymbolTable(d, ec, int(size/entSize), ec.strTabMap[STRTAB_DYNSTR])
+			elfDecodeSymbolTable(d, ec, symbolCount(size, entSize), ec.strTabMap[STRTAB_DYNSTR])
 		})
 	case SHT_PROGBITS:
 		// TODO: name progbits?
