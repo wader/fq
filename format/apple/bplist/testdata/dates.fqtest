@@ -1,3 +1,8 @@
+$ fq -c '.objects.entries[] | [.value, .type]' dates.plist
+[-0.5,"date"]
+[0.125,"date"]
+[15746918400,"date"]
+[1.25,"real"]
 $ fq torepr dates.plist
 [
   -0.5,
