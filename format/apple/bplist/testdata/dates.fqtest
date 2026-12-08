@@ -1,0 +1,19 @@
+$ fq -c '.objects.entries[] | [.value, .type]' dates.plist
+[-0.5,"date"]
+[0.125,"date"]
+[15746918400,"date"]
+[1.25,"real"]
+$ fq torepr dates.plist
+[
+  -0.5,
+  0.125,
+  15746918400,
+  1.25
+]
+$ fq -o date_strings=true torepr dates.plist
+[
+  "2000-12-31T23:59:59.5Z",
+  "2001-01-01T00:00:00.125Z",
+  "2500-01-01T00:00:00Z",
+  1.25
+]

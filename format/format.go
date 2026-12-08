@@ -252,6 +252,10 @@ type AVC_SEI_In struct {
 	AVC_SPS_Info
 }
 
+type Bplist_In struct {
+	DateStrings bool `doc:"Represent dates as RFC 3339 strings"`
+}
+
 type CAFF_In struct {
 	Uncompress bool `doc:"Uncompress and probe files"`
 }
