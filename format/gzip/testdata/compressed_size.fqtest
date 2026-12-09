@@ -6,12 +6,12 @@ $ fq -d gzip 'tobits | chunk(3) | gzip | d' test.gz
 0x000|1f 8b                                          |..              |      identification: raw bits (valid)
 0x000|      08                                       |  .             |      compression_method: "deflate" (8)
      |                                               |                |      flags{}:
-0x000|         00                                    |   .            |        text: false
-0x000|         00                                    |   .            |        header_crc: false
-0x000|         00                                    |   .            |        extra: false
-0x000|         00                                    |   .            |        name: false
-0x000|         00                                    |   .            |        comment: false
 0x000|         00                                    |   .            |        reserved: 0
+0x000|         00                                    |   .            |        comment: false
+0x000|         00                                    |   .            |        name: false
+0x000|         00                                    |   .            |        extra: false
+0x000|         00                                    |   .            |        header_crc: false
+0x000|         00                                    |   .            |        text: false
 0x000|            41 02 ea 5f                        |    A.._        |      mtime: 1609171521 (2020-12-28T16:05:21Z)
 0x000|                        00                     |        .       |      extra_flags: 0
 0x000|                           03                  |         .      |      os: "unix" (3)

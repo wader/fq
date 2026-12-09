@@ -1,0 +1,32 @@
+# gzip member with FTEXT, FHCRC, FEXTRA, FNAME and FCOMMENT set (flags 0x1f)
+$ fq -d gzip dv flags.gz
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: flags.gz (gzip) 0x0-0x36 (54)
+     |                                               |                |  members[0:1]: 0x0-0x36 (54)
+     |                                               |                |    [0]{}: member 0x0-0x36 (54)
+0x000|1f 8b                                          |..              |      identification: raw bits (valid) 0x0-0x2 (2)
+0x000|      08                                       |  .             |      compression_method: "deflate" (8) 0x2-0x3 (1)
+     |                                               |                |      flags{}: 0x3-0x4 (1)
+0x000|         1f                                    |   .            |        reserved: 0 0x3-0x3.3 (0.3)
+0x000|         1f                                    |   .            |        comment: true 0x3.3-0x3.4 (0.1)
+0x000|         1f                                    |   .            |        name: true 0x3.4-0x3.5 (0.1)
+0x000|         1f                                    |   .            |        extra: true 0x3.5-0x3.6 (0.1)
+0x000|         1f                                    |   .            |        header_crc: true 0x3.6-0x3.7 (0.1)
+0x000|         1f                                    |   .            |        text: true 0x3.7-0x4 (0.1)
+0x000|            00 00 00 00                        |    ....        |      mtime: 0 (1970-01-01T00:00:00Z) 0x4-0x8 (4)
+0x000|                        00                     |        .       |      extra_flags: 0 0x8-0x9 (1)
+0x000|                           03                  |         .      |      os: "unix" (3) 0x9-0xa (1)
+0x000|                              06 00            |          ..    |      xlen: 6 0xa-0xc (2)
+0x000|                                    41 42 02 00|            AB..|      extra_fields: raw bits 0xc-0x12 (6)
+0x010|66 71                                          |fq              |
+0x010|      74 65 73 74 2e 74 78 74 00               |  test.txt.     |      name: "test.txt" 0x12-0x1b (9)
+0x010|                                 61 20 63 6f 6d|           a com|      comment: "a comment" 0x1b-0x25 (10)
+0x020|6d 65 6e 74 00                                 |ment.           |
+0x020|               b9 fb                           |     ..         |      header_crc: "b9fb" (raw bits) 0x25-0x27 (2)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x0|74 65 73 74 0a|                                |test.|          |      uncompressed: raw bits 0x0-0x5 (5)
+0x020|                     2b 49 2d 2e e1 02 00      |       +I-....  |      compressed: raw bits 0x27-0x2e (7)
+0x020|                                          c6 35|              .5|      crc32: 0x3bb935c6 (valid) 0x2e-0x32 (4)
+0x030|b9 3b                                          |.;              |
+0x030|      05 00 00 00|                             |  ....|         |      isize: 5 0x32-0x36 (4)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x0|74 65 73 74 0a|                                |test.|          |  uncompressed: raw bits 0x0-0x5 (5)

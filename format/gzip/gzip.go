@@ -67,13 +67,14 @@ func gzipDecodeMember(d *decode.D) bitio.ReaderAtSeeker {
 	hasExtra := false
 	hasName := false
 	hasComment := false
+	// flag bits are numbered from the least significant bit, bit 0 is FTEXT
 	d.FieldStruct("flags", func(d *decode.D) {
-		d.FieldBool("text")
-		hasHeaderCRC = d.FieldBool("header_crc")
-		hasExtra = d.FieldBool("extra")
-		hasName = d.FieldBool("name")
-		hasComment = d.FieldBool("comment")
 		d.FieldU3("reserved")
+		hasComment = d.FieldBool("comment")
+		hasName = d.FieldBool("name")
+		hasExtra = d.FieldBool("extra")
+		hasHeaderCRC = d.FieldBool("header_crc")
+		d.FieldBool("text")
 	})
 	d.FieldU32("mtime", scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
 	switch compressionMethod {
