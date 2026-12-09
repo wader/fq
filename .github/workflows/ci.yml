@@ -7,7 +7,7 @@ on:
   pull_request:
 
 env:
-  GOLANGCILINT_VERSION: "2.15.0"
+  GOLANGCILINT_VERSION: "2.16.0"
 
 jobs:
   lint:
