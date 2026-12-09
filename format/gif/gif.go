@@ -121,8 +121,10 @@ func gifDecode(d *decode.D) any {
 
 					localFollows := d.FieldBool("local_color_map_follows")
 					d.FieldBool("image_interlaced")
-					d.FieldU3("zero")
-					localBitDepth := d.FieldUintFn("bit_depth", func(d *decode.D) uint64 { return d.U3() + 1 })
+					d.FieldBool("sort_flag")
+					d.FieldU2("reserved")
+					// the table has 2^(size+1) entries
+					localBitDepth := d.FieldU3("local_color_table_size") + 1
 
 					// local color table comes directly after the image descriptor
 					// and before the LZW minimum code size
