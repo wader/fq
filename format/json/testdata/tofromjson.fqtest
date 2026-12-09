@@ -43,12 +43,12 @@ $ fq d json.gz
 0x000|1f 8b                                          |..              |      identification: raw bits (valid)
 0x000|      08                                       |  .             |      compression_method: "deflate" (8)
      |                                               |                |      flags{}:
-0x000|         00                                    |   .            |        text: false
-0x000|         00                                    |   .            |        header_crc: false
-0x000|         00                                    |   .            |        extra: false
-0x000|         00                                    |   .            |        name: false
-0x000|         00                                    |   .            |        comment: false
 0x000|         00                                    |   .            |        reserved: 0
+0x000|         00                                    |   .            |        comment: false
+0x000|         00                                    |   .            |        name: false
+0x000|         00                                    |   .            |        extra: false
+0x000|         00                                    |   .            |        header_crc: false
+0x000|         00                                    |   .            |        text: false
 0x000|            65 0a 08 61                        |    e..a        |      mtime: 1627916901 (2021-08-02T15:08:21Z)
 0x000|                        00                     |        .       |      extra_flags: 0
 0x000|                           03                  |         .      |      os: "unix" (3)
