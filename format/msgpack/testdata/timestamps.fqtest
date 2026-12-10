@@ -1,0 +1,38 @@
+# array with the predefined timestamp extension (type -1) in its 32, 64 and 96 bit forms
+$ fq -d msgpack 'dv,torepr' timestamps.msgpack
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: timestamps.msgpack (msgpack) 0x0-0x20 (32)
+0x00|93                                             |.               |  type: "fixarray" (0x93) 0x0-0x1 (1)
+0x00|93                                             |.               |  length: 3 0x0.4-0x1 (0.4)
+    |                                               |                |  elements[0:3]: 0x1-0x20 (31)
+    |                                               |                |    [0]{}: element 0x1-0x7 (6)
+0x00|   d6                                          | .              |      type: "fixext4" (0xd6) 0x1-0x2 (1)
+0x00|      ff                                       |  .             |      fixtype: -1 0x2-0x3 (1)
+    |                                               |                |      value{}: 0x3-0x7 (4)
+0x00|         5f 5e 10 00                           |   _^..         |        seconds: 1600000000 (2020-09-13T12:26:40Z) 0x3-0x7 (4)
+    |                                               |                |    [1]{}: element 0x7-0x11 (10)
+0x00|                     d7                        |       .        |      type: "fixext8" (0xd7) 0x7-0x8 (1)
+0x00|                        ff                     |        .       |      fixtype: -1 0x8-0x9 (1)
+    |                                               |                |      value{}: 0x9-0x11 (8)
+0x00|                           77 35 94 00         |         w5..   |        nanoseconds: 500000000 0x9-0xc.6 (3.6)
+0x00|                                    00 5f 5e 10|            ._^.|        seconds: 1600000000 (2020-09-13T12:26:40Z) 0xc.6-0x11 (4.2)
+0x10|00                                             |.               |
+    |                                               |                |    [2]{}: element 0x11-0x20 (15)
+0x10|   c7                                          | .              |      type: "ext8" (0xc7) 0x11-0x12 (1)
+0x10|      0c                                       |  .             |      length: 12 0x12-0x13 (1)
+0x10|         ff                                    |   .            |      fixtype: -1 0x13-0x14 (1)
+    |                                               |                |      value{}: 0x14-0x20 (12)
+0x10|            07 5b cd 15                        |    .[..        |        nanoseconds: 123456789 0x14-0x18 (4)
+0x10|                        ff ff ff ff ff ff ff ff|        ........|        seconds: -1 (1969-12-31T23:59:59Z) 0x18-0x20 (8)
+[
+  {
+    "seconds": 1600000000
+  },
+  {
+    "nanoseconds": 500000000,
+    "seconds": 1600000000
+  },
+  {
+    "nanoseconds": 123456789,
+    "seconds": -1
+  }
+]

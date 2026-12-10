@@ -2,10 +2,9 @@ package msgpack
 
 // https://github.com/msgpack/msgpack/blob/master/spec.md
 
-// TODO: ext types done correctly?
-
 import (
 	"embed"
+	"time"
 
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
@@ -80,12 +79,35 @@ func decodeMsgPackValue(d *decode.D) {
 			})
 		}
 	}
+	extValueFn := func(d *decode.D, length uint64) {
+		fixtype := d.FieldS8("fixtype")
+		// type -1 is the predefined timestamp extension
+		// https://github.com/msgpack/msgpack/blob/master/spec.md#timestamp-extension-type
+		if fixtype == -1 && (length == 4 || length == 8 || length == 12) {
+			d.FieldStruct("value", func(d *decode.D) {
+				switch length {
+				case 4:
+					d.FieldU32("seconds", scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
+				case 8:
+					d.FieldU30("nanoseconds")
+					d.FieldU34("seconds", scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
+				case 12:
+					d.FieldU32("nanoseconds")
+					d.FieldS64("seconds", scalar.SintActualUnixTimeDescription(time.Second, time.RFC3339))
+				}
+			})
+			return
+		}
+		d.FieldRawLen("value", int64(length)*8)
+	}
 	extFn := func(lengthBits int) func(d *decode.D) {
 		return func(d *decode.D) {
 			length := d.FieldU("length", lengthBits)
-			d.FieldS8("fixtype")
-			d.FieldRawLen("value", int64(length)*8)
+			extValueFn(d, length)
 		}
+	}
+	fixextFn := func(length uint64) func(d *decode.D) {
+		return func(d *decode.D) { extValueFn(d, length) }
 	}
 
 	// is defined here as a global map would cause a init dependency cycle
@@ -129,11 +151,11 @@ func decodeMsgPackValue(d *decode.D) {
 		{r: [2]byte{0xd1, 0xd1}, s: scalar.Uint{Sym: "int16"}, d: func(d *decode.D) { d.FieldS16("value") }},
 		{r: [2]byte{0xd2, 0xd2}, s: scalar.Uint{Sym: "int32"}, d: func(d *decode.D) { d.FieldS32("value") }},
 		{r: [2]byte{0xd3, 0xd3}, s: scalar.Uint{Sym: "int64"}, d: func(d *decode.D) { d.FieldS64("value") }},
-		{r: [2]byte{0xd4, 0xd4}, s: scalar.Uint{Sym: "fixext1"}, d: func(d *decode.D) { d.FieldS8("fixtype"); d.FieldRawLen("value", 1*8) }},
-		{r: [2]byte{0xd5, 0xd5}, s: scalar.Uint{Sym: "fixext2"}, d: func(d *decode.D) { d.FieldS8("fixtype"); d.FieldRawLen("value", 2*8) }},
-		{r: [2]byte{0xd6, 0xd6}, s: scalar.Uint{Sym: "fixext4"}, d: func(d *decode.D) { d.FieldS8("fixtype"); d.FieldRawLen("value", 4*8) }},
-		{r: [2]byte{0xd7, 0xd7}, s: scalar.Uint{Sym: "fixext8"}, d: func(d *decode.D) { d.FieldS8("fixtype"); d.FieldRawLen("value", 8*8) }},
-		{r: [2]byte{0xd8, 0xd8}, s: scalar.Uint{Sym: "fixext16"}, d: func(d *decode.D) { d.FieldS8("fixtype"); d.FieldRawLen("value", 16*8) }},
+		{r: [2]byte{0xd4, 0xd4}, s: scalar.Uint{Sym: "fixext1"}, d: fixextFn(1)},
+		{r: [2]byte{0xd5, 0xd5}, s: scalar.Uint{Sym: "fixext2"}, d: fixextFn(2)},
+		{r: [2]byte{0xd6, 0xd6}, s: scalar.Uint{Sym: "fixext4"}, d: fixextFn(4)},
+		{r: [2]byte{0xd7, 0xd7}, s: scalar.Uint{Sym: "fixext8"}, d: fixextFn(8)},
+		{r: [2]byte{0xd8, 0xd8}, s: scalar.Uint{Sym: "fixext16"}, d: fixextFn(16)},
 		{r: [2]byte{0xd9, 0xd9}, s: scalar.Uint{Sym: "str8"}, d: func(d *decode.D) { d.FieldUTF8("value", int(d.FieldU8("length"))) }},
 		{r: [2]byte{0xda, 0xda}, s: scalar.Uint{Sym: "str16"}, d: func(d *decode.D) { d.FieldUTF8("value", int(d.FieldU16("length"))) }},
 		{r: [2]byte{0xdb, 0xdb}, s: scalar.Uint{Sym: "str32"}, d: func(d *decode.D) { d.FieldUTF8("value", int(d.FieldU32("length"))) }},
