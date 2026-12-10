@@ -61,13 +61,14 @@ func gifDecode(d *decode.D) any {
 	d.FieldU16("height")
 	gcpFollows := d.FieldBool("gcp_follows")
 	d.FieldUintFn("color_resolution", func(d *decode.D) uint64 { return d.U3() + 1 })
-	d.FieldU1("zero")
-	bitDepth := d.FieldUintFn("bit_depth", func(d *decode.D) uint64 { return d.U3() + 1 })
+	d.FieldBool("sort_flag")
+	// the table has 2^(size+1) entries
+	globalBitDepth := d.FieldU3("global_color_table_size") + 1
 	d.FieldU8("black_color")
 	d.FieldU8("pixel_aspect_ratio")
 
 	if gcpFollows {
-		fieldColorMap(d, "global_color_map", int(bitDepth))
+		fieldColorMap(d, "global_color_map", int(globalBitDepth))
 	}
 
 	d.FieldArray("blocks", func(d *decode.D) {
