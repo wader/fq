@@ -61,13 +61,14 @@ func gifDecode(d *decode.D) any {
 	d.FieldU16("height")
 	gcpFollows := d.FieldBool("gcp_follows")
 	d.FieldUintFn("color_resolution", func(d *decode.D) uint64 { return d.U3() + 1 })
-	d.FieldU1("zero")
-	bitDepth := d.FieldUintFn("bit_depth", func(d *decode.D) uint64 { return d.U3() + 1 })
+	d.FieldBool("sort_flag")
+	// the table has 2^(size+1) entries
+	globalBitDepth := d.FieldU3("global_color_table_size") + 1
 	d.FieldU8("black_color")
 	d.FieldU8("pixel_aspect_ratio")
 
 	if gcpFollows {
-		fieldColorMap(d, "global_color_map", int(bitDepth))
+		fieldColorMap(d, "global_color_map", int(globalBitDepth))
 	}
 
 	d.FieldArray("blocks", func(d *decode.D) {
@@ -121,13 +122,18 @@ func gifDecode(d *decode.D) any {
 
 					localFollows := d.FieldBool("local_color_map_follows")
 					d.FieldBool("image_interlaced")
-					d.FieldU3("zero")
-					d.FieldUintFn("bit_depth", func(d *decode.D) uint64 { return d.U3() + 1 })
-					d.FieldU8("code_size")
+					d.FieldBool("sort_flag")
+					d.FieldU2("reserved")
+					// the table has 2^(size+1) entries
+					localBitDepth := d.FieldU3("local_color_table_size") + 1
 
+					// local color table comes directly after the image descriptor
+					// and before the LZW minimum code size
 					if localFollows {
-						fieldColorMap(d, "local_color_map", int(bitDepth))
+						fieldColorMap(d, "local_color_map", int(localBitDepth))
 					}
+
+					d.FieldU8("code_size")
 
 					d.FieldArray("image_bytes", func(d *decode.D) {
 						seenTerminator := false
