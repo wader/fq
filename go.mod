@@ -3,7 +3,7 @@ module github.com/wader/fq
 go 1.26.0
 
 // fork of github.com/itchyny/gojq, see github.com/wader/gojq fq branch
-require github.com/wader/gojq v0.12.1-0.20261107174852-3adf7dba5f4c
+require github.com/wader/gojq v0.12.1-0.20261211145335-a3c17e3971f4
 
 require (
 	// bump: gomod-BurntSushi/toml /github\.com\/BurntSushi\/toml v(.*)/ https://github.com/BurntSushi/toml.git|^1
