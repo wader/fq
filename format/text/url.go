@@ -114,6 +114,9 @@ func init() {
 		if u.Fragment != "" {
 			m["fragment"] = u.Fragment
 		}
+		if u.RawFragment != "" {
+			m["rawfragment"] = u.RawFragment
+		}
 		return m
 	})
 	interp.RegisterFunc0("to_url", func(_ *interp.Interp, c map[string]any) any {
@@ -125,10 +128,12 @@ func init() {
 
 		str := func(v any) string { s, _ := gojqx.Cast[string](v); return s }
 		u := url.URL{
-			Scheme:   str(c["scheme"]),
-			Host:     str(c["host"]),
-			Path:     str(c["path"]),
-			Fragment: str(c["fragment"]),
+			Scheme:      str(c["scheme"]),
+			Host:        str(c["host"]),
+			Path:        str(c["path"]),
+			RawPath:     str(c["rawpath"]),
+			Fragment:    str(c["fragment"]),
+			RawFragment: str(c["rawfragment"]),
 		}
 
 		if um, ok := gojqx.Cast[map[string]any](c["user"]); ok {
