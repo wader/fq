@@ -128,6 +128,7 @@ func init() {
 			Scheme:   str(c["scheme"]),
 			Host:     str(c["host"]),
 			Path:     str(c["path"]),
+			RawPath:  str(c["rawpath"]),
 			Fragment: str(c["fragment"]),
 		}
 

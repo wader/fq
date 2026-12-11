@@ -40,4 +40,6 @@ null> "schema://" | from_url | ., to_url
   "scheme": "schema"
 }
 "schema:"
+null> "https://example.com/files/reports%2F2026.pdf" | from_url | to_url
+"https://example.com/files/reports%2F2026.pdf"
 null> ^D
