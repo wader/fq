@@ -2177,6 +2177,19 @@ H.264/AVC Sequence Parameter Set
 .RS 4
 Audio Video Interleaved
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o decode_extended_chunks=true\fP\fP
+.RS 4
+Decode extended chunks
+.RE
+.sp
+\f(CR\fB\-o decode_samples=true\fP\fP
+.RS 4
+Decode samples
+.RE
+.sp
 Samples
 .RS 4
 AVI has many redundant ways to index samples so currently \f(CR.streams[].samples\fP will only include samples using the most "modern" method found in the file. That is in order of stream super index, movi ix index then idx1 index.
@@ -2242,19 +2255,6 @@ References
 .\}
 .URL "http://www.jmcgowan.com/odmlff2.pdf" "OpenDML AVI File Format Extensions" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o decode_extended_chunks=true\fP\fP
-.RS 4
-Decode extended chunks
-.RE
-.sp
-\f(CR\fB\-o decode_samples=true\fP\fP
-.RS 4
-Decode samples
 .RE
 .RE
 .sp
@@ -2418,6 +2418,14 @@ $ echo \*(Aqhello\*(Aq | fq \-c \-d bits \*(Aq[.[range(8)]]\*(Aq
 .RS 4
 Apple Binary Property List
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o date_strings=false\fP\fP
+.RS 4
+Represent dates as RFC 3339 strings
+.RE
+.sp
 Show full decoding
 .RS 4
 .RE
@@ -2531,14 +2539,6 @@ References
 .\}
 .URL "https://opensource.apple.com/source/CF/CF\-550/CFBinaryPList.c" "" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o date_strings=false\fP\fP
-.RS 4
-Represent dates as RFC 3339 strings
 .RE
 .RE
 .sp
@@ -2690,6 +2690,14 @@ bzip2 compression
 .RS 4
 Live2D Cubism archive
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o uncompress=true\fP\fP
+.RS 4
+Uncompress and probe files
+.RE
+.sp
 Authors
 .RS 4
 .RS 4
@@ -2702,14 +2710,6 @@ Authors
 .\}
 .URL "https://github.com/ronsor" "@ronsor" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o uncompress=true\fP\fP
-.RS 4
-Uncompress and probe files
 .RE
 .RE
 .sp
@@ -2759,6 +2759,19 @@ References
 .RS 4
 Comma separated values
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o comma=","\fP\fP
+.RS 4
+Separator character
+.RE
+.sp
+\f(CR\fB\-o comment="#"\fP\fP
+.RS 4
+Comment line character
+.RE
+.sp
 TSV to CSV
 .RS 4
 .RE
@@ -2782,19 +2795,6 @@ $ fq \-d csv \*(Aq.[0] as $t | .[1:] | map(with_entries(.key = $t[.key]))\*(Aq f
 .fam
 .fi
 .if n .RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o comma=","\fP\fP
-.RS 4
-Separator character
-.RE
-.sp
-\f(CR\fB\-o comment="#"\fP\fP
-.RS 4
-Comment line character
-.RE
 .RE
 .sp
 \f(CR\fBdns\fP\fP
@@ -3034,6 +3034,24 @@ H.265/HEVC Video Parameter Set
 .RS 4
 HyperText Markup Language
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o array=false\fP\fP
+.RS 4
+Decode as nested arrays
+.RE
+.sp
+\f(CR\fB\-o attribute_prefix="@"\fP\fP
+.RS 4
+Prefix for attribute keys
+.RE
+.sp
+\f(CR\fB\-o seq=false\fP\fP
+.RS 4
+Use seq attribute to preserve element order
+.RE
+.sp
 HTML is decoded in HTML5 mode and will always include \f(CR<html>\fP, \f(CR<body>\fP and \f(CR<head>\fP elements.
 See xml format for more examples and how to preserve element order and how to encode to xml.
 There is no \f(CRto_html\fP function, see \f(CRto_xml\fP instead.
@@ -3104,24 +3122,6 @@ $ fq \-r \-o array=true \-d html \*(Aq.. | select(.[0] == "a" and .[1].href)?.[1
 .fam
 .fi
 .if n .RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o array=false\fP\fP
-.RS 4
-Decode as nested arrays
-.RE
-.sp
-\f(CR\fB\-o attribute_prefix="@"\fP\fP
-.RS 4
-Prefix for attribute keys
-.RE
-.sp
-\f(CR\fB\-o seq=false\fP\fP
-.RS 4
-Use seq attribute to preserve element order
-.RE
 .RE
 .sp
 \f(CR\fBicc_profile\fP\fP
@@ -3524,6 +3524,14 @@ $ fq \-d markdown \*(Aq[.. | select(.type=="heading" and .level<=2)?.children[0]
 .RS 4
 Matroska file
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o decode_samples=true\fP\fP
+.RS 4
+Decode samples
+.RE
+.sp
 Lookup element using path
 .RS 4
 .RE
@@ -3604,14 +3612,6 @@ References
 .\}
 .URL "https://wiki.xiph.org/MatroskaOpus" "" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o decode_samples=true\fP\fP
-.RS 4
-Decode samples
 .RE
 .RE
 .sp
@@ -3970,6 +3970,24 @@ MP3 frame Xing/Info tag
 .RS 4
 ISOBMFF, QuickTime and similar
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o allow_truncated=false\fP\fP
+.RS 4
+Allow box to be truncated
+.RE
+.sp
+\f(CR\fB\-o decode_samples=true\fP\fP
+.RS 4
+Decode track samples
+.RE
+.sp
+\f(CR\fB\-o skip_samples=false\fP\fP
+.RS 4
+Skip track samples
+.RE
+.sp
 Speed up decoding by not decoding samples
 .RS 4
 .RE
@@ -4068,24 +4086,6 @@ References
 .\}
 .URL "https://developer.apple.com/standards/qtff\-2001.pdf" "Quicktime file format" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o allow_truncated=false\fP\fP
-.RS 4
-Allow box to be truncated
-.RE
-.sp
-\f(CR\fB\-o decode_samples=true\fP\fP
-.RS 4
-Decode track samples
-.RE
-.sp
-\f(CR\fB\-o skip_samples=false\fP\fP
-.RS 4
-Skip track samples
 .RE
 .RE
 .sp
@@ -4500,6 +4500,14 @@ PCAPNG packet capture
 .RS 4
 PostgreSQL btree index file
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o page=0\fP\fP
+.RS 4
+First page number in file, default is 0
+.RE
+.sp
 Btree index meta page
 .RS 4
 .RE
@@ -4553,19 +4561,19 @@ References
 .URL "https://www.postgresql.org/docs/current/storage\-page\-layout.html" "" ""
 .RE
 .RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o page=0\fP\fP
-.RS 4
-First page number in file, default is 0
-.RE
 .RE
 .sp
 \f(CR\fBpg_control\fP\fP
 .RS 4
 PostgreSQL control file
+.sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o flavour=""\fP\fP
+.RS 4
+PostgreSQL flavour: postgres14, pgproee14, postgres10
+.RE
 .sp
 Decode content of pg_control file
 .RS 4
@@ -4620,19 +4628,29 @@ References
 .URL "https://github.com/postgres/postgres/blob/REL_14_2/src/include/catalog/pg_control.h" "" ""
 .RE
 .RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o flavour=""\fP\fP
-.RS 4
-PostgreSQL flavour: postgres14, pgproee14, postgres10
-.RE
 .RE
 .sp
 \f(CR\fBpg_heap\fP\fP
 .RS 4
 PostgreSQL heap file
+.sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o flavour="postgres14"\fP\fP
+.RS 4
+PostgreSQL flavour: postgres14, pgproee14, postgres10
+.RE
+.sp
+\f(CR\fB\-o page=0\fP\fP
+.RS 4
+First page number in file, default is 0
+.RE
+.sp
+\f(CR\fB\-o segment=0\fP\fP
+.RS 4
+Segment file number (16790.1 is 1), default is 0
+.RE
 .sp
 To see heap page\(cqs content
 .RS 4
@@ -4710,24 +4728,6 @@ References
 .\}
 .URL "https://www.postgresql.org/docs/current/storage\-page\-layout.html" "" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o flavour="postgres14"\fP\fP
-.RS 4
-PostgreSQL flavour: postgres14, pgproee14, postgres10
-.RE
-.sp
-\f(CR\fB\-o page=0\fP\fP
-.RS 4
-First page number in file, default is 0
-.RE
-.sp
-\f(CR\fB\-o segment=0\fP\fP
-.RS 4
-Segment file number (16790.1 is 1), default is 0
 .RE
 .RE
 .sp
@@ -4955,6 +4955,14 @@ Tag Image File Format
 .RS 4
 Transport layer security
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o keylog=""\fP\fP
+.RS 4
+NSS Key Log content
+.RE
+.sp
 Supports decoding of most standard records, messages and extensions. Can also decrypt most standard cipher suites in a PCAP with traffic in both directions if an NSS key log is provided.
 .sp
 Decode and decrypt providing a PCAP and key log
@@ -5027,14 +5035,6 @@ References
 .\}
 .URL "https://www.rfc\-editor.org/rfc/rfc6101" "RFC 6101: The Secure Sockets Layer (SSL) Protocol Version 3.0" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o keylog=""\fP\fP
-.RS 4
-NSS Key Log content
 .RE
 .RE
 .sp
@@ -5262,6 +5262,24 @@ WebP image
 .RS 4
 Extensible Markup Language
 .sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o array=false\fP\fP
+.RS 4
+Decode as nested arrays
+.RE
+.sp
+\f(CR\fB\-o attribute_prefix="@"\fP\fP
+.RS 4
+Prefix for attribute keys
+.RE
+.sp
+\f(CR\fB\-o seq=false\fP\fP
+.RS 4
+Use seq attribute to preserve element order
+.RE
+.sp
 XML can be decoded and encoded into jq values in two ways, elements as object or array. The object variant might be easier to query for a specific value but array might be easier to use to generate xml or to query after all elements of some kind etc.
 Encoding is done using the \f(CRto_xml\fP function and it will figure out what variant is used based on the input value. It has two optional options \f(CRindent\fP and \f(CRattribute_prefix\fP.
 .sp
@@ -5430,24 +5448,6 @@ References
 .URL "https://www.xml.com/pub/a/2006/05/31/converting\-between\-xml\-and\-json.html" "xml.com\(cqs Converting Between XML and JSON" ""
 .RE
 .RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o array=false\fP\fP
-.RS 4
-Decode as nested arrays
-.RE
-.sp
-\f(CR\fB\-o attribute_prefix="@"\fP\fP
-.RS 4
-Prefix for attribute keys
-.RE
-.sp
-\f(CR\fB\-o seq=false\fP\fP
-.RS 4
-Use seq attribute to preserve element order
-.RE
 .RE
 .sp
 \f(CR\fByaml\fP\fP
@@ -5458,6 +5458,14 @@ YAML Ain\(cqt Markup Language
 \f(CR\fBzip\fP\fP
 .RS 4
 ZIP archive
+.sp
+.B Options
+.br
+.sp
+\f(CR\fB\-o uncompress=true\fP\fP
+.RS 4
+Uncompress and probe files
+.RE
 .sp
 Supports ZIP64.
 .sp
@@ -5513,14 +5521,6 @@ References
 .\}
 .URL "https://learn.microsoft.com/en\-us/windows/win32/api/oleauto/nf\-oleauto\-dosdatetimetovarianttime" "" ""
 .RE
-.RE
-.sp
-.B Options
-.br
-.sp
-\f(CR\fB\-o uncompress=true\fP\fP
-.RS 4
-Uncompress and probe files
 .RE
 .RE
 .SH "ENCODINGS, SERIALIZATIONS AND HASHES"
@@ -6251,7 +6251,7 @@ To work with tab separated values you can use \f(CRfrom_csv({comma: "\(rst"})\fP
 .  sp -1
 .  IP \(bu 2.3
 .\}
-\f(CRfrom_url\fP Decode URL into object.
+\f(CRfrom_url\fP Decode URL into object. The \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP keys are only set when present in the URL, and hold the encoded form of \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP.
 .sp
 .if n .RS 4
 .nf
@@ -6284,7 +6284,7 @@ To work with tab separated values you can use \f(CRfrom_csv({comma: "\(rst"})\fP
 .  sp -1
 .  IP \(bu 2.3
 .\}
-\f(CRto_url\fP Encode object into URL string.
+\f(CRto_url\fP Encode object into URL string. If set, \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP are used instead of encoding \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP (\f(CRquery\fP takes precedence over \f(CRrawquery\fP).
 .RE
 .SS "PEM"
 .sp
