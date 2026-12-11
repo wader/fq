@@ -652,7 +652,8 @@ func frameDecode(d *decode.D) any {
 		// not stereo or no side channel
 	}
 
-	outSampleSize := sampleSize + (sampleSize % 8)
+	// round up to closest byte
+	outSampleSize := sampleSize + (8-(sampleSize%8))%8
 
 	bytesPerSample := outSampleSize / 8
 	p := 0
