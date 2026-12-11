@@ -3099,7 +3099,7 @@ Note that `fromjson` and `tojson` use different naming conventions as they origi
 - `to_urlencode` Encode URL to query encoding. Whitespace as "+".
 - `from_urlquery` Decode URL query into object. For duplicate keys value will be an array.
 - `to_urlquery` Encode object into query string.
-- `from_url` Decode URL into object.
+- `from_url` Decode URL into object. The `rawpath`, `rawquery` and `rawfragment` keys are only set when present in the URL, and hold the encoded form of `path`, `query` and `fragment`.
 +
 --
 [source,shell]
@@ -3121,7 +3121,7 @@ Note that `fromjson` and `tojson` use different naming conventions as they origi
 }
 ----
 --
-- `to_url` Encode object into URL string.
+- `to_url` Encode object into URL string. If set, `rawpath`, `rawquery` and `rawfragment` are used instead of encoding `path`, `query` and `fragment` (`query` takes precedence over `rawquery`).
 
 === PEM
 
