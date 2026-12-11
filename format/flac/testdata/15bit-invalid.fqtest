@@ -1,0 +1,14 @@
+# similar to https://github.com/ietf-wg-cellar/flac-test-files/blob/main/uncommon/07%20-%2015%20bit%20per%20sample.flac
+$ fq . 15bit-invalid.flac
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: 15bit-invalid.flac (flac)
+0x0000|66 4c 61 43                                    |fLaC            |  magic: "fLaC" (valid)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x0000|            00 00 00 22 10 00 10 00 00 03 39 00|    ..."......9.|  metadatablocks[0:4]: (flac_metadatablocks)
+0x0010|1f c7 0a c4 42 e0 00 07 e9 3e 07 19 37 ae 06 5b|....B....>..7..[|
+*     |until 0x2081.7 (8318)                          |                |
+0x2080|      ff f8 c9 10 00 6a 46 00 02 00 08 00 08 00|  .....jF.......|  frames[0:1]:
+0x2090|08 3a 48 06 0e ee 00 36 93 4a 26 69 9a d2 14 42|.:H....6.J&i...B|
+*     |until 0x2d0c.7 (end) (3211)                    |                |
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x00|b7 ce 95 9b 0f c0 83 11 fd 99 ca 84 7d af ff c9|............}...|  md5_calculated: "b7ce959b0fc08311fd99ca847dafffc9" (raw bits) (invalid)
+      |                                               |                |  decoded_samples: 4096
