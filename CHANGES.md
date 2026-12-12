@@ -1,3 +1,417 @@
+# 0.19.0
+
+## Changes
+
+- Improved decode speed and memory usage:
+  - bitio: optimize MultiReader segment lookup with hybrid binary search #1408 @AdamMagued
+  - bitio: Remove an allocation in readFull #1424 @g4lb
+  - bitio: Fix readFull EOF count, MultiReader negative offset, Buffer.Bits, and SectionReader cloning #1483 @751836594
+  - decode: Check Walk errors only when there is an error #1438 @g4lb
+  - decode: More correctly share read buffer #1478 @wader
+  - decode: Remove used description member #1386 @wader
+  - decode: Move IsRoot and scalar flags to decode value #1387 @wader
+  - decode: Advance read offset in BitBufIsZero for buffers over 32KB #1484 @751836594
+  - decode: More correctly derive and display ranges for compounds #1443 @wader
+  - ranges: Build runs as we go to save on memory in ordered case #1442 @wader
+- interp: Add eval($expr; $opts) that takes options, ex a bindings object #1444 @wader
+  ```sh
+  $ fq -n '1 | eval(". + $a"; {variables: {a: 2}})'
+  3
+  ```
+- interp: Preserve offset of unmatched binary regex captures #1558 @metraflaxtech-png
+- interp: Don't modify input value in to_csv, to_xml, to_url etc #1526 @praffulomg
+- math: Fix to_base for custom zero digit and table length #1533 @shahdevansh
+- doc: Add openSUSE install instructions #1445 @Avinesh
+- doc: Improve format list and move up format options #1470 @wader
+- docs: point the decoder example at the bson format directory #1403 @1816586742-stack
+- docs: clarify Go version for source builds and Alpine edge install instructions #1496 #1499 @avirenusurya
+- gojq fq fork improvements
+  - More correct path tracking and index handling for JQValue:s @wader
+  - Faster `add` when using JQValue strings (https://github.com/wader/gojq/pull/2) Thanks @Boulea7 related to #1168
+  - Don't omitempty for Str in String and ConstTerm query structs (related to #1536) @wader
+- Update gojq version
+  - Thanks @itchyny and all gojq contributors! #1426 #1425 #1469 #1475 #1490 #1498 #1500 #1539
+  - improve performance of match by counting runes incrementally (https://github.com/itchyny/gojq/pull/338)
+  - fix update-assignment operator on slice paths to avoid cyclic values (https://github.com/itchyny/gojq/pull/335)
+  - improve performance of tostring on integers and json.Number (https://github.com/itchyny/gojq/pull/340)
+  - fix comparison of large integers and floats to compare exactly (fix https://github.com/itchyny/gojq/pull/342)
+  - fix floor division example in README for negative numbers (https://github.com/itchyny/gojq/pull/341)
+  - improve performance of splits, sub, and gsub by splitting the string natively (https://github.com/itchyny/gojq/pull/339)
+  - fix format strings to be allowed in object keys and indexing (fix https://github.com/itchyny/gojq/pull/345)
+  - fix circular module imports to report an error instead of stack overflow (https://github.com/itchyny/gojq/pull/347)
+  - fix date functions to round fractional seconds to the nearest nanosecond (https://github.com/itchyny/gojq/pull/353)
+  - fix transpose to treat null elements as empty arrays (close https://github.com/itchyny/gojq/pull/352)
+  - fix isfinite to return false for nan
+  - fix @base64d to reject characters after padding
+  - fix capture, sub, and gsub with duplicate group names
+  - fix error excerpt to keep a valid U+FFFD at the end of the line (https://github.com/itchyny/gojq/pull/354)
+  - fix search path metadata of import directives to accept an array of paths (https://github.com/itchyny/gojq/pull/355)
+  - fix search path metadata of import directives not to fall back to library paths
+  - fix contains and inside functions to compare large integers and floats exactly (https://github.com/itchyny/gojq/pull/356)
+  - fix assignment operators extending a slice not to overwrite following elements (https://github.com/itchyny/gojq/pull/357)
+  - improve performance of index, rindex, and indices on strings (https://github.com/itchyny/gojq/pull/358)
+  - fix value arguments not to be referable as filters
+  - fix implode function to emit an error on nan codepoints (https://github.com/itchyny/gojq/pull/361)
+  - fix data race in delpaths when running queries concurrently on the same value (https://github.com/itchyny/gojq/pull/359)
+  - fix fdim to return zero for equal infinities (https://github.com/itchyny/gojq/pull/360)
+  - preserve binary strings in ascii_downcase and ascii_upcase (https://github.com/itchyny/gojq/pull/367)
+  - fix input_filename after reading stdin with -n (https://github.com/itchyny/gojq/pull/363)
+  - fix Preview swallowing non-limit panics on invalid types (https://github.com/itchyny/gojq/pull/371)
+  - fix addition with null to keep the precision of number literals (https://github.com/itchyny/gojq/pull/374)
+  - fix path tracking to distinguish nil slice and nil map (https://github.com/itchyny/gojq/pull/370)
+  - decode @urid without rewriting literal plus signs (https://github.com/itchyny/gojq/pull/375)
+  - fix outputting large numbers in YAML output (https://github.com/itchyny/gojq/pull/381)
+  - fix delpaths function to report an error without panic after deleting other paths (https://github.com/itchyny/gojq/pull/379)
+  - fix optional indexing by query to evaluate the index against the input (https://github.com/itchyny/gojq/pull/382)
+  - fix input_filename after reading all files (https://github.com/itchyny/gojq/pull/376)
+  - fix reporting input read errors as parse errors (https://github.com/itchyny/gojq/pull/383)
+  - avoid counting every rune before indexing a string (https://github.com/itchyny/gojq/pull/384)
+  - fix string interpolation using functions defined by the user (https://github.com/itchyny/gojq/pull/377)
+  - fix duplicate entries in builtins with custom functions (https://github.com/itchyny/gojq/pull/387)
+  - fix division of large integers with a finite fractional quotient (https://github.com/itchyny/gojq/pull/362)
+- mathx: Fix Float80.Float64 for out of float64 range exponents and NaN #1448 @amalsaidov
+
+## Format changes
+
+- `aiff`
+  - Fix panic on marker names with odd length #1503 @arturict
+  - Fix decode when last chunk has no pad byte #1555 @toheedsahar
+- `amf0` Decode xml document with 32 bit length #1554 @PettingFishV
+- `ar` Decode BSD extended file names #1556 @PettingFishV
+- `asn1_ber`
+  - Fix high tag numbers, OID first subidentifier, and REAL minus zero #1492 @751836594
+- `avro_ocf`
+  - Decode the full range of signed longs #1489 @Bembaby
+  - Fix byte order of float and double #1565 @toheedsahar
+  - Fix logical dates to use UTC #1535 @shahdevansh
+- `bplist`
+  - Allow dates to be represented as RFC 3339 strings #1449 @anlonely
+  - Fix offset table bounds check, top object index, and UID size #1491 @751836594
+- `bson` Fix strings that contain null bytes #1513 @thekuddlekoala
+- `cbor`
+  - Consume break marker after indefinite length strings #1441 @minilan677-netizen
+  - Unwrap semantic tags in torepr and convert bignums #1441 @minilan677-netizen
+  - Decode all of long indefinite length arrays and maps #1519 @thekuddlekoala
+  - Decode two-byte simple values #1564 @Mohith-Kumar28
+  - Represent non-string map keys as JSON in torepr #1477 @minilan677-netizen
+- `csv`
+  - Decode separator and comment options as UTF-8 characters #1482 @Bembaby
+  - Report reader errors when decoding #1502 @bujishx
+  - Fix empty tab-separated fields #1537 @SolRaze
+- `dns`
+  - Follow chained compression pointers in label decoding #1488 @751836594
+  - Decode compression pointers as separate label entries #1488 @751836594
+  - Decode the mDNS cache flush and unicast response bits #1523 @Bembaby
+- `ebml`
+  - add ElementType.Singleton attribute #1375 @martinkirch
+  - ebml: Fix nil pointer panic in FindParentID for unknown start id #1453 @viftode4
+  - ebml: transpose all XML attributes to ElementType attributes #1375 @martinkirch
+- `elf`
+  - Don't divide by zero on section entsize 0 #1454 @viftode4
+  - Fix section flags in little-endian files #1568 @dholakashyap
+- `fit`
+  - Fix big-endian messages and compressed timestamp headers #1566 @dholakashyap
+  - Fix unit, scale and invalid value for float fields #1567 @dholakashyap
+- `flac` Fix panic when decoding frame with invalid bit depth #1471 @wader
+- `gif`
+  - Decode image descriptor sort flag and name local color table size as in the spec #1462 @Xeltic69
+  - Decode local color table before LZW code size and with its own size #1462 @Xeltic69
+  - Decode logical screen descriptor sort flag and name global color table size #1462 @Xeltic69
+  - Fix decode of extensions without data sub-blocks #1509 @arturict
+- `gzip` Decode header flags in correct bit order #1456 @Xeltic69
+- `icc_profile` Fix decoding of unicode description #1560 @praffulomg
+- `icmpv6` Fix swapped echo request and reply names #1507 @xfurqan0
+- `id3` Use pointer receiver on unsyncReader to preserve state across reads #1486 @751836594
+- `id3v2`
+  - Decode URL of WXXX frame as ISO-8859-1 #1559 @praffulomg
+  - Fix UTF-16BE text that follows a description #1561 @praffulomg
+  - Don't read past the tag when there is an extended header #1562 @praffulomg
+- `ipv4` Decode packets with zero total length #1511 @xfurqan0
+- `ipv6`
+  - Fix extension header length calculation and Pad1 option decoding #1493 @751836594
+  - Don't decode fragments as complete packets #1525 @arturict
+- `json`
+  - Preserve decoder errors in the first value #1505 @bujishx
+  - Fix from_jq for negative numbers, unary plus, and non-literals #1536 @thekuddlekoala
+- `matroska`
+  - Separate EBML parsing into an independant module #1375 @martinkirch
+  - Use make gogenerate #1375 @martinkirch
+  - Accept webm doctype #1521 @DaniilPak
+- `midi`
+  - Fix pitch bend byte order #1532 @amdadulbari
+  - Fix decoding of polyphonic pressure events #1553 @amdadulbari
+- `mosaic`
+  - Add decoder #1375 @martinkirch
+  - Normalize the help document #1375 @martinkirch
+- `mp4`
+  - Add cmaf segment brands #1435 @wader
+  - Use base data offset for samples if present #1389 @wader
+  - Fail on unknown elst version instead of looping forever #1452 @viftode4
+  - Don't depend on order of boxes in sinf #1529 @ardazeybek-dev
+  - Don't decode encrypted samples in non-fragmented files #1529 @ardazeybek-dev
+  - Find IV size for senc in fragments #1540 @ardazeybek-dev
+  - Decode senc flags as fields #1540 @ardazeybek-dev
+- `msgpack`
+  - Decode timestamp extension type #1467 @minilan677-netizen
+  - Use 16 and 32 bit length for ext16 and ext32 #1447 @minilan677-netizen
+  - Represent non-string map keys as JSON in torepr #1477 @minilan677-netizen
+- `nes` Fix NES 2.0 ROM sizes in exponent-multiplier notation #1563 @amdadulbari
+- `opus`
+  - Decode output gain as signed #1524 @arturict
+  - Stop reading channel mappings after channel count #1514 @sarankumar1325
+  - Add symbolic names for channel mapping families #1514 @sarankumar1325
+- `pcapng`
+  - Fix section length accounting, multi-section splitting, and empty blocks #1494 @751836594
+  - Map interface_id to interface name and reset state across sections #1494 @751836594
+  - Decode options without an end of options option #1522 @Bembaby
+- `png`
+  - Fix fdAT data length calculation #1485 @751836594
+  - Fix scale of cHRM values #1508 @arturict
+  - Decode iTXt chunks #1531 @arturict
+- `protobuf` Fix int/sint decoding and nested message seek offset #1487 @751836594
+- `sll_packet`
+  - Fix link addresses longer than 8 bytes and protocol type byte order #1511 @xfurqan0
+  - Show link address as hex and mark it when truncated #1510 @arturict
+- `sll2_packet` Show link address as hex and mark it when truncated #1510 @arturict
+- `tar` Decode numbers stored as base-256 #1528 @Bembaby
+- `tiff`
+  - Detect cycles in ExifIFD and GPSInfo sub-IFDs #1495 @751836594
+  - Decode values of signed byte, signed short, float and double entries #1530 @arturict
+- `text` Keep rawpath in to_url #1468 @Branson404
+- `toml` Fix dates and times #1512 @SolRaze
+- `tzif` Support version 4 files #1515 @sarankumar1325
+- `url` Keep the raw fragment in from_url and to_url #1468 @Branson404
+- `avi` Fix decode when last chunk has no pad byte #1555 @toheedsahar
+- `vorbis_comment` Decode bitrates as signed #1543 @abdulbaset-ks
+- `vp9_frame` Fix size of frame_to_show_map_idx #1552 @abdulbaset-ks
+- `wav`
+  - Decode bext loudness fields as signed #1504 @arturict
+  - Fix decode when last chunk has no pad byte #1555 @toheedsahar
+- `webp` Fix decode when last chunk has no pad byte #1555 @toheedsahar
+- `xml,html` Keep prefix of xml: and xlink: attributes #1527 @praffulomg
+- `zip`
+  - Only read zip64 extra fields for header values that are maxed out #1473 @tonycoder-hub
+  - Decode archives with prepended data and expose prefix and suffix as raw fields #1481 @shahdevansh
+
+## Changelog
+<details>
+<summary>List of commits</summary>
+
+* 1084e50c aiff: Fix panic on marker names with odd length
+* ad958c07 amf0: Decode xml document with 32 bit length
+* f4f30506 ar: Decode BSD extended file names
+* 00641961 ar: Keep test archives byte exact on Windows checkout
+* b56c6ca0 ar: Test BSD extended names with small archives under ar/testdata
+* 3c36d7a9 asn1: Check type assertions in tests
+* 1c960f70 asn1: Fix high tag numbers, OID first subidentifier, and REAL minus zero
+* ad6880be asn1: Rename decodeOIDSubidentifier to decodeVLQ128 and reuse for tags
+* 8df931ef asn1: Replace Go tests with binary fixtures and fqtests
+* 3cbb6efd avro_ocf: Decode the full range of signed longs
+* d048b8ae avro_ocf: Fix byte order of float and double
+* c20dce5b avro_ocf: Use standalone files for the long tests
+* 8a52ca44 avro: calculate logical dates in UTC across daylight saving changes
+* 1b170d2b avro: cover logical dates with an OCF fixture and fqtest
+* fa0057fa bitio: Fix readFull EOF count, MultiReader negative offset, Buffer.Bits, and SectionReader cloning
+* 37c2f80d bitio: optimize MultiReader segment lookup with hybrid binary search
+* 2a0952f5 bitio: Remove an allocation in readFull
+* cb95c2f0 bplist: Add test that shows value and type for dates.plist
+* 7609c0c4 bplist: Allow dates to be represented as RFC 3339 strings
+* 51f4def9 bplist: Check type assertions in tests
+* 5e518c9a bplist: Fix offset table bounds check, top object index, and UID size
+* 43ada5ed bplist: Replace Go tests with binary fixtures and fqtests
+* f292315f bplist: Simplify int size switch and rename top_object_offset to top_object_index
+* 89b3a58b bson: Fix strings that contain null bytes
+* b1d407e4 bson: Keep field name in error for invalid string length
+* bcc419b3 cbor,msgpack: Represent non-string map keys as JSON in torepr
+* 523c74cd cbor,msgpack: Simplify non-string key check and test object keys
+* 711f1c24 cbor: Consume break marker after indefinite length strings
+* 10d538f9 cbor: Decode all of long indefinite length arrays and maps
+* 3c139f25 cbor: decode two-byte simple values
+* 98d27a39 cbor: Unwrap semantic tags in torepr and convert bignums
+* 6a844aa8 cbor: Use files for the indefinite length tests
+* 98c8f65a csv: Decode separator and comment options as UTF-8 characters
+* 06aaadaf csv: Fix empty tab-separated fields
+* bde1111b csv: Report reader errors when decoding
+* 81efe7d0 decode: Add signed fixed-point reader Q
+* 186b0cb6 decode: Advance read offset in BitBufIsZero for buffers over 32KB
+* e24f292e decode: Check Walk errors only when there is an error
+* 63ebde55 decode: More correctly derive and display ranges for compounds
+* f74cd6ff decode: More correctly share read buffer
+* 5abdd38d decode: Move IsRoot and scalar flags to decode value
+* cae113bd decode: Remove used description member
+* 201fb9bc decode: Rename FieldValue to FieldSyn for clarity
+* cbc2e9ec decode: Switch fix-point to use Q/UQ notation
+* bab60519 dns: Decode compression pointers as separate label entries
+* 53c76988 dns: Decode the mDNS cache flush and unicast response bits
+* c605cc3d dns: Follow chained compression pointers in label decoding
+* 0fe7ac52 dns: Replace Go pointer tests with binary fixtures and fqtest
+* 3b22afd9 doc: Add openSUSE install instructions
+* 6d4d24fc doc: Improve format list and move up format options
+* ebab6bba doc: Update after mosaic merge
+* c479df63 docs: clarify Alpine edge install instructions
+* ea2590b4 docs: clarify Go version for source builds
+* b5c603e3 docs: point the decoder example at the bson format directory
+* 9389d0c8 docs: shorten the Go build requirement note
+* 96f6e112 ebml: add ElementType.Singleton attribute
+* fbc49d64 ebml: Fix nil pointer panic in FindParentID for unknown start id
+* 650125c8 ebml: transpose all XML attributes to ElementType attributes
+* 88c56e08 elf: Add synthetic os_specific for little-endian section flags
+* 654b4c80 elf: don't divide by zero on section entsize 0
+* 85cc87b8 elf: Fix section flags in little-endian files
+* 907caabe elf: replace fuzz seed with an fqtest
+* 772ff33e fit: Fix big-endian messages and compressed timestamp headers
+* 6d3cdd70 fit: Fix unit, scale and invalid value for float fields
+* 9e045015 fix(url): keep the raw fragment in from_url and to_url, document the raw keys
+* f48043b7 flac: Fix panic when decoding frame with invalid bit depth
+* 170a7988 gha: Update actions
+* 371da2fd gif: Decode data sub-block terminator as its own field
+* 95bea1f4 gif: Decode image descriptor sort flag and name local color table size as in the spec
+* 703fcf41 gif: Decode local color table before LZW code size and with its own size
+* 7bfd8454 gif: Decode logical screen descriptor sort flag and name global color table size
+* a60a9a0c gif: Fix decode of extensions without data sub-blocks
+* 9b9a8234 go: Update golang.org/x/* mods
+* 1affee96 gojq: Update fq fork
+* 2de4ff83 gojq: Update fq fork
+* 9af2dcda gojq: Update fq fork
+* af104001 gojq: Update fq fork
+* c0ad37fc gojq: Update fq fork
+* d039e04f gojq: Update fq fork
+* d4f2acf7 gojq: Update fq fork
+* a77369c6 gojq: Update fq fork (correctly this time)
+* d302b64e gzip: Decode header flags in correct bit order
+* da8447b4 icc: Fix decoding of unicode description
+* 185c86db icmpv6: Fix swapped echo request and reply names
+* 329e0ef5 id3: Replace Go unsync test with binary fixture and fqtest
+* 4abb6176 id3: Use pointer receiver on unsyncReader to preserve state across reads
+* 43051ec0 id3v2: Decode URL of WXXX frame as ISO-8859-1
+* 273ce906 id3v2: Don't read past the tag when there is an extended header
+* 7fd2ac69 id3v2: Fix UTF-16BE text that follows a description
+* 691293be interp: Add eval($expr; $opts) that takes options, eg and bindings object
+* b910bd08 interp: Don't modify input value in to_csv, to_xml, to_url etc
+* 7a5ca273 interp: Preserve offset of unmatched binary regex captures
+* f2513ae9 ipv4: Decode packets with zero total length
+* bb000108 ipv6: Don't decode fragments as complete packets
+* fe93c64c ipv6: Fix extension header length calculation and Pad1 option decoding
+* d7265fe0 ipv6: Fix lint issues in tests
+* 2f212ad2 ipv6: Replace Go tests with binary fixtures and fqtest
+* c58acde7 isobmff: fail on unknown elst version instead of looping forever
+* e597d407 json: Fix from_jq for negative numbers
+* 8c7abbab json: Fix the error message for empty JSONL input
+* 83798a11 json: Make from_jq fail for all non-literals
+* 57ba79dc json: Preserve decoder errors in the first value
+* 2ebd3d3c json: Support unary plus in from_jq
+* cc5cd8a8 mapstruct: Remove leftover comment
+* 81306770 math: check the digit table length before converting
+* 1c8b5a35 math: Readd math base tests
+* 6893a647 math: use the default output for the custom digit test
+* f1fed7e2 math: use the supplied digit table for zero in to_base
+* 9e9dc182 mathx: Fix Float80.Float64 for out of float64 range exponents and NaN
+* 5f370fa3 mathx: Merge Float80.Float64 switches, test exact NaN bits, add mewmew-l tests
+* 8319c058 matroska: Accept webm doctype
+* 85cf16ac matroska: separate EBML parsing into an independant module
+* e3398243 matroska: Turn fuzz input into fqtest
+* b4e08f78 matroska: use make gogenerate
+* 89f4e2b2 midi: Fix decoding of polyphonic pressure events
+* dceebe33 midi: Fix pitch bend byte order
+* afa543c3 Migrate from gopkg.in/yaml.v3 to github.com/goccy/go-yaml
+* 30c0e9e1 Migrate from mitchellh/mapstructure to go-viper/mapstructure/v2
+* 575c9667 mod: go get -u
+* 9d10da45 mosaic: add decoder
+* 39fe4c10 mosaic: normalize the help document
+* bb7efe35 mp4: Add cmaf segment brands
+* 3b80faef mp4: Decode senc flags as fields
+* 1254252c mp4: Don't decode encrypted samples in non-fragmented files
+* fe0a40d8 mp4: Don't depend on order of boxes in sinf
+* 513fcbf1 mp4: Find IV size for senc in fragments
+* 3b9a31ef mp4: Use base data offset for samples if present
+* cc71c87c msgpack: Use 16 and 32 bit length for ext16 and ext32
+* 2a461337 nes: Fix NES 2.0 ROM sizes in exponent-multiplier notation
+* 542d0ce0 opus: Add symbolic names for channel mapping families
+* 8feeec9b opus: Decode output gain as signed
+* 55083e1d opus: Stop reading channel mappings after channel count
+* afd155e5 opus: Use FieldQ for output gain
+* 395a29da pcapng: Check type assertions in tests
+* 86418d4d pcapng: Decode options without an end of options option
+* cd67ccd2 pcapng: Fix section length accounting, multi-section splitting, and empty blocks
+* 539b7012 pcapng: Map interface_id to interface name and test cross-section reset
+* 4ace880d pcapng: Replace Go tests with binary fixtures and fqtest
+* d5270ac5 pcapng: Use interfaceDesc struct on decodeContext
+* ab78dbc5 png: Decode iTXt chunks
+* 1ba7623b png: Fix fdAT data length calculation
+* 0a401cb0 png: Fix scale of cHRM values
+* 61528777 png: Replace Go fdAT test with binary fixtures and fqtest
+* 8e2d9083 protobuf: Fix int/sint decoding and nested message seek offset
+* 5f0dde03 protobuf: Move test fixture to testdata and add fqtest
+* 80355722 ranges: Build runs as we go to save on memory in ordered case
+* aaee0ca9 Remove github.com/creasty/defaults dep
+* c0ffec0f sll_packet,sll2_packet: Show link address as hex and mark it when truncated
+* 32b9c760 sll_packet: Describe link address length larger than 8 as truncated
+* cf80524d sll_packet: Fix link addresses longer than 8 bytes and protocol type byte order
+* 5b2194c1 tar: Decode numbers stored as base-256
+* 48bb71ed test(bitio): clarify MultiReader clone and coprime test comments
+* 4c3f3b5e test(bitio): use math/rand for deterministic random access test
+* 6398cf0c text: Keep rawpath in to_url
+* 4694abe3 tiff: Decode values of signed byte, signed short, float and double entries
+* b6f500aa tiff: Detect cycles in ExifIFD and GPSInfo sub-IFDs
+* 6a3a909f tiff: Remove constant helper parameters in tests
+* 217c4861 tiff: Replace Go tests with binary fixtures and fqtest
+* 484490f5 toml: Fix dates and times
+* f44f52ae tzif: Support version 4 files
+* 96e32eaf tzif: Use constants for the file versions
+* 270bf260 Update docker-golang to 1.27.1 from 1.27.0
+* 1010c0e4 Update docker-golang to 1.27.2 from 1.27.1
+* 451fc069 Update docker-golang to 1.27.3 from 1.27.2
+* 03692857 Update docker-golang to 1.27.5 from 1.27.3
+* 07771cde Update github-go-version to 1.27.1 from 1.27.0
+* 6db5b6ba Update github-go-version to 1.27.2 from 1.27.1
+* f9d0882d Update github-go-version to 1.27.3 from 1.27.2
+* d890e18a Update github-go-version to 1.27.4 from 1.27.3
+* 999ab373 Update github-go-version to 1.27.5 from 1.27.4
+* 02778578 Update github-golangci-lint to 2.13.2 from 2.13.1
+* 90ab0fc5 Update github-golangci-lint to 2.14.0 from 2.13.2
+* 02cdc046 Update github-golangci-lint to 2.15.0 from 2.14.0
+* b1361422 Update github-golangci-lint to 2.16.0 from 2.15.0
+* bdfe4cef Update golang.org/x/net
+* 186493ba Update gomarkdown and handle ReferenceDefinition
+* 05e0c474 Update gomod-golang-x-crypto to 0.57.0 from 0.55.0
+* 21185d74 Update gomod-golang-x-crypto to 0.60.0 from 0.59.0
+* 9d22445a Update gomod-golang-x-crypto to 0.62.0 from 0.61.0
+* 5a18b483 Update gomod-golang-x-net to 0.60.0 from 0.59.0
+* e41693b4 Update gomod-golang-x-net to 0.61.0 from 0.60.0
+* 2e4babcb Update gomod-golang-x-net to 0.62.0 from 0.61.0
+* cffb555a Update gomod-golang-x-net to 0.63.0 from 0.62.0
+* bceffd85 Update gomod-golang-x-net to 0.64.0 from 0.63.0
+* 2699776a Update gomod-golang-x-term to 0.47.0 from 0.46.0
+* 8d644589 Update gomod-golang-x-term to 0.48.0 from 0.47.0
+* bde70fd4 Update gomod-golang-x-term to 0.49.0 from 0.48.0
+* 211ab64d Update gomod-golang/text to 0.43.0 from 0.42.0
+* 7b9cd165 Update gomod-gopacket to 1.7.2 from 1.7.1
+* 7c6ac66c Update gomod-gopacket to 1.7.3 from 1.7.2
+* f8d8f0a8 Update gomod-gopacket to 1.7.4 from 1.7.3
+* 8ee5b323 Update gomod-gopacket to 1.7.5 from 1.7.4
+* 6ffaab3a Update gomod-gopacket to 1.7.7 from 1.7.5
+* 2673d989 Update gomod-gopacket to 1.8.0 from 1.7.7
+* 90bf0dbc Update gomod-gopacket to 1.8.1 from 1.8.0
+* 14524f8e Update gomod-mapstructure to 2.6.0 from 2.5.0
+* ed088de2 Update make-golangci-lint to 2.13.2 from 2.13.1
+* f3906c9e Update make-golangci-lint to 2.14.0 from 2.13.2
+* 1f3202b9 Update make-golangci-lint to 2.15.0 from 2.14.0
+* 2751964f Update make-golangci-lint to 2.16.0 from 2.15.0
+* 957bb4ed vorbis: Decode bitrates as signed
+* f97fd947 vp9_frame: Fix size of frame_to_show_map_idx
+* 2ec2d4d1 wav,aiff,avi,webp: Fix decode when last chunk has no pad byte
+* 9c629937 wav: Decode bext loudness fields as signed
+* fc760380 wav: Describe bext loudness values with unit
+* cb8f035d wav: Use converted bext loudness as symbolic value
+* 09987e03 x
+* a34d1886 xml,html: Keep prefix of xml: and xlink: attributes
+* e8761417 zip: Decode archives with prepended data
+* 3e792936 zip: Detect prefixes when the directory is on the current disk
+* 895abb5d zip: Expose prefix and suffix as raw fields
+* 748d8f1c zip: Only read zip64 extra fields for header values that are maxed out
+
+</details>
+
 # 0.18.0
 
 ## Changes
