@@ -84,7 +84,8 @@ $ fq -d markdown . test.md
       "type": "heading"
     },
     {
-      "fence_length": 0,
+      "fence_char": "`",
+      "fence_length": 3,
       "fence_offset": 0,
       "info": "jq",
       "is_fenced": true,
