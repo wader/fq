@@ -223,21 +223,35 @@ type zip64ExtendedInformation struct {
 	diskNumberWhereFileStartsPresent bool
 }
 
-func fieldTagZip64ExtendedInformation(d *decode.D) zip64ExtendedInformation {
-	zi := zip64ExtendedInformation{}
+// zip64Fields tells which header fields are set to 0xffff/0xffffffff and so
+// have their real value in the zip64 extended information extra field. The
+// extra field only includes those, in this order (APPNOTE 4.5.3). A zero
+// value means all fields that fit are decoded, as in the local file header
+// where both sizes are always included.
+type zip64Fields struct {
+	uncompressedSize          bool
+	compressedSize            bool
+	localFileOffset           bool
+	diskNumberWhereFileStarts bool
+}
 
-	zi.uncompressedSize = d.FieldU64("uncompressed_size")
-	zi.uncompressedSizePresent = true
-	// TODO: spec says these should be here but real zip64 seems to not have them? optional?
-	if !d.End() {
+func fieldTagZip64ExtendedInformation(d *decode.D, zf zip64Fields) zip64ExtendedInformation {
+	zi := zip64ExtendedInformation{}
+	all := zf == zip64Fields{}
+
+	if (all || zf.uncompressedSize) && !d.End() {
+		zi.uncompressedSize = d.FieldU64("uncompressed_size")
+		zi.uncompressedSizePresent = true
+	}
+	if (all || zf.compressedSize) && !d.End() {
 		zi.compressedSize = d.FieldU64("compressed_size")
 		zi.compressedSizePresent = true
 	}
-	if !d.End() {
+	if (all || zf.localFileOffset) && !d.End() {
 		zi.localFileOffset = d.FieldU64("relative_offset_of_local_file_header")
 		zi.localFileOffsetPresent = true
 	}
-	if !d.End() {
+	if (all || zf.diskNumberWhereFileStarts) && !d.End() {
 		zi.diskNumberWhereFileStarts = d.FieldU32("disk_number_where_file_starts")
 		zi.diskNumberWhereFileStartsPresent = true
 	}
@@ -249,7 +263,7 @@ type extraFields struct {
 	zip64ExtendedInformationPresent bool
 }
 
-func fieldsExtraFields(d *decode.D) extraFields {
+func fieldsExtraFields(d *decode.D, zf zip64Fields) extraFields {
 	ef := extraFields{}
 
 	for !d.End() {
@@ -259,7 +273,7 @@ func fieldsExtraFields(d *decode.D) extraFields {
 			d.FramedFn(int64(size)*8, func(d *decode.D) {
 				switch tag {
 				case headerTagZip64ExtendedInformation:
-					ef.zip64ExtendedInformation = fieldTagZip64ExtendedInformation(d)
+					ef.zip64ExtendedInformation = fieldTagZip64ExtendedInformation(d, zf)
 					ef.zip64ExtendedInformationPresent = true
 				case headerTagExtendedTimestamp:
 					fieldExtendedTimestamp(d)
@@ -378,8 +392,8 @@ func zipDecode(d *decode.D) any {
 					d.FieldU16("compression_method", compressionMethodMap)
 					d.FieldStruct("last_modification", fieldTimeDate)
 					d.FieldU32("crc32_uncompressed", scalar.UintHex)
-					d.FieldU32("compressed_size")
-					d.FieldU32("uncompressed_size")
+					compressedSize := d.FieldU32("compressed_size")
+					uncompressedSize := d.FieldU32("uncompressed_size")
 					fileNameLength := d.FieldU16("file_name_length")
 					extraFieldLength := d.FieldU16("extra_field_length")
 					fileCommentLength := d.FieldU16("file_comment_length")
@@ -390,10 +404,20 @@ func zipDecode(d *decode.D) any {
 					d.FieldUTF8("file_name", int(fileNameLength))
 					d.FieldArray("extra_fields", func(d *decode.D) {
 						d.FramedFn(int64(extraFieldLength)*8, func(d *decode.D) {
-							ef := fieldsExtraFields(d)
-							if ef.zip64ExtendedInformationPresent &&
-								ef.zip64ExtendedInformation.localFileOffsetPresent {
-								localFileOffset = ef.zip64ExtendedInformation.localFileOffset
+							ef := fieldsExtraFields(d, zip64Fields{
+								uncompressedSize:          uncompressedSize == 0xffff_ffff,
+								compressedSize:            compressedSize == 0xffff_ffff,
+								localFileOffset:           localFileOffset == 0xffff_ffff,
+								diskNumberWhereFileStarts: diskNrStart == 0xffff,
+							})
+							if ef.zip64ExtendedInformationPresent {
+								z64 := ef.zip64ExtendedInformation
+								if z64.localFileOffsetPresent {
+									localFileOffset = z64.localFileOffset
+								}
+								if z64.diskNumberWhereFileStartsPresent {
+									diskNrStart = z64.diskNumberWhereFileStarts
+								}
 							}
 						})
 					})
@@ -441,7 +465,7 @@ func zipDecode(d *decode.D) any {
 				d.FieldUTF8("file_name", int(fileNameLength))
 				d.FieldArray("extra_fields", func(d *decode.D) {
 					d.FramedFn(int64(extraFieldLength)*8, func(d *decode.D) {
-						ef := fieldsExtraFields(d)
+						ef := fieldsExtraFields(d, zip64Fields{})
 						if ef.zip64ExtendedInformationPresent &&
 							ef.zip64ExtendedInformation.compressedSizePresent {
 							compressedSizeBytes = ef.zip64ExtendedInformation.compressedSize
