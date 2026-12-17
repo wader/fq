@@ -25,3 +25,18 @@ $ fq -n '"omFhwRpRS2ewYWKCwl9BAUEA/8NA" | from_base64 | cbor | torepr'
     -1
   ]
 }
+# map keys that are not strings are represented as JSON text
+$ fq -n '"ogECAwQ=" | from_base64 | cbor | torepr'
+{
+  "1": 2,
+  "3": 4
+}
+$ fq -n '"pgFhYWFiAvUDgQEE9gUg+T4A" | from_base64 | cbor | torepr'
+{
+  "-1": 1.5,
+  "1": "a",
+  "[1]": 4,
+  "b": 2,
+  "null": 5,
+  "true": 3
+}
