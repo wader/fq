@@ -199,3 +199,10 @@ $ fq -d bytes '["NOTE1234", ., "TAIL"] | tobytes | zip | dv({depth: 1, display_b
 $ fq -d bytes -c '(["NOTE1234", .], [., "TAIL"]) | tobytes | probe | [format, has("prefix"), has("suffix"), [.central_directories[].file_name], [.local_files[].file_name]]' zip64-offset-only.zip
 ["zip",true,false,["a.txt","b.txt"],["a.txt","b.txt"]]
 ["zip",false,true,["a.txt","b.txt"],["a.txt","b.txt"]]
+# Leave a.txt on disk 0. Move b.txt and the complete directory to disk 1,
+# reset their offsets to 0 and 39, then prepend NOTE to that final disk.
+$ fq -d bytes -c 'tobytes | explode | .[163,196,198] = 1 | .[184] = 0 | .[208] = 39 | ["NOTE", .[39:]] | tobytes | zip | [has("prefix"), [.central_directories[].file_name], [.local_files[].file_name]]' zip64-offset-only.zip
+[true,["a.txt","b.txt"],["b.txt"]]
+# An empty ZIP consists of just the end record with a zero-byte directory.
+$ fq -n -c '["NOTE", ("504b0506" | fromhex), [range(18) | 0]] | tobytes | zip | [has("prefix"), (.central_directories | length), .end_of_central_directory_record.size_of_central_directory]'
+[true,0,0]

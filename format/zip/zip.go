@@ -373,8 +373,10 @@ func zipDecode(d *decode.D) any {
 			})
 		})
 		include(zip64Start, d.Pos())
-	} else if diskNr == 0 && diskNrCD == 0 && sizeCD > 0 {
-		// A prefix may have been added without updating the stored offsets.
+	} else if diskNr == diskNrCD && diskNr != 0xffff && sizeCD > 0 {
+		// Directory offsets are disk-relative, so only a nonempty directory
+		// entirely on this disk can reveal a prefix. The ZIP64 marker 0xffff
+		// leaves the disk number unknown.
 		candidate := eocd - int64(sizeCD)
 		hasDirectoryAt := func(offset int64) bool {
 			d.SeekAbs(offset * 8)
