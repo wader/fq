@@ -88,6 +88,7 @@ var (
 	CAFF                = &decode.Group{Name: "caff"}
 	CBOR                = &decode.Group{Name: "cbor"}
 	CSV                 = &decode.Group{Name: "csv"}
+	Dconf               = &decode.Group{Name: "dconf"}
 	DNS                 = &decode.Group{Name: "dns"}
 	DNS_TCP             = &decode.Group{Name: "dns_tcp"}
 	ELF                 = &decode.Group{Name: "elf"}
