@@ -185,6 +185,17 @@ $ fq dv zip64-offset-only.zip
 0xd0|            00 00|                             |    ..|         |    comment_length: 0 0xd4-0xd6 (2)
     |                                               |                |    comment: "" 0xd6-0xd6 (0)
 # Both local file offsets are relative to the archive after the prefix.
-$ fq -d bytes -c '["NOTE1234", .] | tobytes | (zip, probe) | [format, [.central_directories[].file_name], [.local_files[].file_name]]' zip64-offset-only.zip
-["zip",["a.txt","b.txt"],["a.txt","b.txt"]]
-["zip",["a.txt","b.txt"],["a.txt","b.txt"]]
+$ fq -d bytes '["NOTE1234", ., "TAIL"] | tobytes | zip | dv({depth: 1, display_bytes: 8})' zip64-offset-only.zip
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (zip) 0x0-0xe2 (226)
+0x00|4e 4f 54 45 31 32 33 34                        |NOTE1234        |  prefix: raw bits 0x0-0x8 (8)
+0x00|                        50 4b 03 04 14 00 00 00|        PK......|  local_files[0:2]: 0x8-0x56 (78)
+*   |until 0x55.7 (78)                              |                |
+0x50|                  50 4b 01 02 14 03 14 00 00 00|      PK........|  central_directories[0:2]: 0x56-0xc8 (114)
+*   |until 0xc7.7 (114)                             |                |
+0xc0|                        50 4b 05 06 00 00 00 00|        PK......|  end_of_central_directory_record{}: 0xc8-0xde (22)
+0xd0|02 00 02 00 72 00 00 00 4e 00 00 00 00 00      |....r...N.....  |
+0xd0|                                          54 41|              TA|  suffix: raw bits 0xde-0xe2 (4)
+0xe0|49 4c|                                         |IL|             |
+$ fq -d bytes -c '(["NOTE1234", .], [., "TAIL"]) | tobytes | probe | [format, has("prefix"), has("suffix"), [.central_directories[].file_name], [.local_files[].file_name]]' zip64-offset-only.zip
+["zip",true,false,["a.txt","b.txt"],["a.txt","b.txt"]]
+["zip",false,true,["a.txt","b.txt"],["a.txt","b.txt"]]
