@@ -37,7 +37,7 @@ type Options struct {
 	Range       ranges.Range // if zero use whole buffer
 	InArg       any
 	ParseOptsFn func(init any) any
-	ReadBuf     *[]byte
+	ReadBuf     *[]byte // shared with nested decodes, allocated if nil
 }
 
 // Decode try decode group and return first success and all other decoder errors
@@ -49,6 +49,10 @@ func decode(ctx context.Context, br bitio.ReaderAtSeeker, group *Group, opts Opt
 	brLen, err := bitiox.Len(br)
 	if err != nil {
 		return nil, nil, err
+	}
+
+	if opts.ReadBuf == nil {
+		opts.ReadBuf = new([]byte)
 	}
 
 	decodeRange := opts.Range
