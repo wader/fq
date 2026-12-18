@@ -302,16 +302,18 @@ func zipDecode(d *decode.D) any {
 	if err != nil {
 		d.Fatalf("can't find end of central directory")
 	}
-	d.SeekRel(p)
+	eocd := d.SeekRel(p) / 8
 
 	var offsetCD uint64
 	var sizeCD uint64
 	var diskNr uint64
+	var diskNrCD uint64
+	var baseOffset int64
 
 	d.FieldStruct("end_of_central_directory_record", func(d *decode.D) {
 		d.FieldRawLen("signature", 4*8, d.AssertBitBuf(endOfCentralDirectoryRecordSignature))
 		diskNr = d.FieldU16("disk_nr")
-		d.FieldU16("central_directory_start_disk_nr")
+		diskNrCD = d.FieldU16("central_directory_start_disk_nr")
 		d.FieldU16("nr_of_central_directory_records_on_disk")
 		d.FieldU16("nr_of_central_directory_records")
 		sizeCD = d.FieldU32("size_of_central_directory")
@@ -360,11 +362,21 @@ func zipDecode(d *decode.D) any {
 				})
 			})
 		})
+	} else if diskNr == 0 && diskNrCD == 0 && sizeCD > 0 {
+		// A prefix may have been added without updating the stored offsets.
+		candidate := eocd - int64(sizeCD)
+		hasDirectoryAt := func(offset int64) bool {
+			d.SeekAbs(offset * 8)
+			return d.TryHasBytes(centralDirectorySignature)
+		}
+		if candidate > int64(offsetCD) && !hasDirectoryAt(int64(offsetCD)) && hasDirectoryAt(candidate) {
+			baseOffset = candidate - int64(offsetCD)
+		}
 	}
 
 	var localFileOffsets []uint64
 
-	d.SeekAbs(int64(offsetCD) * 8)
+	d.SeekAbs((baseOffset + int64(offsetCD)) * 8)
 	d.FieldArray("central_directories", func(d *decode.D) {
 		d.FramedFn(int64(sizeCD)*8, func(d *decode.D) {
 			for !d.End() {
@@ -433,7 +445,7 @@ func zipDecode(d *decode.D) any {
 
 	d.FieldArray("local_files", func(d *decode.D) {
 		for _, o := range localFileOffsets {
-			d.SeekAbs(int64(o) * 8)
+			d.SeekAbs((baseOffset + int64(o)) * 8)
 			d.FieldStruct("local_file", func(d *decode.D) {
 				var hasDataDescriptor bool
 				d.FieldRawLen("signature", 4*8, d.AssertBitBuf(localFileSignature))

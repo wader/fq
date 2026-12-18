@@ -184,3 +184,7 @@ $ fq dv zip64-offset-only.zip
 0xd0|4e 00 00 00                                    |N...            |    offset_of_start_of_central_directory: 78 0xd0-0xd4 (4)
 0xd0|            00 00|                             |    ..|         |    comment_length: 0 0xd4-0xd6 (2)
     |                                               |                |    comment: "" 0xd6-0xd6 (0)
+# Both local file offsets are relative to the archive after the prefix.
+$ fq -d bytes -c '["NOTE1234", .] | tobytes | (zip, probe) | [format, [.central_directories[].file_name], [.local_files[].file_name]]' zip64-offset-only.zip
+["zip",["a.txt","b.txt"],["a.txt","b.txt"]]
+["zip",["a.txt","b.txt"],["a.txt","b.txt"]]
