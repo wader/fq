@@ -153,6 +153,9 @@ func fieldDecodeLabel(d *decode.D, pointerOffset int64, name string) {
 							d.Fatalf("label has more than %d jumps", maxJumps)
 						}
 						d.SeekAbs(int64(pointer)*8 + pointerOffset)
+						if d.PeekUintBits(2) == 0b11 {
+							return
+						}
 					}
 
 					l := d.FieldU8("length")
