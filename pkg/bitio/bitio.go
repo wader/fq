@@ -221,7 +221,7 @@ func readFull(p []byte, nBits int64, bitOff int64, fn func(p []byte, nBits int64
 			readBitOffset += rBits
 
 			if err != nil {
-				return nBits - readBitOffset, err
+				return readBitOffset, err
 			}
 
 			continue
@@ -231,7 +231,7 @@ func readFull(p []byte, nBits int64, bitOff int64, fn func(p []byte, nBits int64
 
 		readBitOffset += rBits
 		if err != nil {
-			return nBits - readBitOffset, err
+			return readBitOffset, err
 		}
 	}
 

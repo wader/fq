@@ -50,7 +50,7 @@ func (m *MultiReader) ReadBitsAt(p []byte, nBits int64, bitOff int64) (n int64, 
 		return 0, io.EOF
 	}
 	end := m.readerEnds[len(m.readers)-1]
-	if end <= bitOff {
+	if bitOff < 0 || end <= bitOff {
 		return 0, io.EOF
 	}
 
