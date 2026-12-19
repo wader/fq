@@ -193,7 +193,7 @@ func pngDecode(d *decode.D) any {
 				d.FieldU8("blend_op", blendOpNames)
 			case "fdAT":
 				d.FieldU32("sequence_number")
-				d.FieldRawLen("data", d.BitsLeft()-32)
+				d.FieldRawLen("data", d.BitsLeft())
 			case "PLTE":
 				d.FieldArray("palette", func(d *decode.D) {
 					for !d.End() {
