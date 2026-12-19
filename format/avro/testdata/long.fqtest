@@ -1,0 +1,8 @@
+# Reuse the long schema and sync marker for a block of four records.
+# A nanosecond timestamp and both int64 limits are followed by a one-byte long.
+$ fq -c '[.magic, .header, 8, 60, (("8080d0e2c6bfce972f", "feffffffffffffffff01", "ffffffffffffffffff01") | fromhex), 1, .header.sync] | tobytes | avro_ocf | ._error.error // [.blocks[0].data[]]' firstBlockCountNotGreaterThanZero.avro
+[1700000000000000000,9223372036854775807,-9223372036854775808,-1]
+# The tenth byte cannot carry a second data bit or a continuation flag.
+$ fq -c '. as $f | (2, 128) | [$f.magic, $f.header, 2, 20, [range(9) | 128], ., $f.header.sync] | tobytes | avro_ocf._error.error' firstBlockCountNotGreaterThanZero.avro
+"error at position 0x3e: long exceeds 64 bits"
+"error at position 0x3e: long exceeds 64 bits"
