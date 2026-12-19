@@ -200,23 +200,25 @@ type unsyncReader struct {
 	lastFF bool
 }
 
-func (r unsyncReader) Read(p []byte) (n int, err error) {
-	n, err = r.Reader.Read(p)
+func (r *unsyncReader) Read(p []byte) (int, error) {
+	for {
+		n, err := r.Reader.Read(p)
 
-	ni := 0
-	for i, b := range p[0:n] {
-		if r.lastFF && b == 0x00 {
-			n--
-			r.lastFF = false
-			continue
-		} else {
+		ni := 0
+		for _, b := range p[:n] {
+			if r.lastFF && b == 0x00 {
+				r.lastFF = false
+				continue
+			}
 			r.lastFF = b == 0xff
+			p[ni] = b
+			ni++
 		}
-		p[ni] = p[i]
-		ni++
-	}
 
-	return n, err
+		if ni > 0 || err != nil || len(p) == 0 {
+			return ni, err
+		}
+	}
 }
 
 const (
@@ -614,7 +616,7 @@ func decodeFrame(d *decode.D, version int) uint64 {
 	if unsyncFlag {
 		// TODO: DecodeFn
 		// TODO: unknown after frame decode
-		unsyncedBR := d.NewBitBufFromReader(unsyncReader{Reader: bitio.NewIOReader(d.BitBufRange(d.Pos(), int64(dataSize)*8))})
+		unsyncedBR := d.NewBitBufFromReader(&unsyncReader{Reader: bitio.NewIOReader(d.BitBufRange(d.Pos(), int64(dataSize)*8))})
 		d.FieldFormatBitBuf("unsync", unsyncedBR, decode.FormatFn(func(d *decode.D) any {
 			if fn, ok := frames[idNormalized]; ok {
 				fn(d)
