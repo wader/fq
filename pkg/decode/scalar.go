@@ -43,7 +43,11 @@ func bitBufIsZero(s scalar.BitBuf, isValidate bool) (scalar.BitBuf, error) {
 				break
 			}
 		}
+		if !isZero {
+			break
+		}
 
+		brPos += n
 		brLeft -= n
 	}
 
