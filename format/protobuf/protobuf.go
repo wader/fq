@@ -69,8 +69,14 @@ func protobufDecodeField(d *decode.D, pbm *format.ProtoBufMessage) {
 				d.FieldSynStr("type", format.ProtoBufTypeNames[uint64(pbf.Type)])
 
 				switch pbf.Type {
-				case format.ProtoBufTypeInt32, format.ProtoBufTypeInt64:
-					v := mathx.ZigZag[uint64, int64](value)
+				case format.ProtoBufTypeInt32:
+					v := int64(int32(value))
+					d.FieldSynSint("value", v)
+					if len(pbf.Enums) > 0 {
+						d.FieldSynStr("enum", pbf.Enums[uint64(v)])
+					}
+				case format.ProtoBufTypeInt64:
+					v := mathx.TwosComplement(64, value)
 					d.FieldSynSint("value", v)
 					if len(pbf.Enums) > 0 {
 						d.FieldSynStr("enum", pbf.Enums[uint64(v)])
@@ -80,9 +86,14 @@ func protobufDecodeField(d *decode.D, pbm *format.ProtoBufMessage) {
 					if len(pbf.Enums) > 0 {
 						d.FieldSynStr("enum", pbf.Enums[value])
 					}
-				case format.ProtoBufTypeSInt32, format.ProtoBufTypeSInt64:
-					// TODO: correct? 32 different?
-					v := mathx.TwosComplement(64, value)
+				case format.ProtoBufTypeSInt32:
+					v := int64(mathx.ZigZag[uint32, int32](uint32(value)))
+					d.FieldSynSint("value", v)
+					if len(pbf.Enums) > 0 {
+						d.FieldSynStr("enum", pbf.Enums[uint64(v)])
+					}
+				case format.ProtoBufTypeSInt64:
+					v := mathx.ZigZag[uint64, int64](value)
 					d.FieldSynSint("value", v)
 					if len(pbf.Enums) > 0 {
 						d.FieldSynStr("enum", pbf.Enums[uint64(v)])
@@ -104,7 +115,7 @@ func protobufDecodeField(d *decode.D, pbm *format.ProtoBufMessage) {
 					d.SeekAbs(valuePos)
 					d.FieldRawLen("value", int64(length)*8)
 				case format.ProtoBufTypeMessage:
-					// TODO: test
+					d.SeekAbs(valuePos)
 					d.FramedFn(int64(length)*8, func(d *decode.D) {
 						protobufDecodeFields(d, &pbf.Message)
 					})
