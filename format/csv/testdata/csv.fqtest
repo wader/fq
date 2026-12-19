@@ -37,6 +37,21 @@ null> "a\t\"b\t c\"\td" | from_csv({comma:"\t"}) | ., to_csv({comma: "\t"})
   ]
 ]
 "a\t\"b\t c\"\td\n"
+null> "a、\"b、c\"、d" | from_csv({comma:"、"}) | ., to_csv({comma:"、"})
+[
+  [
+    "a",
+    "b、c",
+    "d"
+  ]
+]
+"a、\"b、c\"、d\n"
+null> "§ignore\nvalue" | from_csv({comment:"§"})
+[
+  [
+    "value"
+  ]
+]
 null> [[bsl(1;100)]] | to_csv | ., from_csv
 "1267650600228229401496703205376\n"
 [

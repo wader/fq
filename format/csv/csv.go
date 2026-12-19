@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"unicode/utf8"
 
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/internal/gojqx"
@@ -47,10 +48,10 @@ func decodeCSV(d *decode.D) any {
 	r.TrimLeadingSpace = true
 	r.LazyQuotes = true
 	if ci.Comma != "" {
-		r.Comma = rune(ci.Comma[0])
+		r.Comma, _ = utf8.DecodeRuneInString(ci.Comma)
 	}
 	if ci.Comment != "" {
-		r.Comment = rune(ci.Comment[0])
+		r.Comment, _ = utf8.DecodeRuneInString(ci.Comment)
 	}
 	for {
 		r, err := r.Read()
@@ -80,7 +81,7 @@ func toCSV(_ *interp.Interp, c []any, opts ToCSVOpts) any {
 	b := &bytes.Buffer{}
 	w := csv.NewWriter(b)
 	if opts.Comma != "" {
-		w.Comma = rune(opts.Comma[0])
+		w.Comma, _ = utf8.DecodeRuneInString(opts.Comma)
 	}
 	for _, row := range c {
 		rs, ok := gojqx.Cast[[]any](row)
