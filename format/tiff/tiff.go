@@ -71,7 +71,7 @@ func fieldRational(d *decode.D, name string) float64 {
 	d.FieldStruct(name, func(d *decode.D) {
 		numerator := d.FieldU32("numerator")
 		denominator := d.FieldU32("denominator")
-		v := float64(numerator) / float64(denominator)
+		v = float64(numerator) / float64(denominator)
 		d.FieldSynFlt("float", v)
 	})
 	return v
@@ -82,7 +82,7 @@ func fieldSRational(d *decode.D, name string) float64 {
 	d.FieldStruct(name, func(d *decode.D) {
 		numerator := d.FieldS32("numerator")
 		denominator := d.FieldS32("denominator")
-		v := float64(numerator) / float64(denominator)
+		v = float64(numerator) / float64(denominator)
 		d.FieldSynFlt("float", v)
 	})
 	return v
@@ -93,7 +93,7 @@ type strips struct {
 	byteCounts []int64
 }
 
-func decodeIfd(d *decode.D, s *strips, tagNames scalar.UintMapSymStr) int64 {
+func decodeIfd(d *decode.D, s *strips, tagNames scalar.UintMapSymStr, ifdSeen map[int64]struct{}) int64 {
 	var nextIfdOffset int64
 
 	d.FieldStruct("ifd", func(d *decode.D) {
@@ -119,16 +119,20 @@ func decodeIfd(d *decode.D, s *strips, tagNames scalar.UintMapSymStr) int64 {
 
 					switch {
 					case typ == LONG && (tag == ExifIFD || tag == GPSInfo):
-						ifdPos := valueOrByteOffset
+						ifdPos := int64(valueOrByteOffset)
+						if _, ok := ifdSeen[ifdPos]; ok {
+							d.Fatalf("ifd loop detected for %d", ifdPos)
+						}
+						ifdSeen[ifdPos] = struct{}{}
 						pos := d.Pos()
-						d.SeekAbs(int64(ifdPos * 8))
+						d.SeekAbs(ifdPos * 8)
 
 						switch tag {
 						case ExifIFD:
 							// TODO: exif tag names?
-							decodeIfd(d, &strips{}, tiffTagNames)
+							decodeIfd(d, &strips{}, tiffTagNames, ifdSeen)
 						case GPSInfo:
-							decodeIfd(d, &strips{}, gpsInfoTagNames)
+							decodeIfd(d, &strips{}, gpsInfoTagNames, ifdSeen)
 						}
 
 						d.SeekAbs(pos)
@@ -233,7 +237,7 @@ func tiffDecode(d *decode.D) any {
 			}
 			ifdSeen[ifdOffset] = struct{}{}
 			d.SeekAbs(ifdOffset * 8)
-			ifdOffset = decodeIfd(d, s, tiffTagNames)
+			ifdOffset = decodeIfd(d, s, tiffTagNames, ifdSeen)
 		}
 	})
 
