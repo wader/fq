@@ -320,12 +320,12 @@ func decodeBlock(d *decode.D, dc *decodeContext) {
 		d.Endian = dc.endian
 		d.SeekRel(-64)
 	}
-	length := d.FieldU32("length") - 8
-	const footerLengthSize = 32
-	blockLen := int64(length)*8 - footerLengthSize
-	if blockLen <= 0 {
-		d.Fatalf("%d blockLen < 0", blockLen)
+	totalLength := d.FieldU32("length")
+	const headerAndFooterBytes = 12
+	if totalLength < headerAndFooterBytes {
+		d.Fatalf("block length %d < %d", totalLength, headerAndFooterBytes)
 	}
+	blockLen := int64(totalLength-headerAndFooterBytes) * 8
 	d.FramedFn(blockLen, func(d *decode.D) {
 		if fn, ok := blockFns[typ]; ok {
 			fn(d, dc)
@@ -338,11 +338,20 @@ func decodeBlock(d *decode.D, dc *decodeContext) {
 
 func decodeSection(d *decode.D, dc *decodeContext) {
 	d.FieldArray("blocks", func(d *decode.D) {
-		sectionStart := d.Pos()
 		// assume and read first section header
 		d.FieldStruct("block", func(d *decode.D) { decodeBlock(d, dc) })
+		if dc.sectionLength < -1 {
+			d.Fatalf("invalid section_length %d", dc.sectionLength)
+		}
+		// PCAPNG 4.1: section_length excludes the Section Header Block itself.
+		sectionBodyStart := d.Pos()
 		for (dc.sectionLength == -1 && !d.End()) ||
-			(dc.sectionLength != -1 && d.Pos()-sectionStart < dc.sectionLength*8) {
+			(dc.sectionLength >= 0 && d.Pos()-sectionBodyStart < dc.sectionLength*8) {
+			// 0x0a0d0d0a is palindromic, so a big-endian peek detects the next
+			// Section Header Block regardless of section byte order.
+			if dc.sectionLength == -1 && d.BitsLeft() >= 32 && d.PeekUintBits(32) == blockTypeSectionHeader {
+				break
+			}
 			d.FieldStruct("block", func(d *decode.D) { decodeBlock(d, dc) })
 		}
 	})
