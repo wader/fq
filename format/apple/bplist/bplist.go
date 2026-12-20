@@ -119,7 +119,7 @@ func decodeItem(d *decode.D, p *plist) bool {
 			boolTrue:  scalar.Uint{Sym: true},
 			boolFalse: scalar.Uint{Sym: false},
 		})
-	case elementTypeInt, elementTypeUID:
+	case elementTypeInt:
 		n := d.FieldUintFn("size", func(d *decode.D) uint64 {
 			return 1 << d.U4()
 		})
@@ -136,6 +136,15 @@ func decodeItem(d *decode.D, p *plist) bool {
 			d.FieldSBigInt("value", int(n*8))
 		default:
 			d.Errorf("invalid integer size %d", n)
+		}
+	case elementTypeUID:
+		n := d.FieldUintFn("size", func(d *decode.D) uint64 {
+			return d.U4() + 1
+		})
+		if n <= 8 {
+			d.FieldU("value", int(n*8))
+		} else {
+			d.FieldUBigInt("value", int(n*8))
 		}
 	case elementTypeReal:
 		n := 1 << decodeSize(d)
@@ -205,7 +214,7 @@ func decodeItem(d *decode.D, p *plist) bool {
 // offset table. Returns a bool indicating whether or not the decoded item is
 // a string (necessary for checking dictionary key validity).
 func (pl *plist) decodeReference(d *decode.D, idx uint64) bool {
-	if idx > uint64(len(pl.o)) {
+	if idx >= uint64(len(pl.o)) {
 		// prevent a panic
 		d.Errorf("index %d out of bounds for object table size %d", idx, len(pl.o))
 		return false
@@ -284,7 +293,7 @@ func bplistDecode(d *decode.D) any {
 
 	d.FieldStruct("objects",
 		func(d *decode.D) {
-			p.decodeReference(d, 0)
+			p.decodeReference(d, p.t.topObjectOffset)
 		})
 
 	var lost []uint64
