@@ -1,0 +1,43 @@
+# ID3v2.4 unsynchronized TIT2 frame with 0xff 0x00 crossing the 32KB Read boundary
+$ fq -d id3v2 d unsync-32k
+        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: unsync-32k (id3v2)
+        |                                               |                |  header{}:
+0x000000|49 44 33                                       |ID3             |    magic: "ID3" (valid)
+0x000000|         04                                    |   .            |    version: 4 (valid)
+0x000000|            00                                 |    .           |    revision: 0
+        |                                               |                |    flags{}:
+0x000000|               00                              |     .          |      unsynchronisation: false
+0x000000|               00                              |     .          |      extended_header: false
+0x000000|               00                              |     .          |      experimental_indicator: false
+0x000000|               00                              |     .          |      unused: 0
+0x000000|                  00 02 00 0e                  |      ....      |    size: 32782
+        |                                               |                |  frames[0:1]:
+        |                                               |                |    [0]{}: frame
+0x000000|                              54 49 54 32      |          TIT2  |      id: "TIT2" (Title/songname/content description)
+0x000000|                                          00 02|              ..|      size: 32772
+0x000010|00 04                                          |..              |
+        |                                               |                |      flags{}:
+0x000010|      00                                       |  .             |        unused0: 0
+0x000010|      00                                       |  .             |        tag_alter_preservation: false
+0x000010|      00                                       |  .             |        file_alter_preservation: false
+0x000010|      00                                       |  .             |        read_only: false
+0x000010|      00 02                                    |  ..            |        unused1: 0
+0x000010|         02                                    |   .            |        grouping_identity: false
+0x000010|         02                                    |   .            |        unused2: 0
+0x000010|         02                                    |   .            |        compression: false
+0x000010|         02                                    |   .            |        encryption: false
+0x000010|         02                                    |   .            |        unsync: true
+0x000010|         02                                    |   .            |        data_length_indicator: false
+        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      unsync{}: ()
+  0x0000|00                                             |.               |        text_encoding: "iso_8859-1" (0)
+  0x0000|   41 41 41 41 41 41 41 41 41 41 41 41 41 41 41| AAAAAAAAAAAAAAA|        text: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  0x0001|41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41|AAAAAAAAAAAAAAAA|
+  *     |until 0x8001.7 (end) (32769)                   |                |
+0x000010|            00 41 41 41 41 41 41 41 41 41 41 41|    .AAAAAAAAAAA|      data: raw bits
+0x000020|41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41|AAAAAAAAAAAAAAAA|
+*       |until 0x8017.7 (end) (32772)                   |                |
+$ fq -d id3v2 '.frames[0].unsync.text | [length, .[-6:]]' unsync-32k
+[
+  32769,
+  "AAAÿÿé"
+]
