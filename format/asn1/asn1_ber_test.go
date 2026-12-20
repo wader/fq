@@ -28,6 +28,15 @@ func decodeTestASN1(t *testing.T, data []byte) *decode.Compound {
 	return root
 }
 
+func mustUint(t *testing.T, v *decode.Value) uint64 {
+	t.Helper()
+	u, ok := v.V.(*scalar.Uint)
+	if !ok {
+		t.Fatalf("expected *scalar.Uint, got %T", v.V)
+	}
+	return u.Actual
+}
+
 func TestASN1HighTagNumber(t *testing.T) {
 	cases := []struct {
 		name string
@@ -92,12 +101,12 @@ func TestASN1ObjectIdentifierLargeFirstSubidentifier(t *testing.T) {
 			if len(val.Children) != len(tc.want) {
 				got := make([]uint64, len(val.Children))
 				for i, c := range val.Children {
-					got[i] = c.V.(*scalar.Uint).Actual
+					got[i] = mustUint(t, c)
 				}
 				t.Fatalf("oid = %v, want %v", got, tc.want)
 			}
 			for i, w := range tc.want {
-				got := val.Children[i].V.(*scalar.Uint).Actual
+				got := mustUint(t, val.Children[i])
 				if got != w {
 					t.Fatalf("oid[%d] = %d, want %d", i, got, w)
 				}
