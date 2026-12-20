@@ -276,7 +276,9 @@ sudo zypper install fq
 
 ### Build from source
 
-Make sure you have [go](https://go.dev) 1.22 or later installed.
+Check the `go` directive in [`go.mod`](go.mod) for the minimum [Go](https://go.dev)
+version required by this checkout. For a tagged release, check its `go.mod`
+instead, since the required version can differ.
 
 To install directly from git repository (no git clone needed):
 ```sh
