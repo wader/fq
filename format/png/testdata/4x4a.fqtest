@@ -99,7 +99,8 @@ $ fq -d png dv 4x4a.apng
 0xc0|                              41               |          A     |      reserved: false 0xca.2-0xca.3 (0.1)
 0xc0|                                 54            |           T    |      safe_to_copy: false 0xcb.2-0xcb.3 (0.1)
 0xc0|                                    00 00 00 02|            ....|      sequence_number: 2 0xcc-0xd0 (4)
-0xd0|78 9c 63 f8 ff 9f 81 e1 7f 03 10 ff 67 a8 07 00|x.c.........g...|      data: raw bits 0xd0-0xe0 (16)
+0xd0|78 9c 63 f8 ff 9f 81 e1 7f 03 10 ff 67 a8 07 00|x.c.........g...|      data: raw bits 0xd0-0xe4 (20)
+0xe0|29 e6 05 fb                                    |)...            |
 0xe0|            7b f5 c3 3d                        |    {..=        |      crc: 0x7bf5c33d (valid) 0xe4-0xe8 (4)
     |                                               |                |    [7]{}: chunk 0xe8-0xf4 (12)
 0xe0|                        00 00 00 00            |        ....    |      length: 0 0xe8-0xec (4)
@@ -109,4 +110,3 @@ $ fq -d png dv 4x4a.apng
 0xe0|                                          4e   |              N |      reserved: false 0xee.2-0xee.3 (0.1)
 0xe0|                                             44|               D|      safe_to_copy: false 0xef.2-0xef.3 (0.1)
 0xf0|ae 42 60 82|                                   |.B`.|           |      crc: 0xae426082 (valid) 0xf0-0xf4 (4)
-0xe0|29 e6 05 fb                                    |)...            |  gap0: raw bits 0xe0-0xe4 (4)
