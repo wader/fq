@@ -57,19 +57,30 @@ func decodeTestPcapng(t *testing.T, data []byte) *decode.Compound {
 	return root
 }
 
+func mustCompound(t *testing.T, v *decode.Value) *decode.Compound {
+	t.Helper()
+	c, ok := v.V.(*decode.Compound)
+	if !ok {
+		t.Fatalf("expected *decode.Compound, got %T", v.V)
+	}
+	return c
+}
+
 func TestPcapngExplicitSectionLengthExcludesSHB(t *testing.T) {
 	// PCAPNG 4.1: section_length excludes the Section Header Block itself.
 	// 28-byte SHB with section_length = 20, followed by a 20-byte IDB.
 	idb := buildPcapngIDB(binary.LittleEndian, 1)
 	shb := buildPcapngSHB(binary.LittleEndian, int64(len(idb)))
-	data := append(shb, idb...)
+	var data []byte
+	data = append(data, shb...)
+	data = append(data, idb...)
 
 	root := decodeTestPcapng(t, data)
 	if len(root.Children) != 1 {
 		t.Fatalf("sections = %d, want 1", len(root.Children))
 	}
-	sec0 := root.Children[0].V.(*decode.Compound)
-	blocks := sec0.ByName["blocks"].V.(*decode.Compound)
+	sec0 := mustCompound(t, root.Children[0])
+	blocks := mustCompound(t, sec0.ByName["blocks"])
 	if len(blocks.Children) != 2 {
 		t.Fatalf("section[0].blocks = %d, want 2 (SHB + IDB)", len(blocks.Children))
 	}
@@ -89,8 +100,8 @@ func TestPcapngMultiSectionUnspecifiedLength(t *testing.T) {
 		t.Fatalf("sections = %d, want 2", len(root.Children))
 	}
 	for i := range 2 {
-		sec := root.Children[i].V.(*decode.Compound)
-		blocks := sec.ByName["blocks"].V.(*decode.Compound)
+		sec := mustCompound(t, root.Children[i])
+		blocks := mustCompound(t, sec.ByName["blocks"])
 		if len(blocks.Children) != 2 {
 			t.Fatalf("section[%d].blocks = %d, want 2", i, len(blocks.Children))
 		}
@@ -107,8 +118,8 @@ func TestPcapngEmptyBodyBlock(t *testing.T) {
 	if len(root.Children) != 1 {
 		t.Fatalf("sections = %d, want 1", len(root.Children))
 	}
-	sec0 := root.Children[0].V.(*decode.Compound)
-	blocks := sec0.ByName["blocks"].V.(*decode.Compound)
+	sec0 := mustCompound(t, root.Children[0])
+	blocks := mustCompound(t, sec0.ByName["blocks"])
 	if len(blocks.Children) != 2 {
 		t.Fatalf("section[0].blocks = %d, want 2", len(blocks.Children))
 	}
