@@ -19,7 +19,7 @@ require (
 	// bump: gomod-mapstructure /github\.com\/go-viper\/mapstructure\/v2 v(.*)/ https://github.com/go-viper/mapstructure.git|^2
 	// bump: gomod-mapstructure command go get github.com/go-viper/mapstructure/v2@v$LATEST && go mod tidy
 	// bump: gomod-mapstructure link "CHANGELOG" https://github.com/go-viper/mapstructure/blob/main/CHANGELOG.md
-	github.com/go-viper/mapstructure/v2 v2.5.0
+	github.com/go-viper/mapstructure/v2 v2.6.0
 
 	// bump: gomod-goccy/go-yaml /github\.com\/goccy\/go-yaml v(.*)/ https://github.com/goccy/go-yaml.git|^1
 	// bump: gomod-goccy/go-yaml command go get github.com/goccy/go-yaml@v$LATEST && go mod tidy
