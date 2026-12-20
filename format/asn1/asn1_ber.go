@@ -160,12 +160,29 @@ func decodeLength(d *decode.D) uint64 {
 // TODO: bigint?
 func decodeTagNumber(d *decode.D) uint64 {
 	v := d.U5()
-	moreBytes := v == 0b11111
-	for moreBytes {
-		moreBytes = d.Bool()
+	if v != 0b11111 {
+		return v
+	}
+	v = 0
+	for {
+		moreBytes := d.Bool()
 		v = v<<7 | d.U7()
+		if !moreBytes {
+			break
+		}
 	}
 	return v
+}
+
+func decodeOIDSubidentifier(d *decode.D) uint64 {
+	more := true
+	var n uint64
+	for more {
+		b := d.U8()
+		n = n<<7 | b&0b0111_1111
+		more = b&0b1000_0000 != 0
+	}
+	return n
 }
 
 func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, parentForm uint64, parentTag uint64) {
@@ -299,21 +316,35 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 			d.FieldSynAny("value", nil)
 		case class == classUniversal && tag == universalTypeObjectIdentifier:
 			d.FieldArray("value", func(d *decode.D) {
-				// first byte is = oid0*40 + oid1
-				d.FieldUintFn("oid", func(d *decode.D) uint64 { return d.U8() / 40 })
-				d.SeekRel(-8)
-				d.FieldUintFn("oid", func(d *decode.D) uint64 { return d.U8() % 40 })
+				if d.End() {
+					return
+				}
+				// X.690 8.19.4: first subidentifier is base-128 VLQ encoding oid0*40 + oid1
+				// with oid0 in {0, 1, 2} (values >= 80 always belong to root arc 2).
+				startPos := d.Pos()
+				d.FieldUintFn("oid", func(d *decode.D) uint64 {
+					v := decodeOIDSubidentifier(d)
+					if v < 40 {
+						return 0
+					}
+					if v < 80 {
+						return 1
+					}
+					return 2
+				})
+				d.SeekAbs(startPos)
+				d.FieldUintFn("oid", func(d *decode.D) uint64 {
+					v := decodeOIDSubidentifier(d)
+					if v < 40 {
+						return v
+					}
+					if v < 80 {
+						return v - 40
+					}
+					return v - 80
+				})
 				for !d.End() {
-					d.FieldUintFn("oid", func(d *decode.D) uint64 {
-						more := true
-						var n uint64
-						for more {
-							b := d.U8()
-							n = n<<7 | b&0b0111_1111
-							more = b&0b1000_0000 != 0
-						}
-						return n
-					})
+					d.FieldUintFn("oid", decodeOIDSubidentifier)
 				}
 			})
 		case class == classUniversal && tag == universalTypeObjectDescriptor: // not encoded, just documentation?
@@ -376,7 +407,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 						case decimalNan:
 							d.FieldSynFlt("value", math.NaN())
 						case decimalMinusZero:
-							d.FieldSynFlt("value", -0)
+							d.FieldSynFlt("value", math.Copysign(0, -1))
 						}
 					case false:
 						d.FieldU6("representation", scalar.UintMapSymStr{

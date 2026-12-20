@@ -3,4 +3,4 @@ $ fq -d asn1_ber d tc3.ber
    |                                               |                |  error: asn1_ber: U8: failed at position 10 (read size 0 seek pos 0): EOF
 0x0|9f                                             |.               |  class: "context" (2)
 0x0|9f                                             |.               |  form: "primitive" (0)
-0x0|9f ff ff ff ff ff ff ff ff 7f|                 |..........|     |  tag: 18446744073709551615
+0x0|9f ff ff ff ff ff ff ff ff 7f|                 |..........|     |  tag: 9223372036854775807
