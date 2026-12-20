@@ -22,8 +22,8 @@ github.com/mitchellh/copystructure v1.2.0 h1:vpKXTN4ewci03Vljg/q9QvCGUDttBOGBIa1
 github.com/mitchellh/copystructure v1.2.0/go.mod h1:qLl+cE2AmVv+CoeAwDPye/v+N2HKCj9FbZEVFJRxO9s=
 github.com/mitchellh/reflectwalk v1.0.2 h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zxSIeXaQ=
 github.com/mitchellh/reflectwalk v1.0.2/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
-github.com/wader/gojq v0.12.1-0.20261217152842-e85e5bfdc3af h1:1UxP1cMCpOjid4/4gYrqFx9ltJeGGCEhh8FlBcdvmPk=
-github.com/wader/gojq v0.12.1-0.20261217152842-e85e5bfdc3af/go.mod h1:25dJvvzN0ZUECBcnyChpEDTzkwbf0OPU75vwnn1J7Qo=
+github.com/wader/gojq v0.12.1-0.20261220095739-07141fc9cc3a h1:jyGlLkoSTQAdwR0HbxebGfQwg8p9wJnB4QEcpJyLDrM=
+github.com/wader/gojq v0.12.1-0.20261220095739-07141fc9cc3a/go.mod h1:25dJvvzN0ZUECBcnyChpEDTzkwbf0OPU75vwnn1J7Qo=
 golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
 golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
 golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
