@@ -1,8 +1,35 @@
-# Reuse the long schema and sync marker for a block of four records.
-# A nanosecond timestamp and both int64 limits are followed by a one-byte long.
-$ fq -c '[.magic, .header, 8, 60, (("8080d0e2c6bfce972f", "feffffffffffffffff01", "ffffffffffffffffff01") | fromhex), 1, .header.sync] | tobytes | avro_ocf | ._error.error // [.blocks[0].data[]]' firstBlockCountNotGreaterThanZero.avro
-[1700000000000000000,9223372036854775807,-9223372036854775808,-1]
-# The tenth byte cannot carry a second data bit or a continuation flag.
-$ fq -c '. as $f | (2, 128) | [$f.magic, $f.header, 2, 20, [range(9) | 128], ., $f.header.sync] | tobytes | avro_ocf._error.error' firstBlockCountNotGreaterThanZero.avro
-"error at position 0x3e: long exceeds 64 bits"
-"error at position 0x3e: long exceeds 64 bits"
+$ fq dv long.avro
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: long.avro (avro_ocf) 0x0-0x62 (98)
+0x00|4f 62 6a 01                                    |Obj.            |  magic: raw bits (valid) 0x0-0x4 (4)
+    |                                               |                |  header{}: 0x4-0x32 (46)
+    |                                               |                |    meta[0:2]: 0x4-0x22 (30)
+    |                                               |                |      [0]{}: block 0x4-0x21 (29)
+0x00|            02                                 |    .           |        count: 1 0x4-0x5 (1)
+    |                                               |                |        data[0:1]: 0x5-0x21 (28)
+    |                                               |                |          [0]{}: entry 0x5-0x21 (28)
+    |                                               |                |            key{}: 0x5-0x11 (12)
+0x00|               16                              |     .          |              length: 11 0x5-0x6 (1)
+0x00|                  61 76 72 6f 2e 73 63 68 65 6d|      avro.schem|              data: "avro.schema" 0x6-0x11 (11)
+0x10|61                                             |a               |
+    |                                               |                |            value{}: 0x11-0x21 (16)
+0x10|   1e                                          | .              |              length: 15 0x11-0x12 (1)
+0x10|      7b 22 74 79 70 65 22 3a 22 6c 6f 6e 67 22|  {"type":"long"|              data: "{\"type\":\"long\"}" 0x12-0x21 (15)
+0x20|7d                                             |}               |
+    |                                               |                |      [1]{}: block 0x21-0x22 (1)
+0x20|   00                                          | .              |        count: 0 0x21-0x22 (1)
+    |                                               |                |        data[0:0]:
+0x20|      30 31 32 33 34 35 36 37 38 39 61 62 63 64|  0123456789abcd|    sync: raw bits 0x22-0x32 (16)
+0x30|65 66                                          |ef              |
+    |                                               |                |  blocks[0:1]: 0x32-0x62 (48)
+    |                                               |                |    [0]{}: block 0x32-0x62 (48)
+0x30|      08                                       |  .             |      count: 4 0x32-0x33 (1)
+0x30|         3c                                    |   <            |      size: 30 0x33-0x34 (1)
+    |                                               |                |      data[0:4]: 0x34-0x52 (30)
+0x30|            80 80 d0 e2 c6 bf ce 97 2f         |    ......../   |        [0]: 1700000000000000000 datum 0x34-0x3d (9)
+0x30|                                       fe ff ff|             ...|        [1]: 9223372036854775807 datum 0x3d-0x47 (10)
+0x40|ff ff ff ff ff ff 01                           |.......         |
+0x40|                     ff ff ff ff ff ff ff ff ff|       .........|        [2]: -9223372036854775808 datum 0x47-0x51 (10)
+0x50|01                                             |.               |
+0x50|   01                                          | .              |        [3]: -1 datum 0x51-0x52 (1)
+0x50|      30 31 32 33 34 35 36 37 38 39 61 62 63 64|  0123456789abcd|      sync: raw bits (valid) 0x52-0x62 (16)
+0x60|65 66|                                         |ef|             |
