@@ -26,7 +26,7 @@ func (b *Buffer) Bits() ([]byte, int64) {
 	l := b.Len()
 	buf := make([]byte, BitsByteCount(l))
 	copyBufBits(buf, 0, b.buf, b.bitsOff, l, true)
-	return buf, b.bufBits
+	return buf, l
 }
 
 func (b *Buffer) WriteBits(p []byte, nBits int64) (n int64, err error) {

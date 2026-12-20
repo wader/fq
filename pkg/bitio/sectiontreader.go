@@ -68,7 +68,7 @@ func (r *SectionReader) CloneReadSeeker() (ReadSeeker, error) {
 	return r.CloneReaderAtSeeker()
 }
 
-func (r *SectionReader) CloneReaderSeeker() (ReadAtSeeker, error) {
+func (r *SectionReader) CloneReadAtSeeker() (ReadAtSeeker, error) {
 	return r.CloneReaderAtSeeker()
 }
 
