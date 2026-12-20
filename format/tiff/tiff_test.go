@@ -10,20 +10,20 @@ import (
 	"github.com/wader/fq/pkg/decode"
 )
 
-func appendIFDEntry(buf []byte, tag, typ uint16, count, valOff uint32) []byte {
+func appendSubIFDEntry(buf []byte, tag uint16, valOff uint32) []byte {
 	var e [12]byte
 	binary.LittleEndian.PutUint16(e[0:2], tag)
-	binary.LittleEndian.PutUint16(e[2:4], typ)
-	binary.LittleEndian.PutUint32(e[4:8], count)
+	binary.LittleEndian.PutUint16(e[2:4], LONG)
+	binary.LittleEndian.PutUint32(e[4:8], 1)
 	binary.LittleEndian.PutUint32(e[8:12], valOff)
 	return append(buf, e[:]...)
 }
 
-func buildTIFFHeader(firstIFD uint32) []byte {
+func buildTIFFHeader() []byte {
 	var hdr [8]byte
 	hdr[0], hdr[1] = 'I', 'I'
 	binary.LittleEndian.PutUint16(hdr[2:4], 42)
-	binary.LittleEndian.PutUint32(hdr[4:8], firstIFD)
+	binary.LittleEndian.PutUint32(hdr[4:8], 8)
 	return hdr[:]
 }
 
@@ -45,9 +45,9 @@ func decodeTestTIFF(data []byte) error {
 
 func TestTIFFExifIFDCycle(t *testing.T) {
 	// Header points to IFD at offset 8; IFD contains an ExifIFD entry pointing back to offset 8.
-	buf := buildTIFFHeader(8)
+	buf := buildTIFFHeader()
 	buf = binary.LittleEndian.AppendUint16(buf, 1) // 1 entry
-	buf = appendIFDEntry(buf, ExifIFD, LONG, 1, 8)
+	buf = appendSubIFDEntry(buf, ExifIFD, 8)
 	buf = binary.LittleEndian.AppendUint32(buf, 0) // next_ifd = 0
 
 	err := decodeTestTIFF(buf)
@@ -61,14 +61,14 @@ func TestTIFFExifIFDCycle(t *testing.T) {
 
 func TestTIFFGPSInfoMutualCycle(t *testing.T) {
 	// IFD at offset 8 -> GPSInfo at offset 26 -> ExifIFD back to offset 8.
-	buf := buildTIFFHeader(8)
+	buf := buildTIFFHeader()
 	// IFD at offset 8 (2 + 12 + 4 = 18 bytes -> ends at offset 26)
 	buf = binary.LittleEndian.AppendUint16(buf, 1)
-	buf = appendIFDEntry(buf, GPSInfo, LONG, 1, 26)
+	buf = appendSubIFDEntry(buf, GPSInfo, 26)
 	buf = binary.LittleEndian.AppendUint32(buf, 0)
 	// Sub-IFD at offset 26
 	buf = binary.LittleEndian.AppendUint16(buf, 1)
-	buf = appendIFDEntry(buf, ExifIFD, LONG, 1, 8)
+	buf = appendSubIFDEntry(buf, ExifIFD, 8)
 	buf = binary.LittleEndian.AppendUint32(buf, 0)
 
 	err := decodeTestTIFF(buf)
@@ -82,9 +82,9 @@ func TestTIFFGPSInfoMutualCycle(t *testing.T) {
 
 func TestTIFFValidSubIFD(t *testing.T) {
 	// Valid TIFF with IFD at offset 8 -> ExifIFD at offset 26 (empty sub-IFD).
-	buf := buildTIFFHeader(8)
+	buf := buildTIFFHeader()
 	buf = binary.LittleEndian.AppendUint16(buf, 1)
-	buf = appendIFDEntry(buf, ExifIFD, LONG, 1, 26)
+	buf = appendSubIFDEntry(buf, ExifIFD, 26)
 	buf = binary.LittleEndian.AppendUint32(buf, 0)
 	// Empty Exif sub-IFD at offset 26
 	buf = binary.LittleEndian.AppendUint16(buf, 0)
