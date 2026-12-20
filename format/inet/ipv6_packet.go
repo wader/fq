@@ -140,16 +140,30 @@ func decodeIPv6(d *decode.D) any {
 					currentHeader := nextHeader
 					nextHeader = d.FieldU8("next_header", nextHeaderMap)
 					extLen := d.FieldU8("length")
-					// whole header not including the first 8 octets
-					extLen += 6
+					var extBodyBytes uint64
+					switch currentHeader {
+					case nextHeaderFragment:
+						// RFC 8200 4.5: Fragment header is always 8 octets (6 octets after first 2).
+						extBodyBytes = 6
+					case nextHeaderAuthentication:
+						// RFC 4302 2.2: Payload Len is in 32-bit words minus 2 -> (extLen+2)*4 - 2.
+						extBodyBytes = extLen*4 + 6
+					default:
+						// RFC 8200: Hdr Ext Len is in 8-octet units excluding the first 8 octets -> (extLen+1)*8 - 2.
+						extBodyBytes = extLen*8 + 6
+					}
 
-					d.FramedFn(int64(extLen)*8, func(d *decode.D) {
+					d.FramedFn(int64(extBodyBytes)*8, func(d *decode.D) {
 						switch currentHeader {
 						case nextHeaderHopByHop:
 							d.FieldArray("options", func(d *decode.D) {
 								for !d.End() {
 									d.FieldStruct("option", func(d *decode.D) {
-										d.FieldU8("type", hopByHopTypeNames)
+										optType := d.FieldU8("type", hopByHopTypeNames)
+										if optType == 0x00 {
+											// Pad1 (RFC 8200 4.2) is a single octet with no length or data.
+											return
+										}
 										l := d.FieldU8("len")
 										d.FieldRawLen("data", int64(l)*8)
 									})
@@ -173,7 +187,7 @@ func decodeIPv6(d *decode.D) any {
 	d.FieldFormatOrRawLen(
 		"payload",
 		payloadLen,
-		&ipv4IpPacketGroup,
+		&ipv6IpPacketGroup,
 		format.IP_Packet_In{Protocol: int(nextHeader)},
 	)
 
