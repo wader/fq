@@ -41,6 +41,15 @@ func decodeTestBplist(data []byte) (*decode.Value, error) {
 	return v, err
 }
 
+func mustCompound(t *testing.T, v *decode.Value) *decode.Compound {
+	t.Helper()
+	c, ok := v.V.(*decode.Compound)
+	if !ok {
+		t.Fatalf("expected *decode.Compound, got %T", v.V)
+	}
+	return c
+}
+
 func TestBplistOffsetTableBoundsCheck(t *testing.T) {
 	cases := []struct {
 		name string
@@ -83,8 +92,8 @@ func TestBplistTopObjectOffset(t *testing.T) {
 	if err != nil {
 		t.Fatalf("decode failed: %v", err)
 	}
-	root := v.V.(*decode.Compound)
-	objects := root.ByName["objects"].V.(*decode.Compound)
+	root := mustCompound(t, v)
+	objects := mustCompound(t, root.ByName["objects"])
 	val, ok := objects.ByName["value"].V.(*scalar.Str)
 	if !ok {
 		t.Fatalf("expected *scalar.Str for objects.value, got %T", objects.ByName["value"].V)
@@ -108,9 +117,9 @@ func TestBplistUIDByteLength(t *testing.T) {
 	if err != nil {
 		t.Fatalf("decode failed: %v", err)
 	}
-	root := v.V.(*decode.Compound)
-	objects := root.ByName["objects"].V.(*decode.Compound)
-	entries := objects.ByName["entries"].V.(*decode.Compound)
+	root := mustCompound(t, v)
+	objects := mustCompound(t, root.ByName["objects"])
+	entries := mustCompound(t, objects.ByName["entries"])
 	if len(entries.Children) != 2 {
 		t.Fatalf("expected 2 entries, got %d", len(entries.Children))
 	}
@@ -123,7 +132,7 @@ func TestBplistUIDByteLength(t *testing.T) {
 		{size: 4, value: 0x80000001},
 	}
 	for i, w := range want {
-		entry := entries.Children[i].V.(*decode.Compound)
+		entry := mustCompound(t, entries.Children[i])
 		sizeVal, ok := entry.ByName["size"].V.(*scalar.Uint)
 		if !ok || sizeVal.Actual != w.size {
 			t.Fatalf("entry[%d].size = %#v, want %d", i, entry.ByName["size"], w.size)
