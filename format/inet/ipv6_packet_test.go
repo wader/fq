@@ -10,7 +10,7 @@ import (
 )
 
 func buildIPv6Packet(nextHeader byte, payload []byte) []byte {
-	hdr := make([]byte, 40)
+	var hdr [40]byte
 	hdr[0] = 0x60 // version 6
 	hdr[4] = byte(len(payload) >> 8)
 	hdr[5] = byte(len(payload))
@@ -18,7 +18,16 @@ func buildIPv6Packet(nextHeader byte, payload []byte) []byte {
 	hdr[7] = 64 // hop limit
 	hdr[23] = 1 // ::1
 	hdr[39] = 2 // ::2
-	return append(hdr, payload...)
+	return append(hdr[:], payload...)
+}
+
+func mustCompound(t *testing.T, v *decode.Value) *decode.Compound {
+	t.Helper()
+	c, ok := v.V.(*decode.Compound)
+	if !ok {
+		t.Fatalf("expected *decode.Compound, got %T", v.V)
+	}
+	return c
 }
 
 func decodeTestIPv6(t *testing.T, pkt []byte) *decode.Compound {
@@ -52,7 +61,7 @@ func TestIPv6ExtensionHeaderLengthIn8OctetUnits(t *testing.T) {
 
 	root := decodeTestIPv6(t, pkt)
 
-	exts := root.ByName["extensions"].V.(*decode.Compound)
+	exts := mustCompound(t, root.ByName["extensions"])
 	if len(exts.Children) != 1 {
 		t.Fatalf("expected 1 extension, got %d", len(exts.Children))
 	}
@@ -94,16 +103,19 @@ func TestIPv6HopByHopPad1Option(t *testing.T) {
 
 	root := decodeTestIPv6(t, pkt)
 
-	exts := root.ByName["extensions"].V.(*decode.Compound)
-	ext0 := exts.Children[0].V.(*decode.Compound)
-	opts := ext0.ByName["options"].V.(*decode.Compound)
+	exts := mustCompound(t, root.ByName["extensions"])
+	ext0 := mustCompound(t, exts.Children[0])
+	opts := mustCompound(t, ext0.ByName["options"])
 	if len(opts.Children) != 3 {
 		t.Fatalf("expected 3 hop-by-hop options (Pad1, Router Alert, Pad1), got %d", len(opts.Children))
 	}
 	wantTypes := []uint64{0x00, 0x05, 0x00}
 	for i, wt := range wantTypes {
-		opt := opts.Children[i].V.(*decode.Compound)
-		typ := opt.ByName["type"].V.(*scalar.Uint)
+		opt := mustCompound(t, opts.Children[i])
+		typ, ok := opt.ByName["type"].V.(*scalar.Uint)
+		if !ok {
+			t.Fatalf("option[%d].type: expected *scalar.Uint, got %T", i, opt.ByName["type"].V)
+		}
 		if typ.Actual != wt {
 			t.Fatalf("option[%d].type = 0x%02x, want 0x%02x", i, typ.Actual, wt)
 		}
@@ -113,14 +125,14 @@ func TestIPv6HopByHopPad1Option(t *testing.T) {
 func TestIPv6AuthenticationHeaderLengthIn4OctetUnits(t *testing.T) {
 	// RFC 4302 2.2: Authentication Header payload length is in 32-bit words minus 2.
 	// length = 2 -> (2 + 2) * 4 = 16 bytes total (14 bytes after next_header + length).
-	ext := make([]byte, 16)
+	var ext [16]byte
 	ext[0] = 59 // No Next Header
 	ext[1] = 2  // (2 + 2) * 4 = 16 bytes
 	appPayload := []byte{0x11, 0x22}
-	pkt := buildIPv6Packet(nextHeaderAuthentication, append(ext, appPayload...))
+	pkt := buildIPv6Packet(nextHeaderAuthentication, append(ext[:], appPayload...))
 
 	root := decodeTestIPv6(t, pkt)
-	exts := root.ByName["extensions"].V.(*decode.Compound)
+	exts := mustCompound(t, root.ByName["extensions"])
 	if got := exts.Children[0].Range.Len; got != 16*8 {
 		t.Fatalf("AH extension bit length = %d, want %d", got, 16*8)
 	}
