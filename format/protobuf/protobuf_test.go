@@ -2,7 +2,7 @@ package protobuf
 
 import (
 	"context"
-	"encoding/binary"
+	"os"
 	"testing"
 
 	"github.com/wader/fq/format"
@@ -11,37 +11,11 @@ import (
 	"github.com/wader/fq/pkg/scalar"
 )
 
-func appendVarintField(dst []byte, fieldNum uint64, v uint64) []byte {
-	dst = binary.AppendUvarint(dst, (fieldNum<<3)|wireTypeVarint)
-	return binary.AppendUvarint(dst, v)
-}
-
-func appendBytesField(dst []byte, fieldNum uint64, payload []byte) []byte {
-	dst = binary.AppendUvarint(dst, (fieldNum<<3)|wireTypeLengthDelimited)
-	dst = binary.AppendUvarint(dst, uint64(len(payload)))
-	return append(dst, payload...)
-}
-
 func TestProtobufSignedAndNestedMessage(t *testing.T) {
-	// Nested message: field 1 (string "hi"), field 2 (sint32 -2 => zigzag 3)
-	var nested []byte
-	nested = appendBytesField(nested, 1, []byte("hi"))
-	nested = appendVarintField(nested, 2, 3)
-
-	// Outer message:
-	//   field 1: int32 = 101 (two's complement varint; zigzag would decode -51)
-	//   field 2: int64 = 42 (two's complement varint; zigzag would decode 21)
-	//   field 3: sint32 = -1 (zigzag 1; two's complement would decode 1)
-	//   field 4: sint64 = 42 (zigzag 84; two's complement would decode 84)
-	//   field 5: nested message
-	//   field 6: int32 = 7 (sibling after nested message)
-	var msg []byte
-	msg = appendVarintField(msg, 1, 101)
-	msg = appendVarintField(msg, 2, 42)
-	msg = appendVarintField(msg, 3, 1)
-	msg = appendVarintField(msg, 4, 84)
-	msg = appendBytesField(msg, 5, nested)
-	msg = appendVarintField(msg, 6, 7)
+	msg, err := os.ReadFile("testdata/signed_and_nested")
+	if err != nil {
+		t.Fatalf("read fixture: %v", err)
+	}
 
 	schema := format.Protobuf_In{
 		Message: format.ProtoBufMessage{
