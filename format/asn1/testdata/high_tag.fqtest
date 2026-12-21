@@ -1,0 +1,14 @@
+$ fq -d asn1_ber dv high_tag_31.ber
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: high_tag_31.ber (asn1_ber) 0x0-0x4 (4)
+0x0|9f                                             |.               |  class: "context" (2) 0x0-0x0.2 (0.2)
+0x0|9f                                             |.               |  form: "primitive" (0) 0x0.2-0x0.3 (0.1)
+0x0|9f 1f                                          |..              |  tag: 31 0x0.3-0x2 (1.5)
+0x0|      01                                       |  .             |  length: 1 0x2-0x3 (1)
+0x0|         00|                                   |   .|           |  value: raw bits 0x3-0x4 (1)
+$ fq -d asn1_ber dv high_tag_200.ber
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: high_tag_200.ber (asn1_ber) 0x0-0x5 (5)
+0x0|5f                                             |_               |  class: "application" (1) 0x0-0x0.2 (0.2)
+0x0|5f                                             |_               |  form: "primitive" (0) 0x0.2-0x0.3 (0.1)
+0x0|5f 81 48                                       |_.H             |  tag: 200 0x0.3-0x3 (2.5)
+0x0|         01                                    |   .            |  length: 1 0x3-0x4 (1)
+0x0|            00|                                |    .|          |  value: raw bits 0x4-0x5 (1)
