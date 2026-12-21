@@ -241,14 +241,13 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 			})
 		})
 
-		ifID := len(dc.interfaceTypes)
-		dc.interfaceTypes[ifID] = int(typ)
-		if name != "" {
-			dc.interfaceNames[uint64(ifID)] = name
-		}
+		dc.interfaces = append(dc.interfaces, interfaceDesc{
+			typ:  int(typ),
+			name: name,
+		})
 	},
 	blockTypeEnhancedPacketBlock: func(d *decode.D, dc *decodeContext) {
-		interfaceID := d.FieldU32("interface_id", dc.interfaceNames)
+		interfaceID := d.FieldU32("interface_id", dc.interfaces)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		capturedLength := d.FieldU32("capture_packet_length")
@@ -256,7 +255,10 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 
 		bs := d.ReadAllBits(d.BitBufRange(d.Pos(), int64(capturedLength)*8))
 
-		linkType := dc.interfaceTypes[int(interfaceID)]
+		var linkType int
+		if interfaceID < uint64(len(dc.interfaces)) {
+			linkType = dc.interfaces[interfaceID].typ
+		}
 
 		if fn, ok := linkToDecodeFn[linkType]; ok {
 			// TODO: report decode errors
@@ -307,7 +309,7 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, nameResolutionOptionsMap, nil) })
 	},
 	blockTypeInterfaceStatistics: func(d *decode.D, dc *decodeContext) {
-		d.FieldU32("interface_id", dc.interfaceNames)
+		d.FieldU32("interface_id", dc.interfaces)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		d.FieldRawLen("padding", int64(d.AlignBits(32)))
@@ -371,12 +373,25 @@ func decodeSection(d *decode.D, dc *decodeContext) {
 	})
 }
 
+type interfaceDesc struct {
+	typ  int
+	name string
+}
+
+type interfaceDescs []interfaceDesc
+
+func (is interfaceDescs) MapUint(s scalar.Uint) (scalar.Uint, error) {
+	if s.Actual < uint64(len(is)) && is[s.Actual].name != "" {
+		s.Sym = is[s.Actual].name
+	}
+	return s, nil
+}
+
 type decodeContext struct {
 	endian             decode.Endian
 	sectionLength      int64
 	sectionHeaderFound bool
-	interfaceTypes     map[int]int
-	interfaceNames     scalar.UintMapSymStr
+	interfaces         interfaceDescs
 	flowDecoder        *flowsdecoder.Decoder
 }
 
@@ -385,9 +400,7 @@ func decodePcapng(d *decode.D) any {
 	for !d.End() {
 		fd := flowsdecoder.New(flowsdecoder.DecoderOptions{CheckTCPOptions: false})
 		dc := decodeContext{
-			interfaceTypes: map[int]int{},
-			interfaceNames: scalar.UintMapSymStr{},
-			flowDecoder:    fd,
+			flowDecoder: fd,
 		}
 
 		d.FieldStruct("section", func(d *decode.D) {
