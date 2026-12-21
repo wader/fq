@@ -369,7 +369,7 @@ func makeDecodeValueOut(dv *decode.Value, kind decodeValueKind, out any) any {
 			// is lazy so that in situations where the decode value is only used to
 			// create another binary we don't have to read and create a string, ex:
 			// .unknown0 | tobytes[1:] | ...
-			return decodeValue{
+			return &decodeValue{
 				JQValue: &gojqx.Lazy{
 					Type:     "string",
 					IsScalar: true,
@@ -389,52 +389,52 @@ func makeDecodeValueOut(dv *decode.Value, kind decodeValueKind, out any) any {
 				isRaw:           true,
 			}
 		case bool:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Boolean(vvv),
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case int:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Number{V: vvv},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case int64:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Number{V: big.NewInt(vvv)},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case uint64:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Number{V: new(big.Int).SetUint64(vvv)},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case float64:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Number{V: vvv},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case string:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.String(vvv),
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case []any:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Array(vvv),
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case map[string]any:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Object(vvv),
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case nil:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Null{},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
 		case *big.Int:
-			return decodeValue{
+			return &decodeValue{
 				JQValue:         gojqx.Number{V: vvv},
 				decodeValueBase: decodeValueBase{dv: dv},
 			}
@@ -623,7 +623,7 @@ func (dvb decodeValueBase) JQValueKey(name string) any {
 	return nil
 }
 
-var _ DecodeValue = decodeValue{}
+var _ DecodeValue = (*decodeValue)(nil)
 
 type decodeValue struct {
 	gojq.JQValue
@@ -631,13 +631,13 @@ type decodeValue struct {
 	isRaw bool
 }
 
-func (v decodeValue) JQValueKey(name string) any {
+func (v *decodeValue) JQValueKey(name string) any {
 	return valueOrFallbackKey(name, v.decodeValueBase.JQValueKey, v.JQValue.JQValueHas, v.JQValue.JQValueKey)
 }
-func (v decodeValue) JQValueHas(key any) any {
+func (v *decodeValue) JQValueHas(key any) any {
 	return valueOrFallbackHas(key, v.decodeValueBase.JQValueHas, v.JQValue.JQValueHas)
 }
-func (v decodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
+func (v *decodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
 	if !v.isRaw {
 		return v.JQValueToGoJQ()
 	}
@@ -656,7 +656,7 @@ func (v decodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
 
 // decode value array
 
-var _ DecodeValue = ArrayDecodeValue{}
+var _ DecodeValue = (*ArrayDecodeValue)(nil)
 
 type ArrayDecodeValue struct {
 	gojqx.Base
@@ -664,48 +664,48 @@ type ArrayDecodeValue struct {
 	*decode.Compound
 }
 
-func NewArrayDecodeValue(dv *decode.Value, out any, c *decode.Compound) ArrayDecodeValue {
-	return ArrayDecodeValue{
+func NewArrayDecodeValue(dv *decode.Value, out any, c *decode.Compound) *ArrayDecodeValue {
+	return &ArrayDecodeValue{
 		decodeValueBase: decodeValueBase{dv: dv, out: out},
 		Base:            gojqx.Base{Typ: gojq.JQTypeArray},
 		Compound:        c,
 	}
 }
 
-func (v ArrayDecodeValue) JQValueKey(name string) any {
+func (v *ArrayDecodeValue) JQValueKey(name string) any {
 	return valueOrFallbackKey(name, v.decodeValueBase.JQValueKey, v.Base.JQValueHas, v.Base.JQValueKey)
 }
-func (v ArrayDecodeValue) JQValueSliceLen() any { return len(v.Compound.Children) }
-func (v ArrayDecodeValue) JQValueLength() any   { return len(v.Compound.Children) }
-func (v ArrayDecodeValue) JQValueIndex(index int) any {
+func (v *ArrayDecodeValue) JQValueSliceLen() any { return len(v.Compound.Children) }
+func (v *ArrayDecodeValue) JQValueLength() any   { return len(v.Compound.Children) }
+func (v *ArrayDecodeValue) JQValueIndex(index int) any {
 	// -1 outside after string, -2 outside before string
 	if index < 0 {
 		return nil
 	}
 	return makeDecodeValue((v.Compound.Children)[index], decodeValueValue)
 }
-func (v ArrayDecodeValue) JQValueSlice(start int, end int) any {
+func (v *ArrayDecodeValue) JQValueSlice(start int, end int) any {
 	vs := make([]any, end-start)
 	for i, e := range (v.Compound.Children)[start:end] {
 		vs[i] = makeDecodeValue(e, decodeValueValue)
 	}
 	return vs
 }
-func (v ArrayDecodeValue) JQValueEach() any {
+func (v *ArrayDecodeValue) JQValueEach() any {
 	props := make([]gojq.PathValue, len(v.Compound.Children))
 	for i, f := range v.Compound.Children {
 		props[i] = gojq.PathValue{Path: i, Value: makeDecodeValue(f, decodeValueValue)}
 	}
 	return props
 }
-func (v ArrayDecodeValue) JQValueKeys() any {
+func (v *ArrayDecodeValue) JQValueKeys() any {
 	vs := make([]any, len(v.Compound.Children))
 	for i := range v.Compound.Children {
 		vs[i] = i
 	}
 	return vs
 }
-func (v ArrayDecodeValue) JQValueHas(key any) any {
+func (v *ArrayDecodeValue) JQValueHas(key any) any {
 	return valueOrFallbackHas(
 		key,
 		v.decodeValueBase.JQValueHas,
@@ -717,7 +717,7 @@ func (v ArrayDecodeValue) JQValueHas(key any) any {
 			return intKey >= 0 && intKey < len(v.Compound.Children)
 		})
 }
-func (v ArrayDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
+func (v *ArrayDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
 	opts, err := optsFn()
 	if err != nil {
 		return err
@@ -734,13 +734,13 @@ func (v ArrayDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
 	}
 	return vs
 }
-func (v ArrayDecodeValue) JQValueToGoJQ() any {
+func (v *ArrayDecodeValue) JQValueToGoJQ() any {
 	return v.JQValueToGoJQEx(func() (*Options, error) { return &Options{}, nil })
 }
 
 // decode value struct
 
-var _ DecodeValue = StructDecodeValue{}
+var _ DecodeValue = (*StructDecodeValue)(nil)
 
 type StructDecodeValue struct {
 	gojqx.Base
@@ -748,17 +748,17 @@ type StructDecodeValue struct {
 	*decode.Compound
 }
 
-func NewStructDecodeValue(dv *decode.Value, out any, c *decode.Compound) StructDecodeValue {
-	return StructDecodeValue{
+func NewStructDecodeValue(dv *decode.Value, out any, c *decode.Compound) *StructDecodeValue {
+	return &StructDecodeValue{
 		decodeValueBase: decodeValueBase{dv: dv, out: out},
 		Base:            gojqx.Base{Typ: gojq.JQTypeObject},
 		Compound:        c,
 	}
 }
 
-func (v StructDecodeValue) JQValueLength() any   { return len(v.Compound.Children) }
-func (v StructDecodeValue) JQValueSliceLen() any { return len(v.Compound.Children) }
-func (v StructDecodeValue) JQValueKey(name string) any {
+func (v *StructDecodeValue) JQValueLength() any   { return len(v.Compound.Children) }
+func (v *StructDecodeValue) JQValueSliceLen() any { return len(v.Compound.Children) }
+func (v *StructDecodeValue) JQValueKey(name string) any {
 	return valueOrFallbackKey(
 		name,
 		v.decodeValueBase.JQValueKey,
@@ -785,21 +785,21 @@ func (v StructDecodeValue) JQValueKey(name string) any {
 		},
 	)
 }
-func (v StructDecodeValue) JQValueEach() any {
+func (v *StructDecodeValue) JQValueEach() any {
 	props := make([]gojq.PathValue, len(v.Compound.Children))
 	for i, f := range v.Compound.Children {
 		props[i] = gojq.PathValue{Path: f.Name, Value: makeDecodeValue(f, decodeValueValue)}
 	}
 	return props
 }
-func (v StructDecodeValue) JQValueKeys() any {
+func (v *StructDecodeValue) JQValueKeys() any {
 	vs := make([]any, len(v.Compound.Children))
 	for i, f := range v.Compound.Children {
 		vs[i] = f.Name
 	}
 	return vs
 }
-func (v StructDecodeValue) JQValueHas(key any) any {
+func (v *StructDecodeValue) JQValueHas(key any) any {
 	return valueOrFallbackHas(
 		key,
 		v.decodeValueBase.JQValueHas,
@@ -819,7 +819,7 @@ func (v StructDecodeValue) JQValueHas(key any) any {
 		},
 	)
 }
-func (v StructDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
+func (v *StructDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any {
 	opts, err := optsFn()
 	if err != nil {
 		return err
@@ -835,6 +835,6 @@ func (v StructDecodeValue) JQValueToGoJQEx(optsFn func() (*Options, error)) any 
 	}
 	return vm
 }
-func (v StructDecodeValue) JQValueToGoJQ() any {
+func (v *StructDecodeValue) JQValueToGoJQ() any {
 	return v.JQValueToGoJQEx(func() (*Options, error) { return &Options{}, nil })
 }

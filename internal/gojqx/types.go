@@ -213,7 +213,7 @@ func Normalize(v any) any {
 
 // array
 
-var _ gojq.JQValue = Array{}
+var _ gojq.JQValue = (*Array)(nil)
 
 type Array []any
 
@@ -261,7 +261,7 @@ func (v Array) JQValueToGoJQ() any { return []any(v) }
 
 // object
 
-var _ gojq.JQValue = Object{}
+var _ gojq.JQValue = (*Object)(nil)
 
 type Object map[string]any
 
@@ -309,7 +309,7 @@ func (v Object) JQValueToGoJQ() any { return map[string]any(v) }
 
 // number
 
-var _ gojq.JQValue = Number{}
+var _ gojq.JQValue = (*Number)(nil)
 
 type Number struct {
 	V any
@@ -341,7 +341,7 @@ func (v Number) JQValueToGoJQ() any { return v.V }
 
 // string
 
-var _ gojq.JQValue = String("")
+var _ gojq.JQValue = (*String)(nil)
 
 type String []rune
 
@@ -373,7 +373,7 @@ func (v String) JQValueToGoJQ() any   { return string(v) }
 
 // boolean
 
-var _ gojq.JQValue = Boolean(true)
+var _ gojq.JQValue = (*Boolean)(nil)
 
 type Boolean bool
 
@@ -405,7 +405,7 @@ func (v Boolean) JQValueToGoJQ() any { return bool(v) }
 
 // null
 
-var _ gojq.JQValue = Null{}
+var _ gojq.JQValue = (*Null)(nil)
 
 type Null struct{}
 
@@ -427,7 +427,7 @@ func (v Null) JQValueToGoJQ() any   { return nil }
 
 // Base
 
-var _ gojq.JQValue = Base{}
+var _ gojq.JQValue = (*Base)(nil)
 
 type Base struct {
 	Typ string
