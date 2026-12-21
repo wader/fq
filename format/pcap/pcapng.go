@@ -186,7 +186,7 @@ var nameResolutionRecordMap = scalar.UintMapSymStr{
 	nameResolutionRecordIpv6: "ipv6",
 }
 
-func decoodeOptions(d *decode.D, opts scalar.UintMap) {
+func decodeOptions(d *decode.D, opts scalar.UintMap, fn func(code uint64, value string)) {
 	if d.BitsLeft() < 32 {
 		return
 	}
@@ -199,7 +199,10 @@ func decoodeOptions(d *decode.D, opts scalar.UintMap) {
 				seenEnd = true
 				return
 			}
-			d.FieldUTF8NullFixedLen("value", int(length))
+			v := d.FieldUTF8NullFixedLen("value", int(length))
+			if fn != nil {
+				fn(code, v)
+			}
 			d.FieldRawLen("padding", int64(d.AlignBits(32)))
 		})
 	}
@@ -221,7 +224,7 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		d.FieldU16("major_version")
 		d.FieldU16("minor_version")
 		dc.sectionLength = d.FieldS64("section_length")
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, sectionHeaderOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, sectionHeaderOptionsMap, nil) })
 
 		dc.sectionHeaderFound = true
 	},
@@ -229,12 +232,22 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		typ := d.FieldU16("link_type", format.LinkTypeMap)
 		d.FieldU16("reserved")
 		d.FieldU32("snap_len")
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, interfaceDescriptionOptionsMap) })
+		var name string
+		d.FieldArray("options", func(d *decode.D) {
+			decodeOptions(d, interfaceDescriptionOptionsMap, func(code uint64, value string) {
+				if code == interfaceDescriptionName && value != "" {
+					name = value
+				}
+			})
+		})
 
-		dc.interfaceTypes[len(dc.interfaceTypes)] = int(typ)
+		dc.interfaces = append(dc.interfaces, interfaceDesc{
+			typ:  int(typ),
+			name: name,
+		})
 	},
 	blockTypeEnhancedPacketBlock: func(d *decode.D, dc *decodeContext) {
-		interfaceID := d.FieldU32("interface_id")
+		interfaceID := d.FieldU32("interface_id", dc.interfaces)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		capturedLength := d.FieldU32("capture_packet_length")
@@ -242,7 +255,10 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 
 		bs := d.ReadAllBits(d.BitBufRange(d.Pos(), int64(capturedLength)*8))
 
-		linkType := dc.interfaceTypes[int(interfaceID)]
+		var linkType int
+		if interfaceID < uint64(len(dc.interfaces)) {
+			linkType = dc.interfaces[interfaceID].typ
+		}
 
 		if fn, ok := linkToDecodeFn[linkType]; ok {
 			// TODO: report decode errors
@@ -260,7 +276,7 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		)
 
 		d.FieldRawLen("padding", int64(d.AlignBits(32)))
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, enhancedPacketOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, enhancedPacketOptionsMap, nil) })
 	},
 	blockTypeNameResolution: func(d *decode.D, _ *decodeContext) {
 		seenEnd := false
@@ -290,14 +306,14 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 				})
 			}
 		})
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, nameResolutionOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, nameResolutionOptionsMap, nil) })
 	},
-	blockTypeInterfaceStatistics: func(d *decode.D, _ *decodeContext) {
-		d.FieldU32("interface_id")
+	blockTypeInterfaceStatistics: func(d *decode.D, dc *decodeContext) {
+		d.FieldU32("interface_id", dc.interfaces)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		d.FieldRawLen("padding", int64(d.AlignBits(32)))
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, interfaceStatisticsOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, interfaceStatisticsOptionsMap, nil) })
 	},
 }
 
@@ -320,12 +336,12 @@ func decodeBlock(d *decode.D, dc *decodeContext) {
 		d.Endian = dc.endian
 		d.SeekRel(-64)
 	}
-	length := d.FieldU32("length") - 8
-	const footerLengthSize = 32
-	blockLen := int64(length)*8 - footerLengthSize
-	if blockLen <= 0 {
-		d.Fatalf("%d blockLen < 0", blockLen)
+	totalLength := d.FieldU32("length")
+	const headerAndFooterBytes = 12
+	if totalLength < headerAndFooterBytes {
+		d.Fatalf("block length %d < %d", totalLength, headerAndFooterBytes)
 	}
+	blockLen := int64(totalLength-headerAndFooterBytes) * 8
 	d.FramedFn(blockLen, func(d *decode.D) {
 		if fn, ok := blockFns[typ]; ok {
 			fn(d, dc)
@@ -338,21 +354,44 @@ func decodeBlock(d *decode.D, dc *decodeContext) {
 
 func decodeSection(d *decode.D, dc *decodeContext) {
 	d.FieldArray("blocks", func(d *decode.D) {
-		sectionStart := d.Pos()
 		// assume and read first section header
 		d.FieldStruct("block", func(d *decode.D) { decodeBlock(d, dc) })
+		if dc.sectionLength < -1 {
+			d.Fatalf("invalid section_length %d", dc.sectionLength)
+		}
+		// PCAPNG 4.1: section_length excludes the Section Header Block itself.
+		sectionBodyStart := d.Pos()
 		for (dc.sectionLength == -1 && !d.End()) ||
-			(dc.sectionLength != -1 && d.Pos()-sectionStart < dc.sectionLength*8) {
+			(dc.sectionLength >= 0 && d.Pos()-sectionBodyStart < dc.sectionLength*8) {
+			// 0x0a0d0d0a is palindromic, so a big-endian peek detects the next
+			// Section Header Block regardless of section byte order.
+			if dc.sectionLength == -1 && d.BitsLeft() >= 32 && d.PeekUintBits(32) == blockTypeSectionHeader {
+				break
+			}
 			d.FieldStruct("block", func(d *decode.D) { decodeBlock(d, dc) })
 		}
 	})
+}
+
+type interfaceDesc struct {
+	typ  int
+	name string
+}
+
+type interfaceDescs []interfaceDesc
+
+func (is interfaceDescs) MapUint(s scalar.Uint) (scalar.Uint, error) {
+	if s.Actual < uint64(len(is)) && is[s.Actual].name != "" {
+		s.Sym = is[s.Actual].name
+	}
+	return s, nil
 }
 
 type decodeContext struct {
 	endian             decode.Endian
 	sectionLength      int64
 	sectionHeaderFound bool
-	interfaceTypes     map[int]int
+	interfaces         interfaceDescs
 	flowDecoder        *flowsdecoder.Decoder
 }
 
@@ -361,8 +400,7 @@ func decodePcapng(d *decode.D) any {
 	for !d.End() {
 		fd := flowsdecoder.New(flowsdecoder.DecoderOptions{CheckTCPOptions: false})
 		dc := decodeContext{
-			interfaceTypes: map[int]int{},
-			flowDecoder:    fd,
+			flowDecoder: fd,
 		}
 
 		d.FieldStruct("section", func(d *decode.D) {
