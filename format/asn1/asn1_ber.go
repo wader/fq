@@ -158,31 +158,24 @@ func decodeLength(d *decode.D) uint64 {
 }
 
 // TODO: bigint?
+func decodeVLQ128(d *decode.D) uint64 {
+	var n uint64
+	for {
+		more := d.Bool()
+		n = n<<7 | d.U7()
+		if !more {
+			break
+		}
+	}
+	return n
+}
+
 func decodeTagNumber(d *decode.D) uint64 {
 	v := d.U5()
 	if v != 0b11111 {
 		return v
 	}
-	v = 0
-	for {
-		moreBytes := d.Bool()
-		v = v<<7 | d.U7()
-		if !moreBytes {
-			break
-		}
-	}
-	return v
-}
-
-func decodeOIDSubidentifier(d *decode.D) uint64 {
-	more := true
-	var n uint64
-	for more {
-		b := d.U8()
-		n = n<<7 | b&0b0111_1111
-		more = b&0b1000_0000 != 0
-	}
-	return n
+	return decodeVLQ128(d)
 }
 
 func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, parentForm uint64, parentTag uint64) {
@@ -323,7 +316,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 				// with oid0 in {0, 1, 2} (values >= 80 always belong to root arc 2).
 				startPos := d.Pos()
 				d.FieldUintFn("oid", func(d *decode.D) uint64 {
-					v := decodeOIDSubidentifier(d)
+					v := decodeVLQ128(d)
 					if v < 40 {
 						return 0
 					}
@@ -334,7 +327,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 				})
 				d.SeekAbs(startPos)
 				d.FieldUintFn("oid", func(d *decode.D) uint64 {
-					v := decodeOIDSubidentifier(d)
+					v := decodeVLQ128(d)
 					if v < 40 {
 						return v
 					}
@@ -344,7 +337,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 					return v - 80
 				})
 				for !d.End() {
-					d.FieldUintFn("oid", decodeOIDSubidentifier)
+					d.FieldUintFn("oid", decodeVLQ128)
 				}
 			})
 		case class == classUniversal && tag == universalTypeObjectDescriptor: // not encoded, just documentation?
