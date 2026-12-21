@@ -186,7 +186,7 @@ var nameResolutionRecordMap = scalar.UintMapSymStr{
 	nameResolutionRecordIpv6: "ipv6",
 }
 
-func decoodeOptions(d *decode.D, opts scalar.UintMap) {
+func decodeOptions(d *decode.D, opts scalar.UintMap, fn func(code uint64, value string)) {
 	if d.BitsLeft() < 32 {
 		return
 	}
@@ -199,7 +199,10 @@ func decoodeOptions(d *decode.D, opts scalar.UintMap) {
 				seenEnd = true
 				return
 			}
-			d.FieldUTF8NullFixedLen("value", int(length))
+			v := d.FieldUTF8NullFixedLen("value", int(length))
+			if fn != nil {
+				fn(code, v)
+			}
 			d.FieldRawLen("padding", int64(d.AlignBits(32)))
 		})
 	}
@@ -221,7 +224,7 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		d.FieldU16("major_version")
 		d.FieldU16("minor_version")
 		dc.sectionLength = d.FieldS64("section_length")
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, sectionHeaderOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, sectionHeaderOptionsMap, nil) })
 
 		dc.sectionHeaderFound = true
 	},
@@ -229,12 +232,23 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		typ := d.FieldU16("link_type", format.LinkTypeMap)
 		d.FieldU16("reserved")
 		d.FieldU32("snap_len")
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, interfaceDescriptionOptionsMap) })
+		var name string
+		d.FieldArray("options", func(d *decode.D) {
+			decodeOptions(d, interfaceDescriptionOptionsMap, func(code uint64, value string) {
+				if code == interfaceDescriptionName && value != "" {
+					name = value
+				}
+			})
+		})
 
-		dc.interfaceTypes[len(dc.interfaceTypes)] = int(typ)
+		ifID := len(dc.interfaceTypes)
+		dc.interfaceTypes[ifID] = int(typ)
+		if name != "" {
+			dc.interfaceNames[uint64(ifID)] = name
+		}
 	},
 	blockTypeEnhancedPacketBlock: func(d *decode.D, dc *decodeContext) {
-		interfaceID := d.FieldU32("interface_id")
+		interfaceID := d.FieldU32("interface_id", dc.interfaceNames)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		capturedLength := d.FieldU32("capture_packet_length")
@@ -260,7 +274,7 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 		)
 
 		d.FieldRawLen("padding", int64(d.AlignBits(32)))
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, enhancedPacketOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, enhancedPacketOptionsMap, nil) })
 	},
 	blockTypeNameResolution: func(d *decode.D, _ *decodeContext) {
 		seenEnd := false
@@ -290,14 +304,14 @@ var blockFns = map[uint64]func(d *decode.D, dc *decodeContext){
 				})
 			}
 		})
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, nameResolutionOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, nameResolutionOptionsMap, nil) })
 	},
-	blockTypeInterfaceStatistics: func(d *decode.D, _ *decodeContext) {
-		d.FieldU32("interface_id")
+	blockTypeInterfaceStatistics: func(d *decode.D, dc *decodeContext) {
+		d.FieldU32("interface_id", dc.interfaceNames)
 		d.FieldU32("timestamp_high")
 		d.FieldU32("timestamp_low")
 		d.FieldRawLen("padding", int64(d.AlignBits(32)))
-		d.FieldArray("options", func(d *decode.D) { decoodeOptions(d, interfaceStatisticsOptionsMap) })
+		d.FieldArray("options", func(d *decode.D) { decodeOptions(d, interfaceStatisticsOptionsMap, nil) })
 	},
 }
 
@@ -362,6 +376,7 @@ type decodeContext struct {
 	sectionLength      int64
 	sectionHeaderFound bool
 	interfaceTypes     map[int]int
+	interfaceNames     scalar.UintMapSymStr
 	flowDecoder        *flowsdecoder.Decoder
 }
 
@@ -371,6 +386,7 @@ func decodePcapng(d *decode.D) any {
 		fd := flowsdecoder.New(flowsdecoder.DecoderOptions{CheckTCPOptions: false})
 		dc := decodeContext{
 			interfaceTypes: map[int]int{},
+			interfaceNames: scalar.UintMapSymStr{},
 			flowDecoder:    fd,
 		}
 
