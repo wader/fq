@@ -1,0 +1,66 @@
+$ fq -d tiff d exif_ifd_cycle.tiff
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: exif_ifd_cycle.tiff (tiff)
+    |                                               |                |  error: tiff: error at position 0x16: ifd loop detected for 8
+0x00|49 49 2a 00                                    |II*.            |  endian: "little-endian" (0x49492a00)
+0x00|49 49                                          |II              |  order: "II" (valid)
+0x00|      2a 00                                    |  *.            |  integer_42: 42 (valid)
+0x00|            08 00 00 00                        |    ....        |  first_ifd: 8
+    |                                               |                |  ifds[0:1]:
+    |                                               |                |    [0]{}: ifd
+0x00|                        01 00                  |        ..      |      number_of_field: 1
+    |                                               |                |      entries[0:1]:
+    |                                               |                |        [0]{}: entry
+0x00|                              69 87            |          i.    |          tag: "ExifIFD" (0x8769)
+0x00|                                    04 00      |            ..  |          type: "LONG" (4)
+0x00|                                          01 00|              ..|          count: 1
+0x10|00 00                                          |..              |
+0x10|      08 00 00 00                              |  ....          |          value_offset: 8
+0x10|                  00 00 00 00|                 |      ....|     |  gap0: raw bits
+$ fq -d tiff d gps_ifd_mutual_cycle.tiff
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: gps_ifd_mutual_cycle.tiff (tiff)
+    |                                               |                |  error: tiff: error at position 0x28: ifd loop detected for 8
+0x00|49 49 2a 00                                    |II*.            |  endian: "little-endian" (0x49492a00)
+0x00|49 49                                          |II              |  order: "II" (valid)
+0x00|      2a 00                                    |  *.            |  integer_42: 42 (valid)
+0x00|            08 00 00 00                        |    ....        |  first_ifd: 8
+    |                                               |                |  ifds[0:1]:
+    |                                               |                |    [0]{}: ifd
+0x00|                        01 00                  |        ..      |      number_of_field: 1
+    |                                               |                |      entries[0:1]:
+    |                                               |                |        [0]{}: entry
+0x00|                              25 88            |          %.    |          tag: "GPSInfo" (0x8825)
+0x00|                                    04 00      |            ..  |          type: "LONG" (4)
+0x00|                                          01 00|              ..|          count: 1
+0x10|00 00                                          |..              |
+0x10|      1a 00 00 00                              |  ....          |          value_offset: 26
+    |                                               |                |          ifd{}:
+0x10|                              01 00            |          ..    |            number_of_field: 1
+    |                                               |                |            entries[0:1]:
+    |                                               |                |              [0]{}: entry
+0x10|                                    69 87      |            i.  |                tag: 0x8769
+0x10|                                          04 00|              ..|                type: "LONG" (4)
+0x20|01 00 00 00                                    |....            |                count: 1
+0x20|            08 00 00 00                        |    ....        |                value_offset: 8
+0x10|                  00 00 00 00                  |      ....      |  gap0: raw bits
+0x20|                        00 00 00 00|           |        ....|   |  gap1: raw bits
+$ fq -d tiff dv sub_ifd_valid.tiff
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: sub_ifd_valid.tiff (tiff) 0x0-0x20 (32)
+0x00|49 49 2a 00                                    |II*.            |  endian: "little-endian" (0x49492a00) 0x0-0x4 (4)
+0x00|49 49                                          |II              |  order: "II" (valid) 0x0-0x2 (2)
+0x00|      2a 00                                    |  *.            |  integer_42: 42 (valid) 0x2-0x4 (2)
+0x00|            08 00 00 00                        |    ....        |  first_ifd: 8 0x4-0x8 (4)
+    |                                               |                |  ifds[0:1]: 0x8-0x20 (24)
+    |                                               |                |    [0]{}: ifd 0x8-0x20 (24)
+0x00|                        01 00                  |        ..      |      number_of_field: 1 0x8-0xa (2)
+    |                                               |                |      entries[0:1]: 0xa-0x20 (22)
+    |                                               |                |        [0]{}: entry 0xa-0x20 (22)
+0x00|                              69 87            |          i.    |          tag: "ExifIFD" (0x8769) 0xa-0xc (2)
+0x00|                                    04 00      |            ..  |          type: "LONG" (4) 0xc-0xe (2)
+0x00|                                          01 00|              ..|          count: 1 0xe-0x12 (4)
+0x10|00 00                                          |..              |
+0x10|      1a 00 00 00                              |  ....          |          value_offset: 26 0x12-0x16 (4)
+    |                                               |                |          ifd{}: 0x1a-0x20 (6)
+0x10|                              00 00            |          ..    |            number_of_field: 0 0x1a-0x1c (2)
+    |                                               |                |            entries[0:0]:
+0x10|                                    00 00 00 00|            ....|            next_ifd: 0x0 0x1c-0x20 (4)
+0x10|                  00 00 00 00                  |      ....      |      next_ifd: 0x0 0x16-0x1a (4)
