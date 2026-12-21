@@ -25,6 +25,6 @@ $ fq -d bplist dv top_object.plist
 0x10|                                    01         |            .   |    object_reference_size: 1 (valid) 0x1c-0x1d (1)
 0x10|                                       00 00 00|             ...|    object_count: 2 0x1d-0x25 (8)
 0x20|00 00 00 00 02                                 |.....           |
-0x20|               00 00 00 00 00 00 00 01         |     ........   |    top_object_offset: 1 0x25-0x2d (8)
+0x20|               00 00 00 00 00 00 00 01         |     ........   |    top_object_index: 1 0x25-0x2d (8)
 0x20|                                       00 00 00|             ...|    offset_table_start: 19 0x2d-0x35 (8)
 0x30|00 00 00 00 13|                                |.....|          |

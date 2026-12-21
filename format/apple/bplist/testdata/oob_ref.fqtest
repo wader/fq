@@ -19,6 +19,6 @@ $ fq -d bplist d oob_ref.plist
 0x10|   01                                          | .              |    offset_table_offset_size: 1 (valid)
 0x10|      01                                       |  .             |    object_reference_size: 1 (valid)
 0x10|         00 00 00 00 00 00 00 01               |   ........     |    object_count: 1
-0x10|                                 00 00 00 00 00|           .....|    top_object_offset: 0
+0x10|                                 00 00 00 00 00|           .....|    top_object_index: 0
 0x20|00 00 00                                       |...             |
 0x20|         00 00 00 00 00 00 00 0a|              |   ........|    |    offset_table_start: 10

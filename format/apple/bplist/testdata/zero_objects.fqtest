@@ -10,7 +10,7 @@ $ fq -d bplist d zero_objects.plist
 0x00|                                          01   |              . |    offset_table_offset_size: 1 (valid)
 0x00|                                             01|               .|    object_reference_size: 1 (valid)
 0x10|00 00 00 00 00 00 00 00                        |........        |    object_count: 0
-0x10|                        00 00 00 00 00 00 00 00|        ........|    top_object_offset: 0
+0x10|                        00 00 00 00 00 00 00 00|        ........|    top_object_index: 0
 0x20|00 00 00 00 00 00 00 08|                       |........|       |    offset_table_start: 8
     |                                               |                |  offset_table[0:0]:
     |                                               |                |  objects{}:

@@ -443,6 +443,6 @@ $ fq dv unicode.plist
 0x370|               02                              |     .          |    offset_table_offset_size: 2 (valid) 0x375-0x376 (1)
 0x370|                  01                           |      .         |    object_reference_size: 1 (valid) 0x376-0x377 (1)
 0x370|                     00 00 00 00 00 00 00 2a   |       .......* |    object_count: 42 0x377-0x37f (8)
-0x370|                                             00|               .|    top_object_offset: 0 0x37f-0x387 (8)
+0x370|                                             00|               .|    top_object_index: 0 0x37f-0x387 (8)
 0x380|00 00 00 00 00 00 00                           |.......         |
 0x380|                     00 00 00 00 00 00 03 1b|  |       ........||    offset_table_start: 795 0x387-0x38f (8)

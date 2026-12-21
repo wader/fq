@@ -2455,7 +2455,7 @@ $ fq dv dicttest_many_items.plist
 0x1280|         02                                    |   .            |    offset_table_offset_size: 2 (valid) 0x1283-0x1284 (1)
 0x1280|            02                                 |    .           |    object_reference_size: 2 (valid) 0x1284-0x1285 (1)
 0x1280|               00 00 00 00 00 00 01 01         |     ........   |    object_count: 257 0x1285-0x128d (8)
-0x1280|                                       00 00 00|             ...|    top_object_offset: 0 0x128d-0x1295 (8)
+0x1280|                                       00 00 00|             ...|    top_object_index: 0 0x128d-0x1295 (8)
 0x1290|00 00 00 00 00                                 |.....           |
 0x1290|               00 00 00 00 00 00 10 7b|        |     .......{|  |    offset_table_start: 4219 0x1295-0x129d (8)
 $ fq torepr dicttest_many_items.plist

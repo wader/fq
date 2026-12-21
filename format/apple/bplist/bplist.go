@@ -124,14 +124,10 @@ func decodeItem(d *decode.D, p *plist) bool {
 			return 1 << d.U4()
 		})
 		switch n {
-		case 1:
-			d.FieldU8("value")
-		case 2:
-			d.FieldU16("value")
-		case 4:
-			d.FieldU32("value")
+		case 1, 2, 4:
+			d.FieldU("value", int(n*8))
 		case 8:
-			d.FieldS64("value")
+			d.FieldS("value", int(n*8))
 		case 16:
 			d.FieldSBigInt("value", int(n*8))
 		default:
@@ -240,7 +236,7 @@ type trailer struct {
 	offTblOffSize    uint64
 	objRefSize       uint64
 	nObjects         uint64
-	topObjectOffset  uint64
+	topObjectIndex   uint64
 	offsetTableStart uint64
 }
 
@@ -274,7 +270,7 @@ func bplistDecode(d *decode.D) any {
 			p.t.offTblOffSize = d.FieldU8("offset_table_offset_size", d.UintAssertRange(1, 8))
 			p.t.objRefSize = d.FieldU8("object_reference_size", d.UintAssertRange(1, 8))
 			p.t.nObjects = d.FieldU64("object_count")
-			p.t.topObjectOffset = d.FieldU64("top_object_offset")
+			p.t.topObjectIndex = d.FieldU64("top_object_index")
 			p.t.offsetTableStart = d.FieldU64("offset_table_start")
 		})
 	})
@@ -293,7 +289,7 @@ func bplistDecode(d *decode.D) any {
 
 	d.FieldStruct("objects",
 		func(d *decode.D) {
-			p.decodeReference(d, p.t.topObjectOffset)
+			p.decodeReference(d, p.t.topObjectIndex)
 		})
 
 	var lost []uint64
