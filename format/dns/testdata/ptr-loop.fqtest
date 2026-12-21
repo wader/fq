@@ -1,0 +1,175 @@
+$ fq -d dns d ptr-loop
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: ptr-loop (dns)
+     |                                               |                |  error: dns: error at position 0xe: label has more than 100 jumps
+     |                                               |                |  header{}:
+0x000|00 00                                          |..              |    id: 0
+0x000|      00                                       |  .             |    qr: "query" (0)
+0x000|      00                                       |  .             |    opcode: "query" (0)
+0x000|      00                                       |  .             |    authoritative_answer: false
+0x000|      00                                       |  .             |    truncation: false
+0x000|      00                                       |  .             |    recursion_desired: false
+0x000|         00                                    |   .            |    recursion_available: false
+0x000|         00                                    |   .            |    z: 0
+0x000|         00                                    |   .            |    rcode: "no_error" (0) (No error)
+0x000|            00 01                              |    ..          |  qd_count: 1
+0x000|                  00 00                        |      ..        |  an_count: 0
+0x000|                        00 00                  |        ..      |  ns_count: 0
+0x000|                              00 00            |          ..    |  ar_count: 0
+     |                                               |                |  questions[0:1]:
+     |                                               |                |    [0]{}: question
+     |                                               |                |      name{}:
+     |                                               |                |        labels[0:101]:
+     |                                               |                |          [0]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [1]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [2]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [3]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [4]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [5]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [6]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [7]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [8]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [9]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [10]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [11]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [12]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [13]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [14]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [15]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [16]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [17]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [18]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [19]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [20]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [21]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [22]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [23]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [24]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [25]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [26]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [27]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [28]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [29]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [30]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [31]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [32]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [33]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [34]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [35]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [36]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [37]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [38]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [39]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [40]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [41]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [42]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [43]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [44]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [45]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [46]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [47]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [48]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [49]{}: label
+0x000|                                    c0         |            .   |            is_pointer: 3
+0x000|                                    c0 0c      |            ..  |            pointer: 12
+     |                                               |                |          [50:101]: ...
+0x000|                                          00 00|              ..|  gap0: raw bits
+0x010|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
+*    |until 0xff.7 (end) (242)                       |                |
