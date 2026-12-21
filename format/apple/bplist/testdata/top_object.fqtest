@@ -1,0 +1,30 @@
+$ fq -d bplist dv top_object.plist
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: top_object.plist (bplist) 0x0-0x35 (53)
+    |                                               |                |  header{}: 0x0-0x8 (8)
+0x00|62 70 6c 69 73 74                              |bplist          |    magic: "bplist" (valid) 0x0-0x6 (6)
+0x00|                  30 30                        |      00        |    version: "00" (valid) 0x6-0x8 (2)
+    |                                               |                |  lost_and_found[0:1]: 0x8-0xe (6)
+    |                                               |                |    [0]{}: entry 0x8-0xe (6)
+0x00|                        55                     |        U       |      type: "ascii_string" (5) (ASCII encoded string) 0x8-0x8.4 (0.4)
+0x00|                        55                     |        U       |      size_bits: 5 0x8.4-0x9 (0.4)
+    |                                               |                |      size: 5
+0x00|                           6f 74 68 65 72      |         other  |      value: "other" 0x9-0xe (5)
+    |                                               |                |  objects{}: 0xe-0x13 (5)
+0x00|                                          54   |              T |    type: "ascii_string" (5) (ASCII encoded string) 0xe-0xe.4 (0.4)
+0x00|                                          54   |              T |    size_bits: 4 0xe.4-0xf (0.4)
+    |                                               |                |    size: 4
+0x00|                                             72|               r|    value: "root" 0xf-0x13 (4)
+0x10|6f 6f 74                                       |oot             |
+    |                                               |                |  offset_table[0:2]: 0x13-0x15 (2)
+0x10|         08                                    |   .            |    [0]: 8 element 0x13-0x14 (1)
+0x10|            0e                                 |    .           |    [1]: 14 element 0x14-0x15 (1)
+    |                                               |                |  trailer{}: 0x15-0x35 (32)
+0x10|               00 00 00 00 00                  |     .....      |    unused: 0 0x15-0x1a (5)
+0x10|                              00               |          .     |    sort_version: 0 0x1a-0x1b (1)
+0x10|                                 01            |           .    |    offset_table_offset_size: 1 (valid) 0x1b-0x1c (1)
+0x10|                                    01         |            .   |    object_reference_size: 1 (valid) 0x1c-0x1d (1)
+0x10|                                       00 00 00|             ...|    object_count: 2 0x1d-0x25 (8)
+0x20|00 00 00 00 02                                 |.....           |
+0x20|               00 00 00 00 00 00 00 01         |     ........   |    top_object_offset: 1 0x25-0x2d (8)
+0x20|                                       00 00 00|             ...|    offset_table_start: 19 0x2d-0x35 (8)
+0x30|00 00 00 00 13|                                |.....|          |
