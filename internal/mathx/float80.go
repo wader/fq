@@ -2,6 +2,11 @@
 // modified a bit to read bytes instead of hex string
 //
 // Was previously under unlicense/public domain but is under MIT license for fq
+//
+// Changes compared to mewmew-l:
+//   - Float64 handles exponents outside of float64 range (becomes +-Inf or
+//     subnormal/zero instead of wrapping around) and keeps sign and payload for NaN
+//   - NewFloat80FromFloat64 keeps the sign of negative zero
 package mathx
 
 import (
@@ -75,28 +80,23 @@ func (f Float80) Float64() float64 {
 	// References:
 	//    https://en.wikipedia.org/wiki/Double-precision_floating-point_format#Exponent_encoding
 	exp64 := int64(exp) - 16383 + 1023
-	switch {
-	case exp == 0:
-		// exponent is all zeroes.
-		exp64 = 0
-	case exp == 0x7FFF:
-		// exponent is all ones.
-		exp64 = 0x7FF
-	default:
-	}
 	// 63 bits: fraction
 	frac := m & 0x7FFFFFFFFFFFFFFF
 	switch {
 	case exp == 0x7FFF:
+		// exponent is all ones, infinity or NaN.
 		if frac != 0 {
-			// NaN, make sure it stays NaN even if only low payload bits are set
+			// NaN, keep sign and the upper 51 bits of the payload. Quiet bit is
+			// always set (same as x87 does) which also makes sure it stays NaN
+			// if only the low payload bits that get truncated were set.
 			return math.Float64frombits(sign<<63 | 0x7FF<<52 | 1<<51 | frac>>11)
 		}
+		exp64 = 0x7FF
 	case exp == 0 || exp64 <= 0:
 		// zero, or too small to be a normal float64: result is subnormal or zero
 		return math.Copysign(math.Ldexp(float64(m), int(exp)-16383-63), float64(1-2*int64(sign)))
 	case exp64 >= 0x7FF:
-		// too large for float64
+		// too large for float64, infinity
 		exp64 = 0x7FF
 		frac = 0
 	}
@@ -145,8 +145,8 @@ func NewFloat80FromFloat64(x float64) Float80 {
 	frac := bits & 0xFFFFFFFFFFFFF
 
 	if exp == 0 && frac == 0 {
-		// zero value.
-		return Float80{}
+		// zero value, keep sign for negative zero.
+		return Float80{se: sign << 15}
 	}
 
 	// Sign, exponent and fraction of binary80.
