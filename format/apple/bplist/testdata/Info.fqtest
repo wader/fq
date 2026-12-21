@@ -2207,7 +2207,7 @@ $ fq dv Info.plist
 0x960|                                 01            |           .    |    object_reference_size: 1 (valid) 0x96b-0x96c (1)
 0x960|                                    00 00 00 00|            ....|    object_count: 114 0x96c-0x974 (8)
 0x970|00 00 00 72                                    |...r            |
-0x970|            00 00 00 00 00 00 00 00            |    ........    |    top_object_offset: 0 0x974-0x97c (8)
+0x970|            00 00 00 00 00 00 00 00            |    ........    |    top_object_index: 0 0x974-0x97c (8)
 0x970|                                    00 00 00 00|            ....|    offset_table_start: 2176 0x97c-0x984 (8)
 0x980|00 00 08 80|                                   |....|           |
 $ fq torepr Info.plist

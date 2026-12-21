@@ -1,0 +1,24 @@
+$ fq -d bplist d oob_ref.plist
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: oob_ref.plist (bplist)
+    |                                               |                |  error: bplist: error at position 0xa: index 1 out of bounds for object table size 1
+    |                                               |                |  header{}:
+0x00|62 70 6c 69 73 74                              |bplist          |    magic: "bplist" (valid)
+0x00|                  30 30                        |      00        |    version: "00" (valid)
+    |                                               |                |  objects{}:
+0x00|                        a1                     |        .       |    type: "array" (10) (Array)
+0x00|                        a1                     |        .       |    size_bits: 1
+    |                                               |                |    size: 1
+    |                                               |                |    entries[0:1]:
+    |                                               |                |      [0]{}: entry
+0x00|                           01                  |         .      |        object_index: 1
+    |                                               |                |  offset_table[0:1]:
+0x00|                              08               |          .     |    [0]: 8
+    |                                               |                |  trailer{}:
+0x00|                                 00 00 00 00 00|           .....|    unused: 0
+0x10|00                                             |.               |    sort_version: 0
+0x10|   01                                          | .              |    offset_table_offset_size: 1 (valid)
+0x10|      01                                       |  .             |    object_reference_size: 1 (valid)
+0x10|         00 00 00 00 00 00 00 01               |   ........     |    object_count: 1
+0x10|                                 00 00 00 00 00|           .....|    top_object_index: 0
+0x20|00 00 00                                       |...             |
+0x20|         00 00 00 00 00 00 00 0a|              |   ........|    |    offset_table_start: 10

@@ -2529,7 +2529,7 @@ $ fq dv recentdocs.sfl2
 0x2880|      02                                       |  .             |    offset_table_offset_size: 2 (valid) 0x2882-0x2883 (1)
 0x2880|         01                                    |   .            |    object_reference_size: 1 (valid) 0x2883-0x2884 (1)
 0x2880|            00 00 00 00 00 00 00 f7            |    ........    |    object_count: 247 0x2884-0x288c (8)
-0x2880|                                    00 00 00 00|            ....|    top_object_offset: 0 0x288c-0x2894 (8)
+0x2880|                                    00 00 00 00|            ....|    top_object_index: 0 0x288c-0x2894 (8)
 0x2890|00 00 00 00                                    |....            |
 0x2890|            00 00 00 00 00 00 26 8e|           |    ......&.|   |    offset_table_start: 9870 0x2894-0x289c (8)
 $ fq torepr recentdocs.sfl2

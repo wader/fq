@@ -2747,7 +2747,7 @@ $ fq dv recentapps.sfl2
 0x22c0|            02                                 |    .           |    offset_table_offset_size: 2 (valid) 0x22c4-0x22c5 (1)
 0x22c0|               02                              |     .          |    object_reference_size: 2 (valid) 0x22c5-0x22c6 (1)
 0x22c0|                  00 00 00 00 00 00 01 0f      |      ........  |    object_count: 271 0x22c6-0x22ce (8)
-0x22c0|                                          00 00|              ..|    top_object_offset: 0 0x22ce-0x22d6 (8)
+0x22c0|                                          00 00|              ..|    top_object_index: 0 0x22ce-0x22d6 (8)
 0x22d0|00 00 00 00 00 00                              |......          |
 0x22d0|                  00 00 00 00 00 00 20 a0|     |      ...... .| |    offset_table_start: 8352 0x22d6-0x22de (8)
 $ fq torepr recentapps.sfl2

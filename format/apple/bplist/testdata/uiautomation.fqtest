@@ -35,7 +35,7 @@ $ fq dv uiautomation.plist
 0x20|                                    01         |            .   |    object_reference_size: 1 (valid) 0x2c-0x2d (1)
 0x20|                                       00 00 00|             ...|    object_count: 3 0x2d-0x35 (8)
 0x30|00 00 00 00 03                                 |.....           |
-0x30|               00 00 00 00 00 00 00 00         |     ........   |    top_object_offset: 0 0x35-0x3d (8)
+0x30|               00 00 00 00 00 00 00 00         |     ........   |    top_object_index: 0 0x35-0x3d (8)
 0x30|                                       00 00 00|             ...|    offset_table_start: 34 0x3d-0x45 (8)
 0x40|00 00 00 00 22|                                |...."|          |
 $ fq torepr uiautomation.plist
