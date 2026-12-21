@@ -260,7 +260,8 @@ Use the [fq](https://cgit.freebsd.org/ports/tree/misc/fq) port.
 
 ### Alpine
 
-Currently in edge testing but should work fine in stable also.
+On Alpine edge, `fq` is available in the [testing repository](https://pkgs.alpinelinux.org/package/edge/testing/x86_64/fq).
+Alpine [discourages mixing stable and edge repositories](https://docs.alpinelinux.org/user-handbook/0.1a/Working/apk.html).
 
 ```
 apk add -X http://dl-cdn.alpinelinux.org/alpine/edge/testing fq
