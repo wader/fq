@@ -58,7 +58,7 @@ func decodeCSV(d *decode.D) any {
 		if errors.Is(err, io.EOF) {
 			break
 		} else if err != nil {
-			return err
+			d.Fatalf("%s", err)
 		}
 		var vs []any
 		for _, s := range r {

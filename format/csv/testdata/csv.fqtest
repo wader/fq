@@ -60,3 +60,11 @@ null> [[bsl(1;100)]] | to_csv | ., from_csv
   ]
 ]
 null> ^D
+$ fq -n '"a,b\n1" | from_csv'
+exitcode: 5
+stderr:
+error: error at position 0x5: record on line 2: wrong number of fields
+$ fq -n '"a,b" | from_csv({comment:","})'
+exitcode: 5
+stderr:
+error: error at position 0x3: csv: invalid field or comment delimiter
