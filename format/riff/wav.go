@@ -48,6 +48,19 @@ var subFormatNames = scalar.RawBytesMap{
 	{Bytes: subFormatIEEEFloat[:], Scalar: scalar.BitBuf{Sym: "ieee_float"}},
 }
 
+// bext loudness values are stored multiplied by 100, 0x7fff means not used
+func bextLoudnessMapper(unit string) scalar.SintFn {
+	return scalar.SintFn(func(s scalar.Sint) (scalar.Sint, error) {
+		if s.Actual == 0x7fff {
+			s.Description = "not used"
+			return s, nil
+		}
+		s.Sym = float64(s.Actual) / 100
+		s.Description = unit
+		return s, nil
+	})
+}
+
 func wavDecode(d *decode.D) any {
 	d.Endian = decode.LittleEndian
 
@@ -153,14 +166,19 @@ func wavDecode(d *decode.D) any {
 				d.FieldUTF8NullFixedLen("originator_time", 8)
 				d.FieldU32("time_reference_low")
 				d.FieldU32("time_reference_high")
-				d.FieldU16("version")
+				version := d.FieldU16("version")
 				d.FieldRawLen("umid", 64*8)
-				d.FieldU16("loudness_value")
-				d.FieldU16("loudness_range")
-				d.FieldU16("max_true_peak_level")
-				d.FieldU16("max_momentary_loudness")
-				d.FieldU16("max_short_term_loudness")
-				d.FieldRawLen("reserved", 180*8)
+				if version < 2 {
+					// loudness fields were added in version 2
+					d.FieldRawLen("reserved", 190*8)
+				} else {
+					d.FieldS16("loudness_value", bextLoudnessMapper("LUFS"))
+					d.FieldS16("loudness_range", bextLoudnessMapper("LU"))
+					d.FieldS16("max_true_peak_level", bextLoudnessMapper("dBTP"))
+					d.FieldS16("max_momentary_loudness", bextLoudnessMapper("LUFS"))
+					d.FieldS16("max_short_term_loudness", bextLoudnessMapper("LUFS"))
+					d.FieldRawLen("reserved", 180*8)
+				}
 				d.FieldRawLen("coding_history", d.BitsLeft())
 				return false, nil
 
