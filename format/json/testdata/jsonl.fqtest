@@ -41,3 +41,7 @@ $ fq -n '123 | to_jsonl'
 exitcode: 5
 stderr:
 error: to_jsonl cannot be applied to: number (123)
+$ fq -n '"" | from_jsonl'
+exitcode: 5
+stderr:
+error: error at position 0x0: no lines found

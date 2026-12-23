@@ -52,7 +52,7 @@ func decodeJSONEx(d *decode.D, lines bool) any {
 			vs = append(vs, v)
 		}
 		if len(vs) == 0 {
-			d.Fatalf("not lines found")
+			d.Fatalf("no lines found")
 		}
 		s.Actual = gojqx.NormalizeNumbers(vs)
 	} else {
