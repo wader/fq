@@ -167,7 +167,8 @@ func pngDecode(d *decode.D) any {
 			case "gAMA":
 				d.FieldU32("value")
 			case "cHRM":
-				df := func(d *decode.D) float64 { return float64(d.U32()) / 1000.0 }
+				// stored as value times 100000
+				df := func(d *decode.D) float64 { return float64(d.U32()) / 100000.0 }
 				d.FieldFltFn("white_point_x", df)
 				d.FieldFltFn("white_point_y", df)
 				d.FieldFltFn("red_x", df)
