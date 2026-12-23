@@ -29,7 +29,7 @@ func aiffPString(d *decode.D) string {
 	l := d.U8()
 	pad := (l + 1) % 2
 	s := d.UTF8(int(l + pad))
-	return s[0 : l+1-pad]
+	return s[0:l]
 }
 
 func aiffDecode(d *decode.D) any {
