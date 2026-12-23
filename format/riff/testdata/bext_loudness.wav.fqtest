@@ -1,0 +1,2 @@
+$ fq -c '.chunks[0] | [.version, .loudness_value, .loudness_range, .max_true_peak_level, .max_momentary_loudness, .max_short_term_loudness] | tovalue' bext_loudness.wav
+[2,-2300,750,-150,-1820,-2050]

@@ -155,11 +155,12 @@ func wavDecode(d *decode.D) any {
 				d.FieldU32("time_reference_high")
 				d.FieldU16("version")
 				d.FieldRawLen("umid", 64*8)
-				d.FieldU16("loudness_value")
-				d.FieldU16("loudness_range")
-				d.FieldU16("max_true_peak_level")
-				d.FieldU16("max_momentary_loudness")
-				d.FieldU16("max_short_term_loudness")
+				// signed, in units of 0.01 LUFS, LU or dBTP
+				d.FieldS16("loudness_value")
+				d.FieldS16("loudness_range")
+				d.FieldS16("max_true_peak_level")
+				d.FieldS16("max_momentary_loudness")
+				d.FieldS16("max_short_term_loudness")
 				d.FieldRawLen("reserved", 180*8)
 				d.FieldRawLen("coding_history", d.BitsLeft())
 				return false, nil
