@@ -1,0 +1,12 @@
+$ fq -d icmpv6 dv icmpv6_echo_request
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: icmpv6_echo_request (icmpv6) 0x0-0x10 (16)
+0x00|80                                             |.               |  type: "echo_request" (128) (Echo Request) 0x0-0x1 (1)
+0x00|   00                                          | .              |  code: 0 0x1-0x2 (1)
+0x00|      db e8                                    |  ..            |  checksum: 56296 0x2-0x4 (2)
+0x00|            12 34 00 01 61 62 63 64 65 66 67 68|    .4..abcdefgh|  content: raw bits 0x4-0x10 (12)
+$ fq -d icmpv6 dv icmpv6_echo_reply
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: icmpv6_echo_reply (icmpv6) 0x0-0x10 (16)
+0x00|81                                             |.               |  type: "echo_reply" (129) (Echo Reply) 0x0-0x1 (1)
+0x00|   00                                          | .              |  code: 0 0x1-0x2 (1)
+0x00|      da e8                                    |  ..            |  checksum: 56040 0x2-0x4 (2)
+0x00|            12 34 00 01 61 62 63 64 65 66 67 68|    .4..abcdefgh|  content: raw bits 0x4-0x10 (12)
