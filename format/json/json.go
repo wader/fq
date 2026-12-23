@@ -35,45 +35,35 @@ func init() {
 }
 
 func decodeJSONEx(d *decode.D, lines bool) any {
-	var vs []any
-
 	// keep in sync with gojq fromJSON
 	jd := stdjson.NewDecoder(bitio.NewIOReader(d.RawLen(d.Len())))
 	jd.UseNumber()
 
-	foundEOF := false
-
-	for {
-		var v any
-		if err := jd.Decode(&v); err != nil {
-			if errors.Is(err, io.EOF) {
-				foundEOF = true
-				if lines {
-					break
-				} else if len(vs) == 1 {
-					break
-				}
-			} else if lines {
-				d.Fatalf("%s", err.Error())
-			}
-			break
-		}
-
-		vs = append(vs, v)
-	}
-
-	if !lines && (len(vs) != 1 || !foundEOF) {
-		d.Fatalf("trialing data after top-level value")
-	}
-
 	var s scalar.Any
 	if lines {
+		var vs []any
+		for {
+			var v any
+			if err := jd.Decode(&v); errors.Is(err, io.EOF) {
+				break
+			} else if err != nil {
+				d.Fatalf("%s", err)
+			}
+			vs = append(vs, v)
+		}
 		if len(vs) == 0 {
 			d.Fatalf("not lines found")
 		}
 		s.Actual = gojqx.NormalizeNumbers(vs)
 	} else {
-		s.Actual = gojqx.NormalizeNumbers(vs[0])
+		var v any
+		if err := jd.Decode(&v); err != nil {
+			d.Fatalf("%s", err)
+		}
+		if _, err := jd.Token(); !errors.Is(err, io.EOF) {
+			d.Fatalf("trailing data after top-level value")
+		}
+		s.Actual = gojqx.NormalizeNumbers(v)
 	}
 	d.Value.V = &s
 	d.Value.Range.Len = d.Len()
