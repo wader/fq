@@ -89,13 +89,16 @@ func gifDecode(d *decode.D) any {
 						for !seenTerminator {
 
 							d.FieldStruct("func_data_byte", func(d *decode.D) {
-								byteCount := d.FieldU8("byte_count")
-								b := d.FieldRawLen("data", int64(byteCount*8))
+								// can be only a terminator if there are no sub-blocks
+								if d.PeekUintBits(8) != 0 {
+									byteCount := d.FieldU8("byte_count")
+									b := d.FieldRawLen("data", int64(byteCount*8))
+									d.CopyBits(dataBytes, d.CloneReadSeeker(b))
+								}
 								if d.PeekUintBits(8) == 0 {
 									d.FieldU8("terminator")
 									seenTerminator = true
 								}
-								d.CopyBits(dataBytes, d.CloneReadSeeker(b))
 							})
 						}
 					})
@@ -140,8 +143,10 @@ func gifDecode(d *decode.D) any {
 						for !seenTerminator {
 
 							d.FieldStruct("func_data_byte", func(d *decode.D) {
-								byteCount := d.FieldU8("byte_count")
-								d.FieldRawLen("data", int64(byteCount*8))
+								if d.PeekUintBits(8) != 0 {
+									byteCount := d.FieldU8("byte_count")
+									d.FieldRawLen("data", int64(byteCount*8))
+								}
 								if d.PeekUintBits(8) == 0 {
 									d.FieldU8("terminator")
 									seenTerminator = true
