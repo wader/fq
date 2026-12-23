@@ -2797,6 +2797,145 @@ $ fq \-d csv \*(Aq.[0] as $t | .[1:] | map(with_entries(.key = $t[.key]))\*(Aq f
 .if n .RE
 .RE
 .sp
+\f(CR\fBdconf\fP\fP
+.RS 4
+dconf database (GVDB)
+.sp
+dconf databases are GVDB (GVariant database) files: hash tables of keys pointing to GVariant serialized values, lists of child items or nested hash tables. This includes user databases like \f(CR~/.config/dconf/user\fP and system databases compiled with \f(CRdconf compile\fP, ex in \f(CR/etc/dconf/db\fP.
+Each hash item has a synthetic \f(CRpath\fP field with the full key, resolved by following \f(CRparent\fP items. \f(CRhash_value\fP is validated against the hash of \f(CRpath\fP. GVariant values are fully decoded including alignment padding and framing offsets. Zero padding between 4 or 8 byte aligned chunks in the file shows up as \f(CRgap\fP fields.
+.sp
+Convert database to JSON object with full key paths and values
+.RS 4
+.RE
+.sp
+.if n .RS 4
+.nf
+.fam C
+$ fq \-d dconf torepr ~/.config/dconf/user
+.fam
+.fi
+.if n .RE
+.sp
+Get one value
+.RS 4
+.RE
+.sp
+.if n .RS 4
+.nf
+.fam C
+$ fq \-d dconf \*(Aqtorepr["/org/gnome/desktop/interface/color\-scheme"]\*(Aq ~/.config/dconf/user
+.fam
+.fi
+.if n .RE
+.sp
+List locked keys in a compiled system database
+.RS 4
+.RE
+.sp
+.if n .RS 4
+.nf
+.fam C
+$ fq \-d dconf \*(Aq.root.items[] | select(.path == ".locks") | .table.items[].path\*(Aq /etc/dconf/db/local
+.fam
+.fi
+.if n .RE
+.sp
+Show GVariant type of all values
+.RS 4
+.RE
+.sp
+.if n .RS 4
+.nf
+.fam C
+$ fq \-d dconf \*(Aq.root.items[] | select(.type == "value") | {(.path): .value.type}\*(Aq file
+.fam
+.fi
+.if n .RE
+.sp
+Torepr value mapping
+.RS 4
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+Booleans, numbers and strings (including object paths and signatures) as JSON scalars
+.RE
+.br
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+Arrays and tuples as JSON arrays
+.RE
+.br
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+Dictionaries as JSON objects, non\-string keys are converted to strings
+.RE
+.br
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+Maybe nothing as \f(CRnull\fP, variants are unwrapped
+.RE
+.RE
+.sp
+References
+.RS 4
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+.URL "https://gitlab.gnome.org/GNOME/dconf" "" ""
+.RE
+.br
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+.URL "https://gitlab.gnome.org/GNOME/gvdb/\-/blob/main/gvdb/gvdb\-format.h" "" ""
+.RE
+.br
+.RS 4
+.ie n \{\
+\h'-04'\-\h'+01'\c
+.\}
+.el \{\
+.  sp -1
+.  IP \(bu 2.3
+.\}
+.URL "https://docs.gtk.org/glib/struct.Variant.html" "" ""
+.RE
+.RE
+.RE
+.sp
 \f(CR\fBdns\fP\fP
 .RS 4
 DNS packet
