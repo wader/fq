@@ -8,8 +8,6 @@ package riff
 // TODO: default little endian
 
 import (
-	"fmt"
-
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
@@ -50,17 +48,15 @@ var subFormatNames = scalar.RawBytesMap{
 	{Bytes: subFormatIEEEFloat[:], Scalar: scalar.BitBuf{Sym: "ieee_float"}},
 }
 
-// bext loudness values are stored multiplied by 100, 0x7fff means not used.
-// Before version 2 they were reserved bytes.
-func bextLoudnessDescription(version uint64, unit string) scalar.SintFn {
+// bext loudness values are stored multiplied by 100, 0x7fff means not used
+func bextLoudnessMapper(unit string) scalar.SintFn {
 	return scalar.SintFn(func(s scalar.Sint) (scalar.Sint, error) {
-		switch {
-		case version < 2:
-		case s.Actual == 0x7fff:
+		if s.Actual == 0x7fff {
 			s.Description = "not used"
-		default:
-			s.Description = fmt.Sprintf("%.2f %s", float64(s.Actual)/100, unit)
+			return s, nil
 		}
+		s.Sym = float64(s.Actual) / 100
+		s.Description = unit
 		return s, nil
 	})
 }
@@ -172,12 +168,17 @@ func wavDecode(d *decode.D) any {
 				d.FieldU32("time_reference_high")
 				version := d.FieldU16("version")
 				d.FieldRawLen("umid", 64*8)
-				d.FieldS16("loudness_value", bextLoudnessDescription(version, "LUFS"))
-				d.FieldS16("loudness_range", bextLoudnessDescription(version, "LU"))
-				d.FieldS16("max_true_peak_level", bextLoudnessDescription(version, "dBTP"))
-				d.FieldS16("max_momentary_loudness", bextLoudnessDescription(version, "LUFS"))
-				d.FieldS16("max_short_term_loudness", bextLoudnessDescription(version, "LUFS"))
-				d.FieldRawLen("reserved", 180*8)
+				if version < 2 {
+					// loudness fields were added in version 2
+					d.FieldRawLen("reserved", 190*8)
+				} else {
+					d.FieldS16("loudness_value", bextLoudnessMapper("LUFS"))
+					d.FieldS16("loudness_range", bextLoudnessMapper("LU"))
+					d.FieldS16("max_true_peak_level", bextLoudnessMapper("dBTP"))
+					d.FieldS16("max_momentary_loudness", bextLoudnessMapper("LUFS"))
+					d.FieldS16("max_short_term_loudness", bextLoudnessMapper("LUFS"))
+					d.FieldRawLen("reserved", 180*8)
+				}
 				d.FieldRawLen("coding_history", d.BitsLeft())
 				return false, nil
 

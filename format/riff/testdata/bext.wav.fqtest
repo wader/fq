@@ -24,12 +24,6 @@ $ fq dv bext.wav
 0x160|                                          01 00|              ..|      version: 1 0x16e-0x170 (2)
 0x170|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|      umid: raw bits 0x170-0x1b0 (64)
 *    |until 0x1af.7 (64)                             |                |
-0x1b0|00 00                                          |..              |      loudness_value: 0 0x1b0-0x1b2 (2)
-0x1b0|      00 00                                    |  ..            |      loudness_range: 0 0x1b2-0x1b4 (2)
-0x1b0|            00 00                              |    ..          |      max_true_peak_level: 0 0x1b4-0x1b6 (2)
-0x1b0|                  00 00                        |      ..        |      max_momentary_loudness: 0 0x1b6-0x1b8 (2)
-0x1b0|                        00 00                  |        ..      |      max_short_term_loudness: 0 0x1b8-0x1ba (2)
-0x1b0|                              00 00 00 00 00 00|          ......|      reserved: raw bits 0x1ba-0x26e (180)
-0x1c0|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
-*    |until 0x26d.7 (end) (180)                      |                |
+0x1b0|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|      reserved: raw bits 0x1b0-0x26e (190)
+*    |until 0x26d.7 (end) (190)                      |                |
      |                                               |                |      coding_history: raw bits 0x26e-0x26e (0)

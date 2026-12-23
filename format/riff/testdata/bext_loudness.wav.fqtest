@@ -1,16 +1,18 @@
 $ fq -c '.chunks[0] | [.version, .loudness_value, .loudness_range, .max_true_peak_level, .max_momentary_loudness, .max_short_term_loudness] | tovalue' bext_loudness.wav
-[2,-2300,750,-150,-1820,-2050]
+[2,-23,7.5,-1.5,-18.2,-20.5]
 $ fq '.chunks[0] | .loudness_value, .loudness_range, .max_true_peak_level, .max_momentary_loudness, .max_short_term_loudness' bext_loudness.wav
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-0x1b0|04 f7                                          |..              |.chunks[0].loudness_value: -2300 (-23.00 LUFS)
+0x1b0|04 f7                                          |..              |.chunks[0].loudness_value: -23 (-2300) (LUFS)
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-0x1b0|      ee 02                                    |  ..            |.chunks[0].loudness_range: 750 (7.50 LU)
+0x1b0|      ee 02                                    |  ..            |.chunks[0].loudness_range: 7.5 (750) (LU)
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-0x1b0|            6a ff                              |    j.          |.chunks[0].max_true_peak_level: -150 (-1.50 dBTP)
+0x1b0|            6a ff                              |    j.          |.chunks[0].max_true_peak_level: -1.5 (-150) (dBTP)
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-0x1b0|                  e4 f8                        |      ..        |.chunks[0].max_momentary_loudness: -1820 (-18.20 LUFS)
+0x1b0|                  e4 f8                        |      ..        |.chunks[0].max_momentary_loudness: -18.2 (-1820) (LUFS)
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-0x1b0|                        fe f7                  |        ..      |.chunks[0].max_short_term_loudness: -2050 (-20.50 LUFS)
+0x1b0|                        fe f7                  |        ..      |.chunks[0].max_short_term_loudness: -20.5 (-2050) (LUFS)
+$ fq -c '.chunks[0] | [.loudness_value, .loudness_range, .max_true_peak_level, .max_momentary_loudness, .max_short_term_loudness] | map(toactual)' bext_loudness.wav
+[-2300,750,-150,-1820,-2050]
 # 0x7fff is not used
 $ fq '[tobytes[0:432], 0xff, 0x7f, tobytes[434:]] | tobytes | wav | .chunks[0].loudness_value' bext_loudness.wav
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
