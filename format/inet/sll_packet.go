@@ -117,7 +117,8 @@ func decodeSLL(d *decode.D) any {
 
 	d.FieldU16("packet_type", sllPacketTypeMap)
 	arpHdrType := d.FieldU16("arphdr_type", arpHdrTypeMAp)
-	addressLength := d.FieldU16("link_address_length")
+	// can be larger than 8 but then only the first 8 bytes are present
+	addressLength := min(d.FieldU16("link_address_length"), 8)
 	d.FieldU("link_address", int(addressLength)*8)
 	addressDiff := 8 - addressLength
 	if addressDiff > 0 {
@@ -136,7 +137,7 @@ func decodeSLL(d *decode.D) any {
 			format.INET_Packet_In{EtherType: int(protcolType)},
 		)
 	default:
-		d.FieldU16LE("protocol_type")
+		d.FieldU16("protocol_type")
 		d.FieldRawLen("payload", d.BitsLeft())
 	}
 
