@@ -117,8 +117,14 @@ func decodeSLL(d *decode.D) any {
 
 	d.FieldU16("packet_type", sllPacketTypeMap)
 	arpHdrType := d.FieldU16("arphdr_type", arpHdrTypeMAp)
-	addressLength := d.FieldU16("link_address_length")
-	d.FieldU("link_address", int(addressLength)*8)
+	// can be larger than 8 but then only the first 8 bytes are present
+	fullAddressLength := d.FieldU16("link_address_length")
+	addressLength := min(fullAddressLength, 8)
+	addressMappers := []scalar.UintMapper{scalar.UintHex}
+	if fullAddressLength > addressLength {
+		addressMappers = append(addressMappers, scalar.UintDescription("truncated"))
+	}
+	d.FieldU("link_address", int(addressLength)*8, addressMappers...)
 	addressDiff := 8 - addressLength
 	if addressDiff > 0 {
 		d.FieldRawLen("padding", int64(addressDiff)*8)
@@ -127,7 +133,7 @@ func decodeSLL(d *decode.D) any {
 	// TODO: handle other arphdr types
 	switch arpHdrType {
 	case arpHdrTypeLoopback, arpHdrTypeEther:
-		_ = d.FieldMustGet("link_address").TryUintScalarFn(mapUToEtherSym, scalar.UintHex)
+		_ = d.FieldMustGet("link_address").TryUintScalarFn(mapUToEtherSym)
 		protcolType := d.FieldU16("protocol_type", format.EtherTypeMap, scalar.UintHex)
 		d.FieldFormatOrRawLen(
 			"payload",
@@ -136,7 +142,7 @@ func decodeSLL(d *decode.D) any {
 			format.INET_Packet_In{EtherType: int(protcolType)},
 		)
 	default:
-		d.FieldU16LE("protocol_type")
+		d.FieldU16("protocol_type")
 		d.FieldRawLen("payload", d.BitsLeft())
 	}
 

@@ -38,7 +38,7 @@ func decodeSLL2(d *decode.D) any {
 	d.FieldU8("packet_type", sllPacketTypeMap)
 	addressLength := min(d.FieldU8("link_address_length", d.UintValidateRange(0, 8)), 8)
 	// TODO: maybe skip padding and always read 8 bytes?
-	d.FieldU("link_address", int(addressLength)*8)
+	d.FieldU("link_address", int(addressLength)*8, scalar.UintHex)
 	addressDiff := 8 - addressLength
 	if addressDiff > 0 {
 		d.FieldRawLen("padding", int64(addressDiff)*8)
@@ -47,7 +47,7 @@ func decodeSLL2(d *decode.D) any {
 	// TODO: handle other arphdr types
 	switch arpHdrType {
 	case arpHdrTypeLoopback, arpHdrTypeEther:
-		_ = d.FieldMustGet("link_address").TryUintScalarFn(mapUToEtherSym, scalar.UintHex)
+		_ = d.FieldMustGet("link_address").TryUintScalarFn(mapUToEtherSym)
 		d.FieldFormatOrRawLen(
 			"payload",
 			d.BitsLeft(),
