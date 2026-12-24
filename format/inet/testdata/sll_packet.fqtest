@@ -3,8 +3,8 @@ $ fq -d sll_packet dv sll_packet_ip6tnl
     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: sll_packet_ip6tnl (sll_packet) 0x0-0x44 (68)
 0x00|00 04                                          |..              |  packet_type: "from_us" (4) (Sent by us) 0x0-0x2 (2)
 0x00|      03 01                                    |  ..            |  arphdr_type: "tunnel6" (769) (IP6IP6 tunnel) 0x2-0x4 (2)
-0x00|            00 10                              |    ..          |  link_address_length: 16 (truncated) 0x4-0x6 (2)
-0x00|                  20 01 0d b8 00 00 00 00      |       .......  |  link_address: 2306139568115548160 0x6-0xe (8)
+0x00|            00 10                              |    ..          |  link_address_length: 16 0x4-0x6 (2)
+0x00|                  20 01 0d b8 00 00 00 00      |       .......  |  link_address: 0x20010db800000000 (truncated) 0x6-0xe (8)
 0x00|                                          86 dd|              ..|  protocol_type: 34525 0xe-0x10 (2)
 0x10|60 00 00 00 00 0c 11 40 20 01 0d b8 00 00 00 00|`......@ .......|  payload: raw bits 0x10-0x44 (52)
 *   |until 0x43.7 (end) (52)                        |                |
