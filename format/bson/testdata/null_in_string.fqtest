@@ -1,0 +1,18 @@
+# {"s": "a\u0000b", "j": Code("a\u0000b")}
+$ fq -d bson dv null_in_string.bson
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: null_in_string.bson (bson) 0x0-0x1b (27)
+0x00|1b 00 00 00                                    |....            |  size: 27 0x0-0x4 (4)
+    |                                               |                |  elements[0:2]: 0x4-0x1a (22)
+    |                                               |                |    [0]{}: element 0x4-0xf (11)
+0x00|            02                                 |    .           |      type: "string" (2) (UTF-8 string) 0x4-0x5 (1)
+0x00|               73 00                           |     s.         |      name: "s" 0x5-0x7 (2)
+0x00|                     04 00 00 00               |       ....     |      length: 4 0x7-0xb (4)
+0x00|                                 61 00 62 00   |           a.b. |      value: "a\x00b" 0xb-0xf (4)
+    |                                               |                |    [1]{}: element 0xf-0x1a (11)
+0x00|                                             0d|               .|      type: "javascript" (13) (JavaScript code) 0xf-0x10 (1)
+0x10|6a 00                                          |j.              |      name: "j" 0x10-0x12 (2)
+0x10|      04 00 00 00                              |  ....          |      length: 4 0x12-0x16 (4)
+0x10|                  61 00 62 00                  |      a.b.      |      value: "a\x00b" 0x16-0x1a (4)
+0x10|                              00|              |          .|    |  terminator: 0 (valid) 0x1a-0x1b (1)
+$ fq -c -d bson torepr null_in_string.bson
+{"j":"a\u0000b","s":"a\u0000b"}
