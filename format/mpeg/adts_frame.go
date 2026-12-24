@@ -81,26 +81,62 @@ func adtsFrameDecoder(d *decode.D) any {
 	d.FieldU1("copyright")
 	frameLength := d.FieldU13("frame_length")
 	dataLength := int64(frameLength - 7)
-	if !protectionAbsent {
-		// TODO: multuple RDBs CRCs
-		dataLength -= 2
-	}
 
 	d.FieldU11("buffer_fullness")
 	numberOfRDBs := d.FieldU2("number_of_rdbs", scalar.UintActualAdd(1))
+	hasBlockCRCs := !protectionAbsent && numberOfRDBs > 1
+
+	// block start positions in bytes relative to first block, first block is always at 0
+	blockPositions := []int64{0}
+	if hasBlockCRCs {
+		d.FieldArray("raw_data_block_positions", func(d *decode.D) {
+			for i := uint64(1); i < numberOfRDBs; i++ {
+				blockPositions = append(blockPositions, int64(d.FieldU16("position")))
+				dataLength -= 2
+			}
+		})
+	}
 	if !protectionAbsent {
 		d.FieldU16("crc")
+		dataLength -= 2
 	}
 
 	if dataLength < 0 {
 		d.Fatalf("dataLength < 0")
 	}
 
-	d.FieldArray("raw_data_blocks", func(d *decode.D) {
-		for i := uint64(0); i < numberOfRDBs; i++ {
-			d.FieldFormatLen("raw_data_block", dataLength*8, &aacFrameGroup, format.AAC_Frame_In{ObjectType: int(objectType)})
-		}
-	})
+	aacFrameIn := format.AAC_Frame_In{ObjectType: int(objectType)}
+
+	switch {
+	case numberOfRDBs == 1:
+		d.FieldArray("raw_data_blocks", func(d *decode.D) {
+			d.FieldFormatLen("raw_data_block", dataLength*8, &aacFrameGroup, aacFrameIn)
+		})
+	case hasBlockCRCs:
+		// each block is followed by a 16 bit CRC
+		const crcLength = 2
+		blocksStart := d.Pos()
+		crcs := d.FieldArrayValue("raw_data_block_crcs")
+		d.FieldArray("raw_data_blocks", func(d *decode.D) {
+			for i, start := range blockPositions {
+				end := dataLength
+				if i+1 < len(blockPositions) {
+					end = blockPositions[i+1]
+				}
+				blockLength := end - start - crcLength
+				if blockLength < 0 || end > dataLength {
+					d.Fatalf("invalid raw data block position")
+				}
+				d.FieldFormatLen("raw_data_block", blockLength*8, &aacFrameGroup, aacFrameIn)
+				crcs.SeekAbs(d.Pos())
+				crcs.FieldU16("crc")
+				d.SeekAbs(blocksStart + end*8)
+			}
+		})
+	default:
+		// block lengths are not known without decoding the blocks
+		d.FieldRawLen("data", dataLength*8)
+	}
 
 	return nil
 }
