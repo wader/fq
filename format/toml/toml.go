@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/BurntSushi/toml"
@@ -54,6 +55,25 @@ func decodeTOMLSeekFirstValidRune(br io.ReadSeeker) error {
 	return nil
 }
 
+// normalizeTOML converts a date or time to a string and normalizes other values.
+// github.com/BurntSushi/toml uses the location name to tell the local types apart.
+func normalizeTOML(v any) any {
+	t, ok := v.(time.Time)
+	if !ok {
+		return gojqx.Normalize(v)
+	}
+	switch t.Location().String() {
+	case "datetime-local":
+		return t.Format("2006-01-02T15:04:05.999999999")
+	case "date-local":
+		return t.Format(time.DateOnly)
+	case "time-local":
+		return t.Format("15:04:05.999999999")
+	default:
+		return t.Format(time.RFC3339Nano)
+	}
+}
+
 func decodeTOML(d *decode.D) any {
 	bbr := d.RawLen(d.Len())
 	var r any
@@ -70,7 +90,7 @@ func decodeTOML(d *decode.D) any {
 		d.Fatalf("%s", err)
 	}
 	var s scalar.Any
-	s.Actual = gojqx.Normalize(r)
+	s.Actual = gojqx.NormalizeFn(r, normalizeTOML)
 
 	// TODO: better way to handle that an empty file is valid toml and parsed as an object
 	switch v := s.Actual.(type) {
