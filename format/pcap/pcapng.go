@@ -191,7 +191,8 @@ func decodeOptions(d *decode.D, opts scalar.UintMap, fn func(code uint64, value 
 		return
 	}
 	seenEnd := false
-	for !seenEnd {
+	// the end option can be missing, readers must also check for the end of the block
+	for !seenEnd && !d.End() {
 		d.FieldStruct("option", func(d *decode.D) {
 			code := d.FieldU16("code", opts)
 			length := d.FieldU16("length")
