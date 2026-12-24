@@ -1,0 +1,44 @@
+/datetime.toml:
+offset_utc = 1979-05-27T07:32:00Z
+offset = 1979-05-27 00:32:00.5-07:00
+local_datetime = 1979-05-27T07:32:00
+local_date = 1979-05-27
+local_time = 07:32:00.25
+array = [1979-05-27, 07:32:00]
+inline = {date = 1979-05-27}
+[[tables]]
+date = 1979-05-27
+$ fq -d toml . datetime.toml
+{
+  "array": [
+    "1979-05-27",
+    "07:32:00"
+  ],
+  "inline": {
+    "date": "1979-05-27"
+  },
+  "local_date": "1979-05-27",
+  "local_datetime": "1979-05-27T07:32:00",
+  "local_time": "07:32:00.25",
+  "offset": "1979-05-27T00:32:00.5-07:00",
+  "offset_utc": "1979-05-27T07:32:00Z",
+  "tables": [
+    {
+      "date": "1979-05-27"
+    }
+  ]
+}
+$ fq -d toml -r 'to_toml' datetime.toml
+array = ["1979-05-27", "07:32:00"]
+local_date = "1979-05-27"
+local_datetime = "1979-05-27T07:32:00"
+local_time = "07:32:00.25"
+offset = "1979-05-27T00:32:00.5-07:00"
+offset_utc = "1979-05-27T07:32:00Z"
+
+[inline]
+  date = "1979-05-27"
+
+[[tables]]
+  date = "1979-05-27"
+
