@@ -44,8 +44,3 @@ $ fq -n '"oaFhYQEC" | from_base64 | cbor | torepr'
 {
   "{\"a\":1}": 2
 }
-# indefinite length arrays and maps with more than 31 elements
-$ fq -n '[0x82, 0x9f, (range(32) | 0x18, .), 0xff, 1] | tobytes | cbor | torepr | [(.[0] | length, last), .[1]]' -c
-[32,31,1]
-$ fq -n '[0x82, 0xbf, (range(32) | 0x18, ., 0x18, .), 0xff, 1] | tobytes | cbor | torepr | [(.[0] | length, ."31"), .[1]]' -c
-[32,31,1]

@@ -1,0 +1,455 @@
+# 32 elements, 31 is also the short count that marks an indefinite length
+$ fq -c -d cbor 'dv,torepr' indefinite_array.cbor
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: indefinite_array.cbor (cbor) 0x0-0x2a (42)
+0x00|9f                                             |.               |  major_type: "array" (4) 0x0-0x0.3 (0.3)
+0x00|9f                                             |.               |  short_count: "indefinite" (31) 0x0.3-0x1 (0.5)
+    |                                               |                |  elements[0:32]: 0x1-0x29 (40)
+    |                                               |                |    [0]{}: element 0x1-0x2 (1)
+0x00|   00                                          | .              |      major_type: "positive_int" (0) 0x1-0x1.3 (0.3)
+0x00|   00                                          | .              |      short_count: 0 0x1.3-0x2 (0.5)
+    |                                               |                |      value: 0
+    |                                               |                |    [1]{}: element 0x2-0x3 (1)
+0x00|      01                                       |  .             |      major_type: "positive_int" (0) 0x2-0x2.3 (0.3)
+0x00|      01                                       |  .             |      short_count: 1 0x2.3-0x3 (0.5)
+    |                                               |                |      value: 1
+    |                                               |                |    [2]{}: element 0x3-0x4 (1)
+0x00|         02                                    |   .            |      major_type: "positive_int" (0) 0x3-0x3.3 (0.3)
+0x00|         02                                    |   .            |      short_count: 2 0x3.3-0x4 (0.5)
+    |                                               |                |      value: 2
+    |                                               |                |    [3]{}: element 0x4-0x5 (1)
+0x00|            03                                 |    .           |      major_type: "positive_int" (0) 0x4-0x4.3 (0.3)
+0x00|            03                                 |    .           |      short_count: 3 0x4.3-0x5 (0.5)
+    |                                               |                |      value: 3
+    |                                               |                |    [4]{}: element 0x5-0x6 (1)
+0x00|               04                              |     .          |      major_type: "positive_int" (0) 0x5-0x5.3 (0.3)
+0x00|               04                              |     .          |      short_count: 4 0x5.3-0x6 (0.5)
+    |                                               |                |      value: 4
+    |                                               |                |    [5]{}: element 0x6-0x7 (1)
+0x00|                  05                           |      .         |      major_type: "positive_int" (0) 0x6-0x6.3 (0.3)
+0x00|                  05                           |      .         |      short_count: 5 0x6.3-0x7 (0.5)
+    |                                               |                |      value: 5
+    |                                               |                |    [6]{}: element 0x7-0x8 (1)
+0x00|                     06                        |       .        |      major_type: "positive_int" (0) 0x7-0x7.3 (0.3)
+0x00|                     06                        |       .        |      short_count: 6 0x7.3-0x8 (0.5)
+    |                                               |                |      value: 6
+    |                                               |                |    [7]{}: element 0x8-0x9 (1)
+0x00|                        07                     |        .       |      major_type: "positive_int" (0) 0x8-0x8.3 (0.3)
+0x00|                        07                     |        .       |      short_count: 7 0x8.3-0x9 (0.5)
+    |                                               |                |      value: 7
+    |                                               |                |    [8]{}: element 0x9-0xa (1)
+0x00|                           08                  |         .      |      major_type: "positive_int" (0) 0x9-0x9.3 (0.3)
+0x00|                           08                  |         .      |      short_count: 8 0x9.3-0xa (0.5)
+    |                                               |                |      value: 8
+    |                                               |                |    [9]{}: element 0xa-0xb (1)
+0x00|                              09               |          .     |      major_type: "positive_int" (0) 0xa-0xa.3 (0.3)
+0x00|                              09               |          .     |      short_count: 9 0xa.3-0xb (0.5)
+    |                                               |                |      value: 9
+    |                                               |                |    [10]{}: element 0xb-0xc (1)
+0x00|                                 0a            |           .    |      major_type: "positive_int" (0) 0xb-0xb.3 (0.3)
+0x00|                                 0a            |           .    |      short_count: 10 0xb.3-0xc (0.5)
+    |                                               |                |      value: 10
+    |                                               |                |    [11]{}: element 0xc-0xd (1)
+0x00|                                    0b         |            .   |      major_type: "positive_int" (0) 0xc-0xc.3 (0.3)
+0x00|                                    0b         |            .   |      short_count: 11 0xc.3-0xd (0.5)
+    |                                               |                |      value: 11
+    |                                               |                |    [12]{}: element 0xd-0xe (1)
+0x00|                                       0c      |             .  |      major_type: "positive_int" (0) 0xd-0xd.3 (0.3)
+0x00|                                       0c      |             .  |      short_count: 12 0xd.3-0xe (0.5)
+    |                                               |                |      value: 12
+    |                                               |                |    [13]{}: element 0xe-0xf (1)
+0x00|                                          0d   |              . |      major_type: "positive_int" (0) 0xe-0xe.3 (0.3)
+0x00|                                          0d   |              . |      short_count: 13 0xe.3-0xf (0.5)
+    |                                               |                |      value: 13
+    |                                               |                |    [14]{}: element 0xf-0x10 (1)
+0x00|                                             0e|               .|      major_type: "positive_int" (0) 0xf-0xf.3 (0.3)
+0x00|                                             0e|               .|      short_count: 14 0xf.3-0x10 (0.5)
+    |                                               |                |      value: 14
+    |                                               |                |    [15]{}: element 0x10-0x11 (1)
+0x10|0f                                             |.               |      major_type: "positive_int" (0) 0x10-0x10.3 (0.3)
+0x10|0f                                             |.               |      short_count: 15 0x10.3-0x11 (0.5)
+    |                                               |                |      value: 15
+    |                                               |                |    [16]{}: element 0x11-0x12 (1)
+0x10|   10                                          | .              |      major_type: "positive_int" (0) 0x11-0x11.3 (0.3)
+0x10|   10                                          | .              |      short_count: 16 0x11.3-0x12 (0.5)
+    |                                               |                |      value: 16
+    |                                               |                |    [17]{}: element 0x12-0x13 (1)
+0x10|      11                                       |  .             |      major_type: "positive_int" (0) 0x12-0x12.3 (0.3)
+0x10|      11                                       |  .             |      short_count: 17 0x12.3-0x13 (0.5)
+    |                                               |                |      value: 17
+    |                                               |                |    [18]{}: element 0x13-0x14 (1)
+0x10|         12                                    |   .            |      major_type: "positive_int" (0) 0x13-0x13.3 (0.3)
+0x10|         12                                    |   .            |      short_count: 18 0x13.3-0x14 (0.5)
+    |                                               |                |      value: 18
+    |                                               |                |    [19]{}: element 0x14-0x15 (1)
+0x10|            13                                 |    .           |      major_type: "positive_int" (0) 0x14-0x14.3 (0.3)
+0x10|            13                                 |    .           |      short_count: 19 0x14.3-0x15 (0.5)
+    |                                               |                |      value: 19
+    |                                               |                |    [20]{}: element 0x15-0x16 (1)
+0x10|               14                              |     .          |      major_type: "positive_int" (0) 0x15-0x15.3 (0.3)
+0x10|               14                              |     .          |      short_count: 20 0x15.3-0x16 (0.5)
+    |                                               |                |      value: 20
+    |                                               |                |    [21]{}: element 0x16-0x17 (1)
+0x10|                  15                           |      .         |      major_type: "positive_int" (0) 0x16-0x16.3 (0.3)
+0x10|                  15                           |      .         |      short_count: 21 0x16.3-0x17 (0.5)
+    |                                               |                |      value: 21
+    |                                               |                |    [22]{}: element 0x17-0x18 (1)
+0x10|                     16                        |       .        |      major_type: "positive_int" (0) 0x17-0x17.3 (0.3)
+0x10|                     16                        |       .        |      short_count: 22 0x17.3-0x18 (0.5)
+    |                                               |                |      value: 22
+    |                                               |                |    [23]{}: element 0x18-0x19 (1)
+0x10|                        17                     |        .       |      major_type: "positive_int" (0) 0x18-0x18.3 (0.3)
+0x10|                        17                     |        .       |      short_count: 23 0x18.3-0x19 (0.5)
+    |                                               |                |      value: 23
+    |                                               |                |    [24]{}: element 0x19-0x1b (2)
+0x10|                           18                  |         .      |      major_type: "positive_int" (0) 0x19-0x19.3 (0.3)
+0x10|                           18                  |         .      |      short_count: "8bit" (24) 0x19.3-0x1a (0.5)
+0x10|                              18               |          .     |      variable_count: 24 0x1a-0x1b (1)
+    |                                               |                |      value: 24
+    |                                               |                |    [25]{}: element 0x1b-0x1d (2)
+0x10|                                 18            |           .    |      major_type: "positive_int" (0) 0x1b-0x1b.3 (0.3)
+0x10|                                 18            |           .    |      short_count: "8bit" (24) 0x1b.3-0x1c (0.5)
+0x10|                                    19         |            .   |      variable_count: 25 0x1c-0x1d (1)
+    |                                               |                |      value: 25
+    |                                               |                |    [26]{}: element 0x1d-0x1f (2)
+0x10|                                       18      |             .  |      major_type: "positive_int" (0) 0x1d-0x1d.3 (0.3)
+0x10|                                       18      |             .  |      short_count: "8bit" (24) 0x1d.3-0x1e (0.5)
+0x10|                                          1a   |              . |      variable_count: 26 0x1e-0x1f (1)
+    |                                               |                |      value: 26
+    |                                               |                |    [27]{}: element 0x1f-0x21 (2)
+0x10|                                             18|               .|      major_type: "positive_int" (0) 0x1f-0x1f.3 (0.3)
+0x10|                                             18|               .|      short_count: "8bit" (24) 0x1f.3-0x20 (0.5)
+0x20|1b                                             |.               |      variable_count: 27 0x20-0x21 (1)
+    |                                               |                |      value: 27
+    |                                               |                |    [28]{}: element 0x21-0x23 (2)
+0x20|   18                                          | .              |      major_type: "positive_int" (0) 0x21-0x21.3 (0.3)
+0x20|   18                                          | .              |      short_count: "8bit" (24) 0x21.3-0x22 (0.5)
+0x20|      1c                                       |  .             |      variable_count: 28 0x22-0x23 (1)
+    |                                               |                |      value: 28
+    |                                               |                |    [29]{}: element 0x23-0x25 (2)
+0x20|         18                                    |   .            |      major_type: "positive_int" (0) 0x23-0x23.3 (0.3)
+0x20|         18                                    |   .            |      short_count: "8bit" (24) 0x23.3-0x24 (0.5)
+0x20|            1d                                 |    .           |      variable_count: 29 0x24-0x25 (1)
+    |                                               |                |      value: 29
+    |                                               |                |    [30]{}: element 0x25-0x27 (2)
+0x20|               18                              |     .          |      major_type: "positive_int" (0) 0x25-0x25.3 (0.3)
+0x20|               18                              |     .          |      short_count: "8bit" (24) 0x25.3-0x26 (0.5)
+0x20|                  1e                           |      .         |      variable_count: 30 0x26-0x27 (1)
+    |                                               |                |      value: 30
+    |                                               |                |    [31]{}: element 0x27-0x29 (2)
+0x20|                     18                        |       .        |      major_type: "positive_int" (0) 0x27-0x27.3 (0.3)
+0x20|                     18                        |       .        |      short_count: "8bit" (24) 0x27.3-0x28 (0.5)
+0x20|                        1f                     |        .       |      variable_count: 31 0x28-0x29 (1)
+    |                                               |                |      value: 31
+0x20|                           ff|                 |         .|     |  break: 255 0x29-0x2a (1)
+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+$ fq -c -d cbor 'dv,torepr' indefinite_map.cbor
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: indefinite_map.cbor (cbor) 0x0-0x52 (82)
+0x00|bf                                             |.               |  major_type: "map" (5) 0x0-0x0.3 (0.3)
+0x00|bf                                             |.               |  short_count: "indefinite" (31) 0x0.3-0x1 (0.5)
+    |                                               |                |  pairs[0:32]: 0x1-0x51 (80)
+    |                                               |                |    [0]{}: pair 0x1-0x3 (2)
+    |                                               |                |      key{}: 0x1-0x2 (1)
+0x00|   00                                          | .              |        major_type: "positive_int" (0) 0x1-0x1.3 (0.3)
+0x00|   00                                          | .              |        short_count: 0 0x1.3-0x2 (0.5)
+    |                                               |                |        value: 0
+    |                                               |                |      value{}: 0x2-0x3 (1)
+0x00|      00                                       |  .             |        major_type: "positive_int" (0) 0x2-0x2.3 (0.3)
+0x00|      00                                       |  .             |        short_count: 0 0x2.3-0x3 (0.5)
+    |                                               |                |        value: 0
+    |                                               |                |    [1]{}: pair 0x3-0x5 (2)
+    |                                               |                |      key{}: 0x3-0x4 (1)
+0x00|         01                                    |   .            |        major_type: "positive_int" (0) 0x3-0x3.3 (0.3)
+0x00|         01                                    |   .            |        short_count: 1 0x3.3-0x4 (0.5)
+    |                                               |                |        value: 1
+    |                                               |                |      value{}: 0x4-0x5 (1)
+0x00|            01                                 |    .           |        major_type: "positive_int" (0) 0x4-0x4.3 (0.3)
+0x00|            01                                 |    .           |        short_count: 1 0x4.3-0x5 (0.5)
+    |                                               |                |        value: 1
+    |                                               |                |    [2]{}: pair 0x5-0x7 (2)
+    |                                               |                |      key{}: 0x5-0x6 (1)
+0x00|               02                              |     .          |        major_type: "positive_int" (0) 0x5-0x5.3 (0.3)
+0x00|               02                              |     .          |        short_count: 2 0x5.3-0x6 (0.5)
+    |                                               |                |        value: 2
+    |                                               |                |      value{}: 0x6-0x7 (1)
+0x00|                  02                           |      .         |        major_type: "positive_int" (0) 0x6-0x6.3 (0.3)
+0x00|                  02                           |      .         |        short_count: 2 0x6.3-0x7 (0.5)
+    |                                               |                |        value: 2
+    |                                               |                |    [3]{}: pair 0x7-0x9 (2)
+    |                                               |                |      key{}: 0x7-0x8 (1)
+0x00|                     03                        |       .        |        major_type: "positive_int" (0) 0x7-0x7.3 (0.3)
+0x00|                     03                        |       .        |        short_count: 3 0x7.3-0x8 (0.5)
+    |                                               |                |        value: 3
+    |                                               |                |      value{}: 0x8-0x9 (1)
+0x00|                        03                     |        .       |        major_type: "positive_int" (0) 0x8-0x8.3 (0.3)
+0x00|                        03                     |        .       |        short_count: 3 0x8.3-0x9 (0.5)
+    |                                               |                |        value: 3
+    |                                               |                |    [4]{}: pair 0x9-0xb (2)
+    |                                               |                |      key{}: 0x9-0xa (1)
+0x00|                           04                  |         .      |        major_type: "positive_int" (0) 0x9-0x9.3 (0.3)
+0x00|                           04                  |         .      |        short_count: 4 0x9.3-0xa (0.5)
+    |                                               |                |        value: 4
+    |                                               |                |      value{}: 0xa-0xb (1)
+0x00|                              04               |          .     |        major_type: "positive_int" (0) 0xa-0xa.3 (0.3)
+0x00|                              04               |          .     |        short_count: 4 0xa.3-0xb (0.5)
+    |                                               |                |        value: 4
+    |                                               |                |    [5]{}: pair 0xb-0xd (2)
+    |                                               |                |      key{}: 0xb-0xc (1)
+0x00|                                 05            |           .    |        major_type: "positive_int" (0) 0xb-0xb.3 (0.3)
+0x00|                                 05            |           .    |        short_count: 5 0xb.3-0xc (0.5)
+    |                                               |                |        value: 5
+    |                                               |                |      value{}: 0xc-0xd (1)
+0x00|                                    05         |            .   |        major_type: "positive_int" (0) 0xc-0xc.3 (0.3)
+0x00|                                    05         |            .   |        short_count: 5 0xc.3-0xd (0.5)
+    |                                               |                |        value: 5
+    |                                               |                |    [6]{}: pair 0xd-0xf (2)
+    |                                               |                |      key{}: 0xd-0xe (1)
+0x00|                                       06      |             .  |        major_type: "positive_int" (0) 0xd-0xd.3 (0.3)
+0x00|                                       06      |             .  |        short_count: 6 0xd.3-0xe (0.5)
+    |                                               |                |        value: 6
+    |                                               |                |      value{}: 0xe-0xf (1)
+0x00|                                          06   |              . |        major_type: "positive_int" (0) 0xe-0xe.3 (0.3)
+0x00|                                          06   |              . |        short_count: 6 0xe.3-0xf (0.5)
+    |                                               |                |        value: 6
+    |                                               |                |    [7]{}: pair 0xf-0x11 (2)
+    |                                               |                |      key{}: 0xf-0x10 (1)
+0x00|                                             07|               .|        major_type: "positive_int" (0) 0xf-0xf.3 (0.3)
+0x00|                                             07|               .|        short_count: 7 0xf.3-0x10 (0.5)
+    |                                               |                |        value: 7
+    |                                               |                |      value{}: 0x10-0x11 (1)
+0x10|07                                             |.               |        major_type: "positive_int" (0) 0x10-0x10.3 (0.3)
+0x10|07                                             |.               |        short_count: 7 0x10.3-0x11 (0.5)
+    |                                               |                |        value: 7
+    |                                               |                |    [8]{}: pair 0x11-0x13 (2)
+    |                                               |                |      key{}: 0x11-0x12 (1)
+0x10|   08                                          | .              |        major_type: "positive_int" (0) 0x11-0x11.3 (0.3)
+0x10|   08                                          | .              |        short_count: 8 0x11.3-0x12 (0.5)
+    |                                               |                |        value: 8
+    |                                               |                |      value{}: 0x12-0x13 (1)
+0x10|      08                                       |  .             |        major_type: "positive_int" (0) 0x12-0x12.3 (0.3)
+0x10|      08                                       |  .             |        short_count: 8 0x12.3-0x13 (0.5)
+    |                                               |                |        value: 8
+    |                                               |                |    [9]{}: pair 0x13-0x15 (2)
+    |                                               |                |      key{}: 0x13-0x14 (1)
+0x10|         09                                    |   .            |        major_type: "positive_int" (0) 0x13-0x13.3 (0.3)
+0x10|         09                                    |   .            |        short_count: 9 0x13.3-0x14 (0.5)
+    |                                               |                |        value: 9
+    |                                               |                |      value{}: 0x14-0x15 (1)
+0x10|            09                                 |    .           |        major_type: "positive_int" (0) 0x14-0x14.3 (0.3)
+0x10|            09                                 |    .           |        short_count: 9 0x14.3-0x15 (0.5)
+    |                                               |                |        value: 9
+    |                                               |                |    [10]{}: pair 0x15-0x17 (2)
+    |                                               |                |      key{}: 0x15-0x16 (1)
+0x10|               0a                              |     .          |        major_type: "positive_int" (0) 0x15-0x15.3 (0.3)
+0x10|               0a                              |     .          |        short_count: 10 0x15.3-0x16 (0.5)
+    |                                               |                |        value: 10
+    |                                               |                |      value{}: 0x16-0x17 (1)
+0x10|                  0a                           |      .         |        major_type: "positive_int" (0) 0x16-0x16.3 (0.3)
+0x10|                  0a                           |      .         |        short_count: 10 0x16.3-0x17 (0.5)
+    |                                               |                |        value: 10
+    |                                               |                |    [11]{}: pair 0x17-0x19 (2)
+    |                                               |                |      key{}: 0x17-0x18 (1)
+0x10|                     0b                        |       .        |        major_type: "positive_int" (0) 0x17-0x17.3 (0.3)
+0x10|                     0b                        |       .        |        short_count: 11 0x17.3-0x18 (0.5)
+    |                                               |                |        value: 11
+    |                                               |                |      value{}: 0x18-0x19 (1)
+0x10|                        0b                     |        .       |        major_type: "positive_int" (0) 0x18-0x18.3 (0.3)
+0x10|                        0b                     |        .       |        short_count: 11 0x18.3-0x19 (0.5)
+    |                                               |                |        value: 11
+    |                                               |                |    [12]{}: pair 0x19-0x1b (2)
+    |                                               |                |      key{}: 0x19-0x1a (1)
+0x10|                           0c                  |         .      |        major_type: "positive_int" (0) 0x19-0x19.3 (0.3)
+0x10|                           0c                  |         .      |        short_count: 12 0x19.3-0x1a (0.5)
+    |                                               |                |        value: 12
+    |                                               |                |      value{}: 0x1a-0x1b (1)
+0x10|                              0c               |          .     |        major_type: "positive_int" (0) 0x1a-0x1a.3 (0.3)
+0x10|                              0c               |          .     |        short_count: 12 0x1a.3-0x1b (0.5)
+    |                                               |                |        value: 12
+    |                                               |                |    [13]{}: pair 0x1b-0x1d (2)
+    |                                               |                |      key{}: 0x1b-0x1c (1)
+0x10|                                 0d            |           .    |        major_type: "positive_int" (0) 0x1b-0x1b.3 (0.3)
+0x10|                                 0d            |           .    |        short_count: 13 0x1b.3-0x1c (0.5)
+    |                                               |                |        value: 13
+    |                                               |                |      value{}: 0x1c-0x1d (1)
+0x10|                                    0d         |            .   |        major_type: "positive_int" (0) 0x1c-0x1c.3 (0.3)
+0x10|                                    0d         |            .   |        short_count: 13 0x1c.3-0x1d (0.5)
+    |                                               |                |        value: 13
+    |                                               |                |    [14]{}: pair 0x1d-0x1f (2)
+    |                                               |                |      key{}: 0x1d-0x1e (1)
+0x10|                                       0e      |             .  |        major_type: "positive_int" (0) 0x1d-0x1d.3 (0.3)
+0x10|                                       0e      |             .  |        short_count: 14 0x1d.3-0x1e (0.5)
+    |                                               |                |        value: 14
+    |                                               |                |      value{}: 0x1e-0x1f (1)
+0x10|                                          0e   |              . |        major_type: "positive_int" (0) 0x1e-0x1e.3 (0.3)
+0x10|                                          0e   |              . |        short_count: 14 0x1e.3-0x1f (0.5)
+    |                                               |                |        value: 14
+    |                                               |                |    [15]{}: pair 0x1f-0x21 (2)
+    |                                               |                |      key{}: 0x1f-0x20 (1)
+0x10|                                             0f|               .|        major_type: "positive_int" (0) 0x1f-0x1f.3 (0.3)
+0x10|                                             0f|               .|        short_count: 15 0x1f.3-0x20 (0.5)
+    |                                               |                |        value: 15
+    |                                               |                |      value{}: 0x20-0x21 (1)
+0x20|0f                                             |.               |        major_type: "positive_int" (0) 0x20-0x20.3 (0.3)
+0x20|0f                                             |.               |        short_count: 15 0x20.3-0x21 (0.5)
+    |                                               |                |        value: 15
+    |                                               |                |    [16]{}: pair 0x21-0x23 (2)
+    |                                               |                |      key{}: 0x21-0x22 (1)
+0x20|   10                                          | .              |        major_type: "positive_int" (0) 0x21-0x21.3 (0.3)
+0x20|   10                                          | .              |        short_count: 16 0x21.3-0x22 (0.5)
+    |                                               |                |        value: 16
+    |                                               |                |      value{}: 0x22-0x23 (1)
+0x20|      10                                       |  .             |        major_type: "positive_int" (0) 0x22-0x22.3 (0.3)
+0x20|      10                                       |  .             |        short_count: 16 0x22.3-0x23 (0.5)
+    |                                               |                |        value: 16
+    |                                               |                |    [17]{}: pair 0x23-0x25 (2)
+    |                                               |                |      key{}: 0x23-0x24 (1)
+0x20|         11                                    |   .            |        major_type: "positive_int" (0) 0x23-0x23.3 (0.3)
+0x20|         11                                    |   .            |        short_count: 17 0x23.3-0x24 (0.5)
+    |                                               |                |        value: 17
+    |                                               |                |      value{}: 0x24-0x25 (1)
+0x20|            11                                 |    .           |        major_type: "positive_int" (0) 0x24-0x24.3 (0.3)
+0x20|            11                                 |    .           |        short_count: 17 0x24.3-0x25 (0.5)
+    |                                               |                |        value: 17
+    |                                               |                |    [18]{}: pair 0x25-0x27 (2)
+    |                                               |                |      key{}: 0x25-0x26 (1)
+0x20|               12                              |     .          |        major_type: "positive_int" (0) 0x25-0x25.3 (0.3)
+0x20|               12                              |     .          |        short_count: 18 0x25.3-0x26 (0.5)
+    |                                               |                |        value: 18
+    |                                               |                |      value{}: 0x26-0x27 (1)
+0x20|                  12                           |      .         |        major_type: "positive_int" (0) 0x26-0x26.3 (0.3)
+0x20|                  12                           |      .         |        short_count: 18 0x26.3-0x27 (0.5)
+    |                                               |                |        value: 18
+    |                                               |                |    [19]{}: pair 0x27-0x29 (2)
+    |                                               |                |      key{}: 0x27-0x28 (1)
+0x20|                     13                        |       .        |        major_type: "positive_int" (0) 0x27-0x27.3 (0.3)
+0x20|                     13                        |       .        |        short_count: 19 0x27.3-0x28 (0.5)
+    |                                               |                |        value: 19
+    |                                               |                |      value{}: 0x28-0x29 (1)
+0x20|                        13                     |        .       |        major_type: "positive_int" (0) 0x28-0x28.3 (0.3)
+0x20|                        13                     |        .       |        short_count: 19 0x28.3-0x29 (0.5)
+    |                                               |                |        value: 19
+    |                                               |                |    [20]{}: pair 0x29-0x2b (2)
+    |                                               |                |      key{}: 0x29-0x2a (1)
+0x20|                           14                  |         .      |        major_type: "positive_int" (0) 0x29-0x29.3 (0.3)
+0x20|                           14                  |         .      |        short_count: 20 0x29.3-0x2a (0.5)
+    |                                               |                |        value: 20
+    |                                               |                |      value{}: 0x2a-0x2b (1)
+0x20|                              14               |          .     |        major_type: "positive_int" (0) 0x2a-0x2a.3 (0.3)
+0x20|                              14               |          .     |        short_count: 20 0x2a.3-0x2b (0.5)
+    |                                               |                |        value: 20
+    |                                               |                |    [21]{}: pair 0x2b-0x2d (2)
+    |                                               |                |      key{}: 0x2b-0x2c (1)
+0x20|                                 15            |           .    |        major_type: "positive_int" (0) 0x2b-0x2b.3 (0.3)
+0x20|                                 15            |           .    |        short_count: 21 0x2b.3-0x2c (0.5)
+    |                                               |                |        value: 21
+    |                                               |                |      value{}: 0x2c-0x2d (1)
+0x20|                                    15         |            .   |        major_type: "positive_int" (0) 0x2c-0x2c.3 (0.3)
+0x20|                                    15         |            .   |        short_count: 21 0x2c.3-0x2d (0.5)
+    |                                               |                |        value: 21
+    |                                               |                |    [22]{}: pair 0x2d-0x2f (2)
+    |                                               |                |      key{}: 0x2d-0x2e (1)
+0x20|                                       16      |             .  |        major_type: "positive_int" (0) 0x2d-0x2d.3 (0.3)
+0x20|                                       16      |             .  |        short_count: 22 0x2d.3-0x2e (0.5)
+    |                                               |                |        value: 22
+    |                                               |                |      value{}: 0x2e-0x2f (1)
+0x20|                                          16   |              . |        major_type: "positive_int" (0) 0x2e-0x2e.3 (0.3)
+0x20|                                          16   |              . |        short_count: 22 0x2e.3-0x2f (0.5)
+    |                                               |                |        value: 22
+    |                                               |                |    [23]{}: pair 0x2f-0x31 (2)
+    |                                               |                |      key{}: 0x2f-0x30 (1)
+0x20|                                             17|               .|        major_type: "positive_int" (0) 0x2f-0x2f.3 (0.3)
+0x20|                                             17|               .|        short_count: 23 0x2f.3-0x30 (0.5)
+    |                                               |                |        value: 23
+    |                                               |                |      value{}: 0x30-0x31 (1)
+0x30|17                                             |.               |        major_type: "positive_int" (0) 0x30-0x30.3 (0.3)
+0x30|17                                             |.               |        short_count: 23 0x30.3-0x31 (0.5)
+    |                                               |                |        value: 23
+    |                                               |                |    [24]{}: pair 0x31-0x35 (4)
+    |                                               |                |      key{}: 0x31-0x33 (2)
+0x30|   18                                          | .              |        major_type: "positive_int" (0) 0x31-0x31.3 (0.3)
+0x30|   18                                          | .              |        short_count: "8bit" (24) 0x31.3-0x32 (0.5)
+0x30|      18                                       |  .             |        variable_count: 24 0x32-0x33 (1)
+    |                                               |                |        value: 24
+    |                                               |                |      value{}: 0x33-0x35 (2)
+0x30|         18                                    |   .            |        major_type: "positive_int" (0) 0x33-0x33.3 (0.3)
+0x30|         18                                    |   .            |        short_count: "8bit" (24) 0x33.3-0x34 (0.5)
+0x30|            18                                 |    .           |        variable_count: 24 0x34-0x35 (1)
+    |                                               |                |        value: 24
+    |                                               |                |    [25]{}: pair 0x35-0x39 (4)
+    |                                               |                |      key{}: 0x35-0x37 (2)
+0x30|               18                              |     .          |        major_type: "positive_int" (0) 0x35-0x35.3 (0.3)
+0x30|               18                              |     .          |        short_count: "8bit" (24) 0x35.3-0x36 (0.5)
+0x30|                  19                           |      .         |        variable_count: 25 0x36-0x37 (1)
+    |                                               |                |        value: 25
+    |                                               |                |      value{}: 0x37-0x39 (2)
+0x30|                     18                        |       .        |        major_type: "positive_int" (0) 0x37-0x37.3 (0.3)
+0x30|                     18                        |       .        |        short_count: "8bit" (24) 0x37.3-0x38 (0.5)
+0x30|                        19                     |        .       |        variable_count: 25 0x38-0x39 (1)
+    |                                               |                |        value: 25
+    |                                               |                |    [26]{}: pair 0x39-0x3d (4)
+    |                                               |                |      key{}: 0x39-0x3b (2)
+0x30|                           18                  |         .      |        major_type: "positive_int" (0) 0x39-0x39.3 (0.3)
+0x30|                           18                  |         .      |        short_count: "8bit" (24) 0x39.3-0x3a (0.5)
+0x30|                              1a               |          .     |        variable_count: 26 0x3a-0x3b (1)
+    |                                               |                |        value: 26
+    |                                               |                |      value{}: 0x3b-0x3d (2)
+0x30|                                 18            |           .    |        major_type: "positive_int" (0) 0x3b-0x3b.3 (0.3)
+0x30|                                 18            |           .    |        short_count: "8bit" (24) 0x3b.3-0x3c (0.5)
+0x30|                                    1a         |            .   |        variable_count: 26 0x3c-0x3d (1)
+    |                                               |                |        value: 26
+    |                                               |                |    [27]{}: pair 0x3d-0x41 (4)
+    |                                               |                |      key{}: 0x3d-0x3f (2)
+0x30|                                       18      |             .  |        major_type: "positive_int" (0) 0x3d-0x3d.3 (0.3)
+0x30|                                       18      |             .  |        short_count: "8bit" (24) 0x3d.3-0x3e (0.5)
+0x30|                                          1b   |              . |        variable_count: 27 0x3e-0x3f (1)
+    |                                               |                |        value: 27
+    |                                               |                |      value{}: 0x3f-0x41 (2)
+0x30|                                             18|               .|        major_type: "positive_int" (0) 0x3f-0x3f.3 (0.3)
+0x30|                                             18|               .|        short_count: "8bit" (24) 0x3f.3-0x40 (0.5)
+0x40|1b                                             |.               |        variable_count: 27 0x40-0x41 (1)
+    |                                               |                |        value: 27
+    |                                               |                |    [28]{}: pair 0x41-0x45 (4)
+    |                                               |                |      key{}: 0x41-0x43 (2)
+0x40|   18                                          | .              |        major_type: "positive_int" (0) 0x41-0x41.3 (0.3)
+0x40|   18                                          | .              |        short_count: "8bit" (24) 0x41.3-0x42 (0.5)
+0x40|      1c                                       |  .             |        variable_count: 28 0x42-0x43 (1)
+    |                                               |                |        value: 28
+    |                                               |                |      value{}: 0x43-0x45 (2)
+0x40|         18                                    |   .            |        major_type: "positive_int" (0) 0x43-0x43.3 (0.3)
+0x40|         18                                    |   .            |        short_count: "8bit" (24) 0x43.3-0x44 (0.5)
+0x40|            1c                                 |    .           |        variable_count: 28 0x44-0x45 (1)
+    |                                               |                |        value: 28
+    |                                               |                |    [29]{}: pair 0x45-0x49 (4)
+    |                                               |                |      key{}: 0x45-0x47 (2)
+0x40|               18                              |     .          |        major_type: "positive_int" (0) 0x45-0x45.3 (0.3)
+0x40|               18                              |     .          |        short_count: "8bit" (24) 0x45.3-0x46 (0.5)
+0x40|                  1d                           |      .         |        variable_count: 29 0x46-0x47 (1)
+    |                                               |                |        value: 29
+    |                                               |                |      value{}: 0x47-0x49 (2)
+0x40|                     18                        |       .        |        major_type: "positive_int" (0) 0x47-0x47.3 (0.3)
+0x40|                     18                        |       .        |        short_count: "8bit" (24) 0x47.3-0x48 (0.5)
+0x40|                        1d                     |        .       |        variable_count: 29 0x48-0x49 (1)
+    |                                               |                |        value: 29
+    |                                               |                |    [30]{}: pair 0x49-0x4d (4)
+    |                                               |                |      key{}: 0x49-0x4b (2)
+0x40|                           18                  |         .      |        major_type: "positive_int" (0) 0x49-0x49.3 (0.3)
+0x40|                           18                  |         .      |        short_count: "8bit" (24) 0x49.3-0x4a (0.5)
+0x40|                              1e               |          .     |        variable_count: 30 0x4a-0x4b (1)
+    |                                               |                |        value: 30
+    |                                               |                |      value{}: 0x4b-0x4d (2)
+0x40|                                 18            |           .    |        major_type: "positive_int" (0) 0x4b-0x4b.3 (0.3)
+0x40|                                 18            |           .    |        short_count: "8bit" (24) 0x4b.3-0x4c (0.5)
+0x40|                                    1e         |            .   |        variable_count: 30 0x4c-0x4d (1)
+    |                                               |                |        value: 30
+    |                                               |                |    [31]{}: pair 0x4d-0x51 (4)
+    |                                               |                |      key{}: 0x4d-0x4f (2)
+0x40|                                       18      |             .  |        major_type: "positive_int" (0) 0x4d-0x4d.3 (0.3)
+0x40|                                       18      |             .  |        short_count: "8bit" (24) 0x4d.3-0x4e (0.5)
+0x40|                                          1f   |              . |        variable_count: 31 0x4e-0x4f (1)
+    |                                               |                |        value: 31
+    |                                               |                |      value{}: 0x4f-0x51 (2)
+0x40|                                             18|               .|        major_type: "positive_int" (0) 0x4f-0x4f.3 (0.3)
+0x40|                                             18|               .|        short_count: "8bit" (24) 0x4f.3-0x50 (0.5)
+0x50|1f                                             |.               |        variable_count: 31 0x50-0x51 (1)
+    |                                               |                |        value: 31
+0x50|   ff|                                         | .|             |  break: 255 0x51-0x52 (1)
+{"0":0,"1":1,"10":10,"11":11,"12":12,"13":13,"14":14,"15":15,"16":16,"17":17,"18":18,"19":19,"2":2,"20":20,"21":21,"22":22,"23":23,"24":24,"25":25,"26":26,"27":27,"28":28,"29":29,"3":3,"30":30,"31":31,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9}
