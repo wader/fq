@@ -502,3 +502,17 @@ $ fq -d msgpack 'dv,torepr' objects.msgpack
     "9": "a"
   }
 ]
+# map keys that are not strings are represented as JSON text
+$ fq -n '"hgGhYaFiAsMDkQEEwAX/Bg==" | from_base64 | msgpack | torepr'
+{
+  "-1": 6,
+  "1": "a",
+  "[1]": 4,
+  "b": 2,
+  "null": 5,
+  "true": 3
+}
+$ fq -n '"gYGhYQEC" | from_base64 | msgpack | torepr'
+{
+  "{\"a\":1}": 2
+}
