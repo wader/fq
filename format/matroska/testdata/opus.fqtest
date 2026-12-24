@@ -258,7 +258,7 @@ $ fq -d matroska dv opus.mkv
 0x180|                                 80 bb 00 00   |           .... |                    sample_rate: 48000 0x18b-0x18f (4)
 0x180|                                             00|               .|                    output_gain: 0 0x18f-0x191 (2)
 0x190|00                                             |.               |
-0x190|   00                                          | .              |                    map_family: 0 0x191-0x192 (1)
+0x190|   00                                          | .              |                    map_family: "mono_stereo" (0) (Mono, L/R stereo) 0x191-0x192 (1)
      |                                               |                |        [4]{}: element 0x192-0x235 (163)
 0x190|      12 54 c3 67                              |  .T.g          |          id: "tags" (0x1254c367) (Element containing metadata describing Tracks) 0x192-0x196 (4)
      |                                               |                |          type: "master"
