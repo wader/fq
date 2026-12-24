@@ -109,6 +109,13 @@ var arpHdrTypeMAp = scalar.UintMap{
 	0xfffe:             {Sym: "none", Description: `zero header length`},
 }
 
+var mapSLLAddressLengthDescription = scalar.UintFn(func(s scalar.Uint) (scalar.Uint, error) {
+	if s.Actual > 8 {
+		s.Description = "truncated"
+	}
+	return s, nil
+})
+
 func decodeSLL(d *decode.D) any {
 	var lfi format.Link_Frame_In
 	if d.ArgAs(&lfi) && lfi.Type != format.LinkTypeLINUX_SLL {
@@ -118,7 +125,7 @@ func decodeSLL(d *decode.D) any {
 	d.FieldU16("packet_type", sllPacketTypeMap)
 	arpHdrType := d.FieldU16("arphdr_type", arpHdrTypeMAp)
 	// can be larger than 8 but then only the first 8 bytes are present
-	addressLength := min(d.FieldU16("link_address_length"), 8)
+	addressLength := min(d.FieldU16("link_address_length", mapSLLAddressLengthDescription), 8)
 	d.FieldU("link_address", int(addressLength)*8)
 	addressDiff := 8 - addressLength
 	if addressDiff > 0 {
