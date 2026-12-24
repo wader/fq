@@ -40,3 +40,7 @@ $ fq -n '"pgFhYWFiAvUDgQEE9gUg+T4A" | from_base64 | cbor | torepr'
   "null": 5,
   "true": 3
 }
+$ fq -n '"oaFhYQEC" | from_base64 | cbor | torepr'
+{
+  "{\"a\":1}": 2
+}

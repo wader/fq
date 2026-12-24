@@ -512,3 +512,7 @@ $ fq -n '"hgGhYaFiAsMDkQEEwAX/Bg==" | from_base64 | msgpack | torepr'
   "null": 5,
   "true": 3
 }
+$ fq -n '"gYGhYQEC" | from_base64 | msgpack | torepr'
+{
+  "{\"a\":1}": 2
+}

@@ -2,7 +2,7 @@ def _msgpack_torepr:
   if .type | . == "fixmap" or . == "map16" or . == "map32" then
     ( .pairs
     | map(
-        { key: (.key | _msgpack_torepr | if type == "string" then . else tojson end)
+        { key: (.key | _msgpack_torepr | if type != "string" then tojson end)
         , value: (.value | _msgpack_torepr)
         }
       )

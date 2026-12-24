@@ -2,7 +2,7 @@ def _cbor_torepr:
   if .major_type == "map" then
     ( .pairs
     | map(
-        { key: (.key | _cbor_torepr | if type == "string" then . else tojson end)
+        { key: (.key | _cbor_torepr | if type != "string" then tojson end)
         , value: (.value | _cbor_torepr)
         }
       )
