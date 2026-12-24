@@ -54,6 +54,7 @@ var versionToSymMapper = scalar.UintMapSymStr{
 	0x00: "1",
 	0x32: "2",
 	0x33: "3",
+	0x34: "4",
 }
 
 func decodeTZifHeader(d *decode.D, name string) tzifHeader {
@@ -61,7 +62,7 @@ func decodeTZifHeader(d *decode.D, name string) tzifHeader {
 
 	d.FieldStruct(name, func(d *decode.D) {
 		h.magic = uint32(d.FieldU32("magic", scalar.UintHex, d.UintAssert(0x545a6966)))
-		h.ver = uint8(d.FieldU8("ver", d.UintAssert(0x00, 0x32, 0x33), scalar.UintHex, versionToSymMapper))
+		h.ver = uint8(d.FieldU8("ver", d.UintAssert(0x00, 0x32, 0x33, 0x34), scalar.UintHex, versionToSymMapper))
 		d.FieldRawLen("reserved", 15*8)
 		h.isutcnt = uint32(d.FieldU32("isutcnt"))
 		h.isstdcnt = uint32(d.FieldU32("isstdcnt"))
@@ -142,23 +143,31 @@ func decodeTZifDataBlock(d *decode.D, h tzifHeader, decodeAsVer int, name string
 		d.FieldArray("leap_second_records", func(d *decode.D) {
 			prevOccur := int64(0)
 			prevCorr := int64(0)
+			// RFC 9636: version 4 allows leap second records to be truncated at the start,
+			// and the last record to be the expiration time of the table.
+			isV4 := h.ver == 0x34
 
 			for i := uint32(0); i < h.leapcnt; i++ {
 				d.FieldStruct("leap_second_record", func(d *decode.D) {
 					occur := d.FieldS("occur", timeSize, unixTimeToStr)
 					corr := d.FieldS32("corr")
 
+					isExpiration := isV4 && i > 0 && i == h.leapcnt-1 && corr == prevCorr
+
 					if i == 0 && occur < 0 {
 						d.Fatalf("the first value of occur must be nonnegative")
 					}
-					if i > 0 && occur-prevOccur < 2419199 {
+					if isExpiration && occur <= prevOccur {
+						d.Fatalf("expiration time must be greater than the previous occur")
+					}
+					if i > 0 && !isExpiration && occur-prevOccur < 2419199 {
 						d.Fatalf("occur must be at least 2419199 greater than the previous value")
 					}
-					if i == 0 && corr != 1 && corr != -1 {
+					if i == 0 && !isV4 && corr != 1 && corr != -1 {
 						d.Fatalf("the first value of corr must be either 1 or -1")
 					}
 					diff := corr - prevCorr
-					if i > 0 && diff != 1 && diff != -1 {
+					if i > 0 && !isExpiration && diff != 1 && diff != -1 {
 						d.Fatalf("corr must differ by exactly 1 from the previous value: diff = %d, current corr = %d, previous corr = %d", diff, corr, prevCorr)
 					}
 
