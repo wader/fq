@@ -107,6 +107,10 @@ func decodeIPv4(d *decode.D) any {
 	_ = d.FieldMustGet("header_checksum").TryUintScalarFn(d.UintValidateBytes(ipv4Checksum.Sum(nil)), scalar.UintHex)
 
 	dataLen := int64(totalLength-(ihl*4)) * 8
+	if totalLength == 0 {
+		// total length can be zero for packets captured before TCP segmentation offload
+		dataLen = d.BitsLeft()
+	}
 
 	if moreFragments || fragmentOffset > 0 {
 		d.FieldRawLen("payload", dataLen)
