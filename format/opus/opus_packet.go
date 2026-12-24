@@ -47,6 +47,7 @@ func opusDecode(d *decode.D) any {
 			i := uint64(0)
 			d.FieldArrayLoop("channel_mappings", func() bool { return i < channelCount }, func(d *decode.D) {
 				d.FieldU8("channel_mapping")
+				i++
 			})
 		}
 	case bytes.Equal(prefix, []byte("OpusTags")):
