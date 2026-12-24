@@ -174,8 +174,10 @@ func decodeCBORValue(d *decode.D) any {
 		majorTypeArray: {s: scalar.Uint{Sym: "array"}, d: func(d *decode.D, shortCount uint64, count uint64) any {
 			d.FieldArray("elements", func(d *decode.D) {
 				for i := uint64(0); true; i++ {
-					if shortCount == shortCountIndefinite && d.PeekUintBits(8) == breakMarker {
-						break
+					if shortCount == shortCountIndefinite {
+						if d.PeekUintBits(8) == breakMarker {
+							break
+						}
 					} else if i >= count {
 						break
 					}
@@ -190,8 +192,10 @@ func decodeCBORValue(d *decode.D) any {
 		majorTypeMap: {s: scalar.Uint{Sym: "map"}, d: func(d *decode.D, shortCount uint64, count uint64) any {
 			d.FieldArray("pairs", func(d *decode.D) {
 				for i := uint64(0); true; i++ {
-					if shortCount == shortCountIndefinite && d.PeekUintBits(8) == breakMarker {
-						break
+					if shortCount == shortCountIndefinite {
+						if d.PeekUintBits(8) == breakMarker {
+							break
+						}
 					} else if i >= count {
 						break
 					}
