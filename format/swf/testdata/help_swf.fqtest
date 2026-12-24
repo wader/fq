@@ -1,0 +1,24 @@
+$ fq -h swf
+swf: Adobe Flash SWF decoder
+
+Decode examples
+===============
+
+  # Decode file as swf
+  $ fq -d swf . file
+  # Decode value as swf
+  ... | swf
+
+Supports uncompressed (FWS) and zlib compressed (CWS) files. For LZMA compressed (ZWS) files only the header is decoded.
+
+List tags
+=========
+  $ fq '.body.tags | map(.code) | count' file.swf
+
+Extract embedded binary data
+============================
+  $ fq '.body.tags[] | select(.code == "define_binary_data") | .data | tobytes' file.swf > data
+
+References
+==========
+- https://open-flash.github.io/mirrors/swf-spec-19.pdf
