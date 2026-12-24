@@ -16,3 +16,6 @@ $ fq -d bson dv null_in_string.bson
 0x10|                              00|              |          .|    |  terminator: 0 (valid) 0x1a-0x1b (1)
 $ fq -c -d bson torepr null_in_string.bson
 {"j":"a\u0000b","s":"a\u0000b"}
+# length outside the document
+$ fq -d bytes '[.[0:7], 99, .[8:]] | tobytes | bson | ._error.error' null_in_string.bson
+"UTF8(value): failed at position 11 (read size 0 seek pos 0): tryText nBytes 99 outside buffer, 16 bytes left"

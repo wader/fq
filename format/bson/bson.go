@@ -69,12 +69,8 @@ var elementTypeMap = scalar.UintMap{
 	elementTypeMaxKey:     {Sym: "maxkey", Description: "Max key"},
 }
 
-// length includes a terminating null byte. The string itself can also contain null bytes.
-func decodeBSONString(length int) func(d *decode.D) string {
-	return func(d *decode.D) string {
-		return strings.TrimSuffix(d.UTF8(length), "\x00")
-	}
-}
+// the length includes a terminating null byte. The string itself can also contain null bytes.
+var trimTerminator = scalar.StrActualFn(func(a string) string { return strings.TrimSuffix(a, "\x00") })
 
 func decodeBSONDocument(d *decode.D) {
 	size := d.FieldS32("size")
@@ -89,7 +85,7 @@ func decodeBSONDocument(d *decode.D) {
 						d.FieldF64("value")
 					case elementTypeString:
 						length := d.FieldU32("length")
-						d.FieldStrFn("value", decodeBSONString(int(length)))
+						d.FieldUTF8("value", int(length), trimTerminator)
 					case elementTypeDocument:
 						d.FieldStruct("value", decodeBSONDocument)
 					case elementTypeArray:
@@ -113,7 +109,7 @@ func decodeBSONDocument(d *decode.D) {
 						d.FieldUTF8Null("options")
 					case elementTypeJavaScript:
 						length := d.FieldS32("length")
-						d.FieldStrFn("value", decodeBSONString(int(length)))
+						d.FieldUTF8("value", int(length), trimTerminator)
 					case elementTypeInt32:
 						d.FieldS32("value")
 					case elementTypeTimestamp:
