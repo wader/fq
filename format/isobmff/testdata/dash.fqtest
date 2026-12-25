@@ -454,10 +454,10 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x070|            00                                 |    .           |          version: 0 0x74-0x75 (1)
 0x070|               00 00 00                        |     ...        |          flags: 0 0x75-0x78 (3)
 0x070|                        00 00 00 01            |        ....    |          sequence_number: 1 0x78-0x7c (4)
-     |                                               |                |        [1]{}: box 0x7c-0x169 (237)
+     |                                               |                |        [1]{}: box 0x7c-0x199 (285)
 0x070|                                    00 00 01 1d|            ....|          size: 285 0x7c-0x80 (4)
 0x080|74 72 61 66                                    |traf            |          type: "traf" (Track fragment) 0x80-0x84 (4)
-     |                                               |                |          boxes[0:9]: 0x84-0x169 (229)
+     |                                               |                |          boxes[0:9]: 0x84-0x199 (277)
      |                                               |                |            [0]{}: box 0x84-0xa0 (28)
 0x080|            00 00 00 1c                        |    ....        |              size: 28 0x84-0x88 (4)
 0x080|                        74 66 68 64            |        tfhd    |              type: "tfhd" (Track fragment header) 0x88-0x8c (4)
@@ -568,17 +568,23 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x150|   00 00 00 01                                 | ....           |              entry_count: 1 0x151-0x155 (4)
      |                                               |                |              entries[0:1]: 0x155-0x159 (4)
 0x150|               00 00 01 05                     |     ....       |                [0]: 261 offset 0x155-0x159 (4)
-     |                                               |                |            [8]{}: box 0x159-0x169 (16)
+     |                                               |                |            [8]{}: box 0x159-0x199 (64)
 0x150|                           00 00 00 40         |         ...@   |              size: 64 0x159-0x15d (4)
 0x150|                                       73 65 6e|             sen|              type: "senc" (Sample specific encryption data) 0x15d-0x161 (4)
 0x160|63                                             |c               |
 0x160|   00                                          | .              |              version: 0 0x161-0x162 (1)
 0x160|      00 00 00                                 |  ...           |              flags: 0 0x162-0x165 (3)
 0x160|               00 00 00 03                     |     ....       |              sample_count: 3 0x165-0x169 (4)
-     |                                               |                |              samples[0:3]:
-     |                                               |                |                [0]{}: entry
-     |                                               |                |                [1]{}: entry
-     |                                               |                |                [2]{}: entry
+     |                                               |                |              samples[0:3]: 0x169-0x199 (48)
+     |                                               |                |                [0]{}: entry 0x169-0x179 (16)
+0x160|                           44 22 33 44 55 66 77|         D"3DUfw|                  iv: raw bits 0x169-0x179 (16)
+0x170|88 99 aa bb cc dd ee ff 00                     |.........       |
+     |                                               |                |                [1]{}: entry 0x179-0x189 (16)
+0x170|                           44 22 33 44 55 66 77|         D"3DUfw|                  iv: raw bits 0x179-0x189 (16)
+0x180|88 99 aa bb cc dd ee ff 10                     |.........       |
+     |                                               |                |                [2]{}: entry 0x189-0x199 (16)
+0x180|                           44 22 33 44 55 66 77|         D"3DUfw|                  iv: raw bits 0x189-0x199 (16)
+0x190|88 99 aa bb cc dd ee ff 21                     |........!       |
      |                                               |                |        [2]{}: box 0x199-0x1cd (52)
 0x190|                           00 00 00 34         |         ...4   |          size: 52 0x199-0x19d (4)
 0x190|                                       70 73 73|             pss|          type: "pssh" (Protection system specific header) 0x19d-0x1a1 (4)
@@ -610,10 +616,10 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x470|                                    00         |            .   |          version: 0 0x47c-0x47d (1)
 0x470|                                       00 00 00|             ...|          flags: 0 0x47d-0x480 (3)
 0x480|00 00 00 02                                    |....            |          sequence_number: 2 0x480-0x484 (4)
-     |                                               |                |        [1]{}: box 0x484-0x56d (233)
+     |                                               |                |        [1]{}: box 0x484-0x58d (265)
 0x480|            00 00 01 09                        |    ....        |          size: 265 0x484-0x488 (4)
 0x480|                        74 72 61 66            |        traf    |          type: "traf" (Track fragment) 0x488-0x48c (4)
-     |                                               |                |          boxes[0:9]: 0x48c-0x56d (225)
+     |                                               |                |          boxes[0:9]: 0x48c-0x58d (257)
      |                                               |                |            [0]{}: box 0x48c-0x4a8 (28)
 0x480|                                    00 00 00 1c|            ....|              size: 28 0x48c-0x490 (4)
 0x490|74 66 68 64                                    |tfhd            |              type: "tfhd" (Track fragment header) 0x490-0x494 (4)
@@ -722,16 +728,20 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x550|               00 00 00 01                     |     ....       |              entry_count: 1 0x555-0x559 (4)
      |                                               |                |              entries[0:1]: 0x559-0x55d (4)
 0x550|                           00 00 01 01         |         ....   |                [0]: 257 offset 0x559-0x55d (4)
-     |                                               |                |            [8]{}: box 0x55d-0x56d (16)
+     |                                               |                |            [8]{}: box 0x55d-0x58d (48)
 0x550|                                       00 00 00|             ...|              size: 48 0x55d-0x561 (4)
 0x560|30                                             |0               |
 0x560|   73 65 6e 63                                 | senc           |              type: "senc" (Sample specific encryption data) 0x561-0x565 (4)
 0x560|               00                              |     .          |              version: 0 0x565-0x566 (1)
 0x560|                  00 00 00                     |      ...       |              flags: 0 0x566-0x569 (3)
 0x560|                           00 00 00 02         |         ....   |              sample_count: 2 0x569-0x56d (4)
-     |                                               |                |              samples[0:2]:
-     |                                               |                |                [0]{}: entry
-     |                                               |                |                [1]{}: entry
+     |                                               |                |              samples[0:2]: 0x56d-0x58d (32)
+     |                                               |                |                [0]{}: entry 0x56d-0x57d (16)
+0x560|                                       44 22 33|             D"3|                  iv: raw bits 0x56d-0x57d (16)
+0x570|44 55 66 77 88 99 aa bb cc dd ee ff 2b         |DUfw........+   |
+     |                                               |                |                [1]{}: entry 0x57d-0x58d (16)
+0x570|                                       44 22 33|             D"3|                  iv: raw bits 0x57d-0x58d (16)
+0x580|44 55 66 77 88 99 aa bb cc dd ee ff 39         |DUfw........9   |
      |                                               |                |        [2]{}: box 0x58d-0x5c1 (52)
 0x580|                                       00 00 00|             ...|          size: 52 0x58d-0x591 (4)
 0x590|34                                             |4               |
@@ -764,11 +774,11 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x7d0|                  00                           |      .         |          version: 0 0x7d6-0x7d7 (1)
 0x7d0|                     00 00 00                  |       ...      |          flags: 0 0x7d7-0x7da (3)
 0x7d0|                              00 00 00 03      |          ....  |          sequence_number: 3 0x7da-0x7de (4)
-     |                                               |                |        [1]{}: box 0x7de-0x8c3 (229)
+     |                                               |                |        [1]{}: box 0x7de-0x8d3 (245)
 0x7d0|                                          00 00|              ..|          size: 245 0x7de-0x7e2 (4)
 0x7e0|00 f5                                          |..              |
 0x7e0|      74 72 61 66                              |  traf          |          type: "traf" (Track fragment) 0x7e2-0x7e6 (4)
-     |                                               |                |          boxes[0:9]: 0x7e6-0x8c3 (221)
+     |                                               |                |          boxes[0:9]: 0x7e6-0x8d3 (237)
      |                                               |                |            [0]{}: box 0x7e6-0x806 (32)
 0x7e0|                  00 00 00 20                  |      ...       |              size: 32 0x7e6-0x7ea (4)
 0x7e0|                              74 66 68 64      |          tfhd  |              type: "tfhd" (Track fragment header) 0x7ea-0x7ee (4)
@@ -883,15 +893,17 @@ $ fq -d mp4 dv dash_audio_1.m4s
      |                                               |                |              entries[0:1]: 0x8af-0x8b3 (4)
 0x8a0|                                             00|               .|                [0]: 253 offset 0x8af-0x8b3 (4)
 0x8b0|00 00 fd                                       |...             |
-     |                                               |                |            [8]{}: box 0x8b3-0x8c3 (16)
+     |                                               |                |            [8]{}: box 0x8b3-0x8d3 (32)
 0x8b0|         00 00 00 20                           |   ...          |              size: 32 0x8b3-0x8b7 (4)
 0x8b0|                     73 65 6e 63               |       senc     |              type: "senc" (Sample specific encryption data) 0x8b7-0x8bb (4)
 0x8b0|                                 00            |           .    |              version: 0 0x8bb-0x8bc (1)
 0x8b0|                                    00 00 00   |            ... |              flags: 0 0x8bc-0x8bf (3)
 0x8b0|                                             00|               .|              sample_count: 1 0x8bf-0x8c3 (4)
 0x8c0|00 00 01                                       |...             |
-     |                                               |                |              samples[0:1]:
-     |                                               |                |                [0]{}: entry
+     |                                               |                |              samples[0:1]: 0x8c3-0x8d3 (16)
+     |                                               |                |                [0]{}: entry 0x8c3-0x8d3 (16)
+0x8c0|         44 22 33 44 55 66 77 88 99 aa bb cc dd|   D"3DUfw......|                  iv: raw bits 0x8c3-0x8d3 (16)
+0x8d0|ee ff 4b                                       |..K             |
      |                                               |                |        [2]{}: box 0x8d3-0x907 (52)
 0x8d0|         00 00 00 34                           |   ...4         |          size: 52 0x8d3-0x8d7 (4)
 0x8d0|                     70 73 73 68               |       pssh     |          type: "pssh" (Protection system specific header) 0x8d7-0x8db (4)
@@ -911,9 +923,6 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x900|                                 6d 64 61 74   |           mdat |      type: "mdat" (Media data container) 0x90b-0x90f (4)
 0x900|                                             5f|               _|      data: raw bits 0x90f-0x914 (5)
 0x910|f1 3e 6a 77|                                   |.>jw|           |
-0x160|                           44 22 33 44 55 66 77|         D"3DUfw|  gap0: raw bits 0x169-0x199 (48)
-0x170|88 99 aa bb cc dd ee ff 00 44 22 33 44 55 66 77|.........D"3DUfw|
-*    |until 0x198.7 (48)                             |                |
      |                                               |                |  tracks[0:1]: 0x1d5-0x914 (1855)
      |                                               |                |    [0]{}: track 0x1d5-0x914 (1855)
      |                                               |                |      samples[0:6]: 0x1d5-0x914 (1855)
@@ -936,11 +945,6 @@ $ fq -d mp4 dv dash_audio_1.m4s
 0x910|f1 3e 6a 77|                                   |.>jw|           |
      |                                               |                |      id: 1
      |                                               |                |      data_format: "unknown"
-0x560|                                       44 22 33|             D"3|  gap1: raw bits 0x56d-0x58d (32)
-0x570|44 55 66 77 88 99 aa bb cc dd ee ff 2b 44 22 33|DUfw........+D"3|
-0x580|44 55 66 77 88 99 aa bb cc dd ee ff 39         |DUfw........9   |
-0x8c0|         44 22 33 44 55 66 77 88 99 aa bb cc dd|   D"3DUfw......|  gap2: raw bits 0x8c3-0x8d3 (16)
-0x8d0|ee ff 4b                                       |..K             |
 $ fq -d mp4 dv dash_video_1.m4s
       |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: dash_video_1.m4s (mp4) 0x0-0x1fd1 (8145)
       |                                               |                |  boxes[0:4]: 0x0-0x1fd1 (8145)

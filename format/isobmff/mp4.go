@@ -18,6 +18,7 @@ package isobmff
 import (
 	"cmp"
 	"embed"
+	"encoding/binary"
 	"fmt"
 	"slices"
 
@@ -241,6 +242,44 @@ func currentSampleDescription(n *box) *sampleDescription {
 		return nil
 	}
 	return &sb.sampleDescriptions[len(sb.sampleDescriptions)-1]
+}
+
+// findTenc finds track encryption for current box in a trak or traf, nil if not found
+func findTenc(ctx *decodeContext) *tencBox {
+	if tc := findData[*tencBox](ctx.current, "<<trak/>>tenc"); tc != nil {
+		return tc
+	}
+	tfhd := findData[*tfhdBox](ctx.current, "<<traf/tfhd")
+	if tfhd == nil {
+		return nil
+	}
+	for trak := range ctx.root.findAll("moov/trak") {
+		if tkhd := findData[*tkhdBox](trak, "tkhd"); tkhd != nil && tkhd.trackID == tfhd.trackID {
+			return findData[*tencBox](trak, ">>tenc")
+		}
+	}
+	return nil
+}
+
+// guessSencIVSize finds the iv size that makes the senc entries use all of the data, 0 if none does
+func guessSencIVSize(bs []byte, sampleCount uint64, hasSubSamples bool) int {
+	for _, ivSize := range []int{8, 16} {
+		pos := 0
+		for i := uint64(0); i < sampleCount && pos <= len(bs); i++ {
+			pos += ivSize
+			if hasSubSamples {
+				if pos+2 > len(bs) {
+					pos = len(bs) + 1
+					break
+				}
+				pos += 2 + int(binary.BigEndian.Uint16(bs[pos:]))*6
+			}
+		}
+		if pos == len(bs) {
+			return ivSize
+		}
+	}
+	return 0
 }
 
 func findMajorBrand(root *box) string {
