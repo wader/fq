@@ -46,6 +46,8 @@ func DecodeFnForSchema(s schema.SimplifiedSchema) (DecodeFn, error) {
 		return decodeUnionFn(s)
 	case schema.MAP:
 		return decodeMapFn(s)
+	case schema.NAMED:
+		return decodeNamedFn(s)
 	default:
 		return nil, fmt.Errorf("unknown type: %s", s.Type)
 	}

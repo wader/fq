@@ -1,0 +1,20 @@
+# fastavro, a.b.Node record with an enum used by name and a union with itself
+$ fq '.blocks | dv' named.avro
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.blocks[0:1]: 0x125-0x13d (24)
+     |                                               |                |  [0]{}: block 0x125-0x13d (24)
+0x120|               02                              |     .          |    count: 1 0x125-0x126 (1)
+0x120|                  0c                           |      .         |    size: 6 0x126-0x127 (1)
+     |                                               |                |    data[0:1]: 0x127-0x12d (6)
+     |                                               |                |      [0]{}: datum 0x127-0x12d (6)
+0x120|                     00                        |       .        |        color: "RED" (0) 0x127-0x128 (1)
+0x120|                        02                     |        .       |        other: "GREEN" (1) 0x128-0x129 (1)
+     |                                               |                |        next{}: 0x129-0x12d (4)
+0x120|                           02                  |         .      |          type: 1 0x129-0x12a (1)
+     |                                               |                |          value{}: 0x12a-0x12d (3)
+0x120|                              02               |          .     |            color: "GREEN" (1) 0x12a-0x12b (1)
+0x120|                                 00            |           .    |            other: "RED" (0) 0x12b-0x12c (1)
+     |                                               |                |            next{}: 0x12c-0x12d (1)
+0x120|                                    00         |            .   |              type: 0 0x12c-0x12d (1)
+     |                                               |                |              value: null
+0x120|                                       30 31 32|             012|    sync: raw bits (valid) 0x12d-0x13d (16)
+0x130|33 34 35 36 37 38 39 61 62 63 64 65 66|        |3456789abcdef|  |
