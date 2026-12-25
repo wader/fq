@@ -1,0 +1,21 @@
+/rows.json:
+[[1,2],[3,null]]
+/user.json:
+{"id":7,"tags":null}
+# encoding a value should not change it
+$ fq -c 'to_csv, (map(.[0]) | add), .' rows.json
+"1,2\n3,\n"
+4
+[[1,2],[3,null]]
+$ fq -c 'to_urlquery, to_xml, to_yaml, to_toml, .' user.json
+"id=7&tags="
+"<doc><id>7</id><tags></tags></doc>"
+"id: 7\ntags: null\n"
+"id = 7\n"
+{"id":7,"tags":null}
+$ fq -nc '{host: "a", query: {b: 1}} | to_url, .'
+"//a?b=1"
+{"host":"a","query":{"b":1}}
+# a decode value inside it should still be a decode value
+$ fq -c '{user: .} | (to_yaml, to_toml | empty), (.user | tobytes | tostring)' user.json
+"{\"id\":7,\"tags\":null}\n"
