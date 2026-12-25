@@ -1,0 +1,43 @@
+# ffmpeg -f lavfi -i testsrc=size=64x64 -c:v libvpx -f webm -t 50ms -fflags +bitexact -flags:v +bitexact vp8.webm
+$ fq 'format, (.elements[0] | d)' vp8.webm
+"matroska"
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.elements[0]{}: element
+0x00|1a 45 df a3                                    |.E..            |  id: "ebml" (0x1a45dfa3)
+    |                                               |                |  type: "master"
+0x00|            9f                                 |    .           |  size: 31
+    |                                               |                |  elements[0:7]:
+    |                                               |                |    [0]{}: element
+0x00|               42 86                           |     B.         |      id: "ebml_version" (0x4286) (EBML Version)
+    |                                               |                |      type: "uinteger"
+0x00|                     81                        |       .        |      size: 1
+0x00|                        01                     |        .       |      value: 1
+    |                                               |                |    [1]{}: element
+0x00|                           42 f7               |         B.     |      id: "ebml_read_version" (0x42f7) (Minimum EBML reader version)
+    |                                               |                |      type: "uinteger"
+0x00|                                 81            |           .    |      size: 1
+0x00|                                    01         |            .   |      value: 1
+    |                                               |                |    [2]{}: element
+0x00|                                       42 f2   |             B. |      id: "ebml_max_id_length" (0x42f2) (Maximum id length)
+    |                                               |                |      type: "uinteger"
+0x00|                                             81|               .|      size: 1
+0x10|04                                             |.               |      value: 4
+    |                                               |                |    [3]{}: element
+0x10|   42 f3                                       | B.             |      id: "ebml_max_size_length" (0x42f3) (Maximum length of encoded size)
+    |                                               |                |      type: "uinteger"
+0x10|         81                                    |   .            |      size: 1
+0x10|            08                                 |    .           |      value: 8
+    |                                               |                |    [4]{}: element
+0x10|               42 82                           |     B.         |      id: "doc_type" (0x4282) (Document content type)
+    |                                               |                |      type: "string"
+0x10|                     84                        |       .        |      size: 4
+0x10|                        77 65 62 6d            |        webm    |      value: "webm"
+    |                                               |                |    [5]{}: element
+0x10|                                    42 87      |            B.  |      id: "doc_type_version" (0x4287) (Document type version)
+    |                                               |                |      type: "uinteger"
+0x10|                                          81   |              . |      size: 1
+0x10|                                             02|               .|      value: 2
+    |                                               |                |    [6]{}: element
+0x20|42 85                                          |B.              |      id: "doc_type_read_version" (0x4285) (Minimum document reader version)
+    |                                               |                |      type: "uinteger"
+0x20|      81                                       |  .             |      size: 1
+0x20|         02                                    |   .            |      value: 2
