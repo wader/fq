@@ -316,7 +316,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x002b0|               00                              |     .          |                        length: 0 0x2b5-0x2b6 (1)
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x002b0|                  00 ff                        |      ..        |                  type: 255 0x2b6-0x2b8 (2)
-0x002b0|                        00 01                  |        ..      |                  class: "in" (1) (Internet) 0x2b8-0x2ba (2)
+0x002b0|                        00                     |        .       |                  unicast_response: false 0x2b8-0x2b8.1 (0.1)
+0x002b0|                        00 01                  |        ..      |                  class: "in" (1) (Internet) 0x2b8.1-0x2ba (1.7)
        |                                               |                |                [1]{}: question 0x2ba-0x2cb (17)
        |                                               |                |                  name{}: 0x2ba-0x2c7 (13)
        |                                               |                |                    labels[0:3]: 0x2ba-0x2c7 (13)
@@ -330,7 +331,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x002c0|                  00                           |      .         |                        length: 0 0x2c6-0x2c7 (1)
        |                                               |                |                    value: "linux.local"
 0x002c0|                     00 ff                     |       ..       |                  type: 255 0x2c7-0x2c9 (2)
-0x002c0|                           00 01               |         ..     |                  class: "in" (1) (Internet) 0x2c9-0x2cb (2)
+0x002c0|                           00                  |         .      |                  unicast_response: false 0x2c9-0x2c9.1 (0.1)
+0x002c0|                           00 01               |         ..     |                  class: "in" (1) (Internet) 0x2c9.1-0x2cb (1.7)
        |                                               |                |              nameservers[0:2]: 0x26c-0x2f5 (137)
        |                                               |                |                [0]{}: nameserver 0x2ba-0x2e7 (45)
        |                                               |                |                  name{}: 0x2ba-0x2cd (19)
@@ -348,7 +350,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x002c0|                  00                           |      .         |                        length: 0 0x2c6-0x2c7 (1)
        |                                               |                |                    value: "linux.local"
 0x002c0|                                       00 1c   |             .. |                  type: "aaaa" (28) 0x2cd-0x2cf (2)
-0x002c0|                                             00|               .|                  class: "in" (1) (Internet) 0x2cf-0x2d1 (2)
+0x002c0|                                             00|               .|                  cache_flush: false 0x2cf-0x2cf.1 (0.1)
+0x002c0|                                             00|               .|                  class: "in" (1) (Internet) 0x2cf.1-0x2d1 (1.7)
 0x002d0|01                                             |.               |
 0x002d0|   00 00 00 78                                 | ...x           |                  ttl: 120 0x2d1-0x2d5 (4)
 0x002d0|               00 10                           |     ..         |                  rdlength: 16 0x2d5-0x2d7 (2)
@@ -480,7 +483,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x002c0|                  00                           |      .         |                        length: 0 0x2c6-0x2c7 (1)
        |                                               |                |                    value: "linux.local"
 0x002e0|                           00 0c               |         ..     |                  type: "ptr" (12) 0x2e9-0x2eb (2)
-0x002e0|                                 00 01         |           ..   |                  class: "in" (1) (Internet) 0x2eb-0x2ed (2)
+0x002e0|                                 00            |           .    |                  cache_flush: false 0x2eb-0x2eb.1 (0.1)
+0x002e0|                                 00 01         |           ..   |                  class: "in" (1) (Internet) 0x2eb.1-0x2ed (1.7)
 0x002e0|                                       00 00 00|             ...|                  ttl: 120 0x2ed-0x2f1 (4)
 0x002f0|78                                             |x               |
 0x002f0|   00 02                                       | ..             |                  rdlength: 2 0x2f1-0x2f3 (2)
@@ -545,7 +549,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00350|                                 00            |           .    |                        length: 0 0x35b-0x35c (1)
        |                                               |                |                    value: "linux.local"
 0x00350|                                    00 0d      |            ..  |                  type: "hinfo" (13) 0x35c-0x35e (2)
-0x00350|                                          80 01|              ..|                  class: "unassigned" (32769) (Unassigned) 0x35e-0x360 (2)
+0x00350|                                          80   |              . |                  cache_flush: true 0x35e-0x35e.1 (0.1)
+0x00350|                                          80 01|              ..|                  class: "in" (1) (Internet) 0x35e.1-0x360 (1.7)
 0x00360|00 00 00 78                                    |...x            |                  ttl: 120 0x360-0x364 (4)
 0x00360|            00 0b                              |    ..          |                  rdlength: 11 0x364-0x366 (2)
 0x00360|                  04 49 36 38 36 05 4c 49 4e 55|      .I686.LINU|                  rdata: "\x04I686\x05LINUX" 0x366-0x371 (11)
@@ -566,10 +571,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00350|                                 00            |           .    |                        length: 0 0x35b-0x35c (1)
        |                                               |                |                    value: "linux.local"
 0x00370|         00 1c                                 |   ..           |                  type: "aaaa" (28) 0x373-0x375 (2)
-0x00370|               80 01                           |     ..         |                  class: "unassigned" (32769) (Unassigned) 0x375-0x377 (2)
+0x00370|               80                              |     .          |                  cache_flush: true 0x375-0x375.1 (0.1)
+0x00370|               80 01                           |     ..         |                  class: "in" (1) (Internet) 0x375.1-0x377 (1.7)
 0x00370|                     00 00 00 78               |       ...x     |                  ttl: 120 0x377-0x37b (4)
 0x00370|                                 00 10         |           ..   |                  rdlength: 16 0x37b-0x37d (2)
-0x00370|                                       20 01 06|              ..|                  rdata: " \x01\x06�\x10-\x00\x00��\x17�\x19��;" 0x37d-0x38d (16)
+0x00370|                                       20 01 06|              ..|                  address: "2001:6f8:102d:0:a9d2:1782:1995:b63b" 0x37d-0x38d (16)
 0x00380|f8 10 2d 00 00 a9 d2 17 82 19 95 b6 3b         |..-.........;   |
        |                                               |                |                [2]{}: answer 0x34f-0x3a9 (90)
        |                                               |                |                  name{}: 0x34f-0x38f (64)
@@ -588,10 +594,11 @@ $ fq -d pcap dv ipv6_http.pcap
        |                                               |                |                    value: "linux.local"
 0x00380|                                             00|               .|                  type: "aaaa" (28) 0x38f-0x391 (2)
 0x00390|1c                                             |.               |
-0x00390|   80 01                                       | ..             |                  class: "unassigned" (32769) (Unassigned) 0x391-0x393 (2)
+0x00390|   80                                          | .              |                  cache_flush: true 0x391-0x391.1 (0.1)
+0x00390|   80 01                                       | ..             |                  class: "in" (1) (Internet) 0x391.1-0x393 (1.7)
 0x00390|         00 00 00 78                           |   ...x         |                  ttl: 120 0x393-0x397 (4)
 0x00390|                     00 10                     |       ..       |                  rdlength: 16 0x397-0x399 (2)
-0x00390|                           20 01 06 f8 10 2d 00|          ....-.|                  rdata: " \x01\x06�\x10-\x00\x00\x02�\t�����" 0x399-0x3a9 (16)
+0x00390|                           20 01 06 f8 10 2d 00|          ....-.|                  address: "2001:6f8:102d:0:2d0:9ff:fee3:e8de" 0x399-0x3a9 (16)
 0x003a0|00 02 d0 09 ff fe e3 e8 de                     |.........       |
        |                                               |                |                [3]{}: answer 0x34f-0x3c5 (118)
        |                                               |                |                  name{}: 0x34f-0x3ab (92)
@@ -609,11 +616,12 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00350|                                 00            |           .    |                        length: 0 0x35b-0x35c (1)
        |                                               |                |                    value: "linux.local"
 0x003a0|                                 00 1c         |           ..   |                  type: "aaaa" (28) 0x3ab-0x3ad (2)
-0x003a0|                                       80 01   |             .. |                  class: "unassigned" (32769) (Unassigned) 0x3ad-0x3af (2)
+0x003a0|                                       80      |             .  |                  cache_flush: true 0x3ad-0x3ad.1 (0.1)
+0x003a0|                                       80 01   |             .. |                  class: "in" (1) (Internet) 0x3ad.1-0x3af (1.7)
 0x003a0|                                             00|               .|                  ttl: 120 0x3af-0x3b3 (4)
 0x003b0|00 00 78                                       |..x             |
 0x003b0|         00 10                                 |   ..           |                  rdlength: 16 0x3b3-0x3b5 (2)
-0x003b0|               20 01 06 f8 10 2d 00 00 10 33 0c|      ....-...3.|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x3b5-0x3c5 (16)
+0x003b0|               20 01 06 f8 10 2d 00 00 10 33 0c|      ....-...3.|                  address: "2001:6f8:102d:0:1033:c4c:7e57:b19e" 0x3b5-0x3c5 (16)
 0x003c0|4c 7e 57 b1 9e                                 |L~W..           |
        |                                               |                |              nameservers[0:0]:
        |                                               |                |              additionals[0:0]:
@@ -771,7 +779,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00460|                        00                     |        .       |                        length: 0 0x468-0x469 (1)
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x00460|                           00 ff               |         ..     |                  type: 255 0x469-0x46b (2)
-0x00460|                                 00 01         |           ..   |                  class: "in" (1) (Internet) 0x46b-0x46d (2)
+0x00460|                                 00            |           .    |                  unicast_response: false 0x46b-0x46b.1 (0.1)
+0x00460|                                 00 01         |           ..   |                  class: "in" (1) (Internet) 0x46b.1-0x46d (1.7)
        |                                               |                |                [1]{}: question 0x46d-0x47e (17)
        |                                               |                |                  name{}: 0x46d-0x47a (13)
        |                                               |                |                    labels[0:3]: 0x46d-0x47a (13)
@@ -786,7 +795,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00470|                           00                  |         .      |                        length: 0 0x479-0x47a (1)
        |                                               |                |                    value: "linux.local"
 0x00470|                              00 ff            |          ..    |                  type: 255 0x47a-0x47c (2)
-0x00470|                                    00 01      |            ..  |                  class: "in" (1) (Internet) 0x47c-0x47e (2)
+0x00470|                                    00         |            .   |                  unicast_response: false 0x47c-0x47c.1 (0.1)
+0x00470|                                    00 01      |            ..  |                  class: "in" (1) (Internet) 0x47c.1-0x47e (1.7)
        |                                               |                |              nameservers[0:2]: 0x41f-0x4a8 (137)
        |                                               |                |                [0]{}: nameserver 0x46d-0x49a (45)
        |                                               |                |                  name{}: 0x46d-0x480 (19)
@@ -805,7 +815,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00470|                           00                  |         .      |                        length: 0 0x479-0x47a (1)
        |                                               |                |                    value: "linux.local"
 0x00480|00 1c                                          |..              |                  type: "aaaa" (28) 0x480-0x482 (2)
-0x00480|      00 01                                    |  ..            |                  class: "in" (1) (Internet) 0x482-0x484 (2)
+0x00480|      00                                       |  .             |                  cache_flush: false 0x482-0x482.1 (0.1)
+0x00480|      00 01                                    |  ..            |                  class: "in" (1) (Internet) 0x482.1-0x484 (1.7)
 0x00480|            00 00 00 78                        |    ...x        |                  ttl: 120 0x484-0x488 (4)
 0x00480|                        00 10                  |        ..      |                  rdlength: 16 0x488-0x48a (2)
 0x00480|                              20 01 06 f8 10 2d|           ....-|                  address: "2001:6f8:102d:0:999:39d7:ce98:6e1" 0x48a-0x49a (16)
@@ -937,7 +948,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00470|                           00                  |         .      |                        length: 0 0x479-0x47a (1)
        |                                               |                |                    value: "linux.local"
 0x00490|                                    00 0c      |            ..  |                  type: "ptr" (12) 0x49c-0x49e (2)
-0x00490|                                          00 01|              ..|                  class: "in" (1) (Internet) 0x49e-0x4a0 (2)
+0x00490|                                          00   |              . |                  cache_flush: false 0x49e-0x49e.1 (0.1)
+0x00490|                                          00 01|              ..|                  class: "in" (1) (Internet) 0x49e.1-0x4a0 (1.7)
 0x004a0|00 00 00 78                                    |...x            |                  ttl: 120 0x4a0-0x4a4 (4)
 0x004a0|            00 02                              |    ..          |                  rdlength: 2 0x4a4-0x4a6 (2)
        |                                               |                |              answers[0:0]:
@@ -1094,7 +1106,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00540|                                 00            |           .    |                        length: 0 0x54b-0x54c (1)
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x00540|                                    00 ff      |            ..  |                  type: 255 0x54c-0x54e (2)
-0x00540|                                          00 01|              ..|                  class: "in" (1) (Internet) 0x54e-0x550 (2)
+0x00540|                                          00   |              . |                  unicast_response: false 0x54e-0x54e.1 (0.1)
+0x00540|                                          00 01|              ..|                  class: "in" (1) (Internet) 0x54e.1-0x550 (1.7)
        |                                               |                |                [1]{}: question 0x550-0x561 (17)
        |                                               |                |                  name{}: 0x550-0x55d (13)
        |                                               |                |                    labels[0:3]: 0x550-0x55d (13)
@@ -1108,7 +1121,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00550|                                    00         |            .   |                        length: 0 0x55c-0x55d (1)
        |                                               |                |                    value: "linux.local"
 0x00550|                                       00 ff   |             .. |                  type: 255 0x55d-0x55f (2)
-0x00550|                                             00|               .|                  class: "in" (1) (Internet) 0x55f-0x561 (2)
+0x00550|                                             00|               .|                  unicast_response: false 0x55f-0x55f.1 (0.1)
+0x00550|                                             00|               .|                  class: "in" (1) (Internet) 0x55f.1-0x561 (1.7)
 0x00560|01                                             |.               |
        |                                               |                |              nameservers[0:2]: 0x502-0x58b (137)
        |                                               |                |                [0]{}: nameserver 0x550-0x57d (45)
@@ -1127,7 +1141,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00550|                                    00         |            .   |                        length: 0 0x55c-0x55d (1)
        |                                               |                |                    value: "linux.local"
 0x00560|         00 1c                                 |   ..           |                  type: "aaaa" (28) 0x563-0x565 (2)
-0x00560|               00 01                           |     ..         |                  class: "in" (1) (Internet) 0x565-0x567 (2)
+0x00560|               00                              |     .          |                  cache_flush: false 0x565-0x565.1 (0.1)
+0x00560|               00 01                           |     ..         |                  class: "in" (1) (Internet) 0x565.1-0x567 (1.7)
 0x00560|                     00 00 00 78               |       ...x     |                  ttl: 120 0x567-0x56b (4)
 0x00560|                                 00 10         |           ..   |                  rdlength: 16 0x56b-0x56d (2)
 0x00560|                                       20 01 06|              ..|                  address: "2001:6f8:102d:0:999:39d7:ce98:6e1" 0x56d-0x57d (16)
@@ -1259,7 +1274,8 @@ $ fq -d pcap dv ipv6_http.pcap
        |                                               |                |                    value: "linux.local"
 0x00570|                                             00|               .|                  type: "ptr" (12) 0x57f-0x581 (2)
 0x00580|0c                                             |.               |
-0x00580|   00 01                                       | ..             |                  class: "in" (1) (Internet) 0x581-0x583 (2)
+0x00580|   00                                          | .              |                  cache_flush: false 0x581-0x581.1 (0.1)
+0x00580|   00 01                                       | ..             |                  class: "in" (1) (Internet) 0x581.1-0x583 (1.7)
 0x00580|         00 00 00 78                           |   ...x         |                  ttl: 120 0x583-0x587 (4)
 0x00580|                     00 02                     |       ..       |                  rdlength: 2 0x587-0x589 (2)
        |                                               |                |              answers[0:0]:
@@ -1324,7 +1340,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x005f0|   00                                          | .              |                        length: 0 0x5f1-0x5f2 (1)
        |                                               |                |                    value: "linux.local"
 0x005f0|      00 0d                                    |  ..            |                  type: "hinfo" (13) 0x5f2-0x5f4 (2)
-0x005f0|            80 01                              |    ..          |                  class: "unassigned" (32769) (Unassigned) 0x5f4-0x5f6 (2)
+0x005f0|            80                                 |    .           |                  cache_flush: true 0x5f4-0x5f4.1 (0.1)
+0x005f0|            80 01                              |    ..          |                  class: "in" (1) (Internet) 0x5f4.1-0x5f6 (1.7)
 0x005f0|                  00 00 00 78                  |      ...x      |                  ttl: 120 0x5f6-0x5fa (4)
 0x005f0|                              00 0b            |          ..    |                  rdlength: 11 0x5fa-0x5fc (2)
 0x005f0|                                    04 49 36 38|            .I68|                  rdata: "\x04I686\x05LINUX" 0x5fc-0x607 (11)
@@ -1346,11 +1363,12 @@ $ fq -d pcap dv ipv6_http.pcap
 0x005f0|   00                                          | .              |                        length: 0 0x5f1-0x5f2 (1)
        |                                               |                |                    value: "linux.local"
 0x00600|                           00 1c               |         ..     |                  type: "aaaa" (28) 0x609-0x60b (2)
-0x00600|                                 80 01         |           ..   |                  class: "unassigned" (32769) (Unassigned) 0x60b-0x60d (2)
+0x00600|                                 80            |           .    |                  cache_flush: true 0x60b-0x60b.1 (0.1)
+0x00600|                                 80 01         |           ..   |                  class: "in" (1) (Internet) 0x60b.1-0x60d (1.7)
 0x00600|                                       00 00 00|             ...|                  ttl: 120 0x60d-0x611 (4)
 0x00610|78                                             |x               |
 0x00610|   00 10                                       | ..             |                  rdlength: 16 0x611-0x613 (2)
-0x00610|         20 01 06 f8 10 2d 00 00 a9 d2 17 82 19|    ....-.......|                  rdata: " \x01\x06�\x10-\x00\x00��\x17�\x19��;" 0x613-0x623 (16)
+0x00610|         20 01 06 f8 10 2d 00 00 a9 d2 17 82 19|    ....-.......|                  address: "2001:6f8:102d:0:a9d2:1782:1995:b63b" 0x613-0x623 (16)
 0x00620|95 b6 3b                                       |..;             |
        |                                               |                |                [2]{}: answer 0x5e5-0x63f (90)
        |                                               |                |                  name{}: 0x5e5-0x625 (64)
@@ -1369,10 +1387,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x005f0|   00                                          | .              |                        length: 0 0x5f1-0x5f2 (1)
        |                                               |                |                    value: "linux.local"
 0x00620|               00 1c                           |     ..         |                  type: "aaaa" (28) 0x625-0x627 (2)
-0x00620|                     80 01                     |       ..       |                  class: "unassigned" (32769) (Unassigned) 0x627-0x629 (2)
+0x00620|                     80                        |       .        |                  cache_flush: true 0x627-0x627.1 (0.1)
+0x00620|                     80 01                     |       ..       |                  class: "in" (1) (Internet) 0x627.1-0x629 (1.7)
 0x00620|                           00 00 00 78         |         ...x   |                  ttl: 120 0x629-0x62d (4)
 0x00620|                                       00 10   |             .. |                  rdlength: 16 0x62d-0x62f (2)
-0x00620|                                             20|                |                  rdata: " \x01\x06�\x10-\x00\x00\x02�\t�����" 0x62f-0x63f (16)
+0x00620|                                             20|                |                  address: "2001:6f8:102d:0:2d0:9ff:fee3:e8de" 0x62f-0x63f (16)
 0x00630|01 06 f8 10 2d 00 00 02 d0 09 ff fe e3 e8 de   |....-.......... |
        |                                               |                |                [3]{}: answer 0x5e5-0x65b (118)
        |                                               |                |                  name{}: 0x5e5-0x641 (92)
@@ -1392,10 +1411,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x005f0|   00                                          | .              |                        length: 0 0x5f1-0x5f2 (1)
        |                                               |                |                    value: "linux.local"
 0x00640|   00 1c                                       | ..             |                  type: "aaaa" (28) 0x641-0x643 (2)
-0x00640|         80 01                                 |   ..           |                  class: "unassigned" (32769) (Unassigned) 0x643-0x645 (2)
+0x00640|         80                                    |   .            |                  cache_flush: true 0x643-0x643.1 (0.1)
+0x00640|         80 01                                 |   ..           |                  class: "in" (1) (Internet) 0x643.1-0x645 (1.7)
 0x00640|               00 00 00 78                     |     ...x       |                  ttl: 120 0x645-0x649 (4)
 0x00640|                           00 10               |         ..     |                  rdlength: 16 0x649-0x64b (2)
-0x00640|                                 20 01 06 f8 10|            ....|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x64b-0x65b (16)
+0x00640|                                 20 01 06 f8 10|            ....|                  address: "2001:6f8:102d:0:1033:c4c:7e57:b19e" 0x64b-0x65b (16)
 0x00650|2d 00 00 10 33 0c 4c 7e 57 b1 9e               |-...3.L~W..     |
        |                                               |                |              nameservers[0:0]:
        |                                               |                |              additionals[0:0]:
@@ -1555,7 +1575,8 @@ $ fq -d pcap dv ipv6_http.pcap
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x006f0|                                             00|               .|                  type: "ptr" (12) 0x6ff-0x701 (2)
 0x00700|0c                                             |.               |
-0x00700|   80 01                                       | ..             |                  class: "unassigned" (32769) (Unassigned) 0x701-0x703 (2)
+0x00700|   80                                          | .              |                  cache_flush: true 0x701-0x701.1 (0.1)
+0x00700|   80 01                                       | ..             |                  class: "in" (1) (Internet) 0x701.1-0x703 (1.7)
 0x00700|         00 00 00 78                           |   ...x         |                  ttl: 120 0x703-0x707 (4)
 0x00700|                     00 0d                     |       ..       |                  rdlength: 13 0x707-0x709 (2)
        |                                               |                |                  ptr{}: 0x709-0x716 (13)
@@ -1585,10 +1606,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00710|               00                              |     .          |                        length: 0 0x715-0x716 (1)
        |                                               |                |                    value: "linux.local"
 0x00710|                        00 1c                  |        ..      |                  type: "aaaa" (28) 0x718-0x71a (2)
-0x00710|                              80 01            |          ..    |                  class: "unassigned" (32769) (Unassigned) 0x71a-0x71c (2)
+0x00710|                              80               |          .     |                  cache_flush: true 0x71a-0x71a.1 (0.1)
+0x00710|                              80 01            |          ..    |                  class: "in" (1) (Internet) 0x71a.1-0x71c (1.7)
 0x00710|                                    00 00 00 78|            ...x|                  ttl: 120 0x71c-0x720 (4)
 0x00720|00 10                                          |..              |                  rdlength: 16 0x720-0x722 (2)
-0x00720|      20 01 06 f8 10 2d 00 00 09 99 39 d7 ce 98|   ....-....9...|                  rdata: " \x01\x06�\x10-\x00\x00\t�9�Θ\x06�" 0x722-0x732 (16)
+0x00720|      20 01 06 f8 10 2d 00 00 09 99 39 d7 ce 98|   ....-....9...|                  address: "2001:6f8:102d:0:999:39d7:ce98:6e1" 0x722-0x732 (16)
 0x00730|06 e1                                          |..              |
        |                                               |                |              nameservers[0:0]:
        |                                               |                |              additionals[0:0]:
@@ -1745,7 +1767,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x007d0|               00                              |     .          |                        length: 0 0x7d5-0x7d6 (1)
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x007d0|                  00 0c                        |      ..        |                  type: "ptr" (12) 0x7d6-0x7d8 (2)
-0x007d0|                        80 01                  |        ..      |                  class: "unassigned" (32769) (Unassigned) 0x7d8-0x7da (2)
+0x007d0|                        80                     |        .       |                  cache_flush: true 0x7d8-0x7d8.1 (0.1)
+0x007d0|                        80 01                  |        ..      |                  class: "in" (1) (Internet) 0x7d8.1-0x7da (1.7)
 0x007d0|                              00 00 00 78      |          ...x  |                  ttl: 120 0x7da-0x7de (4)
 0x007d0|                                          00 0d|              ..|                  rdlength: 13 0x7de-0x7e0 (2)
        |                                               |                |                  ptr{}: 0x7e0-0x7ed (13)
@@ -1776,10 +1799,11 @@ $ fq -d pcap dv ipv6_http.pcap
        |                                               |                |                    value: "linux.local"
 0x007e0|                                             00|               .|                  type: "aaaa" (28) 0x7ef-0x7f1 (2)
 0x007f0|1c                                             |.               |
-0x007f0|   80 01                                       | ..             |                  class: "unassigned" (32769) (Unassigned) 0x7f1-0x7f3 (2)
+0x007f0|   80                                          | .              |                  cache_flush: true 0x7f1-0x7f1.1 (0.1)
+0x007f0|   80 01                                       | ..             |                  class: "in" (1) (Internet) 0x7f1.1-0x7f3 (1.7)
 0x007f0|         00 00 00 78                           |   ...x         |                  ttl: 120 0x7f3-0x7f7 (4)
 0x007f0|                     00 10                     |       ..       |                  rdlength: 16 0x7f7-0x7f9 (2)
-0x007f0|                           20 01 06 f8 10 2d 00|          ....-.|                  rdata: " \x01\x06�\x10-\x00\x00\t�9�Θ\x06�" 0x7f9-0x809 (16)
+0x007f0|                           20 01 06 f8 10 2d 00|          ....-.|                  address: "2001:6f8:102d:0:999:39d7:ce98:6e1" 0x7f9-0x809 (16)
 0x00800|00 09 99 39 d7 ce 98 06 e1                     |...9.....       |
        |                                               |                |                [2]{}: answer 0x7e0-0x825 (69)
        |                                               |                |                  name{}: 0x7e0-0x80b (43)
@@ -1797,11 +1821,12 @@ $ fq -d pcap dv ipv6_http.pcap
 0x007e0|                                    00         |            .   |                        length: 0 0x7ec-0x7ed (1)
        |                                               |                |                    value: "linux.local"
 0x00800|                                 00 1c         |           ..   |                  type: "aaaa" (28) 0x80b-0x80d (2)
-0x00800|                                       80 01   |             .. |                  class: "unassigned" (32769) (Unassigned) 0x80d-0x80f (2)
+0x00800|                                       80      |             .  |                  cache_flush: true 0x80d-0x80d.1 (0.1)
+0x00800|                                       80 01   |             .. |                  class: "in" (1) (Internet) 0x80d.1-0x80f (1.7)
 0x00800|                                             00|               .|                  ttl: 120 0x80f-0x813 (4)
 0x00810|00 00 78                                       |..x             |
 0x00810|         00 10                                 |   ..           |                  rdlength: 16 0x813-0x815 (2)
-0x00810|               20 01 06 f8 10 2d 00 00 a9 d2 17|      ....-.....|                  rdata: " \x01\x06�\x10-\x00\x00��\x17�\x19��;" 0x815-0x825 (16)
+0x00810|               20 01 06 f8 10 2d 00 00 a9 d2 17|      ....-.....|                  address: "2001:6f8:102d:0:a9d2:1782:1995:b63b" 0x815-0x825 (16)
 0x00820|82 19 95 b6 3b                                 |....;           |
        |                                               |                |                [3]{}: answer 0x7e0-0x841 (97)
        |                                               |                |                  name{}: 0x7e0-0x827 (71)
@@ -1819,11 +1844,12 @@ $ fq -d pcap dv ipv6_http.pcap
 0x007e0|                                    00         |            .   |                        length: 0 0x7ec-0x7ed (1)
        |                                               |                |                    value: "linux.local"
 0x00820|                     00 1c                     |       ..       |                  type: "aaaa" (28) 0x827-0x829 (2)
-0x00820|                           80 01               |         ..     |                  class: "unassigned" (32769) (Unassigned) 0x829-0x82b (2)
+0x00820|                           80                  |         .      |                  cache_flush: true 0x829-0x829.1 (0.1)
+0x00820|                           80 01               |         ..     |                  class: "in" (1) (Internet) 0x829.1-0x82b (1.7)
 0x00820|                                 00 00 00 78   |           ...x |                  ttl: 120 0x82b-0x82f (4)
 0x00820|                                             00|               .|                  rdlength: 16 0x82f-0x831 (2)
 0x00830|10                                             |.               |
-0x00830|   20 01 06 f8 10 2d 00 00 02 d0 09 ff fe e3 e8|  ....-.........|                  rdata: " \x01\x06�\x10-\x00\x00\x02�\t�����" 0x831-0x841 (16)
+0x00830|   20 01 06 f8 10 2d 00 00 02 d0 09 ff fe e3 e8|  ....-.........|                  address: "2001:6f8:102d:0:2d0:9ff:fee3:e8de" 0x831-0x841 (16)
 0x00840|de                                             |.               |
        |                                               |                |                [4]{}: answer 0x7e0-0x85d (125)
        |                                               |                |                  name{}: 0x7e0-0x843 (99)
@@ -1841,10 +1867,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x007e0|                                    00         |            .   |                        length: 0 0x7ec-0x7ed (1)
        |                                               |                |                    value: "linux.local"
 0x00840|         00 1c                                 |   ..           |                  type: "aaaa" (28) 0x843-0x845 (2)
-0x00840|               80 01                           |     ..         |                  class: "unassigned" (32769) (Unassigned) 0x845-0x847 (2)
+0x00840|               80                              |     .          |                  cache_flush: true 0x845-0x845.1 (0.1)
+0x00840|               80 01                           |     ..         |                  class: "in" (1) (Internet) 0x845.1-0x847 (1.7)
 0x00840|                     00 00 00 78               |       ...x     |                  ttl: 120 0x847-0x84b (4)
 0x00840|                                 00 10         |           ..   |                  rdlength: 16 0x84b-0x84d (2)
-0x00840|                                       20 01 06|              ..|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x84d-0x85d (16)
+0x00840|                                       20 01 06|              ..|                  address: "2001:6f8:102d:0:1033:c4c:7e57:b19e" 0x84d-0x85d (16)
 0x00850|f8 10 2d 00 00 10 33 0c 4c 7e 57 b1 9e         |..-...3.L~W..   |
        |                                               |                |              nameservers[0:0]:
        |                                               |                |              additionals[0:0]:
@@ -2004,7 +2031,8 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00900|00                                             |.               |                        length: 0 0x900-0x901 (1)
        |                                               |                |                    value: "1.e.6.0.8.9.e.c.7.d.9.3.9.9.9.0.0.0.0.0.d.2.0.1.8.f.6.0.1.0.0.2.ip6.arpa"
 0x00900|   00 0c                                       | ..             |                  type: "ptr" (12) 0x901-0x903 (2)
-0x00900|         80 01                                 |   ..           |                  class: "unassigned" (32769) (Unassigned) 0x903-0x905 (2)
+0x00900|         80                                    |   .            |                  cache_flush: true 0x903-0x903.1 (0.1)
+0x00900|         80 01                                 |   ..           |                  class: "in" (1) (Internet) 0x903.1-0x905 (1.7)
 0x00900|               00 00 00 78                     |     ...x       |                  ttl: 120 0x905-0x909 (4)
 0x00900|                           00 0d               |         ..     |                  rdlength: 13 0x909-0x90b (2)
        |                                               |                |                  ptr{}: 0x90b-0x918 (13)
@@ -2036,11 +2064,12 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00910|                     00                        |       .        |                        length: 0 0x917-0x918 (1)
        |                                               |                |                    value: "linux.local"
 0x00910|                              00 1c            |          ..    |                  type: "aaaa" (28) 0x91a-0x91c (2)
-0x00910|                                    80 01      |            ..  |                  class: "unassigned" (32769) (Unassigned) 0x91c-0x91e (2)
+0x00910|                                    80         |            .   |                  cache_flush: true 0x91c-0x91c.1 (0.1)
+0x00910|                                    80 01      |            ..  |                  class: "in" (1) (Internet) 0x91c.1-0x91e (1.7)
 0x00910|                                          00 00|              ..|                  ttl: 120 0x91e-0x922 (4)
 0x00920|00 78                                          |.x              |
 0x00920|      00 10                                    |  ..            |                  rdlength: 16 0x922-0x924 (2)
-0x00920|            20 01 06 f8 10 2d 00 00 09 99 39 d7|     ....-....9.|                  rdata: " \x01\x06�\x10-\x00\x00\t�9�Θ\x06�" 0x924-0x934 (16)
+0x00920|            20 01 06 f8 10 2d 00 00 09 99 39 d7|     ....-....9.|                  address: "2001:6f8:102d:0:999:39d7:ce98:6e1" 0x924-0x934 (16)
 0x00930|ce 98 06 e1                                    |....            |
        |                                               |                |                [2]{}: answer 0x90b-0x950 (69)
        |                                               |                |                  name{}: 0x90b-0x936 (43)
@@ -2059,10 +2088,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00910|                     00                        |       .        |                        length: 0 0x917-0x918 (1)
        |                                               |                |                    value: "linux.local"
 0x00930|                  00 1c                        |      ..        |                  type: "aaaa" (28) 0x936-0x938 (2)
-0x00930|                        80 01                  |        ..      |                  class: "unassigned" (32769) (Unassigned) 0x938-0x93a (2)
+0x00930|                        80                     |        .       |                  cache_flush: true 0x938-0x938.1 (0.1)
+0x00930|                        80 01                  |        ..      |                  class: "in" (1) (Internet) 0x938.1-0x93a (1.7)
 0x00930|                              00 00 00 78      |          ...x  |                  ttl: 120 0x93a-0x93e (4)
 0x00930|                                          00 10|              ..|                  rdlength: 16 0x93e-0x940 (2)
-0x00940|20 01 06 f8 10 2d 00 00 a9 d2 17 82 19 95 b6 3b| ....-.........;|                  rdata: " \x01\x06�\x10-\x00\x00��\x17�\x19��;" 0x940-0x950 (16)
+0x00940|20 01 06 f8 10 2d 00 00 a9 d2 17 82 19 95 b6 3b| ....-.........;|                  address: "2001:6f8:102d:0:a9d2:1782:1995:b63b" 0x940-0x950 (16)
        |                                               |                |                [3]{}: answer 0x90b-0x96c (97)
        |                                               |                |                  name{}: 0x90b-0x952 (71)
        |                                               |                |                    labels[0:4]: 0x90b-0x952 (71)
@@ -2080,10 +2110,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00910|                     00                        |       .        |                        length: 0 0x917-0x918 (1)
        |                                               |                |                    value: "linux.local"
 0x00950|      00 1c                                    |  ..            |                  type: "aaaa" (28) 0x952-0x954 (2)
-0x00950|            80 01                              |    ..          |                  class: "unassigned" (32769) (Unassigned) 0x954-0x956 (2)
+0x00950|            80                                 |    .           |                  cache_flush: true 0x954-0x954.1 (0.1)
+0x00950|            80 01                              |    ..          |                  class: "in" (1) (Internet) 0x954.1-0x956 (1.7)
 0x00950|                  00 00 00 78                  |      ...x      |                  ttl: 120 0x956-0x95a (4)
 0x00950|                              00 10            |          ..    |                  rdlength: 16 0x95a-0x95c (2)
-0x00950|                                    20 01 06 f8|             ...|                  rdata: " \x01\x06�\x10-\x00\x00\x02�\t�����" 0x95c-0x96c (16)
+0x00950|                                    20 01 06 f8|             ...|                  address: "2001:6f8:102d:0:2d0:9ff:fee3:e8de" 0x95c-0x96c (16)
 0x00960|10 2d 00 00 02 d0 09 ff fe e3 e8 de            |.-..........    |
        |                                               |                |                [4]{}: answer 0x90b-0x988 (125)
        |                                               |                |                  name{}: 0x90b-0x96e (99)
@@ -2102,10 +2133,11 @@ $ fq -d pcap dv ipv6_http.pcap
 0x00910|                     00                        |       .        |                        length: 0 0x917-0x918 (1)
        |                                               |                |                    value: "linux.local"
 0x00960|                                          00 1c|              ..|                  type: "aaaa" (28) 0x96e-0x970 (2)
-0x00970|80 01                                          |..              |                  class: "unassigned" (32769) (Unassigned) 0x970-0x972 (2)
+0x00970|80                                             |.               |                  cache_flush: true 0x970-0x970.1 (0.1)
+0x00970|80 01                                          |..              |                  class: "in" (1) (Internet) 0x970.1-0x972 (1.7)
 0x00970|      00 00 00 78                              |  ...x          |                  ttl: 120 0x972-0x976 (4)
 0x00970|                  00 10                        |      ..        |                  rdlength: 16 0x976-0x978 (2)
-0x00970|                        20 01 06 f8 10 2d 00 00|         ....-..|                  rdata: " \x01\x06�\x10-\x00\x00\x103\fL~W��" 0x978-0x988 (16)
+0x00970|                        20 01 06 f8 10 2d 00 00|         ....-..|                  address: "2001:6f8:102d:0:1033:c4c:7e57:b19e" 0x978-0x988 (16)
 0x00980|10 33 0c 4c 7e 57 b1 9e                        |.3.L~W..        |
        |                                               |                |              nameservers[0:0]:
        |                                               |                |              additionals[0:0]:
