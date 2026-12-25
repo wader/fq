@@ -1,6 +1,7 @@
 package dns
 
 // https://datatracker.ietf.org/doc/html/rfc1035
+// https://datatracker.ietf.org/doc/html/rfc6762
 // https://github.com/Forescout/namewreck/blob/main/rfc/draft-dashevskyi-dnsrr-antipatterns-00.txt
 
 import (
@@ -172,13 +173,24 @@ func fieldDecodeLabel(d *decode.D, pointerOffset int64, name string) {
 	}
 }
 
-func dnsDecodeRR(d *decode.D, pointerOffset int64, resp bool, count uint64, name string, structName string) {
+func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count uint64, name string, structName string) {
 	d.FieldArray(name, func(d *decode.D) {
 		for i := uint64(0); i < count; i++ {
 			d.FieldStruct(structName, func(d *decode.D) {
 				fieldDecodeLabel(d, pointerOffset, "name")
 				typ := d.FieldU16("type", typeNames)
-				class := d.FieldU16("class", classNames)
+				var class uint64
+				if isMDNS {
+					// RFC 6762 18.12 and 18.13, top bit is not part of the class
+					if resp {
+						d.FieldBool("cache_flush")
+					} else {
+						d.FieldBool("unicast_response")
+					}
+					class = d.FieldU15("class", classNames)
+				} else {
+					class = d.FieldU16("class", classNames)
+				}
 				if resp {
 					d.FieldU32("ttl")
 					rdLength := d.FieldU16("rdlength")
@@ -223,7 +235,7 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, resp bool, count uint64, name
 	})
 }
 
-func dnsDecode(d *decode.D, hasLengthHeader bool) any {
+func dnsDecode(d *decode.D, hasLengthHeader bool, isMDNS bool) any {
 	pointerOffset := int64(0)
 	d.FieldStruct("header", func(d *decode.D) {
 		if hasLengthHeader {
@@ -254,19 +266,21 @@ func dnsDecode(d *decode.D, hasLengthHeader bool) any {
 	anCount := d.FieldU16("an_count")
 	nsCount := d.FieldU16("ns_count")
 	arCount := d.FieldU16("ar_count")
-	dnsDecodeRR(d, pointerOffset, false, qdCount, "questions", "question")
-	dnsDecodeRR(d, pointerOffset, true, anCount, "answers", "answer")
-	dnsDecodeRR(d, pointerOffset, true, nsCount, "nameservers", "nameserver")
-	dnsDecodeRR(d, pointerOffset, true, arCount, "additionals", "additional")
+	dnsDecodeRR(d, pointerOffset, isMDNS, false, qdCount, "questions", "question")
+	dnsDecodeRR(d, pointerOffset, isMDNS, true, anCount, "answers", "answer")
+	dnsDecodeRR(d, pointerOffset, isMDNS, true, nsCount, "nameservers", "nameserver")
+	dnsDecodeRR(d, pointerOffset, isMDNS, true, arCount, "additionals", "additional")
 
 	return nil
 }
 
 func dnsUDPDecode(d *decode.D) any {
+	isMDNS := false
 	var upi format.UDP_Payload_In
 	if d.ArgAs(&upi) {
 		upi.MustIsPort(d.Fatalf, format.UDPPortDomain, format.UDPPortMDNS)
+		isMDNS = upi.IsPort(format.UDPPortMDNS)
 	}
 
-	return dnsDecode(d, false)
+	return dnsDecode(d, false, isMDNS)
 }
