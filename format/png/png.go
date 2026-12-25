@@ -135,6 +135,30 @@ func pngDecode(d *decode.D) any {
 				default:
 					d.FieldRawLen("data", dataLen)
 				}
+			case "iTXt":
+				d.FieldUTF8Null("keyword")
+				compressed := d.FieldU8("compression_flag", scalar.UintMapSymStr{
+					0: "uncompressed",
+					1: "compressed",
+				})
+				compressionMethod := d.FieldU8("compression_method", compressionNames)
+				d.FieldUTF8Null("language_tag")
+				d.FieldUTF8Null("translated_keyword")
+				dataLen := d.BitsLeft()
+
+				switch {
+				case compressed == 0:
+					d.FieldUTF8("text", int(dataLen/8))
+				case compressionMethod == compressionDeflate:
+					d.FieldRawLen("compressed", dataLen)
+					d.SeekRel(-dataLen)
+					d.FieldFormatReaderLen("uncompressed", dataLen, zlib.NewReader, decode.FormatFn(func(d *decode.D) any {
+						d.FieldUTF8("text", int(d.BitsLeft()/8))
+						return nil
+					}))
+				default:
+					d.FieldRawLen("data", dataLen)
+				}
 			case "iCCP":
 				d.FieldUTF8Null("profile_name")
 				compressionMethod := d.FieldU8("compression_method", compressionNames)
