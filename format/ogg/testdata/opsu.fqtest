@@ -12,7 +12,7 @@ $ fq -d ogg dv opus.ogg
   0x000|                           01                  |         .      |          channel_count: 1 0x9-0xa (1)
   0x000|                              38 01            |          8.    |          pre_skip: 312 0xa-0xc (2)
   0x000|                                    80 bb 00 00|            ....|          sample_rate: 48000 0xc-0x10 (4)
-  0x001|00 00                                          |..              |          output_gain: 0 0x10-0x12 (2)
+  0x001|00 00                                          |..              |          output_gain: 0 (0) (dB) 0x10-0x12 (2)
   0x001|      00|                                      |  .|            |          map_family: "mono_stereo" (0) (Mono, L/R stereo) 0x12-0x13 (1)
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [1]{}: packet (opus_packet) 0x0-0x3f (63)
        |                                               |                |          type: "tags"

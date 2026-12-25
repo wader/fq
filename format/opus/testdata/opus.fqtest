@@ -25,7 +25,7 @@ $ fq -d opus_packet dv opus-head
 0x00|                           02                  |         .      |  channel_count: 2 0x9-0xa (1)
 0x00|                              38 01            |          8.    |  pre_skip: 312 0xa-0xc (2)
 0x00|                                    80 bb 00 00|            ....|  sample_rate: 48000 0xc-0x10 (4)
-0x10|00 00                                          |..              |  output_gain: 0 0x10-0x12 (2)
+0x10|00 00                                          |..              |  output_gain: 0 (0) (dB) 0x10-0x12 (2)
 0x10|      00|                                      |  .|            |  map_family: "mono_stereo" (0) (Mono, L/R stereo) 0x12-0x13 (1)
 # ffmpeg -y -f lavfi -i sine -t 10ms -af "pan=5.1|c0=c0|c1=c0|c2=c0|c3=c0|c4=c0|c5=c0" -c:a libopus -mapping_family 1 surround.opus
 # fq surround.opus '.streams[0].packets[0] | tobits' > opus-head-surround
@@ -37,7 +37,7 @@ $ fq -d opus_packet dv opus-head-surround
 0x00|                           06                  |         .      |  channel_count: 6 0x9-0xa (1)
 0x00|                              38 01            |          8.    |  pre_skip: 312 0xa-0xc (2)
 0x00|                                    80 bb 00 00|            ....|  sample_rate: 48000 0xc-0x10 (4)
-0x10|00 00                                          |..              |  output_gain: 0 0x10-0x12 (2)
+0x10|00 00                                          |..              |  output_gain: 0 (0) (dB) 0x10-0x12 (2)
 0x10|      01                                       |  .             |  map_family: "surround" (1) (1-8 channel surround) 0x12-0x13 (1)
 0x10|         04                                    |   .            |  stream_count: 4 0x13-0x14 (1)
 0x10|            02                                 |    .           |  coupled_count: 2 0x14-0x15 (1)
@@ -67,3 +67,14 @@ $ fq -d opus_packet dv opus-tags
 0x30|                                          0a 00|              ..|        length: 10 0x3e-0x42 (4)
 0x40|00 00                                          |..              |
 0x40|      61 72 74 69 73 74 3d 62 6c 61|           |  artist=bla|   |        comment: "artist=bla" 0x42-0x4c (10)
+# opus-head with output gain changed to -5 dB
+$ fq -d opus_packet dv opus-head-negative-gain
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: opus-head-negative-gain (opus_packet) 0x0-0x13 (19)
+    |                                               |                |  type: "head"
+0x00|4f 70 75 73 48 65 61 64                        |OpusHead        |  prefix: "OpusHead" 0x0-0x8 (8)
+0x00|                        01                     |        .       |  version: 1 0x8-0x9 (1)
+0x00|                           02                  |         .      |  channel_count: 2 0x9-0xa (1)
+0x00|                              38 01            |          8.    |  pre_skip: 312 0xa-0xc (2)
+0x00|                                    80 bb 00 00|            ....|  sample_rate: 48000 0xc-0x10 (4)
+0x10|00 fb                                          |..              |  output_gain: -5 (-1280) (dB) 0x10-0x12 (2)
+0x10|      00|                                      |  .|            |  map_family: "mono_stereo" (0) (Mono, L/R stereo) 0x12-0x13 (1)

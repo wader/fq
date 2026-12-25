@@ -22,6 +22,13 @@ var mapFamilyMap = scalar.UintMap{
 	255: {Sym: "discrete", Description: "Discrete channels"},
 }
 
+// output gain is in dB as a Q7.8 fixed-point number
+var outputGainMapper = scalar.SintFn(func(s scalar.Sint) (scalar.Sint, error) {
+	s.Sym = float64(s.Actual) / 256
+	s.Description = "dB"
+	return s, nil
+})
+
 func init() {
 	interp.RegisterFormat(
 		format.Opus_Packet,
@@ -49,7 +56,7 @@ func opusDecode(d *decode.D) any {
 		channelCount := d.FieldU8("channel_count")
 		d.FieldU16("pre_skip")
 		d.FieldU32("sample_rate")
-		d.FieldU16("output_gain")
+		d.FieldS16("output_gain", outputGainMapper)
 		mapFamily := d.FieldU8("map_family", mapFamilyMap)
 		if mapFamily != 0 {
 			d.FieldU8("stream_count")
