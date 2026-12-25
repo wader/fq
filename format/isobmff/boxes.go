@@ -1378,11 +1378,12 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 	case "frma":
 		format := d.FieldUTF8("format", 4)
 
-		// set to original data format
-		// TODO: how to handle multiple descriptors? track current?
 		ctx.current.data = &frmaBox{originalFormat: format}
-		if sb := findData[*stsdBox](ctx.current, "<<stsd"); sb != nil && len(sb.sampleDescriptions) > 0 {
-			sb.sampleDescriptions[0].originalFormat = format
+		if sd := currentSampleDescription(ctx.current); sd != nil {
+			// set to original data format
+			sd.originalFormat = format
+			// frma is also used by wave and rinf, samples are not encrypted then
+			sd.encrypted = ctx.current.find("<sinf") != nil
 		}
 	case "schm":
 		d.FieldU8("version")
@@ -1622,6 +1623,9 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 			d.FieldRawLen("default_constant_iv", int64(defaultConstantIVSize)*8)
 		}
 		ctx.current.data = &tencBox{defaultIVSize: int(defaultIVSize)}
+		if sd := currentSampleDescription(ctx.current); sd != nil {
+			sd.encrypted = defaultIsEncrypted != 0
+		}
 	case "covr":
 		decodeBoxes(ctx, d)
 	case "dec3":
