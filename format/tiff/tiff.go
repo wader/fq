@@ -38,9 +38,13 @@ const (
 	SHORT     = 3
 	LONG      = 4
 	RATIONAL  = 5
+	SBYTE     = 6
 	UNDEFINED = 7
+	SSHORT    = 8
 	SLONG     = 9
 	SRATIONAL = 10
+	FLOAT     = 11
+	DOUBLE    = 12
 )
 
 var typeNames = scalar.UintMapSymStr{
@@ -49,21 +53,28 @@ var typeNames = scalar.UintMapSymStr{
 	SHORT:     "SHORT",
 	LONG:      "LONG",
 	RATIONAL:  "RATIONAL",
+	SBYTE:     "SBYTE",
 	UNDEFINED: "UNDEFINED",
+	SSHORT:    "SSHORT",
 	SLONG:     "SLONG",
 	SRATIONAL: "SRATIONAL",
+	FLOAT:     "FLOAT",
+	DOUBLE:    "DOUBLE",
 }
 
-// TODO: tiff 6.0 types
 var typeByteSize = map[uint64]uint64{
 	BYTE:      1,
 	ASCII:     1,
 	SHORT:     2,
 	LONG:      4,
 	RATIONAL:  4 + 4,
+	SBYTE:     1,
 	UNDEFINED: 1,
+	SSHORT:    2,
 	SLONG:     4,
 	SRATIONAL: 4 + 4,
+	FLOAT:     4,
+	DOUBLE:    8,
 }
 
 func fieldRational(d *decode.D, name string) float64 {
@@ -184,10 +195,18 @@ func decodeIfd(d *decode.D, s *strips, tagNames scalar.UintMapSymStr, ifdSeen ma
 											}
 										case RATIONAL:
 											fieldRational(d, "value")
+										case SBYTE:
+											d.FieldS8("value")
+										case SSHORT:
+											d.FieldS16("value")
 										case SLONG:
 											d.FieldS32("value")
 										case SRATIONAL:
 											fieldSRational(d, "value")
+										case FLOAT:
+											d.FieldF32("value")
+										case DOUBLE:
+											d.FieldF64("value")
 										default:
 											d.Errorf("unknown type")
 										}

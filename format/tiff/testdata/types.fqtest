@@ -1,0 +1,62 @@
+# python tifffile with extratags for each type:
+# (340, 'h', 1, -5), (341, 'f', 1, 1.5), (33550, 'd', 3, (0.25, 0.25, 0.0)), (33922, 'd', 6, (0, 0, 0, 8.5, 47.25, 0)), (65000, 'b', 3, (-1, 2, -3))
+$ fq '.ifds[0].entries[] | select(.type | IN("SBYTE", "SSHORT", "FLOAT", "DOUBLE")) | dv' types_le.tiff
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.ifds[0].entries[12]{}: entry 0x9a-0xa6 (12)
+0x90|                              54 01            |          T.    |  tag: "SMinSampleValue" (0x154) 0x9a-0x9c (2)
+0x90|                                    08 00      |            ..  |  type: "SSHORT" (8) 0x9c-0x9e (2)
+0x90|                                          01 00|              ..|  count: 1 0x9e-0xa2 (4)
+0xa0|00 00                                          |..              |
+0xa0|      fb ff 00 00                              |  ....          |  value_offset: 65531 0xa2-0xa6 (4)
+    |                                               |                |  values[0:1]: 0xa2-0xa4 (2)
+0xa0|      fb ff                                    |  ..            |    [0]: -5 value 0xa2-0xa4 (2)
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.ifds[0].entries[13]{}: entry 0xa6-0xb2 (12)
+0xa0|                  55 01                        |      U.        |  tag: "SMaxSampleValue" (0x155) 0xa6-0xa8 (2)
+0xa0|                        0b 00                  |        ..      |  type: "FLOAT" (11) 0xa8-0xaa (2)
+0xa0|                              01 00 00 00      |          ....  |  count: 1 0xaa-0xae (4)
+0xa0|                                          00 00|              ..|  value_offset: 1069547520 0xae-0xb2 (4)
+0xb0|c0 3f                                          |.?              |
+    |                                               |                |  values[0:1]: 0xae-0xb2 (4)
+0xa0|                                          00 00|              ..|    [0]: 1.5 value 0xae-0xb2 (4)
+0xb0|c0 3f                                          |.?              |
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.ifds[0].entries[14]{}: entry 0xb2-0x102 (80)
+0x0b0|      0e 83                                    |  ..            |  tag: "ModelPixelScaleTag" (0x830e) 0xb2-0xb4 (2)
+0x0b0|            0c 00                              |    ..          |  type: "DOUBLE" (12) 0xb4-0xb6 (2)
+0x0b0|                  03 00 00 00                  |      ....      |  count: 3 0xb6-0xba (4)
+0x0b0|                              ea 00 00 00      |          ....  |  value_offset: 234 0xba-0xbe (4)
+     |                                               |                |  values[0:3]: 0xea-0x102 (24)
+0x0e0|                              00 00 00 00 00 00|          ......|    [0]: 0.25 value 0xea-0xf2 (8)
+0x0f0|d0 3f                                          |.?              |
+0x0f0|      00 00 00 00 00 00 d0 3f                  |  .......?      |    [1]: 0.25 value 0xf2-0xfa (8)
+0x0f0|                              00 00 00 00 00 00|          ......|    [2]: 0 value 0xfa-0x102 (8)
+0x100|00 00                                          |..              |
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.ifds[0].entries[15]{}: entry 0xbe-0x132 (116)
+0x0b0|                                          82 84|              ..|  tag: "ModelTiepointTag" (0x8482) 0xbe-0xc0 (2)
+0x0c0|0c 00                                          |..              |  type: "DOUBLE" (12) 0xc0-0xc2 (2)
+0x0c0|      06 00 00 00                              |  ....          |  count: 6 0xc2-0xc6 (4)
+0x0c0|                  02 01 00 00                  |      ....      |  value_offset: 258 0xc6-0xca (4)
+     |                                               |                |  values[0:6]: 0x102-0x132 (48)
+0x100|      00 00 00 00 00 00 00 00                  |  ........      |    [0]: 0 value 0x102-0x10a (8)
+0x100|                              00 00 00 00 00 00|          ......|    [1]: 0 value 0x10a-0x112 (8)
+0x110|00 00                                          |..              |
+0x110|      00 00 00 00 00 00 00 00                  |  ........      |    [2]: 0 value 0x112-0x11a (8)
+0x110|                              00 00 00 00 00 00|          ......|    [3]: 8.5 value 0x11a-0x122 (8)
+0x120|21 40                                          |!@              |
+0x120|      00 00 00 00 00 a0 47 40                  |  ......G@      |    [4]: 47.25 value 0x122-0x12a (8)
+0x120|                              00 00 00 00 00 00|          ......|    [5]: 0 value 0x12a-0x132 (8)
+0x130|00 00                                          |..              |
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.ifds[0].entries[16]{}: entry 0xca-0xd6 (12)
+0xc0|                              e8 fd            |          ..    |  tag: 0xfde8 0xca-0xcc (2)
+0xc0|                                    06 00      |            ..  |  type: "SBYTE" (6) 0xcc-0xce (2)
+0xc0|                                          03 00|              ..|  count: 3 0xce-0xd2 (4)
+0xd0|00 00                                          |..              |
+0xd0|      ff 02 fd 00                              |  ....          |  value_offset: 16581375 0xd2-0xd6 (4)
+    |                                               |                |  values[0:3]: 0xd2-0xd5 (3)
+0xd0|      ff                                       |  .             |    [0]: -1 value 0xd2-0xd3 (1)
+0xd0|         02                                    |   .            |    [1]: 2 value 0xd3-0xd4 (1)
+0xd0|            fd                                 |    .           |    [2]: -3 value 0xd4-0xd5 (1)
+$ fq -c '.ifds[0].entries[] | select(.type | IN("SBYTE", "SSHORT", "FLOAT", "DOUBLE")) | [.tag, .type, .values[]]' types_be.tiff
+["SMinSampleValue","SSHORT",-5]
+["SMaxSampleValue","FLOAT",1.5]
+["ModelPixelScaleTag","DOUBLE",0.25,0.25,0]
+["ModelTiepointTag","DOUBLE",0,0,0,8.5,47.25,0]
+[65000,"SBYTE",-1,2,-3]
