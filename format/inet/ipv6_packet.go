@@ -131,11 +131,15 @@ func decodeIPv6(d *decode.D) any {
 	d.FieldRawLen("source_address", 128, mapUToIPv6Sym)
 	d.FieldRawLen("destination_address", 128, mapUToIPv6Sym)
 
+	moreFragments := false
+	fragmentOffset := uint64(0)
+
 	extStart := d.Pos()
 	if isIpv6Option(nextHeader) {
 		// TODO: own format?
 		d.FieldArray("extensions", func(d *decode.D) {
-			for isIpv6Option(nextHeader) {
+			// next header after a non-first fragment describes data that is in the first fragment
+			for isIpv6Option(nextHeader) && fragmentOffset == 0 {
 				d.FieldStruct("extension", func(d *decode.D) {
 					currentHeader := nextHeader
 					nextHeader = d.FieldU8("next_header", nextHeaderMap)
@@ -169,6 +173,11 @@ func decodeIPv6(d *decode.D) any {
 									})
 								}
 							})
+						case nextHeaderFragment:
+							fragmentOffset = d.FieldU13("fragment_offset")
+							d.FieldU2("reserved")
+							moreFragments = d.FieldBool("more_fragments")
+							d.FieldU32("identification")
 						default:
 							d.FieldRawLen("payload", d.BitsLeft())
 						}
@@ -184,12 +193,16 @@ func decodeIPv6(d *decode.D) any {
 	// TODO: nextHeader 59 skip
 
 	payloadLen := int64(dataLength)*8 - extLen
-	d.FieldFormatOrRawLen(
-		"payload",
-		payloadLen,
-		&ipv6IpPacketGroup,
-		format.IP_Packet_In{Protocol: int(nextHeader)},
-	)
+	if moreFragments || fragmentOffset > 0 {
+		d.FieldRawLen("payload", payloadLen)
+	} else {
+		d.FieldFormatOrRawLen(
+			"payload",
+			payloadLen,
+			&ipv6IpPacketGroup,
+			format.IP_Packet_In{Protocol: int(nextHeader)},
+		)
+	}
 
 	return nil
 }
