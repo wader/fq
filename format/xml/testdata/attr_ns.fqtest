@@ -1,0 +1,18 @@
+# the xml prefix is predefined and does not need to be declared
+/lang.svg:
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en-GB" lang="en"><text xml:space="preserve">a</text></svg>
+$ fq -d xml -cr '., to_xml' lang.svg
+{"svg":{"@lang":"en","@xml:lang":"en-GB","@xmlns":"http://www.w3.org/2000/svg","text":{"#text":"a","@xml:space":"preserve"}}}
+<svg lang="en" xml:lang="en-GB" xmlns="http://www.w3.org/2000/svg"><text xml:space="preserve">a</text></svg>
+$ fq -d xml -o array=true -cr '., to_xml' lang.svg
+["svg",{"lang":"en","xml:lang":"en-GB","xmlns":"http://www.w3.org/2000/svg"},[["text",{"#text":"a","xml:space":"preserve"},[]]]]
+<svg lang="en" xml:lang="en-GB" xmlns="http://www.w3.org/2000/svg"><text xml:space="preserve">a</text></svg>
+# the html parser splits prefix and name of these attributes inside svg elements
+/icon.html:
+<html><svg xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve"><use xlink:href="#a" href="#b"/></svg></html>
+$ fq -d html -cr '., to_xml' icon.html
+{"html":{"body":{"svg":{"@xml:space":"preserve","@xmlns:xlink":"http://www.w3.org/1999/xlink","use":{"@href":"#b","@xlink:href":"#a"}}},"head":""}}
+<html><body><svg xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#b" xlink:href="#a"></use></svg></body><head></head></html>
+$ fq -d html -o array=true -cr '., to_xml' icon.html
+["html",null,[["head",null,[]],["body",null,[["svg",{"xml:space":"preserve","xmlns:xlink":"http://www.w3.org/1999/xlink"},[["use",{"href":"#b","xlink:href":"#a"},[]]]]]]]]
+<html><head></head><body><svg xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#b" xlink:href="#a"></use></svg></body></html>

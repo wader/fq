@@ -43,7 +43,7 @@ func fromHTMLToObject(n *html.Node, hi format.HTML_In) any {
 		switch n.Type {
 		case html.ElementNode:
 			for _, a := range n.Attr {
-				attrs[hi.AttributePrefix+a.Key] = a.Val
+				attrs[hi.AttributePrefix+elmName(a.Namespace, a.Key)] = a.Val
 			}
 		default:
 			// skip
@@ -128,7 +128,7 @@ func fromHTMLToArray(n *html.Node) any {
 		switch n.Type {
 		case html.ElementNode:
 			for _, a := range n.Attr {
-				attrs[a.Key] = a.Val
+				attrs[elmName(a.Namespace, a.Key)] = a.Val
 			}
 		default:
 			// skip

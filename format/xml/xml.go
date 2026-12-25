@@ -86,6 +86,10 @@ type xmlNS struct {
 // xmlNNStack is used to undo namespace url resolving, space is url not the "alias" name
 type xmlNNStack []xmlNS
 
+// the xml prefix, used by xml:lang, xml:space etc, is always bound to this namespace
+// and does not need to be declared
+var xmlRootNNStack = xmlNNStack{{name: "xml", url: "http://www.w3.org/XML/1998/namespace"}}
+
 func (nss xmlNNStack) lookup(name xml.Name) string {
 	var s string
 	for i := len(nss) - 1; i >= 0; i-- {
@@ -189,7 +193,7 @@ func fromXMLToObject(n xmlNode, xi format.XML_In) any {
 		return name, attrs
 	}
 
-	name, attrs := f(n, -1, nil)
+	name, attrs := f(n, -1, xmlRootNNStack)
 	return map[string]any{name: attrs}
 }
 
@@ -248,7 +252,7 @@ func fromXMLToArray(n xmlNode) any {
 		return elm
 	}
 
-	return f(n, nil)
+	return f(n, xmlRootNNStack)
 }
 
 // from golang encoding/xml, copyright 2009 The Go Authors
