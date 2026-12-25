@@ -77,17 +77,23 @@ def from_jq:
         else $v.term.str.str
         end
       elif . == "TermTypeNumber" then $v.term.number | tonumber
+      elif . == "TermTypeUnary" and $v.term.unary.op == "-" and $v.term.unary.term.type == "TermTypeNumber" then
+        "-" + $v.term.unary.term.number | tonumber
       elif . == "TermTypeObject" then
         ( $v.term.object.key_vals // []
         | map(
-            { key: (.key // .key_string.str)
+            { key:
+                ( if .key_string.queries then error("string interpolation")
+                  else .key // .key_string.str
+                  end
+                )
             , value: (.val | _f)
             }
           )
         | from_entries
         )
       elif . == "TermTypeArray" then
-        ( def _a: if .op then .left, .right | _a end;
+        ( def _a: if .op == "," then .left, .right | _a end;
           [$v.term.array.query // empty | _a | _f]
         )
       else error("unsupported term \($v.term.type)")
