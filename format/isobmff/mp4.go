@@ -102,9 +102,16 @@ func init() {
 }
 
 type sampleDescription struct {
-	dataFormat     string
-	originalFormat string
-	encrypted      bool // samples are encrypted unless overridden, from sinf and tenc
+	dataFormat          string
+	originalFormat      string
+	protected           bool // has a sinf box
+	defaultNotEncrypted bool // from tenc
+}
+
+// encrypted is true if samples are encrypted by default. sinf boxes can be in any order so
+// should be used after all boxes have been decoded.
+func (sd sampleDescription) encrypted() bool {
+	return sd.protected && !sd.defaultNotEncrypted
 }
 
 type stscEntry struct {
@@ -387,7 +394,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 				if len(sampleDescriptions) > 0 {
 					sd := sampleDescriptions[0]
 					trackSDDataFormat = sd.dataFormat
-					trackSDEncrypted = sd.encrypted
+					trackSDEncrypted = sd.encrypted()
 					if sd.originalFormat != "" {
 						trackSDDataFormat = sd.originalFormat
 					}
@@ -522,7 +529,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 								if td.tfhd != nil && td.tfhd.defaultSampleDescriptionIndex != 0 && td.tfhd.defaultSampleDescriptionIndex-1 < len(sampleDescriptions) {
 									sd := sampleDescriptions[td.tfhd.defaultSampleDescriptionIndex-1]
 									dataFormat = sd.dataFormat
-									encrypted = sd.encrypted
+									encrypted = sd.encrypted()
 									if sd.originalFormat != "" {
 										dataFormat = sd.originalFormat
 									}

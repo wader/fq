@@ -1382,8 +1382,8 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		if sd := currentSampleDescription(ctx.current); sd != nil {
 			// set to original data format
 			sd.originalFormat = format
-			// frma is also used by wave and rinf, samples are not encrypted then
-			sd.encrypted = ctx.current.find("<sinf") != nil
+			// frma is also used by wave and rinf, samples are not protected then
+			sd.protected = ctx.current.find("<sinf") != nil
 		}
 	case "schm":
 		d.FieldU8("version")
@@ -1624,7 +1624,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		}
 		ctx.current.data = &tencBox{defaultIVSize: int(defaultIVSize)}
 		if sd := currentSampleDescription(ctx.current); sd != nil {
-			sd.encrypted = defaultIsEncrypted != 0
+			sd.defaultNotEncrypted = defaultIsEncrypted == 0
 		}
 	case "covr":
 		decodeBoxes(ctx, d)
