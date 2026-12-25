@@ -151,13 +151,15 @@ func Cast[T any](v any) (T, bool) {
 }
 
 // convert to gojq compatible values and map scalars with fn
+// returns a new value, v can be a jq value that is used elsewhere so it is not modified
 func NormalizeFn(v any, fn func(v any) any) any {
 	switch v := v.(type) {
 	case map[string]any:
+		vm := make(map[string]any, len(v))
 		for k, e := range v {
-			v[k] = NormalizeFn(e, fn)
+			vm[k] = NormalizeFn(e, fn)
 		}
-		return v
+		return vm
 	case map[any]any:
 		// for gopkg.in/yaml.v2
 		vm := map[string]any{}
@@ -177,10 +179,11 @@ func NormalizeFn(v any, fn func(v any) any) any {
 		}
 		return vs
 	case []any:
+		vs := make([]any, len(v))
 		for i, e := range v {
-			v[i] = NormalizeFn(e, fn)
+			vs[i] = NormalizeFn(e, fn)
 		}
-		return v
+		return vs
 	case gojq.JQValue:
 		return NormalizeFn(v.JQValueToGoJQ(), fn)
 	default:
