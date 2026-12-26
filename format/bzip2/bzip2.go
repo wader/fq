@@ -82,27 +82,44 @@ func bzip2Decode(d *decode.D) any {
 				ranges++
 			}
 		}
+		symbolsUsed := 0
+		if ranges > 0 {
+			syncmapl2 := d.PeekBytes(ranges * 2)
+			for _, b := range syncmapl2 {
+				symbolsUsed += bits.OnesCount8(b)
+			}
+		}
 		d.FieldRawLen("syncmapl2", int64(ranges)*16)
 		numTrees := d.FieldU3("num_trees")
 		selectorsUsed := d.FieldU15("num_sels")
 		selectorsI := uint64(0)
 		d.FieldArrayLoop("selector_list", func() bool { return selectorsI < selectorsUsed }, func(d *decode.D) {
-			d.FieldU1("selector")
+			// move-to-front index of tree, number of one bits before a zero bit
+			d.FieldUnary("selector", 1)
 			selectorsI++
 		})
+		// used symbols except the first one, which is implied by the
+		// move-to-front transform, plus RUNA, RUNB and end of block
+		alphabetSize := symbolsUsed + 2
 		treesI := uint64(0)
 		d.FieldArrayLoop("trees", func() bool { return treesI < numTrees }, func(d *decode.D) {
-			d.FieldUintFn("tree", func(d *decode.D) uint64 {
-				l := d.U5()
-				if !d.Bool() {
-					return l
-				}
-				if d.Bool() {
-					l--
-				} else {
-					l++
-				}
-				return l
+			d.FieldStruct("tree", func(d *decode.D) {
+				length := d.FieldU5("start_length")
+				symbolsI := 0
+				d.FieldArrayLoop("lengths", func() bool { return symbolsI < alphabetSize }, func(d *decode.D) {
+					d.FieldUintFn("length", func(d *decode.D) uint64 {
+						// one bit followed by direction for each change, zero bit when done
+						for d.Bool() {
+							if d.Bool() {
+								length--
+							} else {
+								length++
+							}
+						}
+						return length
+					})
+					symbolsI++
+				})
 			})
 			treesI++
 		})
