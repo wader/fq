@@ -268,7 +268,7 @@ $ fq -d midi dv reference.mid
      |                                               |                |            tick: 720
 0x100|            e0                                 |    .           |          event: "pitch_bend" (224) 0x104-0x104.4 (0.4)
 0x100|            e0                                 |    .           |          channel: 0 0x104.4-0x105 (0.4)
-0x100|               00 08                           |     ..         |          pitch_bend: -8184 0x105-0x107 (2)
+0x100|               00 08                           |     ..         |          pitch_bend: -7168 0x105-0x107 (2)
      |                                               |                |        [29]{}: sysex_event 0x107-0x10f (8)
      |                                               |                |          time{}: 0x107-0x108 (1)
 0x100|                     00                        |       .        |            delta: 0 0x107-0x108 (1)

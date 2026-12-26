@@ -269,7 +269,7 @@ pressure: 7      pressure: 72
 
 7. _pitch-bend.mid_
 ```
-00 e5 40 00    20 60 00       40 20 00
+00 e5 00 40    20 00 60       40 00 20
              
 delta: 0       delta: 32      delta: 64
 channel: 5

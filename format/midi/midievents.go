@@ -112,14 +112,16 @@ func decodeChannelPressure(d *decode.D) {
 
 func decodePitchBend(d *decode.D) {
 	d.FieldSintFn("pitch_bend", func(d *decode.D) int64 {
-		// ... 14 bit range i.e. [0..16383]
+		// ... 14 bit range i.e. [0..16383], least significant 7 bits first:
+		//     bytes[0]: 0lllllll
+		//     bytes[1]: 0mmmmmmm
 		bytes := d.BytesLen(2)
 
-		bend := uint64(bytes[0]) & 0x7f
+		bend := uint64(bytes[1]) & 0x7f
 		bend <<= 7
-		bend |= uint64(bytes[1]) & 0x7f
+		bend |= uint64(bytes[0]) & 0x7f
 
-		// ... centre value (0) is 0x2000 (81920)
+		// ... centre value (0) is 0x2000 (8192)
 		return int64(bend) - 8192
 	})
 }

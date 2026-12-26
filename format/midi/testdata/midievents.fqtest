@@ -205,18 +205,18 @@ $ fq -d midi dv events/pitch-bend.mid
     |                                               |                |            tick: 0
 0x10|                     e5                        |       .        |          event: "pitch_bend" (224) 0x17-0x17.4 (0.4)
 0x10|                     e5                        |       .        |          channel: 5 0x17.4-0x18 (0.4)
-0x10|                        40 00                  |        @.      |          pitch_bend: 0 0x18-0x1a (2)
+0x10|                        00 40                  |        .@      |          pitch_bend: 0 0x18-0x1a (2)
     |                                               |                |        [1]{}: midi_event 0x1a-0x1d (3)
     |                                               |                |          time{}: 0x1a-0x1b (1)
 0x10|                              20               |                |            delta: 32 0x1a-0x1b (1)
     |                                               |                |            tick: 32
     |                                               |                |          event: "pitch_bend" (224)
     |                                               |                |          channel: 5
-0x10|                                 60 00         |           `.   |          pitch_bend: 4096 0x1b-0x1d (2)
+0x10|                                 00 60         |           .`   |          pitch_bend: 4096 0x1b-0x1d (2)
     |                                               |                |        [2]{}: midi_event 0x1d-0x20 (3)
     |                                               |                |          time{}: 0x1d-0x1e (1)
 0x10|                                       40      |             @  |            delta: 64 0x1d-0x1e (1)
     |                                               |                |            tick: 96
     |                                               |                |          event: "pitch_bend" (224)
     |                                               |                |          channel: 5
-0x10|                                          20 00|               .|          pitch_bend: -4096 0x1e-0x20 (2)
+0x10|                                          00 20|              . |          pitch_bend: -4096 0x1e-0x20 (2)
