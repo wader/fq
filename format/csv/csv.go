@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/wader/fq/format"
@@ -45,11 +46,12 @@ func decodeCSV(d *decode.D) any {
 	var rvs []any
 	br := d.RawLen(d.Len())
 	r := csv.NewReader(bitio.NewIOReader(br))
-	r.TrimLeadingSpace = true
 	r.LazyQuotes = true
 	if ci.Comma != "" {
 		r.Comma, _ = utf8.DecodeRuneInString(ci.Comma)
 	}
+	// also trims separators that are white space, ex: tab, which would skip empty fields
+	r.TrimLeadingSpace = !unicode.IsSpace(r.Comma)
 	if ci.Comment != "" {
 		r.Comment, _ = utf8.DecodeRuneInString(ci.Comment)
 	}
