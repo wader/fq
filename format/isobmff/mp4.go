@@ -102,8 +102,16 @@ func init() {
 }
 
 type sampleDescription struct {
-	dataFormat     string
-	originalFormat string
+	dataFormat          string
+	originalFormat      string
+	protected           bool // has a sinf box
+	defaultNotEncrypted bool // from tenc
+}
+
+// encrypted is true if samples are encrypted by default. sinf boxes can be in any order so
+// should be used after all boxes have been decoded.
+func (sd sampleDescription) encrypted() bool {
+	return sd.protected && !sd.defaultNotEncrypted
 }
 
 type stscEntry struct {
@@ -224,6 +232,15 @@ func stblFindObjectType(n *box) int {
 		return v.objectType
 	}
 	return 0
+}
+
+// currentSampleDescription is the sample description being decoded, nil if not inside a stsd box
+func currentSampleDescription(n *box) *sampleDescription {
+	sb := findData[*stsdBox](n, "<<stsd")
+	if sb == nil || len(sb.sampleDescriptions) == 0 {
+		return nil
+	}
+	return &sb.sampleDescriptions[len(sb.sampleDescriptions)-1]
 }
 
 func findMajorBrand(root *box) string {
@@ -362,6 +379,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 				}
 
 				trackSDDataFormat := "unknown"
+				trackSDEncrypted := false
 				sampleDescriptions := []sampleDescription(nil)
 				var formatInArg any
 				objectType := 0
@@ -376,6 +394,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 				if len(sampleDescriptions) > 0 {
 					sd := sampleDescriptions[0]
 					trackSDDataFormat = sd.dataFormat
+					trackSDEncrypted = sd.encrypted()
 					if sd.originalFormat != "" {
 						trackSDDataFormat = sd.originalFormat
 					}
@@ -475,7 +494,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 									}
 								}
 
-								decodeSampleRange(d, objectType, mi.DecodeSamples, trackSDDataFormat, "sample", sampleOffset*8, stszEntry.size*8, formatInArg)
+								decodeSampleRange(d, objectType, mi.DecodeSamples && !trackSDEncrypted, trackSDDataFormat, "sample", sampleOffset*8, stszEntry.size*8, formatInArg)
 
 								sampleOffset += stszEntry.size
 								stscEntryNr++
@@ -506,15 +525,17 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 
 							for trunSampleNr, sz := range tr.sampleSizes {
 								dataFormat := trackSDDataFormat
+								encrypted := trackSDEncrypted
 								if td.tfhd != nil && td.tfhd.defaultSampleDescriptionIndex != 0 && td.tfhd.defaultSampleDescriptionIndex-1 < len(sampleDescriptions) {
 									sd := sampleDescriptions[td.tfhd.defaultSampleDescriptionIndex-1]
 									dataFormat = sd.dataFormat
+									encrypted = sd.encrypted()
 									if sd.originalFormat != "" {
 										dataFormat = sd.originalFormat
 									}
 								}
 
-								decodeSample := mi.DecodeSamples
+								decodeSample := mi.DecodeSamples && !encrypted
 								if trunSampleNr < len(sencEntries) {
 									// TODO: encrypted
 									decodeSample = false
