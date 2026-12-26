@@ -419,7 +419,11 @@ func obuDecode(d *decode.D) any {
 						d.FieldU2("chroma_sample_position")
 					}
 				}
-				d.FieldU1("separate_uv_delta_q")
+				if monoChrome == 1 {
+					d.FieldSynUint("separate_uv_delta_q", 0)
+				} else {
+					d.FieldU1("separate_uv_delta_q")
+				}
 			})
 			d.FieldU1("film_grain_params_present")
 		default:
