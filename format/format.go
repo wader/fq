@@ -184,6 +184,7 @@ var (
 	VP9_CFM             = &decode.Group{Name: "vp9_cfm"}
 	VP9_Frame           = &decode.Group{Name: "vp9_frame"}
 	VPX_CCR             = &decode.Group{Name: "vpx_ccr"}
+	WAD                 = &decode.Group{Name: "wad"}
 	WASM                = &decode.Group{Name: "wasm"}
 	WAV                 = &decode.Group{Name: "wav"}
 	WebP                = &decode.Group{Name: "webp"}
