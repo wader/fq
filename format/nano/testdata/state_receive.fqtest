@@ -1,0 +1,15 @@
+$ fq -d nano_block dv state_receive.bin
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: state_receive.bin (nano_block) 0x0-0xd8 (216)
+0x00|51 1a c4 37 30 54 3f 18 c0 78 36 bb 2f 61 03 2b|Q..70T?..x6./a.+|  account: "nano_1natrium1o3z5519ifou7xii8crpxpk8y65qmkih8e8bpsjri651oza8imdd" (raw bits) 0x0-0x20 (32)
+0x10|16 ed a4 6f 10 77 9c a0 f3 30 c9 b6 63 88 10 60|...o.w...0..c..`|
+0x20|d0 9f 8b 74 cc 49 07 c1 66 2b cd 8f 89 e9 48 44|...t.I..f+....HD|  previous: "d09f8b74cc4907c1662bcd8f89e94844cec018cf914cb29ad1554efbb665ad34" (raw bits) 0x20-0x40 (32)
+0x30|ce c0 18 cf 91 4c b2 9a d1 55 4e fb b6 65 ad 34|.....L...UN..e.4|
+0x40|74 a9 87 c8 75 32 67 1d 6a 57 76 58 e1 25 f7 b7|t...u2g.jWvX.%..|  representative: "nano_1x7biz69cem95oo7gxkrw6kzhfywq4x5dupw4z1bdzkb74dk9kpxwzjbdhhs" (raw bits) 0x40-0x60 (32)
+0x50|dc b8 ba 35 ee dc 17 c0 95 fe 49 28 97 23 ca dd|...5......I(.#..|
+0x60|00 00 16 c5 a1 be a0 b3 a9 0a 83 39 20 e3 43 c7|...........9 .C.|  balance: 461871016837026572309136379429831 (461.871016837026572309136379429831 XNO) 0x60-0x70 (16)
+0x70|a3 4e 99 77 1a 5d 7a c9 14 38 5f f8 cd 1c ee 4b|.N.w.]z..8_....K|  link: "a34e99771a5d7ac914385ff8cd1cee4b1aa1a3f9538450b86fad5c6d4cbb6177" (raw bits) 0x70-0x90 (32)
+0x80|1a a1 a3 f9 53 84 50 b8 6f ad 5c 6d 4c bb 61 77|....S.P.o.\mL.aw|
+0x90|9e d6 bc 13 a2 d6 97 e7 9c 3d e6 c5 79 f0 9c 93|.........=..y...|  signature: "9ed6bc13a2d697e79c3de6c579f09c93c54c837f568e6dce95f0bc1e6dc7a521c16aebaabbd846ab76520950e1b866b72bc0fc7197653071b9c27e7799ae8206" (raw bits) 0x90-0xd0 (64)
+*   |until 0xcf.7 (64)                              |                |
+0xd0|db 00 0d 83 5b 17 ec 31|                       |....[..1|       |  work: 0xdb000d835b17ec31 0xd0-0xd8 (8)
+    |                                               |                |  hash: "099025e4bc661a6e1e5e5339ebf841395c500fe6934bcda50fa99669fa0b8af7"

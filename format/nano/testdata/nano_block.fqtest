@@ -1,0 +1,14 @@
+$ fq -d nano_block '{hash, account: (.account | tosym), representative: (.representative | tosym), balance: (.balance | tovalue)}' state_receive.bin
+{
+  "account": "nano_1natrium1o3z5519ifou7xii8crpxpk8y65qmkih8e8bpsjri651oza8imdd",
+  "balance": 461871016837026572309136379429831,
+  "hash": "099025e4bc661a6e1e5e5339ebf841395c500fe6934bcda50fa99669fa0b8af7",
+  "representative": "nano_1x7biz69cem95oo7gxkrw6kzhfywq4x5dupw4z1bdzkb74dk9kpxwzjbdhhs"
+}
+$ fq -rn '"511ac43730543f18c07836bb2f61032b16eda46f10779ca0f330c9b663881060d09f8b74cc4907c1662bcd8f89e94844cec018cf914cb29ad1554efbb665ad3474a987c87532671d6a577658e125f7b7dcb8ba35eedc17c095fe49289723cadd000016c5a1bea0b3a90a833920e343c7a34e99771a5d7ac914385ff8cd1cee4b1aa1a3f9538450b86fad5c6d4cbb61779ed6bc13a2d697e79c3de6c579f09c93c54c837f568e6dce95f0bc1e6dc7a521c16aebaabbd846ab76520950e1b866b72bc0fc7197653071b9c27e7799ae8206db000d835b17ec31" | from_hex | nano_block | .hash | tovalue'
+099025e4bc661a6e1e5e5339ebf841395c500fe6934bcda50fa99669fa0b8af7
+$ fq -n '"511ac43730543f18c07836bb2f61032b16eda46f10779ca0f330c9b663881060d09f8b74cc4907c1662bcd8f89e94844cec018cf914cb29ad1554efbb665ad3474a987c87532671d6a577658e125f7b7dcb8ba35eedc17c095fe49289723cadd000016c5a1bea0b3a90a833920e343c7a34e99771a5d7ac914385ff8cd1cee4b1aa1a3f9538450b86fad5c6d4cbb61779ed6bc13a2d697e79c3de6c579f09c93c54c837f568e6dce95f0bc1e6dc7a521c16aebaabbd846ab76520950e1b866b72bc0fc7197653071b9c27e7799ae8206db000d835b17ec31" | from_hex | .[0:215] | nano_block'
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (nano_block)
+    |                                               |                |  error: nano_block: error at position 0x0: state block must be 216 bytes (1728 bits), got 1720 bits
+0x00|51 1a c4 37 30 54 3f 18 c0 78 36 bb 2f 61 03 2b|Q..70T?..x6./a.+|  gap0: raw bits
+*   |until 0xd6.7 (215)                             |                |
