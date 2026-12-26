@@ -66,32 +66,49 @@ def to_jq: to_jq(null);
 
 # from jq-flavoured json
 def from_jq:
+  def _str:
+    if .queries then error("string interpolation")
+    elif .format then error("string format")
+    else .str
+    end;
+  # also errors on {$a: 1} and {("a"): 1}
+  def _key:
+    if .key_string then .key_string | _str
+    elif .key // "$" | startswith("$") then error("unsupported key")
+    else .key
+    end;
   def _f:
     ( . as $v
+    | if .op then error("unsupported operator \(.op)")
+      elif .func_defs or .imports or .meta then error("unsupported definition")
+      end
     | .term.type
     | if . == "TermTypeNull" then null
       elif . == "TermTypeTrue" then true
       elif . == "TermTypeFalse" then false
-      elif . == "TermTypeString" then
-        if $v.term.str.queries then error("string interpolation")
-        else $v.term.str.str
-        end
+      elif . == "TermTypeString" then $v.term.str | _str
       elif . == "TermTypeNumber" then $v.term.number | tonumber
+      elif . == "TermTypeUnary" and $v.term.unary.term.type == "TermTypeNumber" then
+        ( {term: $v.term.unary.term}
+        | _f
+        | if $v.term.unary.op == "-" then -. end
+        )
       elif . == "TermTypeObject" then
         ( $v.term.object.key_vals // []
         | map(
-            { key: (.key // .key_string.str)
+            { key: _key
             , value: (.val | _f)
             }
           )
         | from_entries
         )
       elif . == "TermTypeArray" then
-        ( def _a: if .op then .left, .right | _a end;
+        ( def _a: if .op == "," then .left, .right | _a end;
           [$v.term.array.query // empty | _a | _f]
         )
       else error("unsupported term \($v.term.type)")
       end
+    | if $v.term.suffix_list then error("unsupported suffix") end
     );
   try
     (_query_fromstring | _f)
