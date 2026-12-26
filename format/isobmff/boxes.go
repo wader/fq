@@ -1567,23 +1567,32 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		})
 	case "senc":
 		d.FieldU8("version")
-		flags := d.FieldU24("flags")
-
-		// need to know iv size
-		defaultIVSize := 0
-		if tc := findData[*tencBox](ctx.current, "<<trak/>>tenc"); tc != nil {
-			defaultIVSize = tc.defaultIVSize
-		}
+		hasSubSamples := false
+		d.FieldStruct("flags", func(d *decode.D) {
+			d.FieldU22("unused0")
+			hasSubSamples = d.FieldBool("use_subsample_encryption")
+			d.FieldU1("unused1")
+		})
 
 		sencBox := &sencBox{}
 		sampleCount := d.FieldU32("sample_count")
+
+		// need to know iv size
+		defaultIVSize := 0
+		if tc := findTenc(ctx); tc != nil {
+			defaultIVSize = tc.defaultIVSize
+		} else {
+			// segment without init segment
+			defaultIVSize = guessSencIVSize(d.PeekBytes(int(d.BitsLeft()/8)), sampleCount, hasSubSamples)
+		}
+
 		d.FieldArray("samples", func(d *decode.D) {
 			for i := uint64(0); i < sampleCount; i++ {
 				d.FieldStruct("entry", func(d *decode.D) {
 					if defaultIVSize != 0 {
 						d.FieldRawLen("iv", int64(defaultIVSize*8))
 					}
-					if flags&0b10 != 0 {
+					if hasSubSamples {
 						subSampleCount := d.FieldU16("subsample_count")
 						d.FieldArray("subsamples", func(d *decode.D) {
 							for i := uint64(0); i < subSampleCount; i++ {
