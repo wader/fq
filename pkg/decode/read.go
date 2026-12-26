@@ -107,10 +107,13 @@ func (d *D) tryFEndian(nBits int, endian Endian) (float64, error) {
 	}
 }
 
-func (d *D) tryFPEndian(nBits int, fBits int, endian Endian) (float64, error) {
-	if nBits < 0 {
-		return 0, fmt.Errorf("tryFPEndian nBits must be >= 0 (%d)", nBits)
+// tryUQEndian reads an unsigned UQm.n fixed-point number with m intBits
+// integer bits and n fracBits fractional bits (m+n bits total).
+func (d *D) tryUQEndian(intBits int, fracBits int, endian Endian) (float64, error) {
+	if intBits < 0 || fracBits < 0 {
+		return 0, fmt.Errorf("tryUQEndian intBits=%d fracBits=%d must be >= 0", intBits, fracBits)
 	}
+	nBits := intBits + fracBits
 	n, err := d.TryUintBits(nBits)
 	if err != nil {
 		return 0, err
@@ -118,16 +121,22 @@ func (d *D) tryFPEndian(nBits int, fBits int, endian Endian) (float64, error) {
 	if endian == LittleEndian {
 		n = bitio.ReverseBytes64(nBits, n)
 	}
-	return float64(n) / float64(uint64(1<<fBits)), nil
+	return math.Ldexp(float64(n), -fracBits), nil
 }
 
-// nBits is the total size including sign bit, Q7.8 is nBits 16 and fBits 8
-func (d *D) tryQEndian(nBits int, fBits int, endian Endian) (float64, error) {
+// tryQEndian reads a signed Qm.n fixed-point number with m intBits integer
+// bits excluding the sign bit and n fracBits fractional bits (1+m+n bits total).
+// For example Q7.8 (16 bits total) is intBits=7, fracBits=8.
+func (d *D) tryQEndian(intBits int, fracBits int, endian Endian) (float64, error) {
+	if intBits < 0 || fracBits < 0 {
+		return 0, fmt.Errorf("tryQEndian intBits=%d fracBits=%d must be >= 0", intBits, fracBits)
+	}
+	nBits := intBits + fracBits + 1
 	n, err := d.trySEndian(nBits, endian)
 	if err != nil {
 		return 0, err
 	}
-	return float64(n) / float64(uint64(1<<fBits)), nil
+	return math.Ldexp(float64(n), -fracBits), nil
 }
 
 var UTF8BOM = unicode.UTF8BOM

@@ -20,9 +20,9 @@ func init() {
 }
 
 func xyzType(_ int64, d *decode.D) {
-	d.FieldFP32("x")
-	d.FieldFP32("y")
-	d.FieldFP32("z")
+	d.FieldQ("x", 15, 16)
+	d.FieldQ("y", 15, 16)
+	d.FieldQ("z", 15, 16)
 }
 
 func textType(_ int64, d *decode.D) {
@@ -81,7 +81,7 @@ func curvType(_ int64, d *decode.D) {
 	switch count {
 	case curvTypeLinearResponse:
 	case curvTypeSimpleGamma:
-		d.FieldFP16("gamma")
+		d.FieldUQ("gamma", 8, 8)
 	case curvTypeInterpolation:
 		fallthrough
 	default:

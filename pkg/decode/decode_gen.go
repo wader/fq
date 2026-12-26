@@ -18754,26 +18754,26 @@ func (d *D) FieldF80BE(name string, sms ...scalar.FltMapper) float64 {
 	return d.FieldScalarF80BE(name, sms...).Actual
 }
 
-// Reader FP
+// Reader UQ
 
-// TryFP tries to read nBits fixed-point number in current endian
-func (d *D) TryFP(nBits int, fBits int) (float64, error) {
-	return d.tryFPEndian(nBits, fBits, d.Endian)
+// TryUQ tries to read intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) TryUQ(intBits int, fracBits int) (float64, error) {
+	return d.tryUQEndian(intBits, fracBits, d.Endian)
 }
 
-// FP reads nBits fixed-point number in current endian
-func (d *D) FP(nBits int, fBits int) float64 {
-	v, err := d.tryFPEndian(nBits, fBits, d.Endian)
+// UQ reads intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) UQ(intBits int, fracBits int) float64 {
+	v, err := d.tryUQEndian(intBits, fracBits, d.Endian)
 	if err != nil {
-		d.IOPanic(err, "", "FP")
+		d.IOPanic(err, "", "UQ")
 	}
 	return v
 }
 
-// TryFieldScalarFP tries to add a field and read nBits fixed-point number in current endian
-func (d *D) TryFieldScalarFP(name string, nBits int, fBits int, sms ...scalar.FltMapper) (*scalar.Flt, error) {
+// TryFieldScalarUQ tries to add a field and read intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) TryFieldScalarUQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) (*scalar.Flt, error) {
 	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(nBits, fBits, d.Endian)
+		v, err := d.tryUQEndian(intBits, fracBits, d.Endian)
 		return scalar.Flt{Actual: v}, err
 	}, sms...)
 	if err != nil {
@@ -18782,46 +18782,46 @@ func (d *D) TryFieldScalarFP(name string, nBits int, fBits int, sms ...scalar.Fl
 	return s, err
 }
 
-// FieldScalarFP adds a field and reads nBits fixed-point number in current endian
-func (d *D) FieldScalarFP(name string, nBits int, fBits int, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP(name, nBits, fBits, sms...)
+// FieldScalarUQ adds a field and reads intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) FieldScalarUQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) *scalar.Flt {
+	s, err := d.TryFieldScalarUQ(name, intBits, fracBits, sms...)
 	if err != nil {
-		d.IOPanic(err, name, "FP")
+		d.IOPanic(err, name, "UQ")
 	}
 	return s
 }
 
-// TryFieldFP tries to add a field and read nBits fixed-point number in current endian
-func (d *D) TryFieldFP(name string, nBits int, fBits int, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP(name, nBits, fBits, sms...)
+// TryFieldUQ tries to add a field and read intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) TryFieldUQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) (float64, error) {
+	s, err := d.TryFieldScalarUQ(name, intBits, fracBits, sms...)
 	return s.Actual, err
 }
 
-// FieldFP adds a field and reads nBits fixed-point number in current endian
-func (d *D) FieldFP(name string, nBits int, fBits int, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP(name, nBits, fBits, sms...).Actual
+// FieldUQ adds a field and reads intBits.fracBits unsigned fixed-point number in current endian
+func (d *D) FieldUQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) float64 {
+	return d.FieldScalarUQ(name, intBits, fracBits, sms...).Actual
 }
 
-// Reader FPE
+// Reader UQE
 
-// TryFPE tries to read nBits fixed-point number in specified endian
-func (d *D) TryFPE(nBits int, fBits int, endian Endian) (float64, error) {
-	return d.tryFPEndian(nBits, fBits, endian)
+// TryUQE tries to read intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) TryUQE(intBits int, fracBits int, endian Endian) (float64, error) {
+	return d.tryUQEndian(intBits, fracBits, endian)
 }
 
-// FPE reads nBits fixed-point number in specified endian
-func (d *D) FPE(nBits int, fBits int, endian Endian) float64 {
-	v, err := d.tryFPEndian(nBits, fBits, endian)
+// UQE reads intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) UQE(intBits int, fracBits int, endian Endian) float64 {
+	v, err := d.tryUQEndian(intBits, fracBits, endian)
 	if err != nil {
-		d.IOPanic(err, "", "FPE")
+		d.IOPanic(err, "", "UQE")
 	}
 	return v
 }
 
-// TryFieldScalarFPE tries to add a field and read nBits fixed-point number in specified endian
-func (d *D) TryFieldScalarFPE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) (*scalar.Flt, error) {
+// TryFieldScalarUQE tries to add a field and read intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) TryFieldScalarUQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) (*scalar.Flt, error) {
 	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(nBits, fBits, endian)
+		v, err := d.tryUQEndian(intBits, fracBits, endian)
 		return scalar.Flt{Actual: v}, err
 	}, sms...)
 	if err != nil {
@@ -18830,458 +18830,46 @@ func (d *D) TryFieldScalarFPE(name string, nBits int, fBits int, endian Endian, 
 	return s, err
 }
 
-// FieldScalarFPE adds a field and reads nBits fixed-point number in specified endian
-func (d *D) FieldScalarFPE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFPE(name, nBits, fBits, endian, sms...)
+// FieldScalarUQE adds a field and reads intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) FieldScalarUQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) *scalar.Flt {
+	s, err := d.TryFieldScalarUQE(name, intBits, fracBits, endian, sms...)
 	if err != nil {
-		d.IOPanic(err, name, "FPE")
+		d.IOPanic(err, name, "UQE")
 	}
 	return s
 }
 
-// TryFieldFPE tries to add a field and read nBits fixed-point number in specified endian
-func (d *D) TryFieldFPE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFPE(name, nBits, fBits, endian, sms...)
+// TryFieldUQE tries to add a field and read intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) TryFieldUQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) (float64, error) {
+	s, err := d.TryFieldScalarUQE(name, intBits, fracBits, endian, sms...)
 	return s.Actual, err
 }
 
-// FieldFPE adds a field and reads nBits fixed-point number in specified endian
-func (d *D) FieldFPE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFPE(name, nBits, fBits, endian, sms...).Actual
-}
-
-// Reader FP16
-
-// TryFP16 tries to read 16 bit fixed-point number in current endian
-func (d *D) TryFP16() (float64, error) { return d.tryFPEndian(16, 8, d.Endian) }
-
-// FP16 reads 16 bit fixed-point number in current endian
-func (d *D) FP16() float64 {
-	v, err := d.tryFPEndian(16, 8, d.Endian)
-	if err != nil {
-		d.IOPanic(err, "", "FP16")
-	}
-	return v
-}
-
-// TryFieldScalarFP16 tries to add a field and read 16 bit fixed-point number in current endian
-func (d *D) TryFieldScalarFP16(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(16, 8, d.Endian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP16 adds a field and reads 16 bit fixed-point number in current endian
-func (d *D) FieldScalarFP16(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP16(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP16")
-	}
-	return s
-}
-
-// TryFieldFP16 tries to add a field and read 16 bit fixed-point number in current endian
-func (d *D) TryFieldFP16(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP16(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP16 adds a field and reads 16 bit fixed-point number in current endian
-func (d *D) FieldFP16(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP16(name, sms...).Actual
-}
-
-// Reader FP32
-
-// TryFP32 tries to read 32 bit fixed-point number in current endian
-func (d *D) TryFP32() (float64, error) { return d.tryFPEndian(32, 16, d.Endian) }
-
-// FP32 reads 32 bit fixed-point number in current endian
-func (d *D) FP32() float64 {
-	v, err := d.tryFPEndian(32, 16, d.Endian)
-	if err != nil {
-		d.IOPanic(err, "", "FP32")
-	}
-	return v
-}
-
-// TryFieldScalarFP32 tries to add a field and read 32 bit fixed-point number in current endian
-func (d *D) TryFieldScalarFP32(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(32, 16, d.Endian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP32 adds a field and reads 32 bit fixed-point number in current endian
-func (d *D) FieldScalarFP32(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP32(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP32")
-	}
-	return s
-}
-
-// TryFieldFP32 tries to add a field and read 32 bit fixed-point number in current endian
-func (d *D) TryFieldFP32(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP32(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP32 adds a field and reads 32 bit fixed-point number in current endian
-func (d *D) FieldFP32(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP32(name, sms...).Actual
-}
-
-// Reader FP64
-
-// TryFP64 tries to read 64 bit fixed-point number in current endian
-func (d *D) TryFP64() (float64, error) { return d.tryFPEndian(64, 32, d.Endian) }
-
-// FP64 reads 64 bit fixed-point number in current endian
-func (d *D) FP64() float64 {
-	v, err := d.tryFPEndian(64, 32, d.Endian)
-	if err != nil {
-		d.IOPanic(err, "", "FP64")
-	}
-	return v
-}
-
-// TryFieldScalarFP64 tries to add a field and read 64 bit fixed-point number in current endian
-func (d *D) TryFieldScalarFP64(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(64, 32, d.Endian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP64 adds a field and reads 64 bit fixed-point number in current endian
-func (d *D) FieldScalarFP64(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP64(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP64")
-	}
-	return s
-}
-
-// TryFieldFP64 tries to add a field and read 64 bit fixed-point number in current endian
-func (d *D) TryFieldFP64(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP64(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP64 adds a field and reads 64 bit fixed-point number in current endian
-func (d *D) FieldFP64(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP64(name, sms...).Actual
-}
-
-// Reader FP16LE
-
-// TryFP16LE tries to read 16 bit fixed-point number in little-endian
-func (d *D) TryFP16LE() (float64, error) { return d.tryFPEndian(16, 8, LittleEndian) }
-
-// FP16LE reads 16 bit fixed-point number in little-endian
-func (d *D) FP16LE() float64 {
-	v, err := d.tryFPEndian(16, 8, LittleEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP16LE")
-	}
-	return v
-}
-
-// TryFieldScalarFP16LE tries to add a field and read 16 bit fixed-point number in little-endian
-func (d *D) TryFieldScalarFP16LE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(16, 8, LittleEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP16LE adds a field and reads 16 bit fixed-point number in little-endian
-func (d *D) FieldScalarFP16LE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP16LE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP16LE")
-	}
-	return s
-}
-
-// TryFieldFP16LE tries to add a field and read 16 bit fixed-point number in little-endian
-func (d *D) TryFieldFP16LE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP16LE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP16LE adds a field and reads 16 bit fixed-point number in little-endian
-func (d *D) FieldFP16LE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP16LE(name, sms...).Actual
-}
-
-// Reader FP32LE
-
-// TryFP32LE tries to read 32 bit fixed-point number in little-endian
-func (d *D) TryFP32LE() (float64, error) { return d.tryFPEndian(32, 16, LittleEndian) }
-
-// FP32LE reads 32 bit fixed-point number in little-endian
-func (d *D) FP32LE() float64 {
-	v, err := d.tryFPEndian(32, 16, LittleEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP32LE")
-	}
-	return v
-}
-
-// TryFieldScalarFP32LE tries to add a field and read 32 bit fixed-point number in little-endian
-func (d *D) TryFieldScalarFP32LE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(32, 16, LittleEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP32LE adds a field and reads 32 bit fixed-point number in little-endian
-func (d *D) FieldScalarFP32LE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP32LE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP32LE")
-	}
-	return s
-}
-
-// TryFieldFP32LE tries to add a field and read 32 bit fixed-point number in little-endian
-func (d *D) TryFieldFP32LE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP32LE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP32LE adds a field and reads 32 bit fixed-point number in little-endian
-func (d *D) FieldFP32LE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP32LE(name, sms...).Actual
-}
-
-// Reader FP64LE
-
-// TryFP64LE tries to read 64 bit fixed-point number in little-endian
-func (d *D) TryFP64LE() (float64, error) { return d.tryFPEndian(64, 32, LittleEndian) }
-
-// FP64LE reads 64 bit fixed-point number in little-endian
-func (d *D) FP64LE() float64 {
-	v, err := d.tryFPEndian(64, 32, LittleEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP64LE")
-	}
-	return v
-}
-
-// TryFieldScalarFP64LE tries to add a field and read 64 bit fixed-point number in little-endian
-func (d *D) TryFieldScalarFP64LE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(64, 32, LittleEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP64LE adds a field and reads 64 bit fixed-point number in little-endian
-func (d *D) FieldScalarFP64LE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP64LE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP64LE")
-	}
-	return s
-}
-
-// TryFieldFP64LE tries to add a field and read 64 bit fixed-point number in little-endian
-func (d *D) TryFieldFP64LE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP64LE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP64LE adds a field and reads 64 bit fixed-point number in little-endian
-func (d *D) FieldFP64LE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP64LE(name, sms...).Actual
-}
-
-// Reader FP16BE
-
-// TryFP16BE tries to read 16 bit fixed-point number in big-endian
-func (d *D) TryFP16BE() (float64, error) { return d.tryFPEndian(16, 8, BigEndian) }
-
-// FP16BE reads 16 bit fixed-point number in big-endian
-func (d *D) FP16BE() float64 {
-	v, err := d.tryFPEndian(16, 8, BigEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP16BE")
-	}
-	return v
-}
-
-// TryFieldScalarFP16BE tries to add a field and read 16 bit fixed-point number in big-endian
-func (d *D) TryFieldScalarFP16BE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(16, 8, BigEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP16BE adds a field and reads 16 bit fixed-point number in big-endian
-func (d *D) FieldScalarFP16BE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP16BE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP16BE")
-	}
-	return s
-}
-
-// TryFieldFP16BE tries to add a field and read 16 bit fixed-point number in big-endian
-func (d *D) TryFieldFP16BE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP16BE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP16BE adds a field and reads 16 bit fixed-point number in big-endian
-func (d *D) FieldFP16BE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP16BE(name, sms...).Actual
-}
-
-// Reader FP32BE
-
-// TryFP32BE tries to read 32 bit fixed-point number in big-endian
-func (d *D) TryFP32BE() (float64, error) { return d.tryFPEndian(32, 16, BigEndian) }
-
-// FP32BE reads 32 bit fixed-point number in big-endian
-func (d *D) FP32BE() float64 {
-	v, err := d.tryFPEndian(32, 16, BigEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP32BE")
-	}
-	return v
-}
-
-// TryFieldScalarFP32BE tries to add a field and read 32 bit fixed-point number in big-endian
-func (d *D) TryFieldScalarFP32BE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(32, 16, BigEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP32BE adds a field and reads 32 bit fixed-point number in big-endian
-func (d *D) FieldScalarFP32BE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP32BE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP32BE")
-	}
-	return s
-}
-
-// TryFieldFP32BE tries to add a field and read 32 bit fixed-point number in big-endian
-func (d *D) TryFieldFP32BE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP32BE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP32BE adds a field and reads 32 bit fixed-point number in big-endian
-func (d *D) FieldFP32BE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP32BE(name, sms...).Actual
-}
-
-// Reader FP64BE
-
-// TryFP64BE tries to read 64 bit fixed-point number in big-endian
-func (d *D) TryFP64BE() (float64, error) { return d.tryFPEndian(64, 32, BigEndian) }
-
-// FP64BE reads 64 bit fixed-point number in big-endian
-func (d *D) FP64BE() float64 {
-	v, err := d.tryFPEndian(64, 32, BigEndian)
-	if err != nil {
-		d.IOPanic(err, "", "FP64BE")
-	}
-	return v
-}
-
-// TryFieldScalarFP64BE tries to add a field and read 64 bit fixed-point number in big-endian
-func (d *D) TryFieldScalarFP64BE(name string, sms ...scalar.FltMapper) (*scalar.Flt, error) {
-	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryFPEndian(64, 32, BigEndian)
-		return scalar.Flt{Actual: v}, err
-	}, sms...)
-	if err != nil {
-		return nil, err
-	}
-	return s, err
-}
-
-// FieldScalarFP64BE adds a field and reads 64 bit fixed-point number in big-endian
-func (d *D) FieldScalarFP64BE(name string, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarFP64BE(name, sms...)
-	if err != nil {
-		d.IOPanic(err, name, "FP64BE")
-	}
-	return s
-}
-
-// TryFieldFP64BE tries to add a field and read 64 bit fixed-point number in big-endian
-func (d *D) TryFieldFP64BE(name string, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarFP64BE(name, sms...)
-	return s.Actual, err
-}
-
-// FieldFP64BE adds a field and reads 64 bit fixed-point number in big-endian
-func (d *D) FieldFP64BE(name string, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarFP64BE(name, sms...).Actual
+// FieldUQE adds a field and reads intBits.fracBits unsigned fixed-point number in specified endian
+func (d *D) FieldUQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) float64 {
+	return d.FieldScalarUQE(name, intBits, fracBits, endian, sms...).Actual
 }
 
 // Reader Q
 
-// TryQ tries to read nBits signed fixed-point number in current endian
-func (d *D) TryQ(nBits int, fBits int) (float64, error) { return d.tryQEndian(nBits, fBits, d.Endian) }
+// TryQ tries to read intBits.fracBits signed fixed-point number in current endian
+func (d *D) TryQ(intBits int, fracBits int) (float64, error) {
+	return d.tryQEndian(intBits, fracBits, d.Endian)
+}
 
-// Q reads nBits signed fixed-point number in current endian
-func (d *D) Q(nBits int, fBits int) float64 {
-	v, err := d.tryQEndian(nBits, fBits, d.Endian)
+// Q reads intBits.fracBits signed fixed-point number in current endian
+func (d *D) Q(intBits int, fracBits int) float64 {
+	v, err := d.tryQEndian(intBits, fracBits, d.Endian)
 	if err != nil {
 		d.IOPanic(err, "", "Q")
 	}
 	return v
 }
 
-// TryFieldScalarQ tries to add a field and read nBits signed fixed-point number in current endian
-func (d *D) TryFieldScalarQ(name string, nBits int, fBits int, sms ...scalar.FltMapper) (*scalar.Flt, error) {
+// TryFieldScalarQ tries to add a field and read intBits.fracBits signed fixed-point number in current endian
+func (d *D) TryFieldScalarQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) (*scalar.Flt, error) {
 	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryQEndian(nBits, fBits, d.Endian)
+		v, err := d.tryQEndian(intBits, fracBits, d.Endian)
 		return scalar.Flt{Actual: v}, err
 	}, sms...)
 	if err != nil {
@@ -19290,46 +18878,46 @@ func (d *D) TryFieldScalarQ(name string, nBits int, fBits int, sms ...scalar.Flt
 	return s, err
 }
 
-// FieldScalarQ adds a field and reads nBits signed fixed-point number in current endian
-func (d *D) FieldScalarQ(name string, nBits int, fBits int, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarQ(name, nBits, fBits, sms...)
+// FieldScalarQ adds a field and reads intBits.fracBits signed fixed-point number in current endian
+func (d *D) FieldScalarQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) *scalar.Flt {
+	s, err := d.TryFieldScalarQ(name, intBits, fracBits, sms...)
 	if err != nil {
 		d.IOPanic(err, name, "Q")
 	}
 	return s
 }
 
-// TryFieldQ tries to add a field and read nBits signed fixed-point number in current endian
-func (d *D) TryFieldQ(name string, nBits int, fBits int, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarQ(name, nBits, fBits, sms...)
+// TryFieldQ tries to add a field and read intBits.fracBits signed fixed-point number in current endian
+func (d *D) TryFieldQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) (float64, error) {
+	s, err := d.TryFieldScalarQ(name, intBits, fracBits, sms...)
 	return s.Actual, err
 }
 
-// FieldQ adds a field and reads nBits signed fixed-point number in current endian
-func (d *D) FieldQ(name string, nBits int, fBits int, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarQ(name, nBits, fBits, sms...).Actual
+// FieldQ adds a field and reads intBits.fracBits signed fixed-point number in current endian
+func (d *D) FieldQ(name string, intBits int, fracBits int, sms ...scalar.FltMapper) float64 {
+	return d.FieldScalarQ(name, intBits, fracBits, sms...).Actual
 }
 
 // Reader QE
 
-// TryQE tries to read nBits signed fixed-point number in specified endian
-func (d *D) TryQE(nBits int, fBits int, endian Endian) (float64, error) {
-	return d.tryQEndian(nBits, fBits, endian)
+// TryQE tries to read intBits.fracBits signed fixed-point number in specified endian
+func (d *D) TryQE(intBits int, fracBits int, endian Endian) (float64, error) {
+	return d.tryQEndian(intBits, fracBits, endian)
 }
 
-// QE reads nBits signed fixed-point number in specified endian
-func (d *D) QE(nBits int, fBits int, endian Endian) float64 {
-	v, err := d.tryQEndian(nBits, fBits, endian)
+// QE reads intBits.fracBits signed fixed-point number in specified endian
+func (d *D) QE(intBits int, fracBits int, endian Endian) float64 {
+	v, err := d.tryQEndian(intBits, fracBits, endian)
 	if err != nil {
 		d.IOPanic(err, "", "QE")
 	}
 	return v
 }
 
-// TryFieldScalarQE tries to add a field and read nBits signed fixed-point number in specified endian
-func (d *D) TryFieldScalarQE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) (*scalar.Flt, error) {
+// TryFieldScalarQE tries to add a field and read intBits.fracBits signed fixed-point number in specified endian
+func (d *D) TryFieldScalarQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) (*scalar.Flt, error) {
 	s, err := d.TryFieldScalarFltFn(name, func(d *D) (scalar.Flt, error) {
-		v, err := d.tryQEndian(nBits, fBits, endian)
+		v, err := d.tryQEndian(intBits, fracBits, endian)
 		return scalar.Flt{Actual: v}, err
 	}, sms...)
 	if err != nil {
@@ -19338,24 +18926,24 @@ func (d *D) TryFieldScalarQE(name string, nBits int, fBits int, endian Endian, s
 	return s, err
 }
 
-// FieldScalarQE adds a field and reads nBits signed fixed-point number in specified endian
-func (d *D) FieldScalarQE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) *scalar.Flt {
-	s, err := d.TryFieldScalarQE(name, nBits, fBits, endian, sms...)
+// FieldScalarQE adds a field and reads intBits.fracBits signed fixed-point number in specified endian
+func (d *D) FieldScalarQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) *scalar.Flt {
+	s, err := d.TryFieldScalarQE(name, intBits, fracBits, endian, sms...)
 	if err != nil {
 		d.IOPanic(err, name, "QE")
 	}
 	return s
 }
 
-// TryFieldQE tries to add a field and read nBits signed fixed-point number in specified endian
-func (d *D) TryFieldQE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) (float64, error) {
-	s, err := d.TryFieldScalarQE(name, nBits, fBits, endian, sms...)
+// TryFieldQE tries to add a field and read intBits.fracBits signed fixed-point number in specified endian
+func (d *D) TryFieldQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) (float64, error) {
+	s, err := d.TryFieldScalarQE(name, intBits, fracBits, endian, sms...)
 	return s.Actual, err
 }
 
-// FieldQE adds a field and reads nBits signed fixed-point number in specified endian
-func (d *D) FieldQE(name string, nBits int, fBits int, endian Endian, sms ...scalar.FltMapper) float64 {
-	return d.FieldScalarQE(name, nBits, fBits, endian, sms...).Actual
+// FieldQE adds a field and reads intBits.fracBits signed fixed-point number in specified endian
+func (d *D) FieldQE(name string, intBits int, fracBits int, endian Endian, sms ...scalar.FltMapper) float64 {
+	return d.FieldScalarQE(name, intBits, fracBits, endian, sms...).Actual
 }
 
 // Reader Unary
