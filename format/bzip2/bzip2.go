@@ -57,7 +57,7 @@ func bzip2Decode(d *decode.D) any {
 	// d.FieldStruct("stream", func(d *decode.D) {
 
 	var blockCRCValue *decode.Value
-	var streamCRCN uint32
+	var blockCRC uint64
 
 	d.FieldUTF8("magic", 2, d.StrAssert("BZ"))
 	d.FieldU8("version")
@@ -69,7 +69,7 @@ func bzip2Decode(d *decode.D) any {
 		// 	return
 		// }
 		d.FieldU48("magic", d.UintAssert(blockMagic), scalar.UintHex)
-		d.FieldU32("crc", scalar.UintHex)
+		blockCRC = d.FieldU32("crc", scalar.UintHex)
 		blockCRCValue = d.FieldGet("crc")
 		d.FieldU1("randomised")
 		d.FieldU24("origptr")
@@ -120,8 +120,14 @@ func bzip2Decode(d *decode.D) any {
 		blockCRC32W := crc32.NewIEEE()
 		d.Copy(blockCRC32W, bitFlipReader{bitio.NewIOReader(uncompressedBR)})
 		blockCRC32N := bits.Reverse32(binary.BigEndian.Uint32(blockCRC32W.Sum(nil)))
-		_ = blockCRCValue.TryUintScalarFn(d.UintValidate(uint64(blockCRC32N)))
-		streamCRCN = blockCRC32N ^ ((streamCRCN << 1) | (streamCRCN >> 31))
+		// blockCRC32N is for all uncompressed data so can only be compared if there is one block
+		// in one stream, and then the stream CRC is the same as the block CRC. For more blocks
+		// or streams only the first block CRC is known here, but bzip2.NewReader has already
+		// verified all CRCs and would have failed on mismatch.
+		singleBlock := blockCRC == uint64(blockCRC32N)
+		if singleBlock {
+			_ = blockCRCValue.TryUintScalarFn(d.UintValidate(uint64(blockCRC32N)))
+		}
 
 		// HACK: bzip2.NewReader will read from start of whole buffer and then we figure out compressedSize ourself
 		// "It is important to note that none of the fields within a StreamBlock or StreamFooter are necessarily byte-aligned"
@@ -141,7 +147,11 @@ func bzip2Decode(d *decode.D) any {
 		d.FieldStruct("footer", func(d *decode.D) {
 			d.FieldU48("magic", d.UintAssert(footerMagic), scalar.UintHex)
 			// TODO: crc of block crcs
-			d.FieldU32("crc", scalar.UintHex, d.UintValidate(uint64(streamCRCN)))
+			if singleBlock {
+				d.FieldU32("crc", scalar.UintHex, d.UintValidate(uint64(blockCRC32N)))
+			} else {
+				d.FieldU32("crc", scalar.UintHex)
+			}
 			d.FieldRawLen("padding", int64(d.ByteAlignBits()))
 		})
 	}

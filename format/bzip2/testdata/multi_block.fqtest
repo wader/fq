@@ -1,0 +1,11 @@
+# python3 -c 'import bz2,sys; sys.stdout.buffer.write(bz2.compress((b"abcdefghij\n"*20000)[:150000], 1))' > multi_block.bz2
+# block and stream crc are not for all of the uncompressed data
+$ fq -d bzip2 '.block.crc, .footer | dv' multi_block.bz2
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x0|                              92 49 eb c3      |          .I..  |.block.crc: 0x9249ebc3 0xa-0xe (4)
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.footer{}: 0x80.5-0x8b (10.3)
+0x80|f8 bb 92 29 c2 84 80                           |...)...         |  magic: 0x177245385090 (valid) 0x80.5-0x86.5 (6)
+0x80|                  80 4f 45 c8 90|              |      .OE..|    |  crc: 0x9e8b912 0x86.5-0x8a.5 (4)
+0x80|                              90|              |          .|    |  padding: raw bits 0x8a.5-0x8b (0.3)
+$ fq -d bzip2 -r '.uncompressed | tobytes | length' multi_block.bz2
+150000
