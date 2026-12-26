@@ -203,10 +203,9 @@ $ fq -d heif dv rainbow-451x461.heic
   0x01|ba                                             |.               |                                    sps_max_latency_increase_plus1: 1 0x10.5-0x11 (0.3)
   0x01|   02                                          | .              |                                vps_max_layer_id: 0 0x11-0x11.6 (0.6)
   0x01|   02                                          | .              |                                vps_num_layer_sets_minus1: 0 0x11.6-0x11.7 (0.1)
-      |                                               |                |                                layer_id_included_sets_flags[0:1]: 0x11.7-0x12 (0.1)
-      |                                               |                |                                  [0][0:1]: layer_id_included_sets_flags 0x11.7-0x12 (0.1)
-  0x01|   02                                          | .              |                                    [0]: false layer_id_included_flag_sets_flag 0x11.7-0x12 (0.1)
-  0x01|      40|                                      |  @|            |                                vps_timing_info_present_flag: false 0x12-0x12.1 (0.1)
+      |                                               |                |                                layer_id_included_sets_flags[0:0]:
+  0x01|   02                                          | .              |                                vps_timing_info_present_flag: false 0x11.7-0x12 (0.1)
+  0x01|      40|                                      |  @|            |                                vps_extension_flag: false 0x12-0x12.1 (0.1)
   0x01|      40|                                      |  @|            |                                unknown: raw bits 0x12.1-0x13 (0.7)
 0x0100|                        40                     |        @       |                              forbidden_zero_bit: false 0x108-0x108.1 (0.1)
 0x0100|                        40                     |        @       |                              nal_unit_type: "VPS_NUT" (32) 0x108.1-0x108.7 (0.6)

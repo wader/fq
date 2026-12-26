@@ -49,7 +49,8 @@ func hevcVPSDecode(d *decode.D) any {
 		d.Errorf("too many vps layers %d > %d", vpsNumLayerSetsMinus1, maxVpsLayers)
 	}
 	d.FieldArray("layer_id_included_sets_flags", func(d *decode.D) {
-		for i := uint64(0); i <= vpsNumLayerSetsMinus1; i++ {
+		// first layer set is implied and not in the bitstream
+		for i := uint64(1); i <= vpsNumLayerSetsMinus1; i++ {
 			d.FieldArray("layer_id_included_sets_flags", func(d *decode.D) {
 				for j := uint64(0); j <= vpsMaxLayerID; j++ {
 					d.FieldBool("layer_id_included_flag_sets_flag")
@@ -65,12 +66,22 @@ func hevcVPSDecode(d *decode.D) any {
 		if vpsPocProportionalToTimingFlag {
 			d.FieldUintFn("vps_num_ticks_poc_diff_one_minus1", uEV)
 		}
-		vpsHrdParametersPresentFlag := d.FieldBool("vps_hrd_parameters_present_flag")
-		if vpsHrdParametersPresentFlag {
-			hevcHrdParameters(d, true, vpsMaxSubLayersMinus1)
-		}
+		vpsNumHrdParameters := d.FieldUintFn("vps_num_hrd_parameters", uEV)
+		d.FieldArray("hrd_parameters", func(d *decode.D) {
+			for i := uint64(0); i < vpsNumHrdParameters; i++ {
+				d.FieldStruct("hrd_parameters", func(d *decode.D) {
+					d.FieldUintFn("hrd_layer_set_idx", uEV)
+					cprmsPresentFlag := true
+					if i > 0 {
+						cprmsPresentFlag = d.FieldBool("cprms_present_flag")
+					}
+					hevcHrdParameters(d, cprmsPresentFlag, vpsMaxSubLayersMinus1)
+				})
+			}
+		})
 	}
-	// TODO:
+	d.FieldBool("vps_extension_flag")
+	// TODO: vps extension
 
 	d.FieldRawLen("unknown", d.BitsLeft())
 
