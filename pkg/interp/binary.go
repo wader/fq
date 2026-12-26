@@ -329,7 +329,7 @@ func (b Binary) toBytesBuffer(r ranges.Range) (*bytes.Buffer, error) {
 	if r.Len <= bytes.MinRead*8 {
 		data := make([]byte, bitio.BitsByteCount(r.Len))
 		n, err := bitio.ReadFull(br, data, r.Len)
-		if err != nil && err != io.EOF {
+		if err != nil && !errors.Is(err, io.EOF) {
 			return nil, err
 		}
 		return bytes.NewBuffer(data[:bitio.BitsByteCount(n)]), nil

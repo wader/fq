@@ -2,6 +2,7 @@ package interp_test
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"testing"
@@ -25,7 +26,10 @@ func TestBinaryToGoJQ(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		part := v.JQValueSlice(tc.start, tc.end).(interp.Binary)
+		part, ok := v.JQValueSlice(tc.start, tc.end).(interp.Binary)
+		if !ok {
+			t.Fatal("expected a binary slice")
+		}
 		for range 2 {
 			if got := part.JQValueToGoJQ(); got != tc.want {
 				t.Fatalf("[%d:%d]: got %q, want %q", tc.start, tc.end, got, tc.want)
@@ -57,7 +61,8 @@ func TestBinaryToGoJQReadError(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := v.JQValueToGoJQ(); got != io.ErrUnexpectedEOF {
+	got, ok := v.JQValueToGoJQ().(error)
+	if !ok || !errors.Is(got, io.ErrUnexpectedEOF) {
 		t.Fatalf("got %v, want unexpected EOF", got)
 	}
 }
