@@ -169,6 +169,7 @@ var (
 	SLL_Packet          = &decode.Group{Name: "sll_packet"}
 	SLL2_Packet         = &decode.Group{Name: "sll2_packet"}
 	STL                 = &decode.Group{Name: "stl"}
+	SWF                 = &decode.Group{Name: "swf"}
 	TAP                 = &decode.Group{Name: "tap"}
 	TAR                 = &decode.Group{Name: "tar"}
 	TCP_Segment         = &decode.Group{Name: "tcp_segment"}
