@@ -142,6 +142,7 @@ func (p parser) from(schema any, namespace string) (SimplifiedSchema, error) {
 			return s, err
 		}
 
+		var named *SimplifiedSchema
 		if s.Type == RECORD || s.Type == ENUM || s.Type == FIXED {
 			if s.Name == "" {
 				return s, fmt.Errorf("name is required for %s", s.Type)
@@ -157,7 +158,7 @@ func (p parser) from(schema any, namespace string) (SimplifiedSchema, error) {
 			namespace = name[:max(strings.LastIndex(name, "."), 0)]
 
 			// add before parsing fields as they can refer to this type
-			named := &SimplifiedSchema{}
+			named = &SimplifiedSchema{}
 			p.names[name] = named
 			defer func() { *named = s }()
 		}
@@ -165,6 +166,9 @@ func (p parser) from(schema any, namespace string) (SimplifiedSchema, error) {
 		if s.Type == RECORD {
 			if s.Fields, err = p.getFields(v, namespace); err != nil {
 				return s, fmt.Errorf("failed parsing fields: %w", err)
+			}
+			if hasField(s, named, map[*SimplifiedSchema]bool{}) {
+				return s, fmt.Errorf("record %s always contains itself", s.Name)
 			}
 		} else if s.Type == ENUM {
 			if s.Symbols, err = getSymbols(v); err != nil {
@@ -183,6 +187,28 @@ func (p parser) from(schema any, namespace string) (SimplifiedSchema, error) {
 		return s, errors.New("unknown schema")
 	}
 	return s, nil
+}
+
+// hasField returns true if a value of record s always has a value of named in it. Unions, arrays and maps are not
+// followed as they can end a recursion.
+func hasField(s SimplifiedSchema, named *SimplifiedSchema, seen map[*SimplifiedSchema]bool) bool {
+	for _, f := range s.Fields {
+		t := f.Type
+		if t.Type == NAMED {
+			if t.Named == named {
+				return true
+			}
+			if seen[t.Named] {
+				continue
+			}
+			seen[t.Named] = true
+			t = *t.Named
+		}
+		if hasField(t, named, seen) {
+			return true
+		}
+	}
+	return false
 }
 
 func (p parser) getSchema(m map[string]any, key string, namespace string) (*SimplifiedSchema, error) {
