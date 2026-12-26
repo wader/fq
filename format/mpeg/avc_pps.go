@@ -1,6 +1,8 @@
 package mpeg
 
 import (
+	"math/bits"
+
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
@@ -38,7 +40,8 @@ func avcPPSDecode(d *decode.D) any {
 			})
 		case 2:
 			d.FieldArray("slice_groups", func(d *decode.D) {
-				for i := uint64(0); i < numSliceGroups; i++ {
+				// last slice group is the left-over, has no rectangle
+				for i := uint64(0); i < numSliceGroups-1; i++ {
 					d.FieldStruct("slice_group", func(d *decode.D) {
 						d.FieldUintFn("top_left", uEV)
 						d.FieldUintFn("bottom_right", uEV)
@@ -46,21 +49,17 @@ func avcPPSDecode(d *decode.D) any {
 				}
 			})
 		case 3, 4, 5:
-			d.FieldArray("slice_groups", func(d *decode.D) {
-				for i := uint64(0); i < numSliceGroups; i++ {
-					d.FieldStruct("slice_group", func(d *decode.D) {
-						d.FieldBool("change_direction_flag")
-						d.FieldUintFn("change_rate", uEV, scalar.UintActualAdd(1))
-					})
-				}
-			})
+			d.FieldBool("slice_group_change_direction_flag")
+			d.FieldUintFn("slice_group_change_rate", uEV, scalar.UintActualAdd(1))
 		case 6:
 			picSizeInMapUnits := d.FieldUintFn("pic_size_in_map_units", uEV, scalar.UintActualAdd(1))
-			for i := uint64(0); i < picSizeInMapUnits; i++ {
-				d.FieldStruct("slice_group", func(d *decode.D) {
-					d.FieldBool("id")
-				})
-			}
+			// Ceil(Log2(num_slice_groups))
+			idLen := bits.Len64(numSliceGroups - 1)
+			d.FieldArray("slice_group_ids", func(d *decode.D) {
+				for i := uint64(0); i < picSizeInMapUnits; i++ {
+					d.FieldU("slice_group_id", idLen)
+				}
+			})
 		}
 	}
 
