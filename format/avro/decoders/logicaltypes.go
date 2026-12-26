@@ -91,7 +91,7 @@ type DateMapper struct {
 
 func (d DateMapper) MapSint(s scalar.Sint) (scalar.Sint, error) {
 	v := s.Actual
-	s.Sym = time.Unix(0, 0).AddDate(0, 0, int(v)).UTC().Format("2006-01-02")
+	s.Sym = time.Unix(0, 0).UTC().AddDate(0, 0, int(v)).Format("2006-01-02")
 	return s, nil
 }
 
