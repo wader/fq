@@ -14,6 +14,7 @@ func init() {
 			Description: "H.264/AVC Supplemental Enhancement Information",
 			DecodeFn:    avcSEIDecode,
 			DefaultInArg: format.AVC_SPS_Info{
+				ChromaFormatIdc:              1,
 				SeparateColourPlaneFlag:      false,
 				Log2MaxFrameNum:              4,
 				FrameMbsOnlyFlag:             true,

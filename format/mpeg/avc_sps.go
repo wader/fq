@@ -165,7 +165,38 @@ func avcVuiParameters(d *decode.D) avcVuiParametersOut {
 	return avpo
 }
 
+// 7.3.2.1.1.1 Scaling list syntax
+func avcScalingLists(d *decode.D, name string, numLists int) {
+	d.FieldArray(name, func(d *decode.D) {
+		for i := range numLists {
+			d.FieldStruct("scaling_list", func(d *decode.D) {
+				if !d.FieldBool("present_flag") {
+					return
+				}
+				// first 6 are 4x4 lists, rest are 8x8
+				size := 16
+				if i >= 6 {
+					size = 64
+				}
+				d.FieldArray("delta_scales", func(d *decode.D) {
+					scale := int64(8)
+					for range size {
+						scale = (scale + d.FieldSintFn("delta_scale", sEV)) & 0xff
+						// zero means rest of the list is not coded, first entry
+						// zero means use the default list
+						if scale == 0 {
+							break
+						}
+					}
+				})
+			})
+		}
+	})
+}
+
 func avcSPSDecode(d *decode.D) any {
+	// 4:2:0 is inferred when not present
+	chromaFormatIdc := uint64(1)
 	separateColourPlaneFlag := false
 	var log2MaxFrameNum uint64
 
@@ -183,7 +214,7 @@ func avcSPSDecode(d *decode.D) any {
 	switch profileIdc {
 	// TODO: ffmpeg has some more (legacy values?)
 	case 100, 110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135:
-		chromaFormatIdc := d.FieldUintFn("chroma_format_idc", uEV, chromaFormatMap)
+		chromaFormatIdc = d.FieldUintFn("chroma_format_idc", uEV, chromaFormatMap)
 		if chromaFormatIdc == 3 {
 			separateColourPlaneFlag = d.FieldBool("separate_colour_plane_flag")
 		}
@@ -193,8 +224,11 @@ func avcSPSDecode(d *decode.D) any {
 		d.FieldBool("qpprime_y_zero_transform_bypass_flag")
 		seqScalingMatrixPresentFlag := d.FieldBool("seq_scaling_matrix_present_flag")
 		if seqScalingMatrixPresentFlag {
-			// TODO:
-			return nil
+			numScalingLists := 8
+			if chromaFormatIdc == 3 {
+				numScalingLists = 12
+			}
+			avcScalingLists(d, "seq_scaling_lists", numScalingLists)
 		}
 	}
 
@@ -213,7 +247,7 @@ func avcSPSDecode(d *decode.D) any {
 		numRefFramesInPicOrderCntCycle := d.FieldUintFn("num_ref_frames_in_pic_order_cnt_cycle", uEV)
 		d.FieldArray("offset_for_ref_frames", func(d *decode.D) {
 			for i := uint64(0); i < numRefFramesInPicOrderCntCycle; i++ {
-				sEV(d)
+				d.FieldSintFn("offset_for_ref_frame", sEV)
 			}
 		})
 	}
@@ -246,6 +280,7 @@ func avcSPSDecode(d *decode.D) any {
 
 	return format.AVC_SPS_Out{
 		AVC_SPS_Info: format.AVC_SPS_Info{
+			ChromaFormatIdc:              chromaFormatIdc,
 			SeparateColourPlaneFlag:      separateColourPlaneFlag,
 			Log2MaxFrameNum:              log2MaxFrameNum,
 			FrameMbsOnlyFlag:             frameMbsOnlyFlag,

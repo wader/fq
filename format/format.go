@@ -224,11 +224,16 @@ type AVC_PPS_Info struct {
 	RedundantPicCntPresentFlag            bool `doc:""`
 }
 
+type AVC_PPS_In struct {
+	AVC_SPS_Info
+}
+
 type AVC_PPS_Out struct {
 	AVC_PPS_Info
 }
 
 type AVC_SPS_Info struct {
+	ChromaFormatIdc              uint64 `doc:""`
 	SeparateColourPlaneFlag      bool   `doc:""`
 	Log2MaxFrameNum              uint64 `doc:""`
 	FrameMbsOnlyFlag             bool   `doc:""`
