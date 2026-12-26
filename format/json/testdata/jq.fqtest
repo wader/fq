@@ -154,9 +154,23 @@ error: from_jq only supports constant literals: unsupported term TermTypeIf
 null> `{"\(1)": 123}` | from_jq
 error: from_jq only supports constant literals: string interpolation
 null> `[-1-2]` | from_jq
-error: from_jq only supports constant literals: unsupported term null
+error: from_jq only supports constant literals: unsupported operator -
+null> `[1|2]` | from_jq
+error: from_jq only supports constant literals: unsupported operator |
 null> `--1` | from_jq
 error: from_jq only supports constant literals: unsupported term TermTypeUnary
+null> `[1,2][0]` | from_jq
+error: from_jq only supports constant literals: unsupported suffix
+null> `[-1?]` | from_jq
+error: from_jq only supports constant literals: unsupported suffix
+null> `@json "x"` | from_jq
+error: from_jq only supports constant literals: string format
+null> `{@json "x": 123}` | from_jq
+error: from_jq only supports constant literals: string format
+null> `{$x: 123}` | from_jq
+error: from_jq only supports constant literals: unsupported key
+null> `[def f: 1; 2]` | from_jq
+error: from_jq only supports constant literals: unsupported definition
 null> ^D
 $ fq -nc '-1, -1.5, "", [-1, ""], {"": "", a: -1} | to_jq | ., from_jq'
 "-1"
