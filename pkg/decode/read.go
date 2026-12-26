@@ -121,6 +121,15 @@ func (d *D) tryFPEndian(nBits int, fBits int, endian Endian) (float64, error) {
 	return float64(n) / float64(uint64(1<<fBits)), nil
 }
 
+// nBits is the total size including sign bit, Q7.8 is nBits 16 and fBits 8
+func (d *D) tryQEndian(nBits int, fBits int, endian Endian) (float64, error) {
+	n, err := d.trySEndian(nBits, endian)
+	if err != nil {
+		return 0, err
+	}
+	return float64(n) / float64(uint64(1<<fBits)), nil
+}
+
 var UTF8BOM = unicode.UTF8BOM
 var UTF16BOM = unicode.UTF16(unicode.LittleEndian, unicode.UseBOM)
 var UTF16BE = unicode.UTF16(unicode.BigEndian, unicode.IgnoreBOM)

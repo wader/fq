@@ -27,3 +27,8 @@ $ fq -d csv -o comma="\t" . test
     "6"
   ]
 ]
+$ fq -c -n '"a\tb\tc\n\t2\t\n1\t\t3\n" | from_csv({comma: "\t"}) | ., to_csv({comma: "\t"})'
+[["a","b","c"],["","2",""],["1","","3"]]
+"a\tb\tc\n\t2\t\n1\t\t3\n"
+$ fq -c -n '"a, b,\t c" | from_csv'
+[["a","b","c"]]

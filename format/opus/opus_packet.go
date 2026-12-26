@@ -49,7 +49,7 @@ func opusDecode(d *decode.D) any {
 		channelCount := d.FieldU8("channel_count")
 		d.FieldU16("pre_skip")
 		d.FieldU32("sample_rate")
-		d.FieldU16("output_gain")
+		d.FieldQ("output_gain", 16, 8, scalar.FltDescription("dB"))
 		mapFamily := d.FieldU8("map_family", mapFamilyMap)
 		if mapFamily != 0 {
 			d.FieldU8("stream_count")

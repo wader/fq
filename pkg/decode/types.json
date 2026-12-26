@@ -439,6 +439,26 @@
             ]
         },
         {
+            "name": "Q",
+            "type": "Flt",
+            "variants": [
+                {
+                    "name"  : ""                                                 ,
+                    "args"  : "nBits, fBits"                                     ,
+                    "params": "nBits int, fBits int"                             ,
+                    "call"  : "d.tryQEndian(nBits, fBits, d.Endian)"             ,
+                    "doc"   : "nBits signed fixed-point number in current endian"
+                },
+                {
+                    "name"  : "E"                                                  ,
+                    "args"  : "nBits, fBits, endian"                               ,
+                    "params": "nBits int, fBits int, endian Endian"                ,
+                    "call"  : "d.tryQEndian(nBits, fBits, endian)"                 ,
+                    "doc"   : "nBits signed fixed-point number in specified endian"
+                }
+            ]
+        },
+        {
             "name": "Unary",
             "type": "Uint",
             "variants": [
