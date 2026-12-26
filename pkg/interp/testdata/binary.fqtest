@@ -421,6 +421,16 @@ null> "åäö" | tobytes | explode, (tobits | explode)
   1,
   0
 ]
+null> "a.b.c" | tobytes | split(".") | @json | println
+["a","b","c"]
+null> "a+b" | tobytes | split("+") | @json | println
+["a","b"]
+null> [97,92,98,92] | tobytes | split([92] | implode) | @json | println
+["a","b",""]
+null> "a.b" | tobytes | split("."; "") | @json | println
+["","","",""]
+null> "abc,d" | tobits | .[0:33] | split(",") | map(explode) | @json | println
+[[97,98,99],[]]
 null> "ååå" as $p | "cbbcåååccåååcbc", "åååcbbc", "cbbcååå" | ., "orig", split($p), "binary_rune", (tobytes | split($p)), "binary_byte", (tobytes | split("ååå" | tobytes; "b"))
 "cbbcåååccåååcbc"
 "orig"

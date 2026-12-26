@@ -7,7 +7,7 @@ def tobytes($pad): _tobits({unit: 8, keep_range: false, pad_to_units: $pad});
 
 # same as regexp.QuoteMeta
 def _re_quote_meta:
-  gsub("(?<c>[\\.\\+\\*\\?\\(\\)\\|\\[\\]\\{\\}\\^\\$\\)])"; "\\\(.c)");
+  gsub("(?<c>[\\.\\+\\*\\?\\(\\)\\|\\[\\]\\{\\}\\^\\$\\\\])"; "\\\(.c)");
 
 # TODO:
 # maybe implode, join. but what would it mean?
@@ -53,7 +53,11 @@ def splits($val): _bytes_or_orig(_splits_binary($val; "g"); _orig_splits($val));
 def splits($regex; $flags): _bytes_or_orig(_splits_binary($regex; "g"+$flags); _orig_splits($regex; $flags));
 
 # split/1 splits on string not regexp
-def split($val): _bytes_or_orig([_splits_binary($val; "g")]; _orig_split($val));
+def split($val):
+  _bytes_or_orig(
+    [_splits_binary($val | if _exttype == "string" then _re_quote_meta end; "g")];
+    _orig_split($val)
+  );
 def split($regex; $flags): [splits($regex; $flags)];
 
 def _orig_test($val): test($val);
