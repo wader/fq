@@ -22,7 +22,9 @@ func annexBDecodeStartCodeLen(v uint64) int64 {
 	}
 }
 
-func annexBDecode(d *decode.D, format decode.Group) any {
+// inArg is passed to the first nalu, nextInArgFn if not nil returns in arg for the next one
+// based on the nalu decode result
+func annexBDecode(d *decode.D, format decode.Group, inArg any, nextInArgFn func(v any) any) any {
 	currentOffset, currentPrefixLen, err := annexBFindStartCode(d)
 	// TODO: really restrict to 0?
 	if err != nil || currentOffset != 0 {
@@ -38,7 +40,10 @@ func annexBDecode(d *decode.D, format decode.Group) any {
 		}
 
 		naluLen := nextOffset
-		d.FieldFormatLen("nalu", naluLen, &format, nil)
+		_, v := d.FieldFormatLen("nalu", naluLen, &format, inArg)
+		if nextInArgFn != nil {
+			inArg = nextInArgFn(v)
+		}
 
 		currentPrefixLen = nextPrefixLen
 	}

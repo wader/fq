@@ -3,6 +3,8 @@ package mpeg
 // ISO/IEC 14496-15, 5.3.3.1.2 Syntax
 
 import (
+	"fmt"
+
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
@@ -43,22 +45,35 @@ func init() {
 		})
 }
 
+// in arg for next nalu, has info from the last sps and pps
+func avcNALUNextInArg(v any) any {
+	no, ok := v.(format.AVC_NALU_Out)
+	if !ok {
+		panic(fmt.Sprintf("expected AVC_NALU_Out got %#+v", v))
+	}
+	return format.AVC_NALU_In(no)
+}
+
 func avcAUDecode(d *decode.D) any {
 	var ai format.AVC_AU_In
 	d.ArgAs(&ai)
 
+	var inArg any = format.AVC_NALU_In{
+		AVC_SPS_Info: ai.AVC_SPS_Info,
+		AVC_PPS_Info: ai.AVC_PPS_Info,
+	}
+
 	if ai.LengthSize == 0 {
 		// TODO: is annexb the correct name?
-		annexBDecode(d, avcNALUFormat)
+		annexBDecode(d, avcNALUFormat, inArg, avcNALUNextInArg)
 		return nil
 	}
 
 	for d.NotEnd() {
 		d.FieldStruct("nalu", func(d *decode.D) {
 			l := int64(d.FieldU("length", int(ai.LengthSize)*8)) * 8
-			d.FieldFormatLen("nalu", l, &avcNALUFormat, format.AVC_NALU_In{
-				AVC_SPS_Info: ai.AVC_SPS_Info,
-			})
+			_, v := d.FieldFormatLen("nalu", l, &avcNALUFormat, inArg)
+			inArg = avcNALUNextInArg(v)
 		})
 	}
 

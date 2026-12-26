@@ -131,7 +131,8 @@ func avcNALUDecode(d *decode.D) any {
 	var ai format.AVC_NALU_In
 	d.ArgAs(&ai)
 
-	var ao format.AVC_NALU_Out
+	// pass thru current info if not a sps or pps
+	ao := format.AVC_NALU_Out(ai)
 
 	d.FieldBool("forbidden_zero_bit")
 	d.FieldU2("nal_ref_idc")
