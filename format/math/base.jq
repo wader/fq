@@ -108,18 +108,19 @@ def to_base($base; prefix; $table):
     );
   ( if type != "number" then error("cannot convert: \(.)") end
   | ( ($base | prefix)
-    + if . == 0 then "0"
-      else
-        ( [recurse(if . > 0 then _intdiv(.; $base) else empty end) | . % $base]
-        | reverse
-        | .[1:]
+    + ( if . == 0 then [0]
+        else
+          ( [recurse(if . > 0 then _intdiv(.; $base) else empty end) | . % $base]
+          | reverse
+          | .[1:]
+          )
+        end
         | if $base <= ($table | length) then
             map($table[.:.+1]) | join("")
           else
             error("base too large")
           end
-        )
-      end
+      )
     )
   );
 # to_base($base; prefix) - Convert number to string in base using custom prefix.
