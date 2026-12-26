@@ -77,8 +77,10 @@ def from_jq:
         else $v.term.str.str // ""
         end
       elif . == "TermTypeNumber" then $v.term.number | tonumber
-      elif . == "TermTypeUnary" and $v.term.unary.op == "-" and $v.term.unary.term.type == "TermTypeNumber" then
-        "-" + $v.term.unary.term.number | tonumber
+      elif . == "TermTypeUnary" and $v.term.unary.term.type == "TermTypeNumber" then
+        ( $v.term.unary.term.number
+        | if $v.term.unary.op == "-" then -tonumber else tonumber end
+        )
       elif . == "TermTypeObject" then
         ( $v.term.object.key_vals // []
         | map(
