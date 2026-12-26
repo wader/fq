@@ -200,10 +200,8 @@ func obuDecode(d *decode.D) any {
 	if hasSizeField {
 		obuSize = int64(d.FieldULEB128("size"))
 	} else {
+		// header and extension has already been read
 		obuSize = d.BitsLeft() / 8
-		if hasExtension {
-			obuSize--
-		}
 	}
 
 	d.FramedFn(obuSize*8, func(d *decode.D) {
