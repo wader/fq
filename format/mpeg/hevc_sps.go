@@ -241,6 +241,124 @@ func hevcVuiParameters(d *decode.D, spsMaxSubLayersMinus1 uint64) {
 	}
 }
 
+// 7.3.4 Scaling list data syntax
+func hevcScalingListData(d *decode.D) {
+	for sizeID := range 4 {
+		matrixStep := 1
+		if sizeID == 3 {
+			matrixStep = 3
+		}
+		for matrixID := 0; matrixID < 6; matrixID += matrixStep {
+			d.FieldStruct("scaling_list", func(d *decode.D) {
+				if !d.FieldBool("scaling_list_pred_mode_flag") {
+					d.FieldUintFn("scaling_list_pred_matrix_id_delta", uEV)
+					return
+				}
+				if sizeID > 1 {
+					d.FieldSintFn("scaling_list_dc_coef_minus8", sEV)
+				}
+				d.FieldArray("scaling_list_delta_coefs", func(d *decode.D) {
+					for range min(64, 1<<(4+(sizeID<<1))) {
+						d.FieldSintFn("scaling_list_delta_coef", sEV)
+					}
+				})
+			})
+		}
+	}
+}
+
+// 7.4.3.2.1, num_short_term_ref_pic_sets range is 0 to 64
+const hevcMaxShortTermRefPicSets = 64
+
+// 7.4.8, num_negative_pics and num_positive_pics are at most 16
+const hevcMaxDeltaPocs = 16
+
+// delta POC for negative (s0) and positive (s1) pictures
+type hevcShortTermRefPicSet struct {
+	s0 []int64
+	s1 []int64
+}
+
+// 7.3.7 Short-term reference picture set syntax
+// prev is the previous set, which is what a set in a SPS can be predicted from
+func hevcShortTermRefPicSetDecode(d *decode.D, idx uint64, prev hevcShortTermRefPicSet) hevcShortTermRefPicSet {
+	var rps hevcShortTermRefPicSet
+
+	if idx > 0 && d.FieldBool("inter_ref_pic_set_prediction_flag") {
+		deltaRps := int64(1)
+		if d.FieldBool("delta_rps_sign") {
+			deltaRps = -1
+		}
+		deltaRps *= int64(d.FieldUintFn("abs_delta_rps_minus1", uEV)) + 1
+
+		numS0 := len(prev.s0)
+		numDeltaPocs := numS0 + len(prev.s1)
+		useDelta := make([]bool, numDeltaPocs+1)
+		d.FieldArray("ref_pics", func(d *decode.D) {
+			for i := range useDelta {
+				d.FieldStruct("ref_pic", func(d *decode.D) {
+					useDelta[i] = d.FieldBool("used_by_curr_pic_flag") || d.FieldBool("use_delta_flag")
+				})
+			}
+		})
+
+		// 7-61 and 7-62, number of entries and their order is needed for the next set
+		for i := len(prev.s1) - 1; i >= 0; i-- {
+			if dPoc := prev.s1[i] + deltaRps; dPoc < 0 && useDelta[numS0+i] {
+				rps.s0 = append(rps.s0, dPoc)
+			}
+		}
+		if deltaRps < 0 && useDelta[numDeltaPocs] {
+			rps.s0 = append(rps.s0, deltaRps)
+		}
+		for i, poc := range prev.s0 {
+			if dPoc := poc + deltaRps; dPoc < 0 && useDelta[i] {
+				rps.s0 = append(rps.s0, dPoc)
+			}
+		}
+
+		for i := numS0 - 1; i >= 0; i-- {
+			if dPoc := prev.s0[i] + deltaRps; dPoc > 0 && useDelta[i] {
+				rps.s1 = append(rps.s1, dPoc)
+			}
+		}
+		if deltaRps > 0 && useDelta[numDeltaPocs] {
+			rps.s1 = append(rps.s1, deltaRps)
+		}
+		for i, poc := range prev.s1 {
+			if dPoc := poc + deltaRps; dPoc > 0 && useDelta[numS0+i] {
+				rps.s1 = append(rps.s1, dPoc)
+			}
+		}
+
+		return rps
+	}
+
+	numNegativePics := d.FieldUintFn("num_negative_pics", uEV)
+	numPositivePics := d.FieldUintFn("num_positive_pics", uEV)
+	if numNegativePics > hevcMaxDeltaPocs || numPositivePics > hevcMaxDeltaPocs {
+		d.Errorf("too many pictures in short term ref pic set %d %d", numNegativePics, numPositivePics)
+	}
+	pocs := func(name string, suffix string, n uint64, sign int64) []int64 {
+		var pocs []int64
+		d.FieldArray(name, func(d *decode.D) {
+			poc := int64(0)
+			for range n {
+				d.FieldStruct("pic", func(d *decode.D) {
+					poc += sign * (int64(d.FieldUintFn("delta_poc_"+suffix+"_minus1", uEV)) + 1)
+					d.FieldBool("used_by_curr_pic_" + suffix + "_flag")
+				})
+				pocs = append(pocs, poc)
+			}
+		})
+		return pocs
+	}
+	rps.s0 = pocs("negative_pics", "s0", numNegativePics, -1)
+	rps.s1 = pocs("positive_pics", "s1", numPositivePics, 1)
+
+	return rps
+}
+
 // H.265 page 34
 func hevcSPSDecode(d *decode.D) any {
 	d.FieldU4("sps_video_parameter_set_id")
@@ -263,7 +381,7 @@ func hevcSPSDecode(d *decode.D) any {
 	}
 	d.FieldUintFn("bit_depth_luma_minus8", uEV)
 	d.FieldUintFn("bit_depth_chroma_minus8", uEV)
-	d.FieldUintFn("log2_max_pic_order_cnt_lsb_minus4", uEV)
+	log2MaxPicOrderCntLsb := d.FieldUintFn("log2_max_pic_order_cnt_lsb_minus4", uEV) + 4
 	spsSubLayerOrderingInfoPresentFlag := d.FieldBool("sps_sub_layer_ordering_info_present_flag")
 	d.FieldArray("sps_sub_layer_ordering_infos", func(d *decode.D) {
 		i := spsMaxSubLayersMinus1
@@ -288,8 +406,7 @@ func hevcSPSDecode(d *decode.D) any {
 	if scalingListEnabledFlag {
 		spsScalingListDataPresentFlag := d.FieldBool("sps_scaling_list_data_present_flag")
 		if spsScalingListDataPresentFlag {
-			// TODO: scaling_list_data
-			return nil
+			d.FieldArray("scaling_list_data", hevcScalingListData)
 		}
 	}
 	d.FieldBool("amp_enabled_flag")
@@ -303,14 +420,30 @@ func hevcSPSDecode(d *decode.D) any {
 		d.FieldBool("pcm_loop_filter_disabled_flag")
 	}
 	numShortTermRefPicSets := d.FieldUintFn("num_short_term_ref_pic_sets", uEV)
+	if numShortTermRefPicSets > hevcMaxShortTermRefPicSets {
+		d.Errorf("too many short term ref pic sets %d > %d", numShortTermRefPicSets, hevcMaxShortTermRefPicSets)
+	}
 	if numShortTermRefPicSets > 0 {
-		// TODO
-		return nil
+		d.FieldArray("short_term_ref_pic_sets", func(d *decode.D) {
+			var prev hevcShortTermRefPicSet
+			for i := range numShortTermRefPicSets {
+				d.FieldStruct("short_term_ref_pic_set", func(d *decode.D) {
+					prev = hevcShortTermRefPicSetDecode(d, i, prev)
+				})
+			}
+		})
 	}
 	longTermRefPicsPresentFlag := d.FieldBool("long_term_ref_pics_present_flag")
 	if longTermRefPicsPresentFlag {
-		// TODO
-		return nil
+		numLongTermRefPics := d.FieldUintFn("num_long_term_ref_pics_sps", uEV)
+		d.FieldArray("long_term_ref_pics", func(d *decode.D) {
+			for range numLongTermRefPics {
+				d.FieldStruct("long_term_ref_pic", func(d *decode.D) {
+					d.FieldU("lt_ref_pic_poc_lsb_sps", int(log2MaxPicOrderCntLsb))
+					d.FieldBool("used_by_curr_pic_lt_sps_flag")
+				})
+			}
+		})
 	}
 	d.FieldBool("sps_temporal_mvp_enabled_flag")
 	d.FieldBool("strong_intra_smoothing_enabled_flag")
