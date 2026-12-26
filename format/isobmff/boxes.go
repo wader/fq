@@ -1567,11 +1567,15 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		})
 	case "senc":
 		d.FieldU8("version")
-		flags := d.FieldU24("flags")
+		hasSubSamples := false
+		d.FieldStruct("flags", func(d *decode.D) {
+			d.FieldU22("unused0")
+			hasSubSamples = d.FieldBool("use_subsample_encryption")
+			d.FieldU1("unused1")
+		})
 
 		sencBox := &sencBox{}
 		sampleCount := d.FieldU32("sample_count")
-		hasSubSamples := flags&0b10 != 0
 
 		// need to know iv size
 		defaultIVSize := 0
