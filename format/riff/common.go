@@ -36,8 +36,9 @@ func riffDecode(d *decode.D, path path, headFn func(d *decode.D, path path) (str
 		}
 	})
 
+	// pad byte might be missing if chunk is last
 	wordAlgin := d.AlignBits(16)
-	if wordAlgin != 0 {
+	if wordAlgin != 0 && d.BitsLeft() >= int64(wordAlgin) {
 		d.FieldRawLen("align", int64(wordAlgin))
 	}
 }
