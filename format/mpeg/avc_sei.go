@@ -25,6 +25,7 @@ func init() {
 				CpbRemovalDelayLength:        0,
 				DpbOutputDelayLength:         0,
 				TimeOffsetLength:             0,
+				PicStructPresentFlag:         false,
 			},
 		})
 }
@@ -138,10 +139,21 @@ var picStructMapEntries = picStructMap{
 }
 
 func (m picStructMap) MapUint(s scalar.Uint) (scalar.Uint, error) {
-	if len(m) < int(s.Actual) {
+	if s.Actual < uint64(len(m)) {
 		s.Sym = m[s.Actual].name
 	}
 	return s, nil
+}
+
+func avcSEIInitialCpbRemovalDelays(d *decode.D, name string, ai format.AVC_NALU_In) {
+	d.FieldArray(name, func(d *decode.D) {
+		for i := uint64(0); i < ai.CpbCnt; i++ {
+			d.FieldStruct("initial_cpb_removal_delay", func(d *decode.D) {
+				d.FieldU("initial_cpb_removal_delay", int(ai.InitialCpbRemovalDelayLength))
+				d.FieldU("initial_cpb_removal_delay_offset", int(ai.InitialCpbRemovalDelayLength))
+			})
+		}
+	})
 }
 
 func avcSEIDecode(d *decode.D) any {
@@ -156,20 +168,10 @@ func avcSEIDecode(d *decode.D) any {
 		case avcSEIBufferingPeriod:
 			d.FieldUintFn("seq_parameter_set_id", uEV)
 			if ai.NalHrdParametersPresent {
-				d.FieldArray("initial_cpb_removal_delays", func(d *decode.D) {
-					d.FieldStruct("initial_cpb_removal_delay", func(d *decode.D) {
-						d.FieldU("initial_cpb_removal_delay", int(ai.InitialCpbRemovalDelayLength))
-						d.FieldU("initial_cpb_removal_delay_offset", int(ai.InitialCpbRemovalDelayLength))
-					})
-				})
+				avcSEIInitialCpbRemovalDelays(d, "nal_initial_cpb_removal_delays", ai)
 			}
 			if ai.VclHrdParametersPresent {
-				d.FieldArray("initial_cpb_removal_delays", func(d *decode.D) {
-					d.FieldStruct("initial_cpb_removal_delay", func(d *decode.D) {
-						d.FieldU("initial_cpb_removal_delay", int(ai.InitialCpbRemovalDelayLength))
-						d.FieldU("initial_cpb_removal_delay_offset", int(ai.InitialCpbRemovalDelayLength))
-					})
-				})
+				avcSEIInitialCpbRemovalDelays(d, "vcl_initial_cpb_removal_delays", ai)
 			}
 		case avcSEIUserDataUnregistered:
 			d.FieldRawLen("uuid", 16*8, userDataUnregisteredNames)
@@ -189,14 +191,13 @@ func avcSEIDecode(d *decode.D) any {
 				d.FieldU("cpb_removal_delay", int(ai.CpbRemovalDelayLength))
 				d.FieldU("dpb_output_delay", int(ai.DpbOutputDelayLength))
 			}
-			pic_struct_present_flag := d.FieldBool("pic_struct_present_flag")
-			picStruct := 0
-			if pic_struct_present_flag {
-				picStruct = int(d.FieldU4("pic_struct", picStructMapEntries))
-			}
 			numClockTS := 0
-			if picStruct < len(picStructMapEntries) {
-				numClockTS = picStructMapEntries[picStruct].numClockTS
+			// from vui parameters in sps, is not in the sei itself
+			if ai.PicStructPresentFlag {
+				picStruct := d.FieldU4("pic_struct", picStructMapEntries)
+				if picStruct < uint64(len(picStructMapEntries)) {
+					numClockTS = picStructMapEntries[picStruct].numClockTS
+				}
 			}
 			if numClockTS > 0 {
 				d.FieldArray("clocks", func(d *decode.D) {
@@ -211,10 +212,9 @@ func avcSEIDecode(d *decode.D) any {
 								d.FieldBool("discontinuity_flag")
 								d.FieldBool("cnt_dropped_flag")
 								d.FieldU8("nframes")
-								d.FieldU2("ct_type")
 								if full_timestamp_flag {
 									d.FieldU6("seconds_value")
-									d.FieldU5("minutes_value")
+									d.FieldU6("minutes_value")
 									d.FieldU5("hours_value")
 								} else {
 									seconds_flag := d.FieldBool("seconds_flag")
@@ -222,8 +222,8 @@ func avcSEIDecode(d *decode.D) any {
 										d.FieldU6("seconds_value")
 										minutes_flag := d.FieldBool("minutes_flag")
 										if minutes_flag {
-											d.FieldU5("minutes_value")
-											hours_flag := d.FieldBool("minutes_flag")
+											d.FieldU6("minutes_value")
+											hours_flag := d.FieldBool("hours_flag")
 											if hours_flag {
 												d.FieldU5("hours_value")
 											}
@@ -231,7 +231,7 @@ func avcSEIDecode(d *decode.D) any {
 									}
 								}
 								if ai.TimeOffsetLength > 0 {
-									d.FieldS5("time_offset")
+									d.FieldS("time_offset", int(ai.TimeOffsetLength))
 								}
 							}
 						})

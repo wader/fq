@@ -36,6 +36,7 @@ func init() {
 					CpbRemovalDelayLength:        0,
 					DpbOutputDelayLength:         0,
 					TimeOffsetLength:             0,
+					PicStructPresentFlag:         false,
 				},
 				AVC_PPS_Info: format.AVC_PPS_Info{
 					BottomFieldPicOrderInFramePresentFlag: false,
