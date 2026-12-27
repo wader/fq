@@ -79,9 +79,9 @@ func vorbisDecode(d *decode.D) any {
 		d.FieldU32("vorbis_version", d.UintValidate(0))
 		d.FieldU8("audio_channels")
 		d.FieldU32("audio_sample_rate")
-		d.FieldU32("bitrate_maximum")
-		d.FieldU32("bitrate_nominal")
-		d.FieldU32("bitrate_minimum")
+		d.FieldS32("bitrate_maximum")
+		d.FieldS32("bitrate_nominal")
+		d.FieldS32("bitrate_minimum")
 		// TODO: code/comment about 2.1.4. coding bits into byte sequences
 		d.FieldUintFn("blocksize_1", func(d *decode.D) uint64 { return 1 << d.U4() })
 		d.FieldUintFn("blocksize_0", func(d *decode.D) uint64 { return 1 << d.U4() })
