@@ -74,11 +74,11 @@
             "type": "BitBuf",
             "variants": [
                 {
-                    "name"  : "Len"               ,
-                    "args"  : "nBits"             ,
-                    "params": "nBits int64"       ,
-                    "call"  : "d.tryBitBuf(nBits)",
-                    "doc"   : "nBits raw bits"
+                    "name": "Len",
+                    "args": "nBits",
+                    "params": "nBits int64",
+                    "call": "d.tryBitBuf(nBits)",
+                    "doc": "nBits raw bits"
                 }
             ]
         },
@@ -87,11 +87,11 @@
             "type": "Bool",
             "variants": [
                 {
-                    "name"  : ""             ,
-                    "args"  : ""             ,
-                    "params": ""             ,
-                    "call"  : "d.tryBool()"  ,
-                    "doc"   : "1 bit boolean"
+                    "name": "",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryBool()",
+                    "doc": "1 bit boolean"
                 }
             ]
         },
@@ -100,22 +100,25 @@
             "type": "Uint",
             "variants": [
                 {
-                    "name"  : ""                                             ,
-                    "args"  : "nBits"                                        ,
-                    "params": "nBits int"                                    ,
-                    "call"  : "d.tryUEndian(nBits, d.Endian)"                ,
-                    "doc"   : "nBits bits unsigned integer in current endian"
+                    "name": "",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryUEndian(nBits, d.Endian)",
+                    "doc": "nBits bits unsigned integer in current endian"
                 },
                 {
-                    "name"  : "E"                                         ,
-                    "args"  : "nBits, endian"                             ,
-                    "params": "nBits int, endian Endian"                  ,
-                    "call"  : "d.tryUEndian(nBits, endian)"               ,
-                    "doc"   : "nBits unsigned integer in specified endian"
+                    "name": "E",
+                    "args": "nBits, endian",
+                    "params": "nBits int, endian Endian",
+                    "call": "d.tryUEndian(nBits, endian)",
+                    "doc": "nBits unsigned integer in specified endian"
                 },
                 {
                     "name": "$n",
-                    "range": [1, 65],
+                    "range": [
+                        1,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.tryUEndian($n, d.Endian)",
@@ -123,7 +126,10 @@
                 },
                 {
                     "name": "$nLE",
-                    "range": [8, 65],
+                    "range": [
+                        8,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.tryUEndian($n, LittleEndian)",
@@ -131,7 +137,10 @@
                 },
                 {
                     "name": "$nBE",
-                    "range": [8, 65],
+                    "range": [
+                        8,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.tryUEndian($n, BigEndian)",
@@ -144,22 +153,25 @@
             "type": "Sint",
             "variants": [
                 {
-                    "name"  : ""                                           ,
-                    "args"  : "nBits"                                      ,
-                    "params": "nBits int"                                  ,
-                    "call"  : "d.trySEndian(nBits, d.Endian)"              ,
-                    "doc"   : "nBits bits signed integer in current endian"
+                    "name": "",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.trySEndian(nBits, d.Endian)",
+                    "doc": "nBits bits signed integer in current endian"
                 },
                 {
-                    "name"  : "E"                                       ,
-                    "args"  : "nBits, endian"                           ,
-                    "params": "nBits int, endian Endian"                ,
-                    "call"  : "d.trySEndian(nBits, endian)"             ,
-                    "doc"   : "nBits signed integer in specified endian"
+                    "name": "E",
+                    "args": "nBits, endian",
+                    "params": "nBits int, endian Endian",
+                    "call": "d.trySEndian(nBits, endian)",
+                    "doc": "nBits signed integer in specified endian"
                 },
                 {
                     "name": "$n",
-                    "range": [1, 65],
+                    "range": [
+                        1,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.trySEndian($n, d.Endian)",
@@ -167,7 +179,10 @@
                 },
                 {
                     "name": "$nLE",
-                    "range": [8, 65],
+                    "range": [
+                        8,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.trySEndian($n, LittleEndian)",
@@ -175,7 +190,10 @@
                 },
                 {
                     "name": "$nBE",
-                    "range": [8, 65],
+                    "range": [
+                        8,
+                        65
+                    ],
                     "args": "",
                     "params": "",
                     "call": "d.trySEndian($n, BigEndian)",
@@ -188,18 +206,18 @@
             "type": "BigInt",
             "variants": [
                 {
-                    "name"  : ""                                             ,
-                    "args"  : "nBits"                                        ,
-                    "params": "nBits int"                                    ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, d.Endian, false)",
-                    "doc"   : "nBits bits signed integer in current endian"
+                    "name": "",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryBigIntEndianSign(nBits, d.Endian, false)",
+                    "doc": "nBits bits signed integer in current endian"
                 },
                 {
-                    "name"  : "E"                                          ,
-                    "args"  : "nBits, endian"                              ,
-                    "params": "nBits int, endian Endian"                   ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, endian, false)",
-                    "doc"   : "nBits signed integer in specified endian"
+                    "name": "E",
+                    "args": "nBits, endian",
+                    "params": "nBits int, endian Endian",
+                    "call": "d.tryBigIntEndianSign(nBits, endian, false)",
+                    "doc": "nBits signed integer in specified endian"
                 },
                 {
                     "name": "LE",
@@ -209,11 +227,11 @@
                     "doc": "nBits bit signed integer in little-endian"
                 },
                 {
-                    "name"  : "BE"                                            ,
-                    "args"  : "nBits"                                         ,
-                    "params": "nBits int"                                     ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, BigEndian, false)",
-                    "doc"   : "nBits bit signed integer in big-endian"
+                    "name": "BE",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryBigIntEndianSign(nBits, BigEndian, false)",
+                    "doc": "nBits bit signed integer in big-endian"
                 }
             ]
         },
@@ -222,18 +240,18 @@
             "type": "BigInt",
             "variants": [
                 {
-                    "name"  : ""                                            ,
-                    "args"  : "nBits"                                       ,
-                    "params": "nBits int"                                   ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, d.Endian, true)",
-                    "doc"   : "nBits bits signed integer in current endian"
+                    "name": "",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryBigIntEndianSign(nBits, d.Endian, true)",
+                    "doc": "nBits bits signed integer in current endian"
                 },
                 {
-                    "name"  : "E"                                         ,
-                    "args"  : "nBits, endian"                             ,
-                    "params": "nBits int, endian Endian"                  ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, endian, true)",
-                    "doc"   : "nBits signed integer in specified endian"
+                    "name": "E",
+                    "args": "nBits, endian",
+                    "params": "nBits int, endian Endian",
+                    "call": "d.tryBigIntEndianSign(nBits, endian, true)",
+                    "doc": "nBits signed integer in specified endian"
                 },
                 {
                     "name": "LE",
@@ -243,11 +261,11 @@
                     "doc": "nBits bit signed integer in little-endian"
                 },
                 {
-                    "name"  : "BE"                                           ,
-                    "args"  : "nBits"                                        ,
-                    "params": "nBits int"                                    ,
-                    "call"  : "d.tryBigIntEndianSign(nBits, BigEndian, true)",
-                    "doc"   : "nBits bit signed integer in big-endian"
+                    "name": "BE",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryBigIntEndianSign(nBits, BigEndian, true)",
+                    "doc": "nBits bit signed integer in big-endian"
                 }
             ]
         },
@@ -256,185 +274,122 @@
             "type": "Flt",
             "variants": [
                 {
-                    "name"  : ""                                     ,
-                    "args"  : "nBits"                                ,
-                    "params": "nBits int"                            ,
-                    "call"  : "d.tryFEndian(nBits, d.Endian)"        ,
-                    "doc"   : "nBit IEEE 754 float in current endian"
+                    "name": "",
+                    "args": "nBits",
+                    "params": "nBits int",
+                    "call": "d.tryFEndian(nBits, d.Endian)",
+                    "doc": "nBit IEEE 754 float in current endian"
                 },
                 {
-                    "name"  : "E"                                      ,
-                    "args"  : "nBits, endian"                          ,
-                    "params": "nBits int, endian Endian"               ,
-                    "call"  : "d.tryFEndian(nBits, endian)"            ,
-                    "doc"   : "nBit IEEE 754 float in specified endian"
+                    "name": "E",
+                    "args": "nBits, endian",
+                    "params": "nBits int, endian Endian",
+                    "call": "d.tryFEndian(nBits, endian)",
+                    "doc": "nBit IEEE 754 float in specified endian"
                 },
                 {
-                    "name"  : "16"                                     ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFEndian(16, d.Endian)"             ,
-                    "doc"   : "16 bit IEEE 754 float in current endian"
+                    "name": "16",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(16, d.Endian)",
+                    "doc": "16 bit IEEE 754 float in current endian"
                 },
                 {
-                    "name"  : "32"                                     ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFEndian(32, d.Endian)"             ,
-                    "doc"   : "32 bit IEEE 754 float in current endian"
+                    "name": "32",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(32, d.Endian)",
+                    "doc": "32 bit IEEE 754 float in current endian"
                 },
                 {
-                    "name"  : "64"                                     ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFEndian(64, d.Endian)"             ,
-                    "doc"   : "64 bit IEEE 754 float in current endian"
+                    "name": "64",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(64, d.Endian)",
+                    "doc": "64 bit IEEE 754 float in current endian"
                 },
                 {
-                    "name"  : "80"                                     ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFEndian(80, d.Endian)"             ,
-                    "doc"   : "80 bit IEEE 754 float in current endian"
+                    "name": "80",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(80, d.Endian)",
+                    "doc": "80 bit IEEE 754 float in current endian"
                 },
                 {
-                    "name"  : "16LE"                                  ,
-                    "args"  : ""                                      ,
-                    "params": ""                                      ,
-                    "call"  : "d.tryFEndian(16, LittleEndian)"        ,
-                    "doc"   : "16 bit IEEE 754 float in little-endian"
+                    "name": "16LE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(16, LittleEndian)",
+                    "doc": "16 bit IEEE 754 float in little-endian"
                 },
                 {
-                    "name"  : "32LE"                                  ,
-                    "args"  : ""                                      ,
-                    "params": ""                                      ,
-                    "call"  : "d.tryFEndian(32, LittleEndian)"        ,
-                    "doc"   : "32 bit IEEE 754 float in little-endian"
+                    "name": "32LE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(32, LittleEndian)",
+                    "doc": "32 bit IEEE 754 float in little-endian"
                 },
                 {
-                    "name"  : "64LE"                                  ,
-                    "args"  : ""                                      ,
-                    "params": ""                                      ,
-                    "call"  : "d.tryFEndian(64, LittleEndian)"        ,
-                    "doc"   : "64 bit IEEE 754 float in little-endian"
+                    "name": "64LE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(64, LittleEndian)",
+                    "doc": "64 bit IEEE 754 float in little-endian"
                 },
                 {
-                    "name"  : "80LE"                                  ,
-                    "args"  : ""                                      ,
-                    "params": ""                                      ,
-                    "call"  : "d.tryFEndian(80, LittleEndian)"        ,
-                    "doc"   : "80 bit IEEE 754 float in little-endian"
+                    "name": "80LE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(80, LittleEndian)",
+                    "doc": "80 bit IEEE 754 float in little-endian"
                 },
                 {
-                    "name"  : "16BE"                               ,
-                    "args"  : ""                                   ,
-                    "params": ""                                   ,
-                    "call"  : "d.tryFEndian(16, BigEndian)"        ,
-                    "doc"   : "16 bit IEEE 754 float in big-endian"
+                    "name": "16BE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(16, BigEndian)",
+                    "doc": "16 bit IEEE 754 float in big-endian"
                 },
                 {
-                    "name"  : "32BE"                               ,
-                    "args"  : ""                                   ,
-                    "params": ""                                   ,
-                    "call"  : "d.tryFEndian(32, BigEndian)"        ,
-                    "doc"   : "32 bit IEEE 754 float in big-endian"
+                    "name": "32BE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(32, BigEndian)",
+                    "doc": "32 bit IEEE 754 float in big-endian"
                 },
                 {
-                    "name"  : "64BE"                               ,
-                    "args"  : ""                                   ,
-                    "params": ""                                   ,
-                    "call"  : "d.tryFEndian(64, BigEndian)"        ,
-                    "doc"   : "64 bit IEEE 754 float in big-endian"
+                    "name": "64BE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(64, BigEndian)",
+                    "doc": "64 bit IEEE 754 float in big-endian"
                 },
                 {
-                    "name"  : "80BE"                               ,
-                    "args"  : ""                                   ,
-                    "params": ""                                   ,
-                    "call"  : "d.tryFEndian(80, BigEndian)"        ,
-                    "doc"   : "80 bit IEEE 754 float in big-endian"
+                    "name": "80BE",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryFEndian(80, BigEndian)",
+                    "doc": "80 bit IEEE 754 float in big-endian"
                 }
             ]
         },
         {
-            "name": "FP",
+            "name": "UQ",
             "type": "Flt",
             "variants": [
                 {
-                    "name"  : ""                                          ,
-                    "args"  : "nBits, fBits"                              ,
-                    "params": "nBits int, fBits int"                      ,
-                    "call"  : "d.tryFPEndian(nBits, fBits, d.Endian)"     ,
-                    "doc"   : "nBits fixed-point number in current endian"
+                    "name": "",
+                    "args": "intBits, fracBits",
+                    "params": "intBits int, fracBits int",
+                    "call": "d.tryUQEndian(intBits, fracBits, d.Endian)",
+                    "doc": "intBits.fracBits unsigned fixed-point number in current endian"
                 },
                 {
-                    "name"  : "E"                                           ,
-                    "args"  : "nBits, fBits, endian"                        ,
-                    "params": "nBits int, fBits int, endian Endian"         ,
-                    "call"  : "d.tryFPEndian(nBits, fBits, endian)"         ,
-                    "doc"   : "nBits fixed-point number in specified endian"
-                },
-                {
-                    "name"  : "16"                                         ,
-                    "args"  : ""                                           ,
-                    "params": ""                                           ,
-                    "call"  : "d.tryFPEndian(16, 8, d.Endian)"             ,
-                    "doc"   : "16 bit fixed-point number in current endian"
-                },
-                {
-                    "name"  : "32"                                         ,
-                    "args"  : ""                                           ,
-                    "params": ""                                           ,
-                    "call"  : "d.tryFPEndian(32, 16, d.Endian)"            ,
-                    "doc"   : "32 bit fixed-point number in current endian"
-                },
-                {
-                    "name"  : "64"                                         ,
-                    "args"  : ""                                           ,
-                    "params": ""                                           ,
-                    "call"  : "d.tryFPEndian(64, 32, d.Endian)"            ,
-                    "doc"   : "64 bit fixed-point number in current endian"
-                },
-                {
-                    "name"  : "16LE"                                      ,
-                    "args"  : ""                                          ,
-                    "params": ""                                          ,
-                    "call"  : "d.tryFPEndian(16, 8, LittleEndian)"        ,
-                    "doc"   : "16 bit fixed-point number in little-endian"
-                },
-                {
-                    "name"  : "32LE"                                      ,
-                    "args"  : ""                                          ,
-                    "params": ""                                          ,
-                    "call"  : "d.tryFPEndian(32, 16, LittleEndian)"       ,
-                    "doc"   : "32 bit fixed-point number in little-endian"
-                },
-                {
-                    "name"  : "64LE"                                      ,
-                    "args"  : ""                                          ,
-                    "params": ""                                          ,
-                    "call"  : "d.tryFPEndian(64, 32, LittleEndian)"       ,
-                    "doc"   : "64 bit fixed-point number in little-endian"
-                },
-                {
-                    "name"  : "16BE"                                   ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFPEndian(16, 8, BigEndian)"        ,
-                    "doc"   : "16 bit fixed-point number in big-endian"
-                },
-                {
-                    "name"  : "32BE"                                   ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFPEndian(32, 16, BigEndian)"       ,
-                    "doc"   : "32 bit fixed-point number in big-endian"
-                },
-                {
-                    "name"  : "64BE"                                   ,
-                    "args"  : ""                                       ,
-                    "params": ""                                       ,
-                    "call"  : "d.tryFPEndian(64, 32, BigEndian)"       ,
-                    "doc"   : "64 bit fixed-point number in big-endian"
+                    "name": "E",
+                    "args": "intBits, fracBits, endian",
+                    "params": "intBits int, fracBits int, endian Endian",
+                    "call": "d.tryUQEndian(intBits, fracBits, endian)",
+                    "doc": "intBits.fracBits unsigned fixed-point number in specified endian"
                 }
             ]
         },
@@ -443,18 +398,18 @@
             "type": "Flt",
             "variants": [
                 {
-                    "name"  : ""                                                 ,
-                    "args"  : "nBits, fBits"                                     ,
-                    "params": "nBits int, fBits int"                             ,
-                    "call"  : "d.tryQEndian(nBits, fBits, d.Endian)"             ,
-                    "doc"   : "nBits signed fixed-point number in current endian"
+                    "name": "",
+                    "args": "intBits, fracBits",
+                    "params": "intBits int, fracBits int",
+                    "call": "d.tryQEndian(intBits, fracBits, d.Endian)",
+                    "doc": "intBits.fracBits signed fixed-point number in current endian"
                 },
                 {
-                    "name"  : "E"                                                  ,
-                    "args"  : "nBits, fBits, endian"                               ,
-                    "params": "nBits int, fBits int, endian Endian"                ,
-                    "call"  : "d.tryQEndian(nBits, fBits, endian)"                 ,
-                    "doc"   : "nBits signed fixed-point number in specified endian"
+                    "name": "E",
+                    "args": "intBits, fracBits, endian",
+                    "params": "intBits int, fracBits int, endian Endian",
+                    "call": "d.tryQEndian(intBits, fracBits, endian)",
+                    "doc": "intBits.fracBits signed fixed-point number in specified endian"
                 }
             ]
         },
@@ -463,11 +418,11 @@
             "type": "Uint",
             "variants": [
                 {
-                    "name"  : ""                                       ,
-                    "args"  : "ov"                                     ,
-                    "params": "ov uint64"                              ,
-                    "call"  : "d.tryUnary(ov)"                         ,
-                    "doc"   : "unary integer using ov as \"one\" value"
+                    "name": "",
+                    "args": "ov",
+                    "params": "ov uint64",
+                    "call": "d.tryUnary(ov)",
+                    "doc": "unary integer using ov as \"one\" value"
                 }
             ]
         },
@@ -476,11 +431,11 @@
             "type": "Uint",
             "variants": [
                 {
-                    "name"  : ""                       ,
-                    "args"  : ""                       ,
-                    "params": ""                       ,
-                    "call"  : "d.tryULEB128()"         ,
-                    "doc"   : "unsigned LEB128 integer"
+                    "name": "",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryULEB128()",
+                    "doc": "unsigned LEB128 integer"
                 }
             ]
         },
@@ -489,11 +444,11 @@
             "type": "Sint",
             "variants": [
                 {
-                    "name"  : ""                     ,
-                    "args"  : ""                     ,
-                    "params": ""                     ,
-                    "call"  : "d.trySLEB128()"       ,
-                    "doc"   : "signed LEB128 integer"
+                    "name": "",
+                    "args": "",
+                    "params": "",
+                    "call": "d.trySLEB128()",
+                    "doc": "signed LEB128 integer"
                 }
             ]
         },
@@ -502,11 +457,11 @@
             "type": "Str",
             "variants": [
                 {
-                    "name"  : "8"                         ,
-                    "args"  : "nBytes"                    ,
-                    "params": "nBytes int"                ,
-                    "call"  : "d.tryText(nBytes, UTF8BOM)",
-                    "doc"   : "nBytes bytes UTF8 string"
+                    "name": "8",
+                    "args": "nBytes",
+                    "params": "nBytes int",
+                    "call": "d.tryText(nBytes, UTF8BOM)",
+                    "doc": "nBytes bytes UTF8 string"
                 },
                 {
                     "name": "16",
@@ -516,18 +471,18 @@
                     "doc": "nBytes bytes UTF16 string, default big-endian and accepts BOM"
                 },
                 {
-                    "name"  : "16LE"                                   ,
-                    "args"  : "nBytes"                                 ,
-                    "params": "nBytes int"                             ,
-                    "call"  : "d.tryText(nBytes, UTF16LE)"             ,
-                    "doc"   : "nBytes bytes UTF16 little-endian string"
+                    "name": "16LE",
+                    "args": "nBytes",
+                    "params": "nBytes int",
+                    "call": "d.tryText(nBytes, UTF16LE)",
+                    "doc": "nBytes bytes UTF16 little-endian string"
                 },
                 {
-                    "name"  : "16BE"                                ,
-                    "args"  : "nBytes"                              ,
-                    "params": "nBytes int"                          ,
-                    "call"  : "d.tryText(nBytes, UTF16BE)"          ,
-                    "doc"   : "nBytes bytes UTF16 big-endian string"
+                    "name": "16BE",
+                    "args": "nBytes",
+                    "params": "nBytes int",
+                    "call": "d.tryText(nBytes, UTF16BE)",
+                    "doc": "nBytes bytes UTF16 big-endian string"
                 }
             ]
         },
@@ -536,11 +491,11 @@
             "type": "Str",
             "variants": [
                 {
-                    "name"  : ""                                    ,
-                    "args"  : ""                                    ,
-                    "params": ""                                    ,
-                    "call"  : "d.tryTextLenPrefixed(1, -1, UTF8BOM)",
-                    "doc"   : "one byte length fixed UTF8 string"
+                    "name": "",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryTextLenPrefixed(1, -1, UTF8BOM)",
+                    "doc": "one byte length fixed UTF8 string"
                 },
                 {
                     "name": "FixedLen",
@@ -556,11 +511,11 @@
             "type": "Str",
             "variants": [
                 {
-                    "name"  : "8Null"                      ,
-                    "args"  : ""                           ,
-                    "params": ""                           ,
-                    "call"  : "d.tryTextNull(1, UTF8BOM)"  ,
-                    "doc"   : "null terminated UTF8 string"
+                    "name": "8Null",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryTextNull(1, UTF8BOM)",
+                    "doc": "null terminated UTF8 string"
                 },
                 {
                     "name": "16Null",
@@ -570,18 +525,18 @@
                     "doc": "null terminated UTF16 string, default big-endian and accepts BOM"
                 },
                 {
-                    "name"  : "16LENull"                      ,
-                    "args"  : ""                              ,
-                    "params": ""                              ,
-                    "call"  : "d.tryTextNull(2, UTF16LE)"     ,
-                    "doc"   : "null terminated UTF16LE string"
+                    "name": "16LENull",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryTextNull(2, UTF16LE)",
+                    "doc": "null terminated UTF16LE string"
                 },
                 {
-                    "name"  : "16BENull"                      ,
-                    "args"  : ""                              ,
-                    "params": ""                              ,
-                    "call"  : "d.tryTextNull(2, UTF16BE)"     ,
-                    "doc"   : "null terminated UTF16BE string"
+                    "name": "16BENull",
+                    "args": "",
+                    "params": "",
+                    "call": "d.tryTextNull(2, UTF16BE)",
+                    "doc": "null terminated UTF16BE string"
                 }
             ]
         },
@@ -603,11 +558,11 @@
             "type": "Str",
             "variants": [
                 {
-                    "name"  : ""                               ,
-                    "args"  : "nBytes, e"                      ,
+                    "name": "",
+                    "args": "nBytes, e",
                     "params": "nBytes int, e encoding.Encoding",
-                    "call"  : "d.tryText(nBytes, e)"           ,
-                    "doc"   : "nBytes bytes using encoding e"
+                    "call": "d.tryText(nBytes, e)",
+                    "doc": "nBytes bytes using encoding e"
                 }
             ]
         }

@@ -212,15 +212,15 @@ var uintActualQuicktimeEpochDescription = scalar.UintActualDateDescription(quick
 
 func decodeMvhdFieldMatrix(d *decode.D, name string) {
 	d.FieldStruct(name, func(d *decode.D) {
-		d.FieldFP32("a")
-		d.FieldFP32("b")
-		d.FieldFP("u", 32, 30)
-		d.FieldFP32("c")
-		d.FieldFP32("d")
-		d.FieldFP("v", 32, 30)
-		d.FieldFP32("x")
-		d.FieldFP32("y")
-		d.FieldFP("w", 32, 30)
+		d.FieldQ("a", 15, 16)
+		d.FieldQ("b", 15, 16)
+		d.FieldQ("u", 1, 30)
+		d.FieldQ("c", 15, 16)
+		d.FieldQ("d", 15, 16)
+		d.FieldQ("v", 1, 30)
+		d.FieldQ("x", 15, 16)
+		d.FieldQ("y", 15, 16)
+		d.FieldQ("w", 1, 30)
 	})
 }
 
@@ -396,8 +396,8 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		default:
 			return
 		}
-		d.FieldFP32("preferred_rate")
-		d.FieldFP16("preferred_volume")
+		d.FieldQ("preferred_rate", 15, 16)
+		d.FieldQ("preferred_volume", 7, 8)
 		d.FieldUTF8("reserved", 10)
 		decodeMvhdFieldMatrix(d, "matrix_structure")
 		d.FieldU32("preview_time")
@@ -428,7 +428,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 				// would never advance i and loop forever
 				d.Fatalf("unknown elst version %d", version)
 			}
-			d.FieldFP32("media_rate")
+			d.FieldQ("media_rate", 15, 16)
 			i++
 		})
 	case "tref":
@@ -462,11 +462,11 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		d.FieldRawLen("reserved2", 8*8)
 		d.FieldU16("layer")
 		d.FieldU16("alternate_group")
-		d.FieldFP16("volume")
+		d.FieldQ("volume", 7, 8)
 		d.FieldU16("reserved3")
 		decodeMvhdFieldMatrix(d, "matrix_structure")
-		d.FieldFP32("track_width")
-		d.FieldFP32("track_height")
+		d.FieldUQ("track_width", 16, 16)
+		d.FieldUQ("track_height", 16, 16)
 
 		ctx.current.data = &tkhdBox{trackID: trackID}
 	case "mdia":
@@ -617,7 +617,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 									d.FieldU16("sample_size")
 									d.FieldU16("pre_defined")
 									d.FieldU16("reserved3")
-									d.FieldFP32("sample_rate")
+									d.FieldUQ("sample_rate", 16, 16)
 									if d.BitsLeft() > 0 {
 										decodeBoxes(ctx, d)
 									}
@@ -638,7 +638,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 									d.FieldU16("sample_size")
 									d.FieldU16("pre_defined")
 									d.FieldU16("reserved4")
-									d.FieldFP32("sample_rate")
+									d.FieldUQ("sample_rate", 16, 16)
 									if d.BitsLeft() > 0 {
 										decodeBoxes(ctx, d)
 									}
@@ -658,7 +658,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 									d.FieldU16("sample_size")
 									d.FieldU16("compression_id")
 									d.FieldU16("packet_size")
-									d.FieldFP32("sample_rate")
+									d.FieldUQ("sample_rate", 16, 16)
 									if d.BitsLeft() > 0 {
 										decodeBoxes(ctx, d)
 									}
@@ -667,7 +667,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 									d.FieldU16("sample_size")
 									d.FieldU16("compression_id")
 									d.FieldU16("packet_size")
-									d.FieldFP32("sample_rate")
+									d.FieldUQ("sample_rate", 16, 16)
 									d.FieldU32("samples_per_packet")
 									d.FieldU32("bytes_per_packet")
 									d.FieldU32("bytes_per_frame")
@@ -710,8 +710,8 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 								d.FieldU32("spatial_quality")
 								d.FieldU16("width")
 								d.FieldU16("height")
-								d.FieldFP32("horizontal_resolution")
-								d.FieldFP32("vertical_resolution")
+								d.FieldUQ("horizontal_resolution", 16, 16)
+								d.FieldUQ("vertical_resolution", 16, 16)
 								d.FieldU32("data_size")
 								d.FieldU16("frame_count")
 								d.FieldUTF8ShortStringFixedLen("compressor_name", 32)
@@ -1711,18 +1711,18 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 	case "clef":
 		d.FieldU8("version")
 		d.FieldU24("flags")
-		d.FieldFP32("width")
-		d.FieldFP32("height")
+		d.FieldUQ("width", 16, 16)
+		d.FieldUQ("height", 16, 16)
 	case "prof":
 		d.FieldU8("version")
 		d.FieldU24("flags")
-		d.FieldFP32("width")
-		d.FieldFP32("height")
+		d.FieldUQ("width", 16, 16)
+		d.FieldUQ("height", 16, 16)
 	case "enof":
 		d.FieldU8("version")
 		d.FieldU24("flags")
-		d.FieldFP32("width")
-		d.FieldFP32("height")
+		d.FieldUQ("width", 16, 16)
+		d.FieldUQ("height", 16, 16)
 	case "clap":
 		d.FieldU32("aperture_width_n")
 		d.FieldU32("aperture_width_d")
@@ -1735,7 +1735,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 	case "smhd":
 		d.FieldU8("version")
 		d.FieldU24("flags")
-		d.FieldFP16("balance")
+		d.FieldQ("balance", 7, 8)
 		d.FieldU16("reserved")
 	case "colr":
 		parameterType := d.FieldUTF8("parameter_type", 4)
