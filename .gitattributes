@@ -4,3 +4,5 @@
 *.jq eol=lf
 *.xml eol=lf
 *.md eol=lf
+# archive test files must be byte exact
+*.a -text

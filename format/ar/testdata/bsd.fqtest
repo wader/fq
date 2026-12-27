@@ -1,0 +1,31 @@
+$ fq -d ar dv bsd.a
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: bsd.a (ar) 0x0-0x9e (158)
+0x00|21 3c 61 72 63 68 3e 0a                        |!<arch>.        |  signature: "!<arch>\n" (valid) 0x0-0x8 (8)
+    |                                               |                |  files[0:2]: 0x8-0x9e (150)
+    |                                               |                |    [0]{}: file 0x8-0x5e (86)
+0x00|                        23 31 2f 32 30 20 20 20|        #1/20   |      identifier: "#1/20" 0x8-0x18 (16)
+0x10|20 20 20 20 20 20 20 20                        |                |
+0x10|                        30 20 20 20 20 20 20 20|        0       |      modification_timestamp: 0 ("0") 0x18-0x24 (12)
+0x20|20 20 20 20                                    |                |
+0x20|            30 20 20 20 20 20                  |    0           |      owner_id: 0 ("0") 0x24-0x2a (6)
+0x20|                              30 20 20 20 20 20|          0     |      group_id: 0 ("0") 0x2a-0x30 (6)
+0x30|36 34 34 20 20 20 20 20                        |644             |      file_mode: 420 ("644") 0x30-0x38 (8)
+0x30|                        32 36 20 20 20 20 20 20|        26      |      file_size: 26 ("26") 0x38-0x42 (10)
+0x40|20 20                                          |                |
+0x40|      60 0a                                    |  `.            |      ending_characters: "`\n" 0x42-0x44 (2)
+0x40|            6c 6f 6e 67 5f 66 69 6c 65 5f 6e 61|    long_file_na|      name: "long_file_name.txt" 0x44-0x58 (20)
+0x50|6d 65 2e 74 78 74 00 00                        |me.txt..        |
+0x50|                        68 65 6c 6c 6f 0a      |        hello.  |      data: raw bits 0x58-0x5e (6)
+    |                                               |                |    [1]{}: file 0x5e-0x9e (64)
+0x50|                                          62 2e|              b.|      identifier: "b.txt" 0x5e-0x6e (16)
+0x60|74 78 74 20 20 20 20 20 20 20 20 20 20 20      |txt             |
+0x60|                                          30 20|              0 |      modification_timestamp: 0 ("0") 0x6e-0x7a (12)
+0x70|20 20 20 20 20 20 20 20 20 20                  |                |
+0x70|                              30 20 20 20 20 20|          0     |      owner_id: 0 ("0") 0x7a-0x80 (6)
+0x80|30 20 20 20 20 20                              |0               |      group_id: 0 ("0") 0x80-0x86 (6)
+0x80|                  36 34 34 20 20 20 20 20      |      644       |      file_mode: 420 ("644") 0x86-0x8e (8)
+0x80|                                          33 20|              3 |      file_size: 3 ("3") 0x8e-0x98 (10)
+0x90|20 20 20 20 20 20 20 20                        |                |
+0x90|                        60 0a                  |        `.      |      ending_characters: "`\n" 0x98-0x9a (2)
+0x90|                              68 69 0a         |          hi.   |      data: raw bits 0x9a-0x9d (3)
+0x90|                                       0a|     |             .| |      padding: raw bits 0x9d-0x9e (1)
