@@ -685,6 +685,8 @@ func id3v2Decode(d *decode.D) any {
 			case 3:
 				extHeaderSize = d.FieldU32("size")
 				d.FieldRawLen("data", int64(extHeaderSize)*8)
+				// in v3 size does not include itself
+				extHeaderSize += 4
 			case 4:
 				extHeaderSize = d.FieldUintFn("size", decodeSyncSafeU32)
 				// in v4 synchsafe integer includes itself
@@ -693,7 +695,8 @@ func id3v2Decode(d *decode.D) any {
 		})
 	}
 
-	decodeFrames(d, int(version), size)
+	// tag size includes the extended header
+	decodeFrames(d, int(version), size-extHeaderSize)
 
 	return nil
 }
