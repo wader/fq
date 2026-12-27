@@ -1,0 +1,41 @@
+# ffmpeg -f lavfi -i sine=d=0.1 -id3v2_version 0 -write_xing 0 extended-header-v24.mp3
+# python3 -c 'import eyed3; a = eyed3.load("extended-header-v24.mp3"); a.initTag((2, 4, 0)); a.tag.title = "title"; a.tag.header.extended = True; a.tag.extended_header.crc_bit = 1; a.tag.save()'
+$ fq '.headers[0] | dv' extended-header-v24.mp3
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.headers[0]{}: header (id3v2) 0x0-0x126 (294)
+     |                                               |                |  header{}: 0x0-0xa (10)
+0x000|49 44 33                                       |ID3             |    magic: "ID3" (valid) 0x0-0x3 (3)
+0x000|         04                                    |   .            |    version: 4 (valid) 0x3-0x4 (1)
+0x000|            00                                 |    .           |    revision: 0 0x4-0x5 (1)
+     |                                               |                |    flags{}: 0x5-0x6 (1)
+0x000|               40                              |     @          |      unsynchronisation: false 0x5-0x5.1 (0.1)
+0x000|               40                              |     @          |      extended_header: true 0x5.1-0x5.2 (0.1)
+0x000|               40                              |     @          |      experimental_indicator: false 0x5.2-0x5.3 (0.1)
+0x000|               40                              |     @          |      unused: 0 0x5.3-0x6 (0.5)
+0x000|                  00 00 02 1c                  |      ....      |    size: 284 0x6-0xa (4)
+     |                                               |                |  extended_header{}: 0xa-0x16 (12)
+0x000|                              00 00 00 0c      |          ....  |    size: 12 0xa-0xe (4)
+0x000|                                          01 20|              . |    data: raw bits 0xe-0x16 (8)
+0x010|05 07 42 51 01 12                              |..BQ..          |
+     |                                               |                |  frames[0:1]: 0x16-0x26 (16)
+     |                                               |                |    [0]{}: frame 0x16-0x26 (16)
+0x010|                  54 49 54 32                  |      TIT2      |      id: "TIT2" (Title/songname/content description) 0x16-0x1a (4)
+0x010|                              00 00 00 06      |          ....  |      size: 6 0x1a-0x1e (4)
+     |                                               |                |      flags{}: 0x1e-0x20 (2)
+0x010|                                          00   |              . |        unused0: 0 0x1e-0x1e.1 (0.1)
+0x010|                                          00   |              . |        tag_alter_preservation: false 0x1e.1-0x1e.2 (0.1)
+0x010|                                          00   |              . |        file_alter_preservation: false 0x1e.2-0x1e.3 (0.1)
+0x010|                                          00   |              . |        read_only: false 0x1e.3-0x1e.4 (0.1)
+0x010|                                          00 00|              ..|        unused1: 0 0x1e.4-0x1f.1 (0.5)
+0x010|                                             00|               .|        grouping_identity: false 0x1f.1-0x1f.2 (0.1)
+0x010|                                             00|               .|        unused2: 0 0x1f.2-0x1f.4 (0.2)
+0x010|                                             00|               .|        compression: false 0x1f.4-0x1f.5 (0.1)
+0x010|                                             00|               .|        encryption: false 0x1f.5-0x1f.6 (0.1)
+0x010|                                             00|               .|        unsync: false 0x1f.6-0x1f.7 (0.1)
+0x010|                                             00|               .|        data_length_indicator: false 0x1f.7-0x20 (0.1)
+0x020|03                                             |.               |      text_encoding: "utf8" (3) 0x20-0x21 (1)
+0x020|   74 69 74 6c 65                              | title          |      text: "title" 0x21-0x26 (5)
+0x020|                  00 00 00 00 00 00 00 00 00 00|      ..........|  padding: raw bits (all zero) 0x26-0x126 (256)
+0x030|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
+*    |until 0x125.7 (256)                            |                |
+$ fq '.frames | length' extended-header-v24.mp3
+5
