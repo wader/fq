@@ -1,0 +1,5 @@
+$ fq -d amf0 dv amf0_xml
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: amf0_xml (amf0) 0x0-0x9 (9)
+0x0|0f                                             |.               |  type: "xml" (15) 0x0-0x1 (1)
+0x0|   00 00 00 04                                 | ....           |  length: 4 0x1-0x5 (4)
+0x0|               3c 61 2f 3e|                    |     <a/>|      |  value: "<a/>" 0x5-0x9 (4)

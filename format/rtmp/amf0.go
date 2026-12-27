@@ -116,11 +116,9 @@ func amf0DecodeValue(d *decode.D) {
 	case typeDate:
 		d.FieldF64("date_time")
 		d.FieldS16("local_data_time_offset")
-	case typeLongString:
+	case typeLongString,
+		typeXML: // XML document is encoded as a long string
 		l := d.FieldU32("length")
-		d.FieldUTF8("value", int(l))
-	case typeXML:
-		l := d.FieldU16("length")
 		d.FieldUTF8("value", int(l))
 	case typeTypedObject:
 		d.FieldStruct("class_name", func(d *decode.D) {
