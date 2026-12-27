@@ -106,11 +106,12 @@ func (i *Interp) _binaryMatch(c any, pattern any, flags string) gojq.Iter {
 		for i := range len(l) / 2 {
 			start, end := l[i*2], l[i*2+1]
 			capture := map[string]any{
-				"offset": int(off) + start,
+				"offset": start,
 				"length": end - start,
 			}
 
 			if start != -1 {
+				capture["offset"] = int(off) + start
 				matchBitOff := (off + int64(start)) * 8
 				matchLength := int64(end-start) * 8
 				bbo := Binary{
