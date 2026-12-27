@@ -317,8 +317,9 @@ func textNullLenFn(encoding int, notFoundFixedBytes int) func(d *decode.D) strin
 		text := textFn(encoding, int(offsetBytes))(d)
 
 		d.SeekRel(nullLen * 8)
-		// seems sometimes utf16 etc has one exta null byte
-		if nullLen > 1 && d.PeekUintBits(8) == 0 {
+		// seems sometimes utf16 has one exta null byte, can't check for it with utf16be
+		// as what follows can be text that starts with a null byte, "a" is 0x00 0x61
+		if encoding == encodingUTF16 && d.PeekUintBits(8) == 0 {
 			d.SeekRel(8)
 		}
 
