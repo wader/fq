@@ -121,7 +121,7 @@ func vp9Decode(d *decode.D) any {
 	}
 	showExistingFrame := d.FieldBool("show_existing_frame")
 	if showExistingFrame {
-		d.FieldU2("frame_to_show_map_idx")
+		d.FieldU3("frame_to_show_map_idx")
 		return nil
 	}
 
