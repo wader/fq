@@ -55,7 +55,7 @@ func romSize(lowerByte uint64, upperNibble uint64, kbs uint64) uint64 {
 		return (lowerByte + (upperNibble << 8)) * kbs * 1024
 	}
 
-	mm := (lowerByte << 6) >> 6
+	mm := lowerByte & 0b11
 	exp := lowerByte >> 2
 	return uint64(math.Pow(2, float64(exp))) * ((mm * 2) + 1)
 }
