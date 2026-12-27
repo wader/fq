@@ -1,0 +1,21 @@
+# linkicc -r2.1 -8 -c0 -d"Gray to sRGB" -odesc-unicode.icc '*Gray22' '*sRGB'
+$ fq -d icc_profile '.tag_table.table[0] | dv' desc-unicode.icc
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.tag_table.table[0]{}: element 0x84-0x141 (189)
+0x080|            64 65 73 63                        |    desc        |  signature: "desc" 0x84-0x88 (4)
+0x080|                        00 00 00 c0            |        ....    |  offset: 192 0x88-0x8c (4)
+0x080|                                    00 00 00 84|            ....|  size: 132 0x8c-0x90 (4)
+0x0c0|64 65 73 63                                    |desc            |  type: "desc" 0xc0-0xc4 (4)
+0x0c0|            00 00 00 00                        |    ....        |  reserved: 0 0xc4-0xc8 (4)
+0x0c0|                        00 00 00 0d            |        ....    |  description_length: 13 0xc8-0xcc (4)
+0x0c0|                                    47 72 61 79|            Gray|  description: "Gray to sRGB" 0xcc-0xd9 (13)
+0x0d0|20 74 6f 20 73 52 47 42 00                     | to sRGB.       |
+0x0d0|                           00 00 00 00         |         ....   |  language_code: 0 0xd9-0xdd (4)
+0x0d0|                                       00 00 00|             ...|  localizable_description_length: 13 0xdd-0xe1 (4)
+0x0e0|0d                                             |.               |
+0x0e0|   00 47 00 72 00 61 00 79 00 20 00 74 00 6f 00| .G.r.a.y. .t.o.|  localizable_description: "Gray to sRGB" 0xe1-0xfb (26)
+0x0f0|20 00 73 00 52 00 47 00 42 00 00               | .s.R.G.B..     |
+0x0f0|                                 00 00         |           ..   |  script_code: 0 0xfb-0xfd (2)
+0x0f0|                                       00      |             .  |  macintosh_description_length: 0 0xfd-0xfe (1)
+0x0f0|                                          00 00|              ..|  macintosh_description: "" 0xfe-0x141 (67)
+0x100|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
+*    |until 0x140.7 (67)                             |                |
