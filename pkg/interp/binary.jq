@@ -7,7 +7,7 @@ def tobytes($pad): _tobits({unit: 8, keep_range: false, pad_to_units: $pad});
 
 # same as regexp.QuoteMeta
 def _re_quote_meta:
-  gsub("(?<c>[\\.\\+\\*\\?\\(\\)\\|\\[\\]\\{\\}\\^\\$\\\\])"; "\\\(.c)");
+  gsub("(?<c>[\\\\\\.\\+\\*\\?\\(\\)\\|\\[\\]\\{\\}\\^\\$])"; "\\\(.c)");
 
 # TODO:
 # maybe implode, join. but what would it mean?
