@@ -41,7 +41,8 @@ func descType(_ int64, d *decode.D) {
 	d.FieldUTF8NullFixedLen("description", int(descLen))
 	d.FieldU32("language_code")
 	localDescLen := d.FieldU32("localizable_description_length")
-	d.FieldUTF8NullFixedLen("localizable_description", int(localDescLen))
+	// length is number of 2 byte characters including a null terminator
+	d.FieldUTF16BE("localizable_description", int(localDescLen*2), scalar.StrActualTrim("\x00"))
 	d.FieldU16("script_code")
 	d.FieldU8("macintosh_description_length")
 	d.FieldUTF8NullFixedLen("macintosh_description", 67)
