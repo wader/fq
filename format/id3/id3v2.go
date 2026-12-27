@@ -586,7 +586,8 @@ func decodeFrame(d *decode.D, version int) uint64 {
 		"WXXX": func(d *decode.D) {
 			encoding := d.FieldU8("text_encoding", encodingNames)
 			d.FieldStrFn("description", textNullLenFn(int(encoding), int(d.BitsLeft()/8)))
-			d.FieldStrFn("url", textFn(int(encoding), int(d.BitsLeft()/8)))
+			// text encoding is only for the description, URL is always ISO-8859-1
+			d.FieldStrFn("url", textFn(encodingISO8859_1, int(d.BitsLeft()/8)))
 		},
 
 		// <Header for 'Private frame', ID: "PRIV">
