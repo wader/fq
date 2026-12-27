@@ -107,6 +107,7 @@ def to_base($base; prefix; $table):
     | ($a - ($a % $b)) / $b
     );
   ( if type != "number" then error("cannot convert: \(.)") end
+  | if $base > ($table | length) then error("base too large") end
   | ( ($base | prefix)
     + ( if . == 0 then [0]
         else
@@ -115,11 +116,8 @@ def to_base($base; prefix; $table):
           | .[1:]
           )
         end
-        | if $base <= ($table | length) then
-            map($table[.:.+1]) | join("")
-          else
-            error("base too large")
-          end
+      | map($table[.:.+1])
+      | join("")
       )
     )
   );
