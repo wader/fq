@@ -44,3 +44,9 @@ $ fq -n '"oaFhYQEC" | from_base64 | cbor | torepr'
 {
   "{\"a\":1}": 2
 }
+# two-byte simple values consume their argument byte (RFC 8949 section 3.3)
+$ fq -n '"gvggAQ==" | from_base64 | cbor | torepr'
+[
+  32,
+  1
+]

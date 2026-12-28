@@ -217,7 +217,6 @@ func decodeCBORValue(d *decode.D) any {
 		}},
 		majorTypeSpecialFloat: {s: scalar.Uint{Sym: "special_float"}, d: func(d *decode.D, shortCount uint64, count uint64) any {
 			switch shortCount {
-			// TODO: 0-19
 			case shortCountSpecialFalse:
 				d.FieldSynBool("value", false)
 			case shortCountSpecialTrue:
@@ -226,8 +225,8 @@ func decodeCBORValue(d *decode.D) any {
 				d.FieldSynAny("value", nil)
 			case shortCountSpecialUndefined:
 				// TODO: undefined
-			case 24:
-				// TODO: future
+			case shortCountVariable8Bit:
+				d.FieldU8("value")
 			case shortCountSpecialFloat16Bit:
 				d.FieldF16("value")
 			case shortCountSpecialFloat32Bit:
@@ -236,6 +235,11 @@ func decodeCBORValue(d *decode.D) any {
 				d.FieldF64("value")
 			case 28, 29, 30:
 				// TODO: future
+			case shortCountIndefinite:
+				// break stop code, not a value
+			default:
+				// simple value 0-19
+				d.FieldSynUint("value", count)
 			}
 			return nil
 		}},

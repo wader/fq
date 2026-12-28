@@ -1,0 +1,185 @@
+# Decode trees for the appendix_a.json vectors that have no decoded field, so that
+# unparsed gap fields and changes in how they decode show up in the diff.
+$ fq -d json '.[] | select(.decoded | not) | "\(.diagnostic)", (.cbor | from_base64 | cbor | dv)' appendix_a.json
+"Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x3 (3)
+0x0|f9                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f9                                             |.               |  short_count: "16bit" (25) 0x0.3-0x1 (0.5)
+0x0|   7c 00|                                      | |.|            |  value: +Inf 0x1-0x3 (2)
+"NaN"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x3 (3)
+0x0|f9                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f9                                             |.               |  short_count: "16bit" (25) 0x0.3-0x1 (0.5)
+0x0|   7e 00|                                      | ~.|            |  value: NaN 0x1-0x3 (2)
+"-Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x3 (3)
+0x0|f9                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f9                                             |.               |  short_count: "16bit" (25) 0x0.3-0x1 (0.5)
+0x0|   fc 00|                                      | ..|            |  value: -Inf 0x1-0x3 (2)
+"Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x5 (5)
+0x0|fa                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fa                                             |.               |  short_count: "32bit" (26) 0x0.3-0x1 (0.5)
+0x0|   7f 80 00 00|                                | ....|          |  value: +Inf 0x1-0x5 (4)
+"NaN"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x5 (5)
+0x0|fa                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fa                                             |.               |  short_count: "32bit" (26) 0x0.3-0x1 (0.5)
+0x0|   7f c0 00 00|                                | ....|          |  value: NaN 0x1-0x5 (4)
+"-Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x5 (5)
+0x0|fa                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fa                                             |.               |  short_count: "32bit" (26) 0x0.3-0x1 (0.5)
+0x0|   ff 80 00 00|                                | ....|          |  value: -Inf 0x1-0x5 (4)
+"Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x9 (9)
+0x0|fb                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fb                                             |.               |  short_count: "64bit" (27) 0x0.3-0x1 (0.5)
+0x0|   7f f0 00 00 00 00 00 00|                    | ........|      |  value: +Inf 0x1-0x9 (8)
+"NaN"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x9 (9)
+0x0|fb                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fb                                             |.               |  short_count: "64bit" (27) 0x0.3-0x1 (0.5)
+0x0|   7f f8 00 00 00 00 00 00|                    | ........|      |  value: NaN 0x1-0x9 (8)
+"-Infinity"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x9 (9)
+0x0|fb                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|fb                                             |.               |  short_count: "64bit" (27) 0x0.3-0x1 (0.5)
+0x0|   ff f0 00 00 00 00 00 00|                    | ........|      |  value: -Inf 0x1-0x9 (8)
+"null"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
+0x0|f4|                                            |.|              |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f4|                                            |.|              |  short_count: 20 0x0.3-0x1 (0.5)
+   |                                               |                |  value: false
+"null"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
+0x0|f6|                                            |.|              |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f6|                                            |.|              |  short_count: 22 0x0.3-0x1 (0.5)
+   |                                               |                |  value: null
+"undefined"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
+0x0|f7|                                            |.|              |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f7|                                            |.|              |  short_count: 23 0x0.3-0x1 (0.5)
+"simple(16)"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
+0x0|f0|                                            |.|              |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f0|                                            |.|              |  short_count: 16 0x0.3-0x1 (0.5)
+   |                                               |                |  value: 16
+"simple(24)"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x2 (2)
+0x0|f8                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f8                                             |.               |  short_count: "8bit" (24) 0x0.3-0x1 (0.5)
+0x0|   18|                                         | .|             |  value: 24 0x1-0x2 (1)
+"simple(255)"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x2 (2)
+0x0|f8                                             |.               |  major_type: "special_float" (7) 0x0-0x0.3 (0.3)
+0x0|f8                                             |.               |  short_count: "8bit" (24) 0x0.3-0x1 (0.5)
+0x0|   ff|                                         | .|             |  value: 255 0x1-0x2 (1)
+"0(\"2013-03-21T20:04:00Z\")"
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x16 (22)
+0x00|c0                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x00|c0                                             |.               |  short_count: 0 0x0.3-0x1 (0.5)
+    |                                               |                |  tag: "date_time" (0)
+    |                                               |                |  value{}: 0x1-0x16 (21)
+0x00|   74                                          | t              |    major_type: "utf8" (3) 0x1-0x1.3 (0.3)
+0x00|   74                                          | t              |    short_count: 20 0x1.3-0x2 (0.5)
+0x00|      32 30 31 33 2d 30 33 2d 32 31 54 32 30 3a|  2013-03-21T20:|    value: "2013-03-21T20:04:00Z" 0x2-0x16 (20)
+0x10|30 34 3a 30 30 5a|                             |04:00Z|         |
+"1(1363896240)"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x6 (6)
+0x0|c1                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x0|c1                                             |.               |  short_count: 1 0x0.3-0x1 (0.5)
+   |                                               |                |  tag: "epoch_date_time" (1)
+   |                                               |                |  value{}: 0x1-0x6 (5)
+0x0|   1a                                          | .              |    major_type: "positive_int" (0) 0x1-0x1.3 (0.3)
+0x0|   1a                                          | .              |    short_count: "32bit" (26) 0x1.3-0x2 (0.5)
+0x0|      51 4b 67 b0|                             |  QKg.|         |    variable_count: 1363896240 0x2-0x6 (4)
+   |                                               |                |    value: 1363896240
+"1(1363896240.5)"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0xa (10)
+0x0|c1                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x0|c1                                             |.               |  short_count: 1 0x0.3-0x1 (0.5)
+   |                                               |                |  tag: "epoch_date_time" (1)
+   |                                               |                |  value{}: 0x1-0xa (9)
+0x0|   fb                                          | .              |    major_type: "special_float" (7) 0x1-0x1.3 (0.3)
+0x0|   fb                                          | .              |    short_count: "64bit" (27) 0x1.3-0x2 (0.5)
+0x0|      41 d4 52 d9 ec 20 00 00|                 |  A.R.. ..|     |    value: 1.3638962405e+09 0x2-0xa (8)
+"23(h'01020304')"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x6 (6)
+0x0|d7                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x0|d7                                             |.               |  short_count: 23 0x0.3-0x1 (0.5)
+   |                                               |                |  tag: "base16" (23)
+   |                                               |                |  value{}: 0x1-0x6 (5)
+0x0|   44                                          | D              |    major_type: "bytes" (2) 0x1-0x1.3 (0.3)
+0x0|   44                                          | D              |    short_count: 4 0x1.3-0x2 (0.5)
+0x0|      01 02 03 04|                             |  ....|         |    value: raw bits 0x2-0x6 (4)
+"24(h'6449455446')"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x8 (8)
+0x0|d8                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x0|d8                                             |.               |  short_count: "8bit" (24) 0x0.3-0x1 (0.5)
+0x0|   18                                          | .              |  variable_count: 24 0x1-0x2 (1)
+   |                                               |                |  tag: "encoded_cbor" (24)
+   |                                               |                |  value{}: 0x2-0x8 (6)
+0x0|      45                                       |  E             |    major_type: "bytes" (2) 0x2-0x2.3 (0.3)
+0x0|      45                                       |  E             |    short_count: 5 0x2.3-0x3 (0.5)
+0x0|         64 49 45 54 46|                       |   dIETF|       |    value: raw bits 0x3-0x8 (5)
+"32(\"http://www.example.com\")"
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x19 (25)
+0x00|d8                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)
+0x00|d8                                             |.               |  short_count: "8bit" (24) 0x0.3-0x1 (0.5)
+0x00|   20                                          |                |  variable_count: 32 0x1-0x2 (1)
+    |                                               |                |  tag: "uri" (32)
+    |                                               |                |  value{}: 0x2-0x19 (23)
+0x00|      76                                       |  v             |    major_type: "utf8" (3) 0x2-0x2.3 (0.3)
+0x00|      76                                       |  v             |    short_count: 22 0x2.3-0x3 (0.5)
+0x00|         68 74 74 70 3a 2f 2f 77 77 77 2e 65 78|   http://www.ex|    value: "http://www.example.com" 0x3-0x19 (22)
+0x10|61 6d 70 6c 65 2e 63 6f 6d|                    |ample.com|      |
+"h''"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x1 (1)
+0x0|40|                                            |@|              |  major_type: "bytes" (2) 0x0-0x0.3 (0.3)
+0x0|40|                                            |@|              |  short_count: 0 0x0.3-0x1 (0.5)
+   |                                               |                |  value: raw bits 0x1-0x1 (0)
+"h'01020304'"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x5 (5)
+0x0|44                                             |D               |  major_type: "bytes" (2) 0x0-0x0.3 (0.3)
+0x0|44                                             |D               |  short_count: 4 0x0.3-0x1 (0.5)
+0x0|   01 02 03 04|                                | ....|          |  value: raw bits 0x1-0x5 (4)
+"{1: 2, 3: 4}"
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x5 (5)
+0x0|a2                                             |.               |  major_type: "map" (5) 0x0-0x0.3 (0.3)
+0x0|a2                                             |.               |  short_count: 2 0x0.3-0x1 (0.5)
+   |                                               |                |  pairs[0:2]: 0x1-0x5 (4)
+   |                                               |                |    [0]{}: pair 0x1-0x3 (2)
+   |                                               |                |      key{}: 0x1-0x2 (1)
+0x0|   01                                          | .              |        major_type: "positive_int" (0) 0x1-0x1.3 (0.3)
+0x0|   01                                          | .              |        short_count: 1 0x1.3-0x2 (0.5)
+   |                                               |                |        value: 1
+   |                                               |                |      value{}: 0x2-0x3 (1)
+0x0|      02                                       |  .             |        major_type: "positive_int" (0) 0x2-0x2.3 (0.3)
+0x0|      02                                       |  .             |        short_count: 2 0x2.3-0x3 (0.5)
+   |                                               |                |        value: 2
+   |                                               |                |    [1]{}: pair 0x3-0x5 (2)
+   |                                               |                |      key{}: 0x3-0x4 (1)
+0x0|         03                                    |   .            |        major_type: "positive_int" (0) 0x3-0x3.3 (0.3)
+0x0|         03                                    |   .            |        short_count: 3 0x3.3-0x4 (0.5)
+   |                                               |                |        value: 3
+   |                                               |                |      value{}: 0x4-0x5 (1)
+0x0|            04|                                |    .|          |        major_type: "positive_int" (0) 0x4-0x4.3 (0.3)
+0x0|            04|                                |    .|          |        short_count: 4 0x4.3-0x5 (0.5)
+   |                                               |                |        value: 4
+"(_ h'0102', h'030405')"
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x9 (9)
+0x000|5f                                             |_               |  major_type: "bytes" (2) 0x0-0x0.3 (0.3)
+0x000|5f                                             |_               |  short_count: "indefinite" (31) 0x0.3-0x1 (0.5)
+     |                                               |                |  items[0:2]: 0x1-0x8 (7)
+     |                                               |                |    [0]{}: item 0x1-0x4 (3)
+0x000|   42                                          | B              |      major_type: "bytes" (2) 0x1-0x1.3 (0.3)
+0x000|   42                                          | B              |      short_count: 2 0x1.3-0x2 (0.5)
+0x000|      01 02                                    |  ..            |      value: raw bits 0x2-0x4 (2)
+     |                                               |                |    [1]{}: item 0x4-0x8 (4)
+0x000|            43                                 |    C           |      major_type: "bytes" (2) 0x4-0x4.3 (0.3)
+0x000|            43                                 |    C           |      short_count: 3 0x4.3-0x5 (0.5)
+0x000|               03 04 05                        |     ...        |      value: raw bits 0x5-0x8 (3)
+0x000|                        ff|                    |        .|      |  break: 255 0x8-0x9 (1)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x0|01 02 03 04 05|                                |.....|          |  value: raw bits 0x0-0x5 (5)
