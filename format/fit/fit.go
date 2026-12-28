@@ -82,6 +82,7 @@ type valueType struct {
 type devFieldDefMap map[uint64]map[uint64]mappers.FieldDef
 type localFieldDefMap map[uint64]map[uint64]mappers.LocalFieldDef
 type localMsgIsDevDef map[uint64]bool
+type localMsgEndian map[uint64]decode.Endian
 type valueMap map[string]valueType
 
 // expected size in bytes
@@ -120,7 +121,8 @@ func fitDecodeFileHeader(d *decode.D, fc *fitContext) {
 	d.FieldRawLen("data_type", 4*8, d.AssertBitBuf([]byte(".FIT")))
 	if headerSize == 14 {
 		headerCRC := calcCRC(d.BytesRange(frameStart, int(headerSize)-2))
-		d.FieldU16("crc", d.UintValidate(uint64(headerCRC)), scalar.UintHex)
+		// zero means the CRC was not computed
+		d.FieldU16("crc", d.UintValidate(uint64(headerCRC), 0), scalar.UintHex)
 	}
 	fc.headerSize = headerSize
 	fc.dataSize = dataSize
@@ -131,7 +133,7 @@ func fitDecodeDataRecordHeader(d *decode.D, drc *dataRecordContext) {
 	drc.compressed = headerType == 1
 	if drc.compressed {
 		localMessageType := d.FieldU2("local_message_type")
-		d.FieldU32("time_offset")
+		d.FieldU5("time_offset")
 		drc.localMessageType = localMessageType
 		drc.data = true
 	} else {
@@ -146,7 +148,7 @@ func fitDecodeDataRecordHeader(d *decode.D, drc *dataRecordContext) {
 	}
 }
 
-func fitDecodeDefinitionMessage(d *decode.D, drc *dataRecordContext, lmfd localFieldDefMap, dmfd devFieldDefMap, isDevMap localMsgIsDevDef) {
+func fitDecodeDefinitionMessage(d *decode.D, drc *dataRecordContext, lmfd localFieldDefMap, dmfd devFieldDefMap, isDevMap localMsgIsDevDef, endianMap localMsgEndian) {
 	d.FieldU8("reserved")
 	endian := d.FieldU8("architecture", scalar.UintMapSymStr{0: "little_endian", 1: "big_endian"})
 	switch endian {
@@ -157,6 +159,7 @@ func fitDecodeDefinitionMessage(d *decode.D, drc *dataRecordContext, lmfd localF
 	default:
 		d.Fatalf("Unknown endian %d", endian)
 	}
+	endianMap[drc.localMessageType] = d.Endian
 
 	messageNo := d.FieldU16("global_message_number", mappers.TypeDefMap["mesg_num"])
 	isDevMap[drc.localMessageType] = messageNo == developerFieldDescMesgNo
@@ -335,7 +338,11 @@ func fieldString(d *decode.D, fDef mappers.LocalFieldDef, fdc *fileDescriptionCo
 	}
 }
 
-func fitDecodeDataMessage(d *decode.D, drc *dataRecordContext, lmfd localFieldDefMap, dmfd devFieldDefMap, isDevMap localMsgIsDevDef) {
+func fitDecodeDataMessage(d *decode.D, drc *dataRecordContext, lmfd localFieldDefMap, dmfd devFieldDefMap, isDevMap localMsgIsDevDef, endianMap localMsgEndian) {
+	if endian, ok := endianMap[drc.localMessageType]; ok {
+		d.Endian = endian
+	}
+
 	var fdc fileDescriptionContext
 	valMap := make(valueMap, len(lmfd[drc.localMessageType]))
 	keys := make([]int, len(lmfd[drc.localMessageType]))
@@ -404,6 +411,7 @@ func decodeFIT(d *decode.D) any {
 	lmfd := make(localFieldDefMap)
 	dmfd := make(devFieldDefMap)
 	isDevMap := make(localMsgIsDevDef)
+	endianMap := make(localMsgEndian)
 
 	d.FieldStruct("header", func(d *decode.D) { fitDecodeFileHeader(d, &fc) })
 
@@ -414,20 +422,16 @@ func decodeFIT(d *decode.D) any {
 				d.FieldStruct("record_header", func(d *decode.D) { fitDecodeDataRecordHeader(d, &drc) })
 				switch drc.data {
 				case true:
-					d.FieldStruct("data_message", func(d *decode.D) { fitDecodeDataMessage(d, &drc, lmfd, dmfd, isDevMap) })
+					d.FieldStruct("data_message", func(d *decode.D) { fitDecodeDataMessage(d, &drc, lmfd, dmfd, isDevMap, endianMap) })
 				case false:
-					d.FieldStruct("definition_message", func(d *decode.D) { fitDecodeDefinitionMessage(d, &drc, lmfd, dmfd, isDevMap) })
+					d.FieldStruct("definition_message", func(d *decode.D) { fitDecodeDefinitionMessage(d, &drc, lmfd, dmfd, isDevMap, endianMap) })
 				}
 			})
 		}
 	})
 
-	var fileCRC uint16
-	if fc.headerSize == 12 {
-		fileCRC = calcCRC(d.BytesRange(0, int(fc.dataSize+fc.headerSize))) // 12 byte header - CRC whole file except the CRC itself
-	} else {
-		fileCRC = calcCRC(d.BytesRange(14*8, int(fc.dataSize))) // 14 byte header - CRC everything below header except the CRC itself
-	}
+	// CRC of the whole file, header included, except the CRC itself
+	fileCRC := calcCRC(d.BytesRange(0, int(fc.headerSize+fc.dataSize)))
 	d.FieldU16("crc", d.UintValidate(uint64(fileCRC)), scalar.UintHex)
 
 	return nil
