@@ -5,6 +5,7 @@ package zip
 
 import (
 	"bytes"
+	"cmp"
 	"compress/flate"
 	"embed"
 	"io"
@@ -258,6 +259,13 @@ func fieldTagZip64ExtendedInformation(d *decode.D, zf zip64Fields) zip64Extended
 	return zi
 }
 
+// localFile is what the central directory tells about a local file
+type localFile struct {
+	offset         uint64
+	compressedSize uint64
+	zip64Sizes     bool
+}
+
 type extraFields struct {
 	zip64ExtendedInformation        zip64ExtendedInformation
 	zip64ExtendedInformationPresent bool
@@ -387,7 +395,7 @@ func zipDecode(d *decode.D) any {
 		}
 	}
 
-	var localFileOffsets []uint64
+	var localFiles []localFile
 
 	directoryStart := d.SeekAbs((baseOffset + int64(offsetCD)) * 8)
 	d.FieldArray("central_directories", func(d *decode.D) {
@@ -426,6 +434,7 @@ func zipDecode(d *decode.D) any {
 					d.FieldU16("internal_file_attributes")
 					d.FieldU32("external_file_attributes")
 					localFileOffset := d.FieldU32("relative_offset_of_local_file_header")
+					zip64Sizes := false
 					d.FieldUTF8("file_name", int(fileNameLength))
 					d.FieldArray("extra_fields", func(d *decode.D) {
 						d.FramedFn(int64(extraFieldLength)*8, func(d *decode.D) {
@@ -437,6 +446,11 @@ func zipDecode(d *decode.D) any {
 							})
 							if ef.zip64ExtendedInformationPresent {
 								z64 := ef.zip64ExtendedInformation
+								// some writers have the sizes here only because the offset is too big
+								zip64Sizes = z64.compressedSize >= 0xffff_ffff || z64.uncompressedSize >= 0xffff_ffff
+								if z64.compressedSizePresent {
+									compressedSize = z64.compressedSize
+								}
 								if z64.localFileOffsetPresent {
 									localFileOffset = z64.localFileOffset
 								}
@@ -449,7 +463,11 @@ func zipDecode(d *decode.D) any {
 					d.FieldUTF8("file_comment", int(fileCommentLength))
 
 					if diskNrStart == diskNr {
-						localFileOffsets = append(localFileOffsets, localFileOffset)
+						localFiles = append(localFiles, localFile{
+							offset:         localFileOffset,
+							compressedSize: compressedSize,
+							zip64Sizes:     zip64Sizes,
+						})
 					}
 				})
 			}
@@ -458,8 +476,8 @@ func zipDecode(d *decode.D) any {
 	include(directoryStart, d.Pos())
 
 	d.FieldArray("local_files", func(d *decode.D) {
-		for _, o := range localFileOffsets {
-			localStart := d.SeekAbs((baseOffset + int64(o)) * 8)
+		for _, lf := range localFiles {
+			localStart := d.SeekAbs((baseOffset + int64(lf.offset)) * 8)
 			d.FieldStruct("local_file", func(d *decode.D) {
 				var hasDataDescriptor bool
 				d.FieldRawLen("signature", 4*8, d.AssertBitBuf(localFileSignature))
@@ -489,9 +507,11 @@ func zipDecode(d *decode.D) any {
 				fileNameLength := d.FieldU16("file_name_length")
 				extraFieldLength := d.FieldU16("extra_field_length")
 				d.FieldUTF8("file_name", int(fileNameLength))
+				zip64Sizes := lf.zip64Sizes
 				d.FieldArray("extra_fields", func(d *decode.D) {
 					d.FramedFn(int64(extraFieldLength)*8, func(d *decode.D) {
 						ef := fieldsExtraFields(d, zip64Fields{})
+						zip64Sizes = zip64Sizes || ef.zip64ExtendedInformationPresent
 						if ef.zip64ExtendedInformationPresent &&
 							ef.zip64ExtendedInformation.compressedSizePresent {
 							compressedSizeBytes = ef.zip64ExtendedInformation.compressedSize
@@ -501,12 +521,19 @@ func zipDecode(d *decode.D) any {
 				compressedSize := int64(compressedSizeBytes) * 8
 				compressedStart := d.Pos()
 
+				// with a data descriptor the local header might not have the size
+				var directorySize int64
+				if hasDataDescriptor && lf.compressedSize <= uint64(max(0, directoryStart-d.Pos())/8) {
+					directorySize = int64(lf.compressedSize) * 8
+				}
+
 				compressedLimit := compressedSize
 				if compressedLimit == 0 {
 					compressedLimit = d.BitsLeft()
 				}
 
 				if compressionMethod == compressionMethodNone {
+					compressedSize = cmp.Or(compressedSize, directorySize)
 					d.FieldFormatOrRawLen("uncompressed", compressedSize, &probeGroup, format.Probe_In{})
 				} else {
 					var rFn func(r io.Reader) io.Reader
@@ -525,12 +552,11 @@ func zipDecode(d *decode.D) any {
 						if dv == nil && uncompressedBR != nil {
 							d.FieldRootBitBuf("uncompressed", uncompressedBR)
 						}
-						if compressedSize == 0 {
-							compressedSize = readCompressedSize
-						}
+						compressedSize = cmp.Or(compressedSize, readCompressedSize, directorySize)
 						d.FieldRawLen("compressed", compressedSize)
 
 					} else {
+						compressedSize = cmp.Or(compressedSize, directorySize)
 						if compressedSize != 0 {
 							d.FieldRawLen("compressed", compressedSize)
 						}
@@ -545,8 +571,14 @@ func zipDecode(d *decode.D) any {
 							d.FieldRawLen("signature", 4*8, d.AssertBitBuf(dataIndicatorSignature))
 						}
 						d.FieldU32("crc32_uncompressed", scalar.UintHex)
-						d.FieldU32("compressed_size")
-						d.FieldU32("uncompressed_size")
+						// sizes are 8 bytes if the file has zip64 sizes (APPNOTE 4.3.9.2)
+						if zip64Sizes {
+							d.FieldU64("compressed_size")
+							d.FieldU64("uncompressed_size")
+						} else {
+							d.FieldU32("compressed_size")
+							d.FieldU32("uncompressed_size")
+						}
 					})
 				}
 			})

@@ -1,0 +1,240 @@
+# printf "hello hello hello\n" | zip | cat > pipe_zip64.zip
+$ fq -d zip dv pipe_zip64.zip
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: pipe_zip64.zip (zip) 0x0-0x9b (155)
+      |                                               |                |  local_files[0:1]: 0x0-0x56 (86)
+      |                                               |                |    [0]{}: local_file 0x0-0x56 (86)
+0x0000|50 4b 03 04                                    |PK..            |      signature: raw bits (valid) 0x0-0x4 (4)
+0x0000|            2d 00                              |    -.          |      version_needed: 45 0x4-0x6 (2)
+      |                                               |                |      flags{}: 0x6-0x8 (2)
+0x0000|                  08                           |      .         |        unused0: 0 0x6-0x6.1 (0.1)
+0x0000|                  08                           |      .         |        strong_encryption: false 0x6.1-0x6.2 (0.1)
+0x0000|                  08                           |      .         |        compressed_patched_data: false 0x6.2-0x6.3 (0.1)
+0x0000|                  08                           |      .         |        enhanced_deflation: false 0x6.3-0x6.4 (0.1)
+0x0000|                  08                           |      .         |        data_descriptor: true 0x6.4-0x6.5 (0.1)
+0x0000|                  08                           |      .         |        compression0: false 0x6.5-0x6.6 (0.1)
+0x0000|                  08                           |      .         |        compression1: false 0x6.6-0x6.7 (0.1)
+0x0000|                  08                           |      .         |        encrypted: false 0x6.7-0x7 (0.1)
+0x0000|                     00                        |       .        |        reserved0: 0 0x7-0x7.2 (0.2)
+0x0000|                     00                        |       .        |        mask_header_values: false 0x7.2-0x7.3 (0.1)
+0x0000|                     00                        |       .        |        reserved1: false 0x7.3-0x7.4 (0.1)
+0x0000|                     00                        |       .        |        language_encoding: false 0x7.4-0x7.5 (0.1)
+0x0000|                     00                        |       .        |        unused1: 0 0x7.5-0x8 (0.3)
+0x0000|                        08 00                  |        ..      |      compression_method: "deflated" (8) 0x8-0xa (2)
+      |                                               |                |      last_modification{}: 0xa-0xe (4)
+0x0000|                              29 b2            |          ).    |        fat_time: 0xb229 0xa-0xc (2)
+      |                                               |                |        second: 18 (9)
+      |                                               |                |        minute: 17
+      |                                               |                |        hour: 22
+0x0000|                                    98 5d      |            .]  |        fat_date: 0x5d98 0xc-0xe (2)
+      |                                               |                |        day: 24
+      |                                               |                |        month: 12
+      |                                               |                |        year: 2026 (46)
+      |                                               |                |        unix_guess: 1798150638 (2026-12-24T22:17:18)
+0x0000|                                          00 00|              ..|      crc32_uncompressed: 0x0 0xe-0x12 (4)
+0x0010|00 00                                          |..              |
+0x0010|      ff ff ff ff                              |  ....          |      compressed_size: 4294967295 0x12-0x16 (4)
+0x0010|                  ff ff ff ff                  |      ....      |      uncompressed_size: 4294967295 0x16-0x1a (4)
+0x0010|                              01 00            |          ..    |      file_name_length: 1 0x1a-0x1c (2)
+0x0010|                                    14 00      |            ..  |      extra_field_length: 20 0x1c-0x1e (2)
+0x0010|                                          2d   |              - |      file_name: "-" 0x1e-0x1f (1)
+      |                                               |                |      extra_fields[0:1]: 0x1f-0x33 (20)
+      |                                               |                |        [0]{}: extra_field 0x1f-0x33 (20)
+0x0010|                                             01|               .|          tag: 0x1 (ZIP64 extended information extra field) 0x1f-0x21 (2)
+0x0020|00                                             |.               |
+0x0020|   10 00                                       | ..             |          size: 16 0x21-0x23 (2)
+0x0020|         00 00 00 00 00 00 00 00               |   ........     |          uncompressed_size: 0 0x23-0x2b (8)
+0x0020|                                 00 00 00 00 00|           .....|          compressed_size: 0 0x2b-0x33 (8)
+0x0030|00 00 00                                       |...             |
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x00|68 65 6c 6c 6f 20 68 65 6c 6c 6f 20 68 65 6c 6c|hello hello hell|      uncompressed: raw bits 0x0-0x12 (18)
+  0x01|6f 0a|                                         |o.|             |
+0x0030|         cb 48 cd c9 c9 57 c8 40 90 5c 00      |   .H...W.@.\.  |      compressed: raw bits 0x33-0x3e (11)
+      |                                               |                |      data_indicator{}: 0x3e-0x56 (24)
+0x0030|                                          50 4b|              PK|        signature: raw bits (valid) 0x3e-0x42 (4)
+0x0040|07 08                                          |..              |
+0x0040|      3b 7c 8a df                              |  ;|..          |        crc32_uncompressed: 0xdf8a7c3b 0x42-0x46 (4)
+0x0040|                  0b 00 00 00 00 00 00 00      |      ........  |        compressed_size: 11 0x46-0x4e (8)
+0x0040|                                          12 00|              ..|        uncompressed_size: 18 0x4e-0x56 (8)
+0x0050|00 00 00 00 00 00                              |......          |
+      |                                               |                |  central_directories[0:1]: 0x56-0x85 (47)
+      |                                               |                |    [0]{}: central_directory 0x56-0x85 (47)
+0x0050|                  50 4b 01 02                  |      PK..      |      signature: raw bits (valid) 0x56-0x5a (4)
+0x0050|                              1e 03            |          ..    |      version_made_by: 798 0x5a-0x5c (2)
+0x0050|                                    2d 00      |            -.  |      version_needed: 45 0x5c-0x5e (2)
+      |                                               |                |      flags{}: 0x5e-0x60 (2)
+0x0050|                                          08   |              . |        unused0: 0 0x5e-0x5e.1 (0.1)
+0x0050|                                          08   |              . |        strong_encryption: false 0x5e.1-0x5e.2 (0.1)
+0x0050|                                          08   |              . |        compressed_patched_data: false 0x5e.2-0x5e.3 (0.1)
+0x0050|                                          08   |              . |        enhanced_deflation: false 0x5e.3-0x5e.4 (0.1)
+0x0050|                                          08   |              . |        data_descriptor: true 0x5e.4-0x5e.5 (0.1)
+0x0050|                                          08   |              . |        compression0: false 0x5e.5-0x5e.6 (0.1)
+0x0050|                                          08   |              . |        compression1: false 0x5e.6-0x5e.7 (0.1)
+0x0050|                                          08   |              . |        encrypted: false 0x5e.7-0x5f (0.1)
+0x0050|                                             00|               .|        reserved0: 0 0x5f-0x5f.2 (0.2)
+0x0050|                                             00|               .|        mask_header_values: false 0x5f.2-0x5f.3 (0.1)
+0x0050|                                             00|               .|        reserved1: false 0x5f.3-0x5f.4 (0.1)
+0x0050|                                             00|               .|        language_encoding: false 0x5f.4-0x5f.5 (0.1)
+0x0050|                                             00|               .|        unused1: 0 0x5f.5-0x60 (0.3)
+0x0060|08 00                                          |..              |      compression_method: "deflated" (8) 0x60-0x62 (2)
+      |                                               |                |      last_modification{}: 0x62-0x66 (4)
+0x0060|      29 b2                                    |  ).            |        fat_time: 0xb229 0x62-0x64 (2)
+      |                                               |                |        second: 18 (9)
+      |                                               |                |        minute: 17
+      |                                               |                |        hour: 22
+0x0060|            98 5d                              |    .]          |        fat_date: 0x5d98 0x64-0x66 (2)
+      |                                               |                |        day: 24
+      |                                               |                |        month: 12
+      |                                               |                |        year: 2026 (46)
+      |                                               |                |        unix_guess: 1798150638 (2026-12-24T22:17:18)
+0x0060|                  3b 7c 8a df                  |      ;|..      |      crc32_uncompressed: 0xdf8a7c3b 0x66-0x6a (4)
+0x0060|                              0b 00 00 00      |          ....  |      compressed_size: 11 0x6a-0x6e (4)
+0x0060|                                          12 00|              ..|      uncompressed_size: 18 0x6e-0x72 (4)
+0x0070|00 00                                          |..              |
+0x0070|      01 00                                    |  ..            |      file_name_length: 1 0x72-0x74 (2)
+0x0070|            00 00                              |    ..          |      extra_field_length: 0 0x74-0x76 (2)
+0x0070|                  00 00                        |      ..        |      file_comment_length: 0 0x76-0x78 (2)
+0x0070|                        00 00                  |        ..      |      disk_number_where_file_starts: 0 0x78-0x7a (2)
+0x0070|                              01 00            |          ..    |      internal_file_attributes: 1 0x7a-0x7c (2)
+0x0070|                                    00 00 80 11|            ....|      external_file_attributes: 293601280 0x7c-0x80 (4)
+0x0080|00 00 00 00                                    |....            |      relative_offset_of_local_file_header: 0 0x80-0x84 (4)
+0x0080|            2d                                 |    -           |      file_name: "-" 0x84-0x85 (1)
+      |                                               |                |      extra_fields[0:0]:
+      |                                               |                |      file_comment: "" 0x85-0x85 (0)
+      |                                               |                |  end_of_central_directory_record{}: 0x85-0x9b (22)
+0x0080|               50 4b 05 06                     |     PK..       |    signature: raw bits (valid) 0x85-0x89 (4)
+0x0080|                           00 00               |         ..     |    disk_nr: 0 0x89-0x8b (2)
+0x0080|                                 00 00         |           ..   |    central_directory_start_disk_nr: 0 0x8b-0x8d (2)
+0x0080|                                       01 00   |             .. |    nr_of_central_directory_records_on_disk: 1 0x8d-0x8f (2)
+0x0080|                                             01|               .|    nr_of_central_directory_records: 1 0x8f-0x91 (2)
+0x0090|00                                             |.               |
+0x0090|   2f 00 00 00                                 | /...           |    size_of_central_directory: 47 0x91-0x95 (4)
+0x0090|               56 00 00 00                     |     V...       |    offset_of_start_of_central_directory: 86 0x95-0x99 (4)
+0x0090|                           00 00|              |         ..|    |    comment_length: 0 0x99-0x9b (2)
+      |                                               |                |    comment: "" 0x9b-0x9b (0)
+# python zipfile to a pipe, stored without a size in the local header
+$ fq -d zip dv pipe_stored.zip
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: pipe_stored.zip (zip) 0x0-0x8e (142)
+    |                                               |                |  local_files[0:1]: 0x0-0x45 (69)
+    |                                               |                |    [0]{}: local_file 0x0-0x45 (69)
+0x00|50 4b 03 04                                    |PK..            |      signature: raw bits (valid) 0x0-0x4 (4)
+0x00|            14 00                              |    ..          |      version_needed: 20 0x4-0x6 (2)
+    |                                               |                |      flags{}: 0x6-0x8 (2)
+0x00|                  08                           |      .         |        unused0: 0 0x6-0x6.1 (0.1)
+0x00|                  08                           |      .         |        strong_encryption: false 0x6.1-0x6.2 (0.1)
+0x00|                  08                           |      .         |        compressed_patched_data: false 0x6.2-0x6.3 (0.1)
+0x00|                  08                           |      .         |        enhanced_deflation: false 0x6.3-0x6.4 (0.1)
+0x00|                  08                           |      .         |        data_descriptor: true 0x6.4-0x6.5 (0.1)
+0x00|                  08                           |      .         |        compression0: false 0x6.5-0x6.6 (0.1)
+0x00|                  08                           |      .         |        compression1: false 0x6.6-0x6.7 (0.1)
+0x00|                  08                           |      .         |        encrypted: false 0x6.7-0x7 (0.1)
+0x00|                     00                        |       .        |        reserved0: 0 0x7-0x7.2 (0.2)
+0x00|                     00                        |       .        |        mask_header_values: false 0x7.2-0x7.3 (0.1)
+0x00|                     00                        |       .        |        reserved1: false 0x7.3-0x7.4 (0.1)
+0x00|                     00                        |       .        |        language_encoding: false 0x7.4-0x7.5 (0.1)
+0x00|                     00                        |       .        |        unused1: 0 0x7.5-0x8 (0.3)
+0x00|                        00 00                  |        ..      |      compression_method: "none" (0) 0x8-0xa (2)
+    |                                               |                |      last_modification{}: 0xa-0xe (4)
+0x00|                              29 b2            |          ).    |        fat_time: 0xb229 0xa-0xc (2)
+    |                                               |                |        second: 18 (9)
+    |                                               |                |        minute: 17
+    |                                               |                |        hour: 22
+0x00|                                    98 5d      |            .]  |        fat_date: 0x5d98 0xc-0xe (2)
+    |                                               |                |        day: 24
+    |                                               |                |        month: 12
+    |                                               |                |        year: 2026 (46)
+    |                                               |                |        unix_guess: 1798150638 (2026-12-24T22:17:18)
+0x00|                                          00 00|              ..|      crc32_uncompressed: 0x0 0xe-0x12 (4)
+0x10|00 00                                          |..              |
+0x10|      00 00 00 00                              |  ....          |      compressed_size: 0 0x12-0x16 (4)
+0x10|                  00 00 00 00                  |      ....      |      uncompressed_size: 0 0x16-0x1a (4)
+0x10|                              05 00            |          ..    |      file_name_length: 5 0x1a-0x1c (2)
+0x10|                                    00 00      |            ..  |      extra_field_length: 0 0x1c-0x1e (2)
+0x10|                                          61 2e|              a.|      file_name: "a.txt" 0x1e-0x23 (5)
+0x20|74 78 74                                       |txt             |
+    |                                               |                |      extra_fields[0:0]:
+0x20|         68 65 6c 6c 6f 20 68 65 6c 6c 6f 20 68|   hello hello h|      uncompressed: raw bits 0x23-0x35 (18)
+0x30|65 6c 6c 6f 0a                                 |ello.           |
+    |                                               |                |      data_indicator{}: 0x35-0x45 (16)
+0x30|               50 4b 07 08                     |     PK..       |        signature: raw bits (valid) 0x35-0x39 (4)
+0x30|                           3b 7c 8a df         |         ;|..   |        crc32_uncompressed: 0xdf8a7c3b 0x39-0x3d (4)
+0x30|                                       12 00 00|             ...|        compressed_size: 18 0x3d-0x41 (4)
+0x40|00                                             |.               |
+0x40|   12 00 00 00                                 | ....           |        uncompressed_size: 18 0x41-0x45 (4)
+    |                                               |                |  central_directories[0:1]: 0x45-0x78 (51)
+    |                                               |                |    [0]{}: central_directory 0x45-0x78 (51)
+0x40|               50 4b 01 02                     |     PK..       |      signature: raw bits (valid) 0x45-0x49 (4)
+0x40|                           14 03               |         ..     |      version_made_by: 788 0x49-0x4b (2)
+0x40|                                 14 00         |           ..   |      version_needed: 20 0x4b-0x4d (2)
+    |                                               |                |      flags{}: 0x4d-0x4f (2)
+0x40|                                       08      |             .  |        unused0: 0 0x4d-0x4d.1 (0.1)
+0x40|                                       08      |             .  |        strong_encryption: false 0x4d.1-0x4d.2 (0.1)
+0x40|                                       08      |             .  |        compressed_patched_data: false 0x4d.2-0x4d.3 (0.1)
+0x40|                                       08      |             .  |        enhanced_deflation: false 0x4d.3-0x4d.4 (0.1)
+0x40|                                       08      |             .  |        data_descriptor: true 0x4d.4-0x4d.5 (0.1)
+0x40|                                       08      |             .  |        compression0: false 0x4d.5-0x4d.6 (0.1)
+0x40|                                       08      |             .  |        compression1: false 0x4d.6-0x4d.7 (0.1)
+0x40|                                       08      |             .  |        encrypted: false 0x4d.7-0x4e (0.1)
+0x40|                                          00   |              . |        reserved0: 0 0x4e-0x4e.2 (0.2)
+0x40|                                          00   |              . |        mask_header_values: false 0x4e.2-0x4e.3 (0.1)
+0x40|                                          00   |              . |        reserved1: false 0x4e.3-0x4e.4 (0.1)
+0x40|                                          00   |              . |        language_encoding: false 0x4e.4-0x4e.5 (0.1)
+0x40|                                          00   |              . |        unused1: 0 0x4e.5-0x4f (0.3)
+0x40|                                             00|               .|      compression_method: "none" (0) 0x4f-0x51 (2)
+0x50|00                                             |.               |
+    |                                               |                |      last_modification{}: 0x51-0x55 (4)
+0x50|   29 b2                                       | ).             |        fat_time: 0xb229 0x51-0x53 (2)
+    |                                               |                |        second: 18 (9)
+    |                                               |                |        minute: 17
+    |                                               |                |        hour: 22
+0x50|         98 5d                                 |   .]           |        fat_date: 0x5d98 0x53-0x55 (2)
+    |                                               |                |        day: 24
+    |                                               |                |        month: 12
+    |                                               |                |        year: 2026 (46)
+    |                                               |                |        unix_guess: 1798150638 (2026-12-24T22:17:18)
+0x50|               3b 7c 8a df                     |     ;|..       |      crc32_uncompressed: 0xdf8a7c3b 0x55-0x59 (4)
+0x50|                           12 00 00 00         |         ....   |      compressed_size: 18 0x59-0x5d (4)
+0x50|                                       12 00 00|             ...|      uncompressed_size: 18 0x5d-0x61 (4)
+0x60|00                                             |.               |
+0x60|   05 00                                       | ..             |      file_name_length: 5 0x61-0x63 (2)
+0x60|         00 00                                 |   ..           |      extra_field_length: 0 0x63-0x65 (2)
+0x60|               00 00                           |     ..         |      file_comment_length: 0 0x65-0x67 (2)
+0x60|                     00 00                     |       ..       |      disk_number_where_file_starts: 0 0x67-0x69 (2)
+0x60|                           00 00               |         ..     |      internal_file_attributes: 0 0x69-0x6b (2)
+0x60|                                 00 00 80 01   |           .... |      external_file_attributes: 25165824 0x6b-0x6f (4)
+0x60|                                             00|               .|      relative_offset_of_local_file_header: 0 0x6f-0x73 (4)
+0x70|00 00 00                                       |...             |
+0x70|         61 2e 74 78 74                        |   a.txt        |      file_name: "a.txt" 0x73-0x78 (5)
+    |                                               |                |      extra_fields[0:0]:
+    |                                               |                |      file_comment: "" 0x78-0x78 (0)
+    |                                               |                |  end_of_central_directory_record{}: 0x78-0x8e (22)
+0x70|                        50 4b 05 06            |        PK..    |    signature: raw bits (valid) 0x78-0x7c (4)
+0x70|                                    00 00      |            ..  |    disk_nr: 0 0x7c-0x7e (2)
+0x70|                                          00 00|              ..|    central_directory_start_disk_nr: 0 0x7e-0x80 (2)
+0x80|01 00                                          |..              |    nr_of_central_directory_records_on_disk: 1 0x80-0x82 (2)
+0x80|      01 00                                    |  ..            |    nr_of_central_directory_records: 1 0x82-0x84 (2)
+0x80|            33 00 00 00                        |    3...        |    size_of_central_directory: 51 0x84-0x88 (4)
+0x80|                        45 00 00 00            |        E...    |    offset_of_start_of_central_directory: 69 0x88-0x8c (4)
+0x80|                                    00 00|     |            ..| |    comment_length: 0 0x8c-0x8e (2)
+    |                                               |                |    comment: "" 0x8e-0x8e (0)
+$ fq -d zip -o uncompress=false '.local_files[0] | .compressed, .data_indicator | dv' pipe_zip64.zip
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x30|         cb 48 cd c9 c9 57 c8 40 90 5c 00      |   .H...W.@.\.  |.local_files[0].compressed: raw bits 0x33-0x3e (11)
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.local_files[0].data_indicator{}: 0x3e-0x56 (24)
+0x30|                                          50 4b|              PK|  signature: raw bits (valid) 0x3e-0x42 (4)
+0x40|07 08                                          |..              |
+0x40|      3b 7c 8a df                              |  ;|..          |  crc32_uncompressed: 0xdf8a7c3b 0x42-0x46 (4)
+0x40|                  0b 00 00 00 00 00 00 00      |      ........  |  compressed_size: 11 0x46-0x4e (8)
+0x40|                                          12 00|              ..|  uncompressed_size: 18 0x4e-0x56 (8)
+0x50|00 00 00 00 00 00                              |......          |
+# pipe_stored.zip patched so that both sizes and the offset of the central directory entry are in a zip64 field,
+# as Go before 1.27 writes for a small file at a big offset. The sizes after the data are still 4 bytes.
+$ fq -d zip '.local_files[0] | .uncompressed, .data_indicator | dv' pipe_zip64_offset.zip
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x20|         68 65 6c 6c 6f 20 68 65 6c 6c 6f 20 68|   hello hello h|.local_files[0].uncompressed: raw bits 0x23-0x35 (18)
+0x30|65 6c 6c 6f 0a                                 |ello.           |
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.local_files[0].data_indicator{}: 0x35-0x45 (16)
+0x30|               50 4b 07 08                     |     PK..       |  signature: raw bits (valid) 0x35-0x39 (4)
+0x30|                           3b 7c 8a df         |         ;|..   |  crc32_uncompressed: 0xdf8a7c3b 0x39-0x3d (4)
+0x30|                                       12 00 00|             ...|  compressed_size: 18 0x3d-0x41 (4)
+0x40|00                                             |.               |
+0x40|   12 00 00 00                                 | ....           |  uncompressed_size: 18 0x41-0x45 (4)
