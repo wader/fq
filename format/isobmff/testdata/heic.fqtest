@@ -184,10 +184,9 @@ $ fq -d heif dv heic.mp4
   0x01|   8a                                          | .              |                                    sps_max_latency_increase_plus1: 9 0x11.1-0x12 (0.7)
   0x01|      02                                       |  .             |                                vps_max_layer_id: 0 0x12-0x12.6 (0.6)
   0x01|      02                                       |  .             |                                vps_num_layer_sets_minus1: 0 0x12.6-0x12.7 (0.1)
-      |                                               |                |                                layer_id_included_sets_flags[0:1]: 0x12.7-0x13 (0.1)
-      |                                               |                |                                  [0][0:1]: layer_id_included_sets_flags 0x12.7-0x13 (0.1)
-  0x01|      02                                       |  .             |                                    [0]: false layer_id_included_flag_sets_flag 0x12.7-0x13 (0.1)
-  0x01|         40|                                   |   @|           |                                vps_timing_info_present_flag: false 0x13-0x13.1 (0.1)
+      |                                               |                |                                layer_id_included_sets_flags[0:0]:
+  0x01|      02                                       |  .             |                                vps_timing_info_present_flag: false 0x12.7-0x13 (0.1)
+  0x01|         40|                                   |   @|           |                                vps_extension_flag: false 0x13-0x13.1 (0.1)
   0x01|         40|                                   |   @|           |                                unknown: raw bits 0x13.1-0x14 (0.7)
 0x00f0|            40                                 |    @           |                              forbidden_zero_bit: false 0xf4-0xf4.1 (0.1)
 0x00f0|            40                                 |    @           |                              nal_unit_type: "VPS_NUT" (32) 0xf4.1-0xf4.7 (0.6)

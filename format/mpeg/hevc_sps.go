@@ -104,20 +104,23 @@ func profileTierLevelDecode(d *decode.D, profilePresentFlag bool, maxNumSubLayer
 	})
 }
 
-func hevcSubLayerHrdParameters(d *decode.D, subPicHrdParamsPresentFlag bool, cpbCntMinus1 int) {
-	for i := 0; i <= cpbCntMinus1; i++ {
-		d.FieldStruct("parameters", func(d *decode.D) {
-			d.FieldUintFn("bit_rate_value_minus1", uEV)
-			d.FieldUintFn("cpb_size_value_minus1", uEV)
-			if subPicHrdParamsPresentFlag {
-				d.FieldUintFn("cpb_size_du_value_minus1", uEV)
-				d.FieldUintFn("bit_rate_du_value_minus1", uEV)
-			}
-			d.FieldBool("cbr_flag")
-		})
-	}
+func hevcSubLayerHrdParameters(d *decode.D, name string, subPicHrdParamsPresentFlag bool, cpbCntMinus1 int) {
+	d.FieldArray(name, func(d *decode.D) {
+		for i := 0; i <= cpbCntMinus1; i++ {
+			d.FieldStruct("parameters", func(d *decode.D) {
+				d.FieldUintFn("bit_rate_value_minus1", uEV)
+				d.FieldUintFn("cpb_size_value_minus1", uEV)
+				if subPicHrdParamsPresentFlag {
+					d.FieldUintFn("cpb_size_du_value_minus1", uEV)
+					d.FieldUintFn("bit_rate_du_value_minus1", uEV)
+				}
+				d.FieldBool("cbr_flag")
+			})
+		}
+	})
 }
 
+// H.265 E.2.2
 func hevcHrdParameters(d *decode.D, commonInfPresentFlag bool, maxNumSubLayersMinus1 uint64) {
 	var nalHrdParametersPresentFlag bool
 	var vclHrdParametersPresentFlag bool
@@ -125,16 +128,16 @@ func hevcHrdParameters(d *decode.D, commonInfPresentFlag bool, maxNumSubLayersMi
 	if commonInfPresentFlag {
 		nalHrdParametersPresentFlag = d.FieldBool("nal_hrd_parameters_present_flag")
 		vclHrdParametersPresentFlag = d.FieldBool("vcl_hrd_parameters_present_flag")
-		if nalHrdParametersPresentFlag && vclHrdParametersPresentFlag {
+		if nalHrdParametersPresentFlag || vclHrdParametersPresentFlag {
 			subPicHrdParamsPresentFlag = d.FieldBool("sub_pic_hrd_params_present_flag")
 			if subPicHrdParamsPresentFlag {
 				d.FieldU8("tick_divisor_minus2")
-				d.FieldU5("sar_wdu_cpb_removal_delay_increment_length_minus1idth")
+				d.FieldU5("du_cpb_removal_delay_increment_length_minus1")
 				d.FieldBool("sub_pic_cpb_params_in_pic_timing_sei_flag")
 				d.FieldU5("dpb_output_delay_du_length_minus1")
 			}
-			d.FieldU8("tick_divisor_minus2")
-			d.FieldU8("tick_divisor_minus2")
+			d.FieldU4("bit_rate_scale")
+			d.FieldU4("cpb_size_scale")
 			if subPicHrdParamsPresentFlag {
 				d.FieldU4("cpb_size_du_scale")
 			}
@@ -144,10 +147,11 @@ func hevcHrdParameters(d *decode.D, commonInfPresentFlag bool, maxNumSubLayersMi
 		}
 	}
 	d.FieldArray("sub_layers", func(d *decode.D) {
-		for i := uint64(0); i < maxNumSubLayersMinus1; i++ {
+		for i := uint64(0); i <= maxNumSubLayersMinus1; i++ {
 			d.FieldStruct("sub_layer", func(d *decode.D) {
 				fixedPicRateGeneralFlag := d.FieldBool("fixed_pic_rate_general_flag")
-				var fixedPicRateWithinCvsFlag bool
+				// inferred to be set if fixed_pic_rate_general_flag is set
+				fixedPicRateWithinCvsFlag := true
 				if !fixedPicRateGeneralFlag {
 					fixedPicRateWithinCvsFlag = d.FieldBool("fixed_pic_rate_within_cvs_flag")
 				}
@@ -162,10 +166,10 @@ func hevcHrdParameters(d *decode.D, commonInfPresentFlag bool, maxNumSubLayersMi
 					cpbCntMinus1 = int(d.FieldUintFn("cpb_cnt_minus1", uEV))
 				}
 				if nalHrdParametersPresentFlag {
-					hevcSubLayerHrdParameters(d, subPicHrdParamsPresentFlag, cpbCntMinus1)
+					hevcSubLayerHrdParameters(d, "nal_hrd_parameters", subPicHrdParamsPresentFlag, cpbCntMinus1)
 				}
 				if vclHrdParametersPresentFlag {
-					hevcSubLayerHrdParameters(d, subPicHrdParamsPresentFlag, cpbCntMinus1)
+					hevcSubLayerHrdParameters(d, "vcl_hrd_parameters", subPicHrdParamsPresentFlag, cpbCntMinus1)
 				}
 			})
 		}

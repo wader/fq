@@ -106,10 +106,9 @@ $ fq -d hevc_dcr dv hevc_dcr_regression0
   0x01|         c0                                    |   .            |                  sps_max_latency_increase_plus1: 0 0x13.1-0x13.2 (0.1)
   0x01|         c0                                    |   .            |              vps_max_layer_id: 0 0x13.2-0x14 (0.6)
   0x01|            90|                                |    .|          |              vps_num_layer_sets_minus1: 0 0x14-0x14.1 (0.1)
-      |                                               |                |              layer_id_included_sets_flags[0:1]: 0x14.1-0x14.2 (0.1)
-      |                                               |                |                [0][0:1]: layer_id_included_sets_flags 0x14.1-0x14.2 (0.1)
-  0x01|            90|                                |    .|          |                  [0]: false layer_id_included_flag_sets_flag 0x14.1-0x14.2 (0.1)
-  0x01|            90|                                |    .|          |              vps_timing_info_present_flag: false 0x14.2-0x14.3 (0.1)
+      |                                               |                |              layer_id_included_sets_flags[0:0]:
+  0x01|            90|                                |    .|          |              vps_timing_info_present_flag: false 0x14.1-0x14.2 (0.1)
+  0x01|            90|                                |    .|          |              vps_extension_flag: false 0x14.2-0x14.3 (0.1)
   0x01|            90|                                |    .|          |              unknown: raw bits 0x14.3-0x15 (0.5)
 0x0010|                                    40         |            @   |            forbidden_zero_bit: false 0x1c-0x1c.1 (0.1)
 0x0010|                                    40         |            @   |            nal_unit_type: "VPS_NUT" (32) 0x1c.1-0x1c.7 (0.6)
