@@ -383,13 +383,50 @@ const (
 	DT_INIT_ARRAYSZ    = 27
 	DT_FINI_ARRAYSZ    = 28
 	DT_RUNPATH         = 29
-	DT_FLAGS           = 30 // TODO: flag map
-	DT_ENCODING        = 32 // or DT_PREINIT_ARRAY ?
+	DT_FLAGS           = 30
+	DT_PREINIT_ARRAY   = 32 // same as DT_ENCODING, which is a limit and not a tag
 	DT_PREINIT_ARRAYSZ = 33
+	DT_SYMTAB_SHNDX    = 34
+	DT_RELRSZ          = 35
+	DT_RELR            = 36
+	DT_RELRENT         = 37
 	DT_LOOS            = 0x6000000D
 	DT_HIOS            = 0x6ffff000
 	DT_LOPROC          = 0x70000000
 	DT_HIPROC          = 0x7fffffff
+
+	DT_GNU_PRELINKED  = 0x6ffffdf5
+	DT_GNU_CONFLICTSZ = 0x6ffffdf6
+	DT_GNU_LIBLISTSZ  = 0x6ffffdf7
+	DT_CHECKSUM       = 0x6ffffdf8
+	DT_PLTPADSZ       = 0x6ffffdf9
+	DT_MOVEENT        = 0x6ffffdfa
+	DT_MOVESZ         = 0x6ffffdfb
+	DT_FEATURE_1      = 0x6ffffdfc
+	DT_POSFLAG_1      = 0x6ffffdfd
+	DT_SYMINSZ        = 0x6ffffdfe
+	DT_SYMINENT       = 0x6ffffdff
+	DT_GNU_HASH       = 0x6ffffef5
+	DT_TLSDESC_PLT    = 0x6ffffef6
+	DT_TLSDESC_GOT    = 0x6ffffef7
+	DT_GNU_CONFLICT   = 0x6ffffef8
+	DT_GNU_LIBLIST    = 0x6ffffef9
+	DT_CONFIG         = 0x6ffffefa
+	DT_DEPAUDIT       = 0x6ffffefb
+	DT_AUDIT          = 0x6ffffefc
+	DT_PLTPAD         = 0x6ffffefd
+	DT_MOVETAB        = 0x6ffffefe
+	DT_SYMINFO        = 0x6ffffeff
+	DT_VERSYM         = 0x6ffffff0
+	DT_RELACOUNT      = 0x6ffffff9
+	DT_RELCOUNT       = 0x6ffffffa
+	DT_FLAGS_1        = 0x6ffffffb
+	DT_VERDEF         = 0x6ffffffc
+	DT_VERDEFNUM      = 0x6ffffffd
+	DT_VERNEED        = 0x6ffffffe
+	DT_VERNEEDNUM     = 0x6fffffff
+	DT_AUXILIARY      = 0x7ffffffd
+	DT_FILTER         = 0x7fffffff
 )
 
 const (
@@ -409,7 +446,7 @@ type dynamicTableEntries []dtEntry
 
 func (d dynamicTableEntries) lookup(u uint64) (dtEntry, bool) {
 	for _, de := range d {
-		if de.r[0] >= u && de.r[1] <= u {
+		if u >= de.r[0] && u <= de.r[1] {
 			return de, true
 		}
 	}
@@ -442,8 +479,8 @@ var dynamicTableMap = dynamicTableEntries{
 	{r: [2]uint64{DT_FINI, DT_FINI}, dUn: dUnPtr, s: scalar.Uint{Sym: "fini", Description: "Address of the termination function"}},
 	{r: [2]uint64{DT_SONAME, DT_SONAME}, dUn: dUnVal, s: scalar.Uint{Sym: "soname", Description: "String table offset to name of shared object"}},
 	{r: [2]uint64{DT_RPATH, DT_RPATH}, dUn: dUnVal, s: scalar.Uint{Sym: "rpath", Description: "String table offset to library search path (deprecated)"}},
-	{r: [2]uint64{DT_SYMBOLIC, DT_SYMBOLIC}, dUn: dUnIgnored, s: scalar.Uint{Sym: "symbolic", Description: "Alert linker to search this shared object before the executable for symbols DT_REL Address of Rel relocation table"}},
-	{r: [2]uint64{DT_REL, DT_REL}, dUn: dUnPtr, s: scalar.Uint{Sym: "rel", Description: ""}},
+	{r: [2]uint64{DT_SYMBOLIC, DT_SYMBOLIC}, dUn: dUnIgnored, s: scalar.Uint{Sym: "symbolic", Description: "Alert linker to search this shared object before the executable for symbols"}},
+	{r: [2]uint64{DT_REL, DT_REL}, dUn: dUnPtr, s: scalar.Uint{Sym: "rel", Description: "Address of Rel relocation table"}},
 	{r: [2]uint64{DT_RELSZ, DT_RELSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "relsz", Description: "Size in bytes of Rel relocation table"}},
 	{r: [2]uint64{DT_RELENT, DT_RELENT}, dUn: dUnVal, s: scalar.Uint{Sym: "relent", Description: "Size in bytes of a Rel table entry"}},
 	{r: [2]uint64{DT_PLTREL, DT_PLTREL}, dUn: dUnVal, s: scalar.Uint{Sym: "pltrel", Description: "Type of relocation entry to which the PLT refers (Rela or Rel)"}},
@@ -456,11 +493,104 @@ var dynamicTableMap = dynamicTableEntries{
 	{r: [2]uint64{DT_INIT_ARRAYSZ, DT_INIT_ARRAYSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "init_arraysz", Description: "Size in bytes of the array of initialization functions"}},
 	{r: [2]uint64{DT_FINI_ARRAYSZ, DT_FINI_ARRAYSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "fini_arraysz", Description: "Size in bytes of the array of termination functions "}},
 	{r: [2]uint64{DT_RUNPATH, DT_RUNPATH}, dUn: dUnVal, s: scalar.Uint{Sym: "runpath", Description: "String table offset to library search path"}},
-	{r: [2]uint64{DT_FLAGS, DT_FLAGS}, dUn: dUnVal, s: scalar.Uint{Sym: "flags", Description: "Flag values specific to the object being loaded"}}, // TODO: flag ma}},
-	{r: [2]uint64{DT_ENCODING, DT_ENCODING}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "encoding", Description: ""}},                               // or DT_PREINIT_ARRAY }},
-	{r: [2]uint64{DT_PREINIT_ARRAYSZ, DT_PREINIT_ARRAYSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "preinit_arraysz", Description: "Address of the array of pointers to pre-initialization functions"}},
-	{r: [2]uint64{DT_LOOS, DT_HIOS}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "lo", Description: "Operating system-specific semantics"}},
+	{r: [2]uint64{DT_FLAGS, DT_FLAGS}, dUn: dUnVal, s: scalar.Uint{Sym: "flags", Description: "Flag values specific to the object being loaded"}},
+	{r: [2]uint64{DT_PREINIT_ARRAY, DT_PREINIT_ARRAY}, dUn: dUnPtr, s: scalar.Uint{Sym: "preinit_array", Description: "Address of the array of pointers to pre-initialization functions"}},
+	{r: [2]uint64{DT_PREINIT_ARRAYSZ, DT_PREINIT_ARRAYSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "preinit_arraysz", Description: "Size in bytes of the array of pre-initialization functions"}},
+	{r: [2]uint64{DT_SYMTAB_SHNDX, DT_SYMTAB_SHNDX}, dUn: dUnPtr, s: scalar.Uint{Sym: "symtab_shndx", Description: "Address of extended section index table"}},
+	{r: [2]uint64{DT_RELRSZ, DT_RELRSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "relrsz", Description: "Size in bytes of Relr relocation table"}},
+	{r: [2]uint64{DT_RELR, DT_RELR}, dUn: dUnPtr, s: scalar.Uint{Sym: "relr", Description: "Address of Relr relocation table"}},
+	{r: [2]uint64{DT_RELRENT, DT_RELRENT}, dUn: dUnVal, s: scalar.Uint{Sym: "relrent", Description: "Size in bytes of a Relr relocation table entry"}},
+	{r: [2]uint64{DT_GNU_PRELINKED, DT_GNU_PRELINKED}, dUn: dUnVal, s: scalar.Uint{Sym: "gnu_prelinked", Description: "Prelinking timestamp"}},
+	{r: [2]uint64{DT_GNU_CONFLICTSZ, DT_GNU_CONFLICTSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "gnu_conflictsz", Description: "Size in bytes of prelink conflict section"}},
+	{r: [2]uint64{DT_GNU_LIBLISTSZ, DT_GNU_LIBLISTSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "gnu_liblistsz", Description: "Size in bytes of prelink library list"}},
+	{r: [2]uint64{DT_CHECKSUM, DT_CHECKSUM}, dUn: dUnVal, s: scalar.Uint{Sym: "checksum", Description: "Checksum of the object"}},
+	{r: [2]uint64{DT_PLTPADSZ, DT_PLTPADSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "pltpadsz", Description: "Size in bytes of PLT padding"}},
+	{r: [2]uint64{DT_MOVEENT, DT_MOVEENT}, dUn: dUnVal, s: scalar.Uint{Sym: "moveent", Description: "Size in bytes of a move table entry"}},
+	{r: [2]uint64{DT_MOVESZ, DT_MOVESZ}, dUn: dUnVal, s: scalar.Uint{Sym: "movesz", Description: "Size in bytes of move table"}},
+	{r: [2]uint64{DT_FEATURE_1, DT_FEATURE_1}, dUn: dUnVal, s: scalar.Uint{Sym: "feature_1", Description: "Feature selection flags"}},
+	{r: [2]uint64{DT_POSFLAG_1, DT_POSFLAG_1}, dUn: dUnVal, s: scalar.Uint{Sym: "posflag_1", Description: "Flags for the following dynamic entry"}},
+	{r: [2]uint64{DT_SYMINSZ, DT_SYMINSZ}, dUn: dUnVal, s: scalar.Uint{Sym: "syminsz", Description: "Size in bytes of syminfo table"}},
+	{r: [2]uint64{DT_SYMINENT, DT_SYMINENT}, dUn: dUnVal, s: scalar.Uint{Sym: "syminent", Description: "Size in bytes of a syminfo table entry"}},
+	{r: [2]uint64{DT_GNU_HASH, DT_GNU_HASH}, dUn: dUnPtr, s: scalar.Uint{Sym: "gnu_hash", Description: "Address of GNU symbol hash table"}},
+	{r: [2]uint64{DT_TLSDESC_PLT, DT_TLSDESC_PLT}, dUn: dUnPtr, s: scalar.Uint{Sym: "tlsdesc_plt", Description: "Address of PLT entry for TLS descriptor resolving"}},
+	{r: [2]uint64{DT_TLSDESC_GOT, DT_TLSDESC_GOT}, dUn: dUnPtr, s: scalar.Uint{Sym: "tlsdesc_got", Description: "Address of GOT entry for TLS descriptor resolving"}},
+	{r: [2]uint64{DT_GNU_CONFLICT, DT_GNU_CONFLICT}, dUn: dUnPtr, s: scalar.Uint{Sym: "gnu_conflict", Description: "Address of prelink conflict section"}},
+	{r: [2]uint64{DT_GNU_LIBLIST, DT_GNU_LIBLIST}, dUn: dUnPtr, s: scalar.Uint{Sym: "gnu_liblist", Description: "Address of prelink library list"}},
+	{r: [2]uint64{DT_CONFIG, DT_CONFIG}, dUn: dUnVal, s: scalar.Uint{Sym: "config", Description: "String table offset to name of configuration file"}},
+	{r: [2]uint64{DT_DEPAUDIT, DT_DEPAUDIT}, dUn: dUnVal, s: scalar.Uint{Sym: "depaudit", Description: "String table offset to names of audit libraries for dependencies"}},
+	{r: [2]uint64{DT_AUDIT, DT_AUDIT}, dUn: dUnVal, s: scalar.Uint{Sym: "audit", Description: "String table offset to names of audit libraries"}},
+	{r: [2]uint64{DT_PLTPAD, DT_PLTPAD}, dUn: dUnPtr, s: scalar.Uint{Sym: "pltpad", Description: "Address of PLT padding"}},
+	{r: [2]uint64{DT_MOVETAB, DT_MOVETAB}, dUn: dUnPtr, s: scalar.Uint{Sym: "movetab", Description: "Address of move table"}},
+	{r: [2]uint64{DT_SYMINFO, DT_SYMINFO}, dUn: dUnPtr, s: scalar.Uint{Sym: "syminfo", Description: "Address of syminfo table"}},
+	{r: [2]uint64{DT_VERSYM, DT_VERSYM}, dUn: dUnPtr, s: scalar.Uint{Sym: "versym", Description: "Address of symbol version table"}},
+	{r: [2]uint64{DT_RELACOUNT, DT_RELACOUNT}, dUn: dUnVal, s: scalar.Uint{Sym: "relacount", Description: "Number of relative Rela relocations"}},
+	{r: [2]uint64{DT_RELCOUNT, DT_RELCOUNT}, dUn: dUnVal, s: scalar.Uint{Sym: "relcount", Description: "Number of relative Rel relocations"}},
+	{r: [2]uint64{DT_FLAGS_1, DT_FLAGS_1}, dUn: dUnVal, s: scalar.Uint{Sym: "flags_1", Description: "More flag values specific to the object being loaded"}},
+	{r: [2]uint64{DT_VERDEF, DT_VERDEF}, dUn: dUnPtr, s: scalar.Uint{Sym: "verdef", Description: "Address of version definition table"}},
+	{r: [2]uint64{DT_VERDEFNUM, DT_VERDEFNUM}, dUn: dUnVal, s: scalar.Uint{Sym: "verdefnum", Description: "Number of version definitions"}},
+	{r: [2]uint64{DT_VERNEED, DT_VERNEED}, dUn: dUnPtr, s: scalar.Uint{Sym: "verneed", Description: "Address of version dependency table"}},
+	{r: [2]uint64{DT_VERNEEDNUM, DT_VERNEEDNUM}, dUn: dUnVal, s: scalar.Uint{Sym: "verneednum", Description: "Number of version dependencies"}},
+	{r: [2]uint64{DT_AUXILIARY, DT_AUXILIARY}, dUn: dUnVal, s: scalar.Uint{Sym: "auxiliary", Description: "String table offset to name of auxiliary filtee"}},
+	{r: [2]uint64{DT_FILTER, DT_FILTER}, dUn: dUnVal, s: scalar.Uint{Sym: "filter", Description: "String table offset to name of filtee"}},
+	// ranges last, the tags above are also inside them
+	{r: [2]uint64{DT_LOOS, DT_HIOS}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "os", Description: "Operating system-specific semantics"}},
 	{r: [2]uint64{DT_LOPROC, DT_HIPROC}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "proc", Description: "Processor-specific semantics"}},
+}
+
+// flagNames describes a value by the names of the flags set in it
+type flagNames []struct {
+	flag uint64
+	name string
+}
+
+func (m flagNames) MapUint(s scalar.Uint) (scalar.Uint, error) {
+	var names []string
+	for _, f := range m {
+		if s.Actual&f.flag != 0 {
+			names = append(names, f.name)
+		}
+	}
+	s.Description = strings.Join(names, ", ")
+	return s, nil
+}
+
+var dynamicFlagNames = flagNames{
+	{0x1, "origin"},
+	{0x2, "symbolic"},
+	{0x4, "textrel"},
+	{0x8, "bind_now"},
+	{0x10, "static_tls"},
+}
+
+var dynamicFlags1Names = flagNames{
+	{0x1, "now"},
+	{0x2, "global"},
+	{0x4, "group"},
+	{0x8, "nodelete"},
+	{0x10, "loadfltr"},
+	{0x20, "initfirst"},
+	{0x40, "noopen"},
+	{0x80, "origin"},
+	{0x100, "direct"},
+	{0x200, "trans"},
+	{0x400, "interpose"},
+	{0x800, "nodeflib"},
+	{0x1000, "nodump"},
+	{0x2000, "confalt"},
+	{0x4000, "endfiltee"},
+	{0x8000, "dispreldne"},
+	{0x10000, "disprelpnd"},
+	{0x20000, "nodirect"},
+	{0x40000, "ignmuldef"},
+	{0x80000, "noksyms"},
+	{0x100000, "nohdr"},
+	{0x200000, "edited"},
+	{0x400000, "noreloc"},
+	{0x800000, "symintpose"},
+	{0x1000000, "globaudit"},
+	{0x2000000, "singleton"},
+	{0x4000000, "stub"},
+	{0x8000000, "pie"},
 }
 
 var symbolTableBindingMap = scalar.UintMapSymStr{
@@ -961,14 +1091,26 @@ func elfDecodeDynamicTag(d *decode.D, ec elfContext, dc dynamicContext) {
 	}
 
 	switch dtTag {
-	case DT_NEEDED:
+	case DT_NEEDED,
+		DT_SONAME,
+		DT_RPATH,
+		DT_RUNPATH,
+		DT_CONFIG,
+		DT_DEPAUDIT,
+		DT_AUDIT,
+		DT_AUXILIARY,
+		DT_FILTER:
 		d.FieldU(name, ec.archBits, dfMapper, strTable(dc.strTab))
-	case DT_HASH:
-		v := d.FieldU(name, ec.archBits, dfMapper)
-		if i, ok := ec.sectionIndexByAddr(int64(v) * 8); ok {
-			d.FieldSynUint("section_index", uint64(i))
-		}
-	case DT_SYMTAB,
+	case DT_FLAGS:
+		d.FieldU(name, ec.archBits, scalar.UintHex, dynamicFlagNames)
+	case DT_FLAGS_1:
+		d.FieldU(name, ec.archBits, scalar.UintHex, dynamicFlags1Names)
+	case DT_HASH,
+		DT_GNU_HASH,
+		DT_VERSYM,
+		DT_VERDEF,
+		DT_VERNEED,
+		DT_SYMTAB,
 		DT_STRTAB,
 		DT_PLTGOT,
 		DT_JMPREL,
