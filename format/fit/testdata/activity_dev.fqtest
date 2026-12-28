@@ -59019,7 +59019,7 @@ $ fq -d fit dv activity_dev.fit
 0xfec0|                                       00 00   |             .. |        first_lap_index: 0 0xfecd-0xfecf (2)
 0xfec0|                                             01|               .|        num_laps: 1 0xfecf-0xfed1 (2)
 0xfed0|00                                             |.               |
-0xfed0|   a7 0d 40 40                                 | ..@@           |        Doughnuts Earned: 3.00083327293396 0xfed1-0xfed5 (4)
+0xfed0|   a7 0d 40 40                                 | ..@@           |        Doughnuts Earned: 3.00083327293396 (doughnuts) 0xfed1-0xfed5 (4)
       |                                               |                |    [3620]{}: data_record 0xfed5-0xfee4 (15)
       |                                               |                |      record_header{}: 0xfed5-0xfed6 (1)
 0xfed0|               40                              |     @          |        header_type: "normal" (0) 0xfed5-0xfed5.1 (0.1)

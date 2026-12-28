@@ -322,7 +322,7 @@ func fieldFloat(d *decode.D, fDef mappers.LocalFieldDef, floatFormatter scalar.F
 			d.FieldF(fmt.Sprintf("%s_%d", fDef.Name, i), int(expectedSize)*8, floatFormatter)
 		}
 	} else {
-		d.FieldF(fDef.Name, int(expectedSize)*8)
+		d.FieldF(fDef.Name, int(expectedSize)*8, floatFormatter)
 	}
 }
 
