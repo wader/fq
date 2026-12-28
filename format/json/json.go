@@ -20,6 +20,8 @@ import (
 //go:embed json.jq
 var jsonFS embed.FS
 
+var utf8BOM = []byte("\xef\xbb\xbf")
+
 func init() {
 	interp.RegisterFormat(
 		format.JSON,
@@ -35,8 +37,13 @@ func init() {
 }
 
 func decodeJSONEx(d *decode.D, lines bool) any {
+	// RFC 8259 allows a parser to ignore a byte order mark
+	if d.TryHasBytes(utf8BOM) {
+		d.SeekRel(int64(len(utf8BOM)) * 8)
+	}
+
 	// keep in sync with gojq fromJSON
-	jd := stdjson.NewDecoder(bitio.NewIOReader(d.RawLen(d.Len())))
+	jd := stdjson.NewDecoder(bitio.NewIOReader(d.RawLen(d.BitsLeft())))
 	jd.UseNumber()
 
 	var s scalar.Any
