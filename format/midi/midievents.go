@@ -92,7 +92,10 @@ func decodeNoteOn(d *decode.D) {
 }
 
 func decodePolyphonicPressure(d *decode.D) {
-	d.FieldU8("polyphonic_pressure")
+	d.FieldStruct("polyphonic_pressure", func(d *decode.D) {
+		d.FieldU8("note", notes)
+		d.FieldU8("pressure")
+	})
 }
 
 func decodeController(d *decode.D) {

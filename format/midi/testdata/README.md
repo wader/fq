@@ -232,10 +232,11 @@ velocity: 72     velocity: 72
 
 3. _polyphonic-pressure.mid_
 ```
-00 a0 64         40 48
+00 a0 30 64      40 30 48
 
 delta: 0         delta: 64
 channel: 0
+note: 48         note: 48
 pressure: 100    pressure: 72
 ```
 
