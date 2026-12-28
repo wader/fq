@@ -140,7 +140,7 @@ var compressionMethodNames = scalar.UintMapSymStr{
 }
 
 const (
-	changeCipherSpecTypeChangeCipherSpec = 0
+	changeCipherSpecTypeChangeCipherSpec = 1
 )
 
 var changeCipherSpecTypeNames = scalar.UintMapSymStr{
@@ -613,7 +613,37 @@ func decodeTLSPostKeyExchange(tc *tlsCtx) {
 		// 		/* may be extended, e.g., for ECDH -- see [TLSECC] */
 		// 	};
 		// } ServerKeyExchange;
+		signature := func(d *decode.D) {
+			// anonymous key exchange is not signed
+			switch s.KeyAgreement {
+			case ciphersuites.DH_anon,
+				ciphersuites.ECDH_anon:
+				return
+			}
+			d.FieldStruct("signature_algorithm", func(d *decode.D) {
+				// before TLS 1.2 the algorithm follows from the cipher suite and is not included
+				if tc.serverCtx.version >= versionTLS_1_2 {
+					d.FieldU8("hash", hashAlgorithmNames)
+					d.FieldU8("signature", signatureAlgorithmNames)
+				}
+				length := d.FieldU16("length")
+				d.FieldRawLen("data", int64(length)*8)
+			})
+		}
+
 		switch s.KeyAgreement {
+		case ciphersuites.DHE_DSS,
+			ciphersuites.DHE_RSA,
+			ciphersuites.DH_anon:
+			ke.d.FieldStruct("dh_params", func(d *decode.D) {
+				for _, name := range []string{"p", "g", "public"} {
+					d.FieldStruct(name, func(d *decode.D) {
+						length := d.FieldU16("length")
+						d.FieldRawLen("data", int64(length)*8)
+					})
+				}
+			})
+			signature(ke.d)
 		//ciphersuites.ECDHE_PSK,
 		// case ciphersuites.RSA:
 		case ciphersuites.ECDH_ECDSA,
@@ -633,12 +663,7 @@ func decodeTLSPostKeyExchange(tc *tlsCtx) {
 				length := d.FieldU8("length")
 				d.FieldRawLen("data", int64(length)*8)
 			})
-			ke.d.FieldStruct("signature_algorithm", func(d *decode.D) {
-				d.FieldU8("hash", hashAlgorithmNames)
-				d.FieldU8("signature", signatureAlgorithmNames)
-				length := d.FieldU16("length")
-				d.FieldRawLen("data", int64(length)*8)
-			})
+			signature(ke.d)
 		default:
 			replaceData = false
 		}

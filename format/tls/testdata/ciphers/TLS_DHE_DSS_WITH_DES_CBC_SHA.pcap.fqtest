@@ -112,7 +112,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_DSS_WITH_DES_CBC_S
   0x00000b|      03 03                                    |  ..            |          version: "tls1.2" (0x303) (valid) 0xb2-0xb4 (2)
   0x00000b|            00 01                              |    ..          |          length: 1 0xb4-0xb6 (2)
           |                                               |                |          message{}: 0xb6-0xb7 (1)
-  0x00000b|                  01                           |      .         |            type: 1 0xb6-0xb7 (1)
+  0x00000b|                  01                           |      .         |            type: "change_cipher_spec" (1) 0xb6-0xb7 (1)
           |                                               |                |        [3]{}: record 0xb7-0xf4 (61)
   0x00000b|                     16                        |       .        |          type: "handshake" (22) (valid) 0xb7-0xb8 (1)
   0x00000b|                        03 03                  |        ..      |          version: "tls1.2" (0x303) (valid) 0xb8-0xba (2)
@@ -422,9 +422,28 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_DSS_WITH_DES_CBC_S
           |                                               |                |          message{}: 0x2c9-0x387 (190)
   0x00002c|                           0c                  |         .      |            type: "server_key_exchange" (12) 0x2c9-0x2ca (1)
   0x00002c|                              00 00 ba         |          ...   |            length: 186 0x2ca-0x2cd (3)
-  0x00002c|                                       00 40 da|             .@.|            data: raw bits 0x2cd-0x387 (186)
+          |                                               |                |            dh_params{}: 0x2cd-0x2cd (0)
+          |                                               |                |              p{}: 0x2cd-0x2cd (0)
+  0x00002c|                                       00 40   |             .@ |                length: 64 0x2cd-0x2cf (2)
+  0x00002c|                                             da|               .|                data: raw bits 0x2cf-0x30f (64)
   0x00002d|58 3c 16 d9 85 22 89 d0 e4 af 75 6f 4c ca 92 dd|X<..."....uoL...|
-  *       |until 0x386.7 (186)                            |                |
+  *       |until 0x30e.7 (64)                             |                |
+          |                                               |                |              g{}: 0x30f-0x30f (0)
+  0x000030|                                             00|               .|                length: 1 0x30f-0x311 (2)
+  0x000031|01                                             |.               |
+  0x000031|   02                                          | .              |                data: raw bits 0x311-0x312 (1)
+          |                                               |                |              public{}: 0x312-0x312 (0)
+  0x000031|      00 40                                    |  .@            |                length: 64 0x312-0x314 (2)
+  0x000031|            6e 59 ec f1 b2 3c ed f8 5a 8d 19 d0|    nY...<..Z...|                data: raw bits 0x314-0x354 (64)
+  0x000032|ed 24 65 32 1b ee 5c 03 33 a7 9a 79 8d 47 88 f1|.$e2..\.3..y.G..|
+  *       |until 0x353.7 (64)                             |                |
+          |                                               |                |            signature_algorithm{}: 0x354-0x354 (0)
+  0x000035|            06                                 |    .           |              hash: "sha512" (6) 0x354-0x355 (1)
+  0x000035|               02                              |     .          |              signature: "dsa" (2) 0x355-0x356 (1)
+  0x000035|                  00 2f                        |      ./        |              length: 47 0x356-0x358 (2)
+  0x000035|                        30 2d 02 14 5c a1 39 30|        0-..\.90|              data: raw bits 0x358-0x387 (47)
+  0x000036|57 ab 1a f9 f4 47 a7 59 10 ce 91 f3 63 5c 02 aa|W....G.Y....c\..|
+  *       |until 0x386.7 (47)                             |                |
           |                                               |                |        [3]{}: record 0x387-0x390 (9)
   0x000038|                     16                        |       .        |          type: "handshake" (22) (valid) 0x387-0x388 (1)
   0x000038|                        03 03                  |        ..      |          version: "tls1.2" (0x303) (valid) 0x388-0x38a (2)
@@ -450,7 +469,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_DSS_WITH_DES_CBC_S
   0x000044|03 03                                          |..              |          version: "tls1.2" (0x303) (valid) 0x440-0x442 (2)
   0x000044|      00 01                                    |  ..            |          length: 1 0x442-0x444 (2)
           |                                               |                |          message{}: 0x444-0x445 (1)
-  0x000044|            01                                 |    .           |            type: 1 0x444-0x445 (1)
+  0x000044|            01                                 |    .           |            type: "change_cipher_spec" (1) 0x444-0x445 (1)
           |                                               |                |        [6]{}: record 0x445-0x482 (61)
   0x000044|               16                              |     .          |          type: "handshake" (22) (valid) 0x445-0x446 (1)
   0x000044|                  03 03                        |      ..        |          version: "tls1.2" (0x303) (valid) 0x446-0x448 (2)
