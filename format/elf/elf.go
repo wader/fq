@@ -995,6 +995,7 @@ func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 	shFlags := func(d *decode.D, archBits int) {
 		d.FieldStruct("flags", func(d *decode.D) {
 			if d.Endian == decode.LittleEndian {
+				// least significant byte first, so os_specific is split in two
 				d.FieldBool("link_order")
 				d.FieldBool("info_link")
 				d.FieldBool("strings")
@@ -1003,16 +1004,20 @@ func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 				d.FieldBool("execinstr")
 				d.FieldBool("alloc")
 				d.FieldBool("write")
+
+				d.FieldU4("unused1")
+				d.FieldBool("compressed")
 				d.FieldBool("tls")
 				d.FieldBool("group")
 				d.FieldBool("os_nonconforming")
 
-				d.FieldU9("unused1")
+				d.FieldU4("os_specific_low")
+				d.FieldU4("unused2")
 
-				d.FieldU8("os_specific")
 				d.FieldU4("processor_specific")
+				d.FieldU4("os_specific_high")
 				if archBits == 64 {
-					d.FieldU32("unused2")
+					d.FieldU32("unused3")
 				}
 			} else {
 				// TODO: add.FieldUnused that is per decoder?
@@ -1021,7 +1026,8 @@ func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 				}
 				d.FieldU4("processor_specific")
 				d.FieldU8("os_specific")
-				d.FieldU9("unused1")
+				d.FieldU8("unused1")
+				d.FieldBool("compressed")
 				d.FieldBool("tls")
 				d.FieldBool("group")
 				d.FieldBool("os_nonconforming")
