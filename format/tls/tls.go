@@ -615,9 +615,7 @@ func decodeTLSPostKeyExchange(tc *tlsCtx) {
 		// } ServerKeyExchange;
 		signature := func(d *decode.D) {
 			// anonymous key exchange is not signed
-			switch s.KeyAgreement {
-			case ciphersuites.DH_anon,
-				ciphersuites.ECDH_anon:
+			if s.KeyAgreement == ciphersuites.DH_anon || s.KeyAgreement == ciphersuites.ECDH_anon {
 				return
 			}
 			d.FieldStruct("signature_algorithm", func(d *decode.D) {
