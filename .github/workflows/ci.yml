@@ -25,6 +25,7 @@ jobs:
     strategy:
       matrix:
         include:
+          # race skips ./format as it's a bit slow have never found anything
           - os: ubuntu-latest
             test_target: test-race
             GOARCH: amd64

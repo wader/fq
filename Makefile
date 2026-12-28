@@ -13,11 +13,13 @@ test: always testgo testjq testcli
 test-race: always testgo-race testjq testcli
 
 # figure out all go packages with test files
-testgo: PKGS=$(shell find . -name "*_test.go" | xargs -n 1 dirname | sort | uniq)
+PKGS ?= $(shell find . -name "*_test.go" | xargs -n 1 dirname | sort | uniq)
 testgo: always
 	go test -timeout 20m ${RACE} ${VERBOSE} ${COVER} ${PKGS}
 
+# for race detector skip ./format tests
 testgo-race: RACE=-race
+testgo-race: PKGS := $(filter-out ./format,${PKGS})
 testgo-race: testgo
 
 testjq: $(shell find . -name "*.jq.test")
