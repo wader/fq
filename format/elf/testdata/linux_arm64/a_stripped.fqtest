@@ -173,6 +173,7 @@ $ fq -d elf dv a_stripped
 0x10f0|      00                                       |  .             |        unused2: 0 0x10f2.4-0x10f3 (0.4)
 0x10f0|         00                                    |   .            |        processor_specific: 0 0x10f3-0x10f3.4 (0.4)
 0x10f0|         00                                    |   .            |        os_specific_high: 0 0x10f3.4-0x10f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x10f0|            00 00 00 00                        |    ....        |        unused3: 0 0x10f4-0x10f8 (4)
 0x10f0|                        00 00 00 00 00 00 00 00|        ........|      addr: 0x0 0x10f8-0x1100 (8)
 0x1100|00 00 00 00 00 00 00 00                        |........        |      offset: 0x0 0x1100-0x1108 (8)
@@ -204,6 +205,7 @@ $ fq -d elf dv a_stripped
 0x1130|      00                                       |  .             |        unused2: 0 0x1132.4-0x1133 (0.4)
 0x1130|         00                                    |   .            |        processor_specific: 0 0x1133-0x1133.4 (0.4)
 0x1130|         00                                    |   .            |        os_specific_high: 0 0x1133.4-0x1134 (0.4)
+      |                                               |                |        os_specific: 0
 0x1130|            00 00 00 00                        |    ....        |        unused3: 0 0x1134-0x1138 (4)
 0x1130|                        00 02 00 00 00 00 00 00|        ........|      addr: 0x200 0x1138-0x1140 (8)
 0x1140|00 02 00 00 00 00 00 00                        |........        |      offset: 0x200 0x1140-0x1148 (8)
@@ -246,6 +248,7 @@ $ fq -d elf dv a_stripped
 0x1170|      00                                       |  .             |        unused2: 0 0x1172.4-0x1173 (0.4)
 0x1170|         00                                    |   .            |        processor_specific: 0 0x1173-0x1173.4 (0.4)
 0x1170|         00                                    |   .            |        os_specific_high: 0 0x1173.4-0x1174 (0.4)
+      |                                               |                |        os_specific: 0
 0x1170|            00 00 00 00                        |    ....        |        unused3: 0 0x1174-0x1178 (4)
 0x1170|                        20 02 00 00 00 00 00 00|         .......|      addr: 0x220 0x1178-0x1180 (8)
 0x1180|20 02 00 00 00 00 00 00                        | .......        |      offset: 0x220 0x1180-0x1188 (8)
@@ -393,6 +396,7 @@ $ fq -d elf dv a_stripped
 0x11b0|      00                                       |  .             |        unused2: 0 0x11b2.4-0x11b3 (0.4)
 0x11b0|         00                                    |   .            |        processor_specific: 0 0x11b3-0x11b3.4 (0.4)
 0x11b0|         00                                    |   .            |        os_specific_high: 0 0x11b3.4-0x11b4 (0.4)
+      |                                               |                |        os_specific: 0
 0x11b0|            00 00 00 00                        |    ....        |        unused3: 0 0x11b4-0x11b8 (4)
 0x11b0|                        48 02 00 00 00 00 00 00|        H.......|      addr: 0x248 0x11b8-0x11c0 (8)
 0x11c0|48 02 00 00 00 00 00 00                        |H.......        |      offset: 0x248 0x11c0-0x11c8 (8)
@@ -424,6 +428,7 @@ $ fq -d elf dv a_stripped
 0x11f0|      00                                       |  .             |        unused2: 0 0x11f2.4-0x11f3 (0.4)
 0x11f0|         00                                    |   .            |        processor_specific: 0 0x11f3-0x11f3.4 (0.4)
 0x11f0|         00                                    |   .            |        os_specific_high: 0 0x11f3.4-0x11f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x11f0|            00 00 00 00                        |    ....        |        unused3: 0 0x11f4-0x11f8 (4)
 0x11f0|                        80 03 00 00 00 00 00 00|        ........|      addr: 0x380 0x11f8-0x1200 (8)
 0x1200|80 03 00 00 00 00 00 00                        |........        |      offset: 0x380 0x1200-0x1208 (8)
@@ -456,6 +461,7 @@ $ fq -d elf dv a_stripped
 0x1230|      00                                       |  .             |        unused2: 0 0x1232.4-0x1233 (0.4)
 0x1230|         00                                    |   .            |        processor_specific: 0 0x1233-0x1233.4 (0.4)
 0x1230|         00                                    |   .            |        os_specific_high: 0 0x1233.4-0x1234 (0.4)
+      |                                               |                |        os_specific: 0
 0x1230|            00 00 00 00                        |    ....        |        unused3: 0 0x1234-0x1238 (4)
 0x1230|                        48 04 00 00 00 00 00 00|        H.......|      addr: 0x448 0x1238-0x1240 (8)
 0x1240|48 04 00 00 00 00 00 00                        |H.......        |      offset: 0x448 0x1240-0x1248 (8)
@@ -487,6 +493,7 @@ $ fq -d elf dv a_stripped
 0x1270|      00                                       |  .             |        unused2: 0 0x1272.4-0x1273 (0.4)
 0x1270|         00                                    |   .            |        processor_specific: 0 0x1273-0x1273.4 (0.4)
 0x1270|         00                                    |   .            |        os_specific_high: 0 0x1273.4-0x1274 (0.4)
+      |                                               |                |        os_specific: 0
 0x1270|            00 00 00 00                        |    ....        |        unused3: 0 0x1274-0x1278 (4)
 0x1270|                        50 05 00 00 00 00 00 00|        P.......|      addr: 0x550 0x1278-0x1280 (8)
 0x1280|50 05 00 00 00 00 00 00                        |P.......        |      offset: 0x550 0x1280-0x1288 (8)
@@ -517,6 +524,7 @@ $ fq -d elf dv a_stripped
 0x12b0|      00                                       |  .             |        unused2: 0 0x12b2.4-0x12b3 (0.4)
 0x12b0|         00                                    |   .            |        processor_specific: 0 0x12b3-0x12b3.4 (0.4)
 0x12b0|         00                                    |   .            |        os_specific_high: 0 0x12b3.4-0x12b4 (0.4)
+      |                                               |                |        os_specific: 0
 0x12b0|            00 00 00 00                        |    ....        |        unused3: 0 0x12b4-0x12b8 (4)
 0x12b0|                        e0 05 00 00 00 00 00 00|        ........|      addr: 0x5e0 0x12b8-0x12c0 (8)
 0x12c0|e0 05 00 00 00 00 00 00                        |........        |      offset: 0x5e0 0x12c0-0x12c8 (8)
@@ -548,6 +556,7 @@ $ fq -d elf dv a_stripped
 0x12f0|      00                                       |  .             |        unused2: 0 0x12f2.4-0x12f3 (0.4)
 0x12f0|         00                                    |   .            |        processor_specific: 0 0x12f3-0x12f3.4 (0.4)
 0x12f0|         00                                    |   .            |        os_specific_high: 0 0x12f3.4-0x12f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x12f0|            00 00 00 00                        |    ....        |        unused3: 0 0x12f4-0x12f8 (4)
 0x12f0|                        f0 05 00 00 00 00 00 00|        ........|      addr: 0x5f0 0x12f8-0x1300 (8)
 0x1300|f0 05 00 00 00 00 00 00                        |........        |      offset: 0x5f0 0x1300-0x1308 (8)
@@ -579,6 +588,7 @@ $ fq -d elf dv a_stripped
 0x1330|      00                                       |  .             |        unused2: 0 0x1332.4-0x1333 (0.4)
 0x1330|         00                                    |   .            |        processor_specific: 0 0x1333-0x1333.4 (0.4)
 0x1330|         00                                    |   .            |        os_specific_high: 0 0x1333.4-0x1334 (0.4)
+      |                                               |                |        os_specific: 0
 0x1330|            00 00 00 00                        |    ....        |        unused3: 0 0x1334-0x1338 (4)
 0x1330|                        70 06 00 00 00 00 00 00|        p.......|      addr: 0x670 0x1338-0x1340 (8)
 0x1340|70 06 00 00 00 00 00 00                        |p.......        |      offset: 0x670 0x1340-0x1348 (8)
@@ -609,6 +619,7 @@ $ fq -d elf dv a_stripped
 0x1370|      00                                       |  .             |        unused2: 0 0x1372.4-0x1373 (0.4)
 0x1370|         00                                    |   .            |        processor_specific: 0 0x1373-0x1373.4 (0.4)
 0x1370|         00                                    |   .            |        os_specific_high: 0 0x1373.4-0x1374 (0.4)
+      |                                               |                |        os_specific: 0
 0x1370|            00 00 00 00                        |    ....        |        unused3: 0 0x1374-0x1378 (4)
 0x1370|                        00 08 00 00 00 00 00 00|        ........|      addr: 0x800 0x1378-0x1380 (8)
 0x1380|00 08 00 00 00 00 00 00                        |........        |      offset: 0x800 0x1380-0x1388 (8)
@@ -639,6 +650,7 @@ $ fq -d elf dv a_stripped
 0x13b0|      00                                       |  .             |        unused2: 0 0x13b2.4-0x13b3 (0.4)
 0x13b0|         00                                    |   .            |        processor_specific: 0 0x13b3-0x13b3.4 (0.4)
 0x13b0|         00                                    |   .            |        os_specific_high: 0 0x13b3.4-0x13b4 (0.4)
+      |                                               |                |        os_specific: 0
 0x13b0|            00 00 00 00                        |    ....        |        unused3: 0 0x13b4-0x13b8 (4)
 0x13b0|                        10 08 00 00 00 00 00 00|        ........|      addr: 0x810 0x13b8-0x13c0 (8)
 0x13c0|10 08 00 00 00 00 00 00                        |........        |      offset: 0x810 0x13c0-0x13c8 (8)
@@ -671,6 +683,7 @@ $ fq -d elf dv a_stripped
 0x13f0|      00                                       |  .             |        unused2: 0 0x13f2.4-0x13f3 (0.4)
 0x13f0|         00                                    |   .            |        processor_specific: 0 0x13f3-0x13f3.4 (0.4)
 0x13f0|         00                                    |   .            |        os_specific_high: 0 0x13f3.4-0x13f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x13f0|            00 00 00 00                        |    ....        |        unused3: 0 0x13f4-0x13f8 (4)
 0x13f0|                        14 08 00 00 00 00 00 00|        ........|      addr: 0x814 0x13f8-0x1400 (8)
 0x1400|14 08 00 00 00 00 00 00                        |........        |      offset: 0x814 0x1400-0x1408 (8)
@@ -702,6 +715,7 @@ $ fq -d elf dv a_stripped
 0x1430|      00                                       |  .             |        unused2: 0 0x1432.4-0x1433 (0.4)
 0x1430|         00                                    |   .            |        processor_specific: 0 0x1433-0x1433.4 (0.4)
 0x1430|         00                                    |   .            |        os_specific_high: 0 0x1433.4-0x1434 (0.4)
+      |                                               |                |        os_specific: 0
 0x1430|            00 00 00 00                        |    ....        |        unused3: 0 0x1434-0x1438 (4)
 0x1430|                        50 08 00 00 00 00 00 00|        P.......|      addr: 0x850 0x1438-0x1440 (8)
 0x1440|50 08 00 00 00 00 00 00                        |P.......        |      offset: 0x850 0x1440-0x1448 (8)
@@ -732,6 +746,7 @@ $ fq -d elf dv a_stripped
 0x1470|      00                                       |  .             |        unused2: 0 0x1472.4-0x1473 (0.4)
 0x1470|         00                                    |   .            |        processor_specific: 0 0x1473-0x1473.4 (0.4)
 0x1470|         00                                    |   .            |        os_specific_high: 0 0x1473.4-0x1474 (0.4)
+      |                                               |                |        os_specific: 0
 0x1470|            00 00 00 00                        |    ....        |        unused3: 0 0x1474-0x1478 (4)
 0x1470|                        90 0d 01 00 00 00 00 00|        ........|      addr: 0x10d90 0x1478-0x1480 (8)
 0x1480|90 0d 00 00 00 00 00 00                        |........        |      offset: 0xd90 0x1480-0x1488 (8)
@@ -762,6 +777,7 @@ $ fq -d elf dv a_stripped
 0x14b0|      00                                       |  .             |        unused2: 0 0x14b2.4-0x14b3 (0.4)
 0x14b0|         00                                    |   .            |        processor_specific: 0 0x14b3-0x14b3.4 (0.4)
 0x14b0|         00                                    |   .            |        os_specific_high: 0 0x14b3.4-0x14b4 (0.4)
+      |                                               |                |        os_specific: 0
 0x14b0|            00 00 00 00                        |    ....        |        unused3: 0 0x14b4-0x14b8 (4)
 0x14b0|                        98 0d 01 00 00 00 00 00|        ........|      addr: 0x10d98 0x14b8-0x14c0 (8)
 0x14c0|98 0d 00 00 00 00 00 00                        |........        |      offset: 0xd98 0x14c0-0x14c8 (8)
@@ -873,6 +889,7 @@ $ fq -d elf dv a_stripped
 0x14f0|      00                                       |  .             |        unused2: 0 0x14f2.4-0x14f3 (0.4)
 0x14f0|         00                                    |   .            |        processor_specific: 0 0x14f3-0x14f3.4 (0.4)
 0x14f0|         00                                    |   .            |        os_specific_high: 0 0x14f3.4-0x14f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x14f0|            00 00 00 00                        |    ....        |        unused3: 0 0x14f4-0x14f8 (4)
 0x14f0|                        a0 0d 01 00 00 00 00 00|        ........|      addr: 0x10da0 0x14f8-0x1500 (8)
 0x1500|a0 0d 00 00 00 00 00 00                        |........        |      offset: 0xda0 0x1500-0x1508 (8)
@@ -904,6 +921,7 @@ $ fq -d elf dv a_stripped
 0x1530|      00                                       |  .             |        unused2: 0 0x1532.4-0x1533 (0.4)
 0x1530|         00                                    |   .            |        processor_specific: 0 0x1533-0x1533.4 (0.4)
 0x1530|         00                                    |   .            |        os_specific_high: 0 0x1533.4-0x1534 (0.4)
+      |                                               |                |        os_specific: 0
 0x1530|            00 00 00 00                        |    ....        |        unused3: 0 0x1534-0x1538 (4)
 0x1530|                        70 0f 01 00 00 00 00 00|        p.......|      addr: 0x10f70 0x1538-0x1540 (8)
 0x1540|70 0f 00 00 00 00 00 00                        |p.......        |      offset: 0xf70 0x1540-0x1548 (8)
@@ -934,6 +952,7 @@ $ fq -d elf dv a_stripped
 0x1570|      00                                       |  .             |        unused2: 0 0x1572.4-0x1573 (0.4)
 0x1570|         00                                    |   .            |        processor_specific: 0 0x1573-0x1573.4 (0.4)
 0x1570|         00                                    |   .            |        os_specific_high: 0 0x1573.4-0x1574 (0.4)
+      |                                               |                |        os_specific: 0
 0x1570|            00 00 00 00                        |    ....        |        unused3: 0 0x1574-0x1578 (4)
 0x1570|                        00 10 01 00 00 00 00 00|        ........|      addr: 0x11000 0x1578-0x1580 (8)
 0x1580|00 10 00 00 00 00 00 00                        |........        |      offset: 0x1000 0x1580-0x1588 (8)
@@ -963,6 +982,7 @@ $ fq -d elf dv a_stripped
 0x15b0|      00                                       |  .             |        unused2: 0 0x15b2.4-0x15b3 (0.4)
 0x15b0|         00                                    |   .            |        processor_specific: 0 0x15b3-0x15b3.4 (0.4)
 0x15b0|         00                                    |   .            |        os_specific_high: 0 0x15b3.4-0x15b4 (0.4)
+      |                                               |                |        os_specific: 0
 0x15b0|            00 00 00 00                        |    ....        |        unused3: 0 0x15b4-0x15b8 (4)
 0x15b0|                        08 10 01 00 00 00 00 00|        ........|      addr: 0x11008 0x15b8-0x15c0 (8)
 0x15c0|08 10 00 00 00 00 00 00                        |........        |      offset: 0x1008 0x15c0-0x15c8 (8)
@@ -995,6 +1015,7 @@ $ fq -d elf dv a_stripped
 0x15f0|      00                                       |  .             |        unused2: 0 0x15f2.4-0x15f3 (0.4)
 0x15f0|         00                                    |   .            |        processor_specific: 0 0x15f3-0x15f3.4 (0.4)
 0x15f0|         00                                    |   .            |        os_specific_high: 0 0x15f3.4-0x15f4 (0.4)
+      |                                               |                |        os_specific: 0
 0x15f0|            00 00 00 00                        |    ....        |        unused3: 0 0x15f4-0x15f8 (4)
 0x15f0|                        00 00 00 00 00 00 00 00|        ........|      addr: 0x0 0x15f8-0x1600 (8)
 0x1600|08 10 00 00 00 00 00 00                        |........        |      offset: 0x1008 0x1600-0x1608 (8)
@@ -1027,6 +1048,7 @@ $ fq -d elf dv a_stripped
 0x1630|      00                                       |  .             |        unused2: 0 0x1632.4-0x1633 (0.4)
 0x1630|         00                                    |   .            |        processor_specific: 0 0x1633-0x1633.4 (0.4)
 0x1630|         00                                    |   .            |        os_specific_high: 0 0x1633.4-0x1634 (0.4)
+      |                                               |                |        os_specific: 0
 0x1630|            00 00 00 00                        |    ....        |        unused3: 0 0x1634-0x1638 (4)
 0x1630|                        00 00 00 00 00 00 00 00|        ........|      addr: 0x0 0x1638-0x1640 (8)
 0x1640|39 10 00 00 00 00 00 00                        |9.......        |      offset: 0x1039 0x1640-0x1648 (8)

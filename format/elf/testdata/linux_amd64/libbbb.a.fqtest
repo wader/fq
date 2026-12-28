@@ -74,6 +74,7 @@ $ fq -d ar dv libbbb.a
 0x300|                  00                           |      .         |              unused2: 0 0x306.4-0x307 (0.4)
 0x300|                     00                        |       .        |              processor_specific: 0 0x307-0x307.4 (0.4)
 0x300|                     00                        |       .        |              os_specific_high: 0 0x307.4-0x308 (0.4)
+     |                                               |                |              os_specific: 0
 0x300|                        00 00 00 00            |        ....    |              unused3: 0 0x308-0x30c (4)
 0x300|                                    00 00 00 00|            ....|            addr: 0x0 0x30c-0x314 (8)
 0x310|00 00 00 00                                    |....            |
@@ -108,6 +109,7 @@ $ fq -d ar dv libbbb.a
 0x340|                  00                           |      .         |              unused2: 0 0x346.4-0x347 (0.4)
 0x340|                     00                        |       .        |              processor_specific: 0 0x347-0x347.4 (0.4)
 0x340|                     00                        |       .        |              os_specific_high: 0 0x347.4-0x348 (0.4)
+     |                                               |                |              os_specific: 0
 0x340|                        00 00 00 00            |        ....    |              unused3: 0 0x348-0x34c (4)
 0x340|                                    00 00 00 00|            ....|            addr: 0x0 0x34c-0x354 (8)
 0x350|00 00 00 00                                    |....            |
@@ -143,6 +145,7 @@ $ fq -d ar dv libbbb.a
 0x380|                  00                           |      .         |              unused2: 0 0x386.4-0x387 (0.4)
 0x380|                     00                        |       .        |              processor_specific: 0 0x387-0x387.4 (0.4)
 0x380|                     00                        |       .        |              os_specific_high: 0 0x387.4-0x388 (0.4)
+     |                                               |                |              os_specific: 0
 0x380|                        00 00 00 00            |        ....    |              unused3: 0 0x388-0x38c (4)
 0x380|                                    00 00 00 00|            ....|            addr: 0x0 0x38c-0x394 (8)
 0x390|00 00 00 00                                    |....            |
@@ -176,6 +179,7 @@ $ fq -d ar dv libbbb.a
 0x3c0|                  00                           |      .         |              unused2: 0 0x3c6.4-0x3c7 (0.4)
 0x3c0|                     00                        |       .        |              processor_specific: 0 0x3c7-0x3c7.4 (0.4)
 0x3c0|                     00                        |       .        |              os_specific_high: 0 0x3c7.4-0x3c8 (0.4)
+     |                                               |                |              os_specific: 0
 0x3c0|                        00 00 00 00            |        ....    |              unused3: 0 0x3c8-0x3cc (4)
 0x3c0|                                    00 00 00 00|            ....|            addr: 0x0 0x3cc-0x3d4 (8)
 0x3d0|00 00 00 00                                    |....            |
@@ -208,6 +212,7 @@ $ fq -d ar dv libbbb.a
 0x400|                  00                           |      .         |              unused2: 0 0x406.4-0x407 (0.4)
 0x400|                     00                        |       .        |              processor_specific: 0 0x407-0x407.4 (0.4)
 0x400|                     00                        |       .        |              os_specific_high: 0 0x407.4-0x408 (0.4)
+     |                                               |                |              os_specific: 0
 0x400|                        00 00 00 00            |        ....    |              unused3: 0 0x408-0x40c (4)
 0x400|                                    00 00 00 00|            ....|            addr: 0x0 0x40c-0x414 (8)
 0x410|00 00 00 00                                    |....            |
@@ -242,6 +247,7 @@ $ fq -d ar dv libbbb.a
 0x440|                  00                           |      .         |              unused2: 0 0x446.4-0x447 (0.4)
 0x440|                     00                        |       .        |              processor_specific: 0 0x447-0x447.4 (0.4)
 0x440|                     00                        |       .        |              os_specific_high: 0 0x447.4-0x448 (0.4)
+     |                                               |                |              os_specific: 0
 0x440|                        00 00 00 00            |        ....    |              unused3: 0 0x448-0x44c (4)
 0x440|                                    00 00 00 00|            ....|            addr: 0x0 0x44c-0x454 (8)
 0x450|00 00 00 00                                    |....            |
@@ -277,6 +283,7 @@ $ fq -d ar dv libbbb.a
 0x480|                  00                           |      .         |              unused2: 0 0x486.4-0x487 (0.4)
 0x480|                     00                        |       .        |              processor_specific: 0 0x487-0x487.4 (0.4)
 0x480|                     00                        |       .        |              os_specific_high: 0 0x487.4-0x488 (0.4)
+     |                                               |                |              os_specific: 0
 0x480|                        00 00 00 00            |        ....    |              unused3: 0 0x488-0x48c (4)
 0x480|                                    00 00 00 00|            ....|            addr: 0x0 0x48c-0x494 (8)
 0x490|00 00 00 00                                    |....            |
@@ -310,6 +317,7 @@ $ fq -d ar dv libbbb.a
 0x4c0|                  00                           |      .         |              unused2: 0 0x4c6.4-0x4c7 (0.4)
 0x4c0|                     00                        |       .        |              processor_specific: 0 0x4c7-0x4c7.4 (0.4)
 0x4c0|                     00                        |       .        |              os_specific_high: 0 0x4c7.4-0x4c8 (0.4)
+     |                                               |                |              os_specific: 0
 0x4c0|                        00 00 00 00            |        ....    |              unused3: 0 0x4c8-0x4cc (4)
 0x4c0|                                    00 00 00 00|            ....|            addr: 0x0 0x4cc-0x4d4 (8)
 0x4d0|00 00 00 00                                    |....            |
@@ -345,6 +353,7 @@ $ fq -d ar dv libbbb.a
 0x500|                  00                           |      .         |              unused2: 0 0x506.4-0x507 (0.4)
 0x500|                     00                        |       .        |              processor_specific: 0 0x507-0x507.4 (0.4)
 0x500|                     00                        |       .        |              os_specific_high: 0 0x507.4-0x508 (0.4)
+     |                                               |                |              os_specific: 0
 0x500|                        00 00 00 00            |        ....    |              unused3: 0 0x508-0x50c (4)
 0x500|                                    00 00 00 00|            ....|            addr: 0x0 0x50c-0x514 (8)
 0x510|00 00 00 00                                    |....            |
@@ -380,6 +389,7 @@ $ fq -d ar dv libbbb.a
 0x540|                  00                           |      .         |              unused2: 0 0x546.4-0x547 (0.4)
 0x540|                     00                        |       .        |              processor_specific: 0 0x547-0x547.4 (0.4)
 0x540|                     00                        |       .        |              os_specific_high: 0 0x547.4-0x548 (0.4)
+     |                                               |                |              os_specific: 0
 0x540|                        00 00 00 00            |        ....    |              unused3: 0 0x548-0x54c (4)
 0x540|                                    00 00 00 00|            ....|            addr: 0x0 0x54c-0x554 (8)
 0x550|00 00 00 00                                    |....            |
@@ -415,6 +425,7 @@ $ fq -d ar dv libbbb.a
 0x580|                  00                           |      .         |              unused2: 0 0x586.4-0x587 (0.4)
 0x580|                     00                        |       .        |              processor_specific: 0 0x587-0x587.4 (0.4)
 0x580|                     00                        |       .        |              os_specific_high: 0 0x587.4-0x588 (0.4)
+     |                                               |                |              os_specific: 0
 0x580|                        00 00 00 00            |        ....    |              unused3: 0 0x588-0x58c (4)
 0x580|                                    00 00 00 00|            ....|            addr: 0x0 0x58c-0x594 (8)
 0x590|00 00 00 00                                    |....            |
@@ -508,6 +519,7 @@ $ fq -d ar dv libbbb.a
 0x5c0|                  00                           |      .         |              unused2: 0 0x5c6.4-0x5c7 (0.4)
 0x5c0|                     00                        |       .        |              processor_specific: 0 0x5c7-0x5c7.4 (0.4)
 0x5c0|                     00                        |       .        |              os_specific_high: 0 0x5c7.4-0x5c8 (0.4)
+     |                                               |                |              os_specific: 0
 0x5c0|                        00 00 00 00            |        ....    |              unused3: 0 0x5c8-0x5cc (4)
 0x5c0|                                    00 00 00 00|            ....|            addr: 0x0 0x5cc-0x5d4 (8)
 0x5d0|00 00 00 00                                    |....            |
@@ -543,6 +555,7 @@ $ fq -d ar dv libbbb.a
 0x600|                  00                           |      .         |              unused2: 0 0x606.4-0x607 (0.4)
 0x600|                     00                        |       .        |              processor_specific: 0 0x607-0x607.4 (0.4)
 0x600|                     00                        |       .        |              os_specific_high: 0 0x607.4-0x608 (0.4)
+     |                                               |                |              os_specific: 0
 0x600|                        00 00 00 00            |        ....    |              unused3: 0 0x608-0x60c (4)
 0x600|                                    00 00 00 00|            ....|            addr: 0x0 0x60c-0x614 (8)
 0x610|00 00 00 00                                    |....            |
@@ -578,6 +591,7 @@ $ fq -d ar dv libbbb.a
 0x640|                  00                           |      .         |              unused2: 0 0x646.4-0x647 (0.4)
 0x640|                     00                        |       .        |              processor_specific: 0 0x647-0x647.4 (0.4)
 0x640|                     00                        |       .        |              os_specific_high: 0 0x647.4-0x648 (0.4)
+     |                                               |                |              os_specific: 0
 0x640|                        00 00 00 00            |        ....    |              unused3: 0 0x648-0x64c (4)
 0x640|                                    00 00 00 00|            ....|            addr: 0x0 0x64c-0x654 (8)
 0x650|00 00 00 00                                    |....            |

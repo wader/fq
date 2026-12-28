@@ -1011,11 +1011,12 @@ func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 				d.FieldBool("group")
 				d.FieldBool("os_nonconforming")
 
-				d.FieldU4("os_specific_low")
+				osSpecificLow := d.FieldU4("os_specific_low")
 				d.FieldU4("unused2")
 
 				d.FieldU4("processor_specific")
-				d.FieldU4("os_specific_high")
+				osSpecificHigh := d.FieldU4("os_specific_high")
+				d.FieldSynUint("os_specific", osSpecificHigh<<4|osSpecificLow)
 				if archBits == 64 {
 					d.FieldU32("unused3")
 				}

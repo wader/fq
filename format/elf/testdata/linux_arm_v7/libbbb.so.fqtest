@@ -125,6 +125,7 @@ $ fq -d elf dv libbbb.so
 0x1a20|      00                                       |  .             |        unused2: 0 0x1a22.4-0x1a23 (0.4)
 0x1a20|         00                                    |   .            |        processor_specific: 0 0x1a23-0x1a23.4 (0.4)
 0x1a20|         00                                    |   .            |        os_specific_high: 0 0x1a23.4-0x1a24 (0.4)
+      |                                               |                |        os_specific: 0
 0x1a20|            00 00 00 00                        |    ....        |      addr: 0x0 0x1a24-0x1a28 (4)
 0x1a20|                        00 00 00 00            |        ....    |      offset: 0 0x1a28-0x1a2c (4)
 0x1a20|                                    00 00 00 00|            ....|      size: 0x0 0x1a2c-0x1a30 (4)
@@ -168,6 +169,7 @@ $ fq -d elf dv libbbb.so
 0x1a40|                              00               |          .     |        unused2: 0 0x1a4a.4-0x1a4b (0.4)
 0x1a40|                                 00            |           .    |        processor_specific: 0 0x1a4b-0x1a4b.4 (0.4)
 0x1a40|                                 00            |           .    |        os_specific_high: 0 0x1a4b.4-0x1a4c (0.4)
+      |                                               |                |        os_specific: 0
 0x1a40|                                    d4 00 00 00|            ....|      addr: 0xd4 0x1a4c-0x1a50 (4)
 0x1a50|d4 00 00 00                                    |....            |      offset: 212 0x1a50-0x1a54 (4)
 0x1a50|            2c 00 00 00                        |    ,...        |      size: 0x2c 0x1a54-0x1a58 (4)
@@ -305,6 +307,7 @@ $ fq -d elf dv libbbb.so
 0x1a70|      00                                       |  .             |        unused2: 0 0x1a72.4-0x1a73 (0.4)
 0x1a70|         00                                    |   .            |        processor_specific: 0 0x1a73-0x1a73.4 (0.4)
 0x1a70|         00                                    |   .            |        os_specific_high: 0 0x1a73.4-0x1a74 (0.4)
+      |                                               |                |        os_specific: 0
 0x1a70|            00 01 00 00                        |    ....        |      addr: 0x100 0x1a74-0x1a78 (4)
 0x1a70|                        00 01 00 00            |        ....    |      offset: 256 0x1a78-0x1a7c (4)
 0x1a70|                                    c0 00 00 00|            ....|      size: 0xc0 0x1a7c-0x1a80 (4)
@@ -335,6 +338,7 @@ $ fq -d elf dv libbbb.so
 0x1a90|                              00               |          .     |        unused2: 0 0x1a9a.4-0x1a9b (0.4)
 0x1a90|                                 00            |           .    |        processor_specific: 0 0x1a9b-0x1a9b.4 (0.4)
 0x1a90|                                 00            |           .    |        os_specific_high: 0 0x1a9b.4-0x1a9c (0.4)
+      |                                               |                |        os_specific: 0
 0x1a90|                                    c0 01 00 00|            ....|      addr: 0x1c0 0x1a9c-0x1aa0 (4)
 0x1aa0|c0 01 00 00                                    |....            |      offset: 448 0x1aa0-0x1aa4 (4)
 0x1aa0|            a5 00 00 00                        |    ....        |      size: 0xa5 0x1aa4-0x1aa8 (4)
@@ -366,6 +370,7 @@ $ fq -d elf dv libbbb.so
 0x1ac0|      00                                       |  .             |        unused2: 0 0x1ac2.4-0x1ac3 (0.4)
 0x1ac0|         00                                    |   .            |        processor_specific: 0 0x1ac3-0x1ac3.4 (0.4)
 0x1ac0|         00                                    |   .            |        os_specific_high: 0 0x1ac3.4-0x1ac4 (0.4)
+      |                                               |                |        os_specific: 0
 0x1ac0|            68 02 00 00                        |    h...        |      addr: 0x268 0x1ac4-0x1ac8 (4)
 0x1ac0|                        68 02 00 00            |        h...    |      offset: 616 0x1ac8-0x1acc (4)
 0x1ac0|                                    40 00 00 00|            @...|      size: 0x40 0x1acc-0x1ad0 (4)
@@ -397,6 +402,7 @@ $ fq -d elf dv libbbb.so
 0x1ae0|                              00               |          .     |        unused2: 0 0x1aea.4-0x1aeb (0.4)
 0x1ae0|                                 00            |           .    |        processor_specific: 0 0x1aeb-0x1aeb.4 (0.4)
 0x1ae0|                                 00            |           .    |        os_specific_high: 0 0x1aeb.4-0x1aec (0.4)
+      |                                               |                |        os_specific: 0
 0x1ae0|                                    a8 02 00 00|            ....|      addr: 0x2a8 0x1aec-0x1af0 (4)
 0x1af0|a8 02 00 00                                    |....            |      offset: 680 0x1af0-0x1af4 (4)
 0x1af0|            20 00 00 00                        |     ...        |      size: 0x20 0x1af4-0x1af8 (4)
@@ -427,6 +433,7 @@ $ fq -d elf dv libbbb.so
 0x1b10|      00                                       |  .             |        unused2: 0 0x1b12.4-0x1b13 (0.4)
 0x1b10|         00                                    |   .            |        processor_specific: 0 0x1b13-0x1b13.4 (0.4)
 0x1b10|         00                                    |   .            |        os_specific_high: 0 0x1b13.4-0x1b14 (0.4)
+      |                                               |                |        os_specific: 0
 0x1b10|            c8 02 00 00                        |    ....        |      addr: 0x2c8 0x1b14-0x1b18 (4)
 0x1b10|                        c8 02 00 00            |        ....    |      offset: 712 0x1b18-0x1b1c (4)
 0x1b10|                                    0c 00 00 00|            ....|      size: 0xc 0x1b1c-0x1b20 (4)
@@ -458,6 +465,7 @@ $ fq -d elf dv libbbb.so
 0x1b30|                              00               |          .     |        unused2: 0 0x1b3a.4-0x1b3b (0.4)
 0x1b30|                                 00            |           .    |        processor_specific: 0 0x1b3b-0x1b3b.4 (0.4)
 0x1b30|                                 00            |           .    |        os_specific_high: 0 0x1b3b.4-0x1b3c (0.4)
+      |                                               |                |        os_specific: 0
 0x1b30|                                    d4 02 00 00|            ....|      addr: 0x2d4 0x1b3c-0x1b40 (4)
 0x1b40|d4 02 00 00                                    |....            |      offset: 724 0x1b40-0x1b44 (4)
 0x1b40|            44 00 00 00                        |    D...        |      size: 0x44 0x1b44-0x1b48 (4)
@@ -489,6 +497,7 @@ $ fq -d elf dv libbbb.so
 0x1b60|      00                                       |  .             |        unused2: 0 0x1b62.4-0x1b63 (0.4)
 0x1b60|         00                                    |   .            |        processor_specific: 0 0x1b63-0x1b63.4 (0.4)
 0x1b60|         00                                    |   .            |        os_specific_high: 0 0x1b63.4-0x1b64 (0.4)
+      |                                               |                |        os_specific: 0
 0x1b60|            18 03 00 00                        |    ....        |      addr: 0x318 0x1b64-0x1b68 (4)
 0x1b60|                        18 03 00 00            |        ....    |      offset: 792 0x1b68-0x1b6c (4)
 0x1b60|                                    90 01 00 00|            ....|      size: 0x190 0x1b6c-0x1b70 (4)
@@ -519,6 +528,7 @@ $ fq -d elf dv libbbb.so
 0x1b80|                              00               |          .     |        unused2: 0 0x1b8a.4-0x1b8b (0.4)
 0x1b80|                                 00            |           .    |        processor_specific: 0 0x1b8b-0x1b8b.4 (0.4)
 0x1b80|                                 00            |           .    |        os_specific_high: 0 0x1b8b.4-0x1b8c (0.4)
+      |                                               |                |        os_specific: 0
 0x1b80|                                    a8 04 00 00|            ....|      addr: 0x4a8 0x1b8c-0x1b90 (4)
 0x1b90|a8 04 00 00                                    |....            |      offset: 1192 0x1b90-0x1b94 (4)
 0x1b90|            0c 00 00 00                        |    ....        |      size: 0xc 0x1b94-0x1b98 (4)
@@ -550,6 +560,7 @@ $ fq -d elf dv libbbb.so
 0x1bb0|      00                                       |  .             |        unused2: 0 0x1bb2.4-0x1bb3 (0.4)
 0x1bb0|         00                                    |   .            |        processor_specific: 0 0x1bb3-0x1bb3.4 (0.4)
 0x1bb0|         00                                    |   .            |        os_specific_high: 0 0x1bb3.4-0x1bb4 (0.4)
+      |                                               |                |        os_specific: 0
 0x1bb0|            b4 04 00 00                        |    ....        |      addr: 0x4b4 0x1bb4-0x1bb8 (4)
 0x1bb0|                        b4 04 00 00            |        ....    |      offset: 1204 0x1bb8-0x1bbc (4)
 0x1bb0|                                    2c 01 00 00|            ,...|      size: 0x12c 0x1bbc-0x1bc0 (4)
@@ -579,6 +590,7 @@ $ fq -d elf dv libbbb.so
 0x1bd0|                              00               |          .     |        unused2: 0 0x1bda.4-0x1bdb (0.4)
 0x1bd0|                                 00            |           .    |        processor_specific: 0 0x1bdb-0x1bdb.4 (0.4)
 0x1bd0|                                 00            |           .    |        os_specific_high: 0 0x1bdb.4-0x1bdc (0.4)
+      |                                               |                |        os_specific: 0
 0x1bd0|                                    e0 05 00 00|            ....|      addr: 0x5e0 0x1bdc-0x1be0 (4)
 0x1be0|e0 05 00 00                                    |....            |      offset: 1504 0x1be0-0x1be4 (4)
 0x1be0|            04 00 00 00                        |    ....        |      size: 0x4 0x1be4-0x1be8 (4)
@@ -608,6 +620,7 @@ $ fq -d elf dv libbbb.so
 0x1c00|      00                                       |  .             |        unused2: 0 0x1c02.4-0x1c03 (0.4)
 0x1c00|         00                                    |   .            |        processor_specific: 0 0x1c03-0x1c03.4 (0.4)
 0x1c00|         00                                    |   .            |        os_specific_high: 0 0x1c03.4-0x1c04 (0.4)
+      |                                               |                |        os_specific: 0
 0x1c00|            f0 0e 01 00                        |    ....        |      addr: 0x10ef0 0x1c04-0x1c08 (4)
 0x1c00|                        f0 0e 00 00            |        ....    |      offset: 3824 0x1c08-0x1c0c (4)
 0x1c00|                                    04 00 00 00|            ....|      size: 0x4 0x1c0c-0x1c10 (4)
@@ -637,6 +650,7 @@ $ fq -d elf dv libbbb.so
 0x1c20|                              00               |          .     |        unused2: 0 0x1c2a.4-0x1c2b (0.4)
 0x1c20|                                 00            |           .    |        processor_specific: 0 0x1c2b-0x1c2b.4 (0.4)
 0x1c20|                                 00            |           .    |        os_specific_high: 0 0x1c2b.4-0x1c2c (0.4)
+      |                                               |                |        os_specific: 0
 0x1c20|                                    f4 0e 01 00|            ....|      addr: 0x10ef4 0x1c2c-0x1c30 (4)
 0x1c30|f4 0e 00 00                                    |....            |      offset: 3828 0x1c30-0x1c34 (4)
 0x1c30|            04 00 00 00                        |    ....        |      size: 0x4 0x1c34-0x1c38 (4)
@@ -741,6 +755,7 @@ $ fq -d elf dv libbbb.so
 0x1c50|      00                                       |  .             |        unused2: 0 0x1c52.4-0x1c53 (0.4)
 0x1c50|         00                                    |   .            |        processor_specific: 0 0x1c53-0x1c53.4 (0.4)
 0x1c50|         00                                    |   .            |        os_specific_high: 0 0x1c53.4-0x1c54 (0.4)
+      |                                               |                |        os_specific: 0
 0x1c50|            f8 0e 01 00                        |    ....        |      addr: 0x10ef8 0x1c54-0x1c58 (4)
 0x1c50|                        f8 0e 00 00            |        ....    |      offset: 3832 0x1c58-0x1c5c (4)
 0x1c50|                                    d8 00 00 00|            ....|      size: 0xd8 0x1c5c-0x1c60 (4)
@@ -771,6 +786,7 @@ $ fq -d elf dv libbbb.so
 0x1c70|                              00               |          .     |        unused2: 0 0x1c7a.4-0x1c7b (0.4)
 0x1c70|                                 00            |           .    |        processor_specific: 0 0x1c7b-0x1c7b.4 (0.4)
 0x1c70|                                 00            |           .    |        os_specific_high: 0 0x1c7b.4-0x1c7c (0.4)
+      |                                               |                |        os_specific: 0
 0x1c70|                                    d0 0f 01 00|            ....|      addr: 0x10fd0 0x1c7c-0x1c80 (4)
 0x1c80|d0 0f 00 00                                    |....            |      offset: 4048 0x1c80-0x1c84 (4)
 0x1c80|            30 00 00 00                        |    0...        |      size: 0x30 0x1c84-0x1c88 (4)
@@ -800,6 +816,7 @@ $ fq -d elf dv libbbb.so
 0x1ca0|      00                                       |  .             |        unused2: 0 0x1ca2.4-0x1ca3 (0.4)
 0x1ca0|         00                                    |   .            |        processor_specific: 0 0x1ca3-0x1ca3.4 (0.4)
 0x1ca0|         00                                    |   .            |        os_specific_high: 0 0x1ca3.4-0x1ca4 (0.4)
+      |                                               |                |        os_specific: 0
 0x1ca0|            00 10 01 00                        |    ....        |      addr: 0x11000 0x1ca4-0x1ca8 (4)
 0x1ca0|                        00 10 00 00            |        ....    |      offset: 4096 0x1ca8-0x1cac (4)
 0x1ca0|                                    04 00 00 00|            ....|      size: 0x4 0x1cac-0x1cb0 (4)
@@ -828,6 +845,7 @@ $ fq -d elf dv libbbb.so
 0x1cc0|                              00               |          .     |        unused2: 0 0x1cca.4-0x1ccb (0.4)
 0x1cc0|                                 00            |           .    |        processor_specific: 0 0x1ccb-0x1ccb.4 (0.4)
 0x1cc0|                                 00            |           .    |        os_specific_high: 0 0x1ccb.4-0x1ccc (0.4)
+      |                                               |                |        os_specific: 0
 0x1cc0|                                    04 10 01 00|            ....|      addr: 0x11004 0x1ccc-0x1cd0 (4)
 0x1cd0|04 10 00 00                                    |....            |      offset: 4100 0x1cd0-0x1cd4 (4)
 0x1cd0|            1c 00 00 00                        |    ....        |      size: 0x1c 0x1cd4-0x1cd8 (4)
@@ -859,6 +877,7 @@ $ fq -d elf dv libbbb.so
 0x1cf0|      00                                       |  .             |        unused2: 0 0x1cf2.4-0x1cf3 (0.4)
 0x1cf0|         00                                    |   .            |        processor_specific: 0 0x1cf3-0x1cf3.4 (0.4)
 0x1cf0|         00                                    |   .            |        os_specific_high: 0 0x1cf3.4-0x1cf4 (0.4)
+      |                                               |                |        os_specific: 0
 0x1cf0|            00 00 00 00                        |    ....        |      addr: 0x0 0x1cf4-0x1cf8 (4)
 0x1cf0|                        04 10 00 00            |        ....    |      offset: 4100 0x1cf8-0x1cfc (4)
 0x1cf0|                                    31 00 00 00|            1...|      size: 0x31 0x1cfc-0x1d00 (4)
@@ -890,6 +909,7 @@ $ fq -d elf dv libbbb.so
 0x1d10|                              00               |          .     |        unused2: 0 0x1d1a.4-0x1d1b (0.4)
 0x1d10|                                 00            |           .    |        processor_specific: 0 0x1d1b-0x1d1b.4 (0.4)
 0x1d10|                                 00            |           .    |        os_specific_high: 0 0x1d1b.4-0x1d1c (0.4)
+      |                                               |                |        os_specific: 0
 0x1d10|                                    00 00 00 00|            ....|      addr: 0x0 0x1d1c-0x1d20 (4)
 0x1d20|35 10 00 00                                    |5...            |      offset: 4149 0x1d20-0x1d24 (4)
 0x1d20|            2f 00 00 00                        |    /...        |      size: 0x2f 0x1d24-0x1d28 (4)
@@ -921,6 +941,7 @@ $ fq -d elf dv libbbb.so
 0x1d40|      00                                       |  .             |        unused2: 0 0x1d42.4-0x1d43 (0.4)
 0x1d40|         00                                    |   .            |        processor_specific: 0 0x1d43-0x1d43.4 (0.4)
 0x1d40|         00                                    |   .            |        os_specific_high: 0 0x1d43.4-0x1d44 (0.4)
+      |                                               |                |        os_specific: 0
 0x1d40|            00 00 00 00                        |    ....        |      addr: 0x0 0x1d44-0x1d48 (4)
 0x1d40|                        68 10 00 00            |        h...    |      offset: 4200 0x1d48-0x1d4c (4)
 0x1d40|                                    50 00 00 00|            P...|      size: 0x50 0x1d4c-0x1d50 (4)
@@ -952,6 +973,7 @@ $ fq -d elf dv libbbb.so
 0x1d60|                              00               |          .     |        unused2: 0 0x1d6a.4-0x1d6b (0.4)
 0x1d60|                                 00            |           .    |        processor_specific: 0 0x1d6b-0x1d6b.4 (0.4)
 0x1d60|                                 00            |           .    |        os_specific_high: 0 0x1d6b.4-0x1d6c (0.4)
+      |                                               |                |        os_specific: 0
 0x1d60|                                    00 00 00 00|            ....|      addr: 0x0 0x1d6c-0x1d70 (4)
 0x1d70|b8 10 00 00                                    |....            |      offset: 4280 0x1d70-0x1d74 (4)
 0x1d70|            44 00 00 00                        |    D...        |      size: 0x44 0x1d74-0x1d78 (4)
@@ -983,6 +1005,7 @@ $ fq -d elf dv libbbb.so
 0x1d90|      00                                       |  .             |        unused2: 0 0x1d92.4-0x1d93 (0.4)
 0x1d90|         00                                    |   .            |        processor_specific: 0 0x1d93-0x1d93.4 (0.4)
 0x1d90|         00                                    |   .            |        os_specific_high: 0 0x1d93.4-0x1d94 (0.4)
+      |                                               |                |        os_specific: 0
 0x1d90|            00 00 00 00                        |    ....        |      addr: 0x0 0x1d94-0x1d98 (4)
 0x1d90|                        fc 10 00 00            |        ....    |      offset: 4348 0x1d98-0x1d9c (4)
 0x1d90|                                    24 00 00 00|            $...|      size: 0x24 0x1d9c-0x1da0 (4)
@@ -1013,6 +1036,7 @@ $ fq -d elf dv libbbb.so
 0x1db0|                              00               |          .     |        unused2: 0 0x1dba.4-0x1dbb (0.4)
 0x1db0|                                 00            |           .    |        processor_specific: 0 0x1dbb-0x1dbb.4 (0.4)
 0x1db0|                                 00            |           .    |        os_specific_high: 0 0x1dbb.4-0x1dbc (0.4)
+      |                                               |                |        os_specific: 0
 0x1db0|                                    00 00 00 00|            ....|      addr: 0x0 0x1dbc-0x1dc0 (4)
 0x1dc0|20 11 00 00                                    | ...            |      offset: 4384 0x1dc0-0x1dc4 (4)
 0x1dc0|            96 00 00 00                        |    ....        |      size: 0x96 0x1dc4-0x1dc8 (4)
@@ -1044,6 +1068,7 @@ $ fq -d elf dv libbbb.so
 0x1de0|      00                                       |  .             |        unused2: 0 0x1de2.4-0x1de3 (0.4)
 0x1de0|         00                                    |   .            |        processor_specific: 0 0x1de3-0x1de3.4 (0.4)
 0x1de0|         00                                    |   .            |        os_specific_high: 0 0x1de3.4-0x1de4 (0.4)
+      |                                               |                |        os_specific: 0
 0x1de0|            00 00 00 00                        |    ....        |      addr: 0x0 0x1de4-0x1de8 (4)
 0x1de0|                        b6 11 00 00            |        ....    |      offset: 4534 0x1de8-0x1dec (4)
 0x1de0|                                    56 00 00 00|            V...|      size: 0x56 0x1dec-0x1df0 (4)
@@ -1074,6 +1099,7 @@ $ fq -d elf dv libbbb.so
 0x1e00|                              00               |          .     |        unused2: 0 0x1e0a.4-0x1e0b (0.4)
 0x1e00|                                 00            |           .    |        processor_specific: 0 0x1e0b-0x1e0b.4 (0.4)
 0x1e00|                                 00            |           .    |        os_specific_high: 0 0x1e0b.4-0x1e0c (0.4)
+      |                                               |                |        os_specific: 0
 0x1e00|                                    00 00 00 00|            ....|      addr: 0x0 0x1e0c-0x1e10 (4)
 0x1e10|10 12 00 00                                    |....            |      offset: 4624 0x1e10-0x1e14 (4)
 0x1e10|            40 00 00 00                        |    @...        |      size: 0x40 0x1e14-0x1e18 (4)
@@ -1841,6 +1867,7 @@ $ fq -d elf dv libbbb.so
 0x1e30|      00                                       |  .             |        unused2: 0 0x1e32.4-0x1e33 (0.4)
 0x1e30|         00                                    |   .            |        processor_specific: 0 0x1e33-0x1e33.4 (0.4)
 0x1e30|         00                                    |   .            |        os_specific_high: 0 0x1e33.4-0x1e34 (0.4)
+      |                                               |                |        os_specific: 0
 0x1e30|            00 00 00 00                        |    ....        |      addr: 0x0 0x1e34-0x1e38 (4)
 0x1e30|                        50 12 00 00            |        P...    |      offset: 4688 0x1e38-0x1e3c (4)
 0x1e30|                                    20 05 00 00|             ...|      size: 0x520 0x1e3c-0x1e40 (4)
@@ -1871,6 +1898,7 @@ $ fq -d elf dv libbbb.so
 0x1e50|                              00               |          .     |        unused2: 0 0x1e5a.4-0x1e5b (0.4)
 0x1e50|                                 00            |           .    |        processor_specific: 0 0x1e5b-0x1e5b.4 (0.4)
 0x1e50|                                 00            |           .    |        os_specific_high: 0 0x1e5b.4-0x1e5c (0.4)
+      |                                               |                |        os_specific: 0
 0x1e50|                                    00 00 00 00|            ....|      addr: 0x0 0x1e5c-0x1e60 (4)
 0x1e60|70 17 00 00                                    |p...            |      offset: 6000 0x1e60-0x1e64 (4)
 0x1e60|            a2 01 00 00                        |    ....        |      size: 0x1a2 0x1e64-0x1e68 (4)
@@ -1902,6 +1930,7 @@ $ fq -d elf dv libbbb.so
 0x1e80|      00                                       |  .             |        unused2: 0 0x1e82.4-0x1e83 (0.4)
 0x1e80|         00                                    |   .            |        processor_specific: 0 0x1e83-0x1e83.4 (0.4)
 0x1e80|         00                                    |   .            |        os_specific_high: 0 0x1e83.4-0x1e84 (0.4)
+      |                                               |                |        os_specific: 0
 0x1e80|            00 00 00 00                        |    ....        |      addr: 0x0 0x1e84-0x1e88 (4)
 0x1e80|                        12 19 00 00            |        ....    |      offset: 6418 0x1e88-0x1e8c (4)
 0x1e80|                                    03 01 00 00|            ....|      size: 0x103 0x1e8c-0x1e90 (4)

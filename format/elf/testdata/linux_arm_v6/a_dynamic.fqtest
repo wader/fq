@@ -160,6 +160,7 @@ $ fq -d elf dv a_dynamic
 0x2060|                  00                           |      .         |        unused2: 0 0x2066.4-0x2067 (0.4)
 0x2060|                     00                        |       .        |        processor_specific: 0 0x2067-0x2067.4 (0.4)
 0x2060|                     00                        |       .        |        os_specific_high: 0 0x2067.4-0x2068 (0.4)
+      |                                               |                |        os_specific: 0
 0x2060|                        00 00 00 00            |        ....    |      addr: 0x0 0x2068-0x206c (4)
 0x2060|                                    00 00 00 00|            ....|      offset: 0 0x206c-0x2070 (4)
 0x2070|00 00 00 00                                    |....            |      size: 0x0 0x2070-0x2074 (4)
@@ -190,6 +191,7 @@ $ fq -d elf dv a_dynamic
 0x2080|                                          00   |              . |        unused2: 0 0x208e.4-0x208f (0.4)
 0x2080|                                             00|               .|        processor_specific: 0 0x208f-0x208f.4 (0.4)
 0x2080|                                             00|               .|        os_specific_high: 0 0x208f.4-0x2090 (0.4)
+      |                                               |                |        os_specific: 0
 0x2090|14 01 00 00                                    |....            |      addr: 0x114 0x2090-0x2094 (4)
 0x2090|            14 01 00 00                        |    ....        |      offset: 276 0x2094-0x2098 (4)
 0x2090|                        18 00 00 00            |        ....    |      size: 0x18 0x2098-0x209c (4)
@@ -231,6 +233,7 @@ $ fq -d elf dv a_dynamic
 0x20b0|                  00                           |      .         |        unused2: 0 0x20b6.4-0x20b7 (0.4)
 0x20b0|                     00                        |       .        |        processor_specific: 0 0x20b7-0x20b7.4 (0.4)
 0x20b0|                     00                        |       .        |        os_specific_high: 0 0x20b7.4-0x20b8 (0.4)
+      |                                               |                |        os_specific: 0
 0x20b0|                        2c 01 00 00            |        ,...    |      addr: 0x12c 0x20b8-0x20bc (4)
 0x20b0|                                    2c 01 00 00|            ,...|      offset: 300 0x20bc-0x20c0 (4)
 0x20c0|24 00 00 00                                    |$...            |      size: 0x24 0x20c0-0x20c4 (4)
@@ -377,6 +380,7 @@ $ fq -d elf dv a_dynamic
 0x20d0|                                          00   |              . |        unused2: 0 0x20de.4-0x20df (0.4)
 0x20d0|                                             00|               .|        processor_specific: 0 0x20df-0x20df.4 (0.4)
 0x20d0|                                             00|               .|        os_specific_high: 0 0x20df.4-0x20e0 (0.4)
+      |                                               |                |        os_specific: 0
 0x20e0|50 01 00 00                                    |P...            |      addr: 0x150 0x20e0-0x20e4 (4)
 0x20e0|            50 01 00 00                        |    P...        |      offset: 336 0x20e4-0x20e8 (4)
 0x20e0|                        d0 00 00 00            |        ....    |      size: 0xd0 0x20e8-0x20ec (4)
@@ -407,6 +411,7 @@ $ fq -d elf dv a_dynamic
 0x2100|                  00                           |      .         |        unused2: 0 0x2106.4-0x2107 (0.4)
 0x2100|                     00                        |       .        |        processor_specific: 0 0x2107-0x2107.4 (0.4)
 0x2100|                     00                        |       .        |        os_specific_high: 0 0x2107.4-0x2108 (0.4)
+      |                                               |                |        os_specific: 0
 0x2100|                        20 02 00 00            |         ...    |      addr: 0x220 0x2108-0x210c (4)
 0x2100|                                    20 02 00 00|             ...|      offset: 544 0x210c-0x2110 (4)
 0x2110|c1 00 00 00                                    |....            |      size: 0xc1 0x2110-0x2114 (4)
@@ -438,6 +443,7 @@ $ fq -d elf dv a_dynamic
 0x2120|                                          00   |              . |        unused2: 0 0x212e.4-0x212f (0.4)
 0x2120|                                             00|               .|        processor_specific: 0 0x212f-0x212f.4 (0.4)
 0x2120|                                             00|               .|        os_specific_high: 0 0x212f.4-0x2130 (0.4)
+      |                                               |                |        os_specific: 0
 0x2130|e4 02 00 00                                    |....            |      addr: 0x2e4 0x2130-0x2134 (4)
 0x2130|            e4 02 00 00                        |    ....        |      offset: 740 0x2134-0x2138 (4)
 0x2130|                        58 00 00 00            |        X...    |      size: 0x58 0x2138-0x213c (4)
@@ -469,6 +475,7 @@ $ fq -d elf dv a_dynamic
 0x2150|                  00                           |      .         |        unused2: 0 0x2156.4-0x2157 (0.4)
 0x2150|                     00                        |       .        |        processor_specific: 0 0x2157-0x2157.4 (0.4)
 0x2150|                     00                        |       .        |        os_specific_high: 0 0x2157.4-0x2158 (0.4)
+      |                                               |                |        os_specific: 0
 0x2150|                        3c 03 00 00            |        <...    |      addr: 0x33c 0x2158-0x215c (4)
 0x2150|                                    3c 03 00 00|            <...|      offset: 828 0x215c-0x2160 (4)
 0x2160|30 00 00 00                                    |0...            |      size: 0x30 0x2160-0x2164 (4)
@@ -499,6 +506,7 @@ $ fq -d elf dv a_dynamic
 0x2170|                                          00   |              . |        unused2: 0 0x217e.4-0x217f (0.4)
 0x2170|                                             00|               .|        processor_specific: 0 0x217f-0x217f.4 (0.4)
 0x2170|                                             00|               .|        os_specific_high: 0 0x217f.4-0x2180 (0.4)
+      |                                               |                |        os_specific: 0
 0x2180|6c 03 00 00                                    |l...            |      addr: 0x36c 0x2180-0x2184 (4)
 0x2180|            6c 03 00 00                        |    l...        |      offset: 876 0x2184-0x2188 (4)
 0x2180|                        0c 00 00 00            |        ....    |      size: 0xc 0x2188-0x218c (4)
@@ -530,6 +538,7 @@ $ fq -d elf dv a_dynamic
 0x21a0|                  00                           |      .         |        unused2: 0 0x21a6.4-0x21a7 (0.4)
 0x21a0|                     00                        |       .        |        processor_specific: 0 0x21a7-0x21a7.4 (0.4)
 0x21a0|                     00                        |       .        |        os_specific_high: 0 0x21a7.4-0x21a8 (0.4)
+      |                                               |                |        os_specific: 0
 0x21a0|                        78 03 00 00            |        x...    |      addr: 0x378 0x21a8-0x21ac (4)
 0x21a0|                                    78 03 00 00|            x...|      offset: 888 0x21ac-0x21b0 (4)
 0x21b0|5c 00 00 00                                    |\...            |      size: 0x5c 0x21b0-0x21b4 (4)
@@ -561,6 +570,7 @@ $ fq -d elf dv a_dynamic
 0x21c0|                                          00   |              . |        unused2: 0 0x21ce.4-0x21cf (0.4)
 0x21c0|                                             00|               .|        processor_specific: 0 0x21cf-0x21cf.4 (0.4)
 0x21c0|                                             00|               .|        os_specific_high: 0 0x21cf.4-0x21d0 (0.4)
+      |                                               |                |        os_specific: 0
 0x21d0|d4 03 00 00                                    |....            |      addr: 0x3d4 0x21d0-0x21d4 (4)
 0x21d0|            d4 03 00 00                        |    ....        |      offset: 980 0x21d4-0x21d8 (4)
 0x21d0|                        34 02 00 00            |        4...    |      size: 0x234 0x21d8-0x21dc (4)
@@ -591,6 +601,7 @@ $ fq -d elf dv a_dynamic
 0x21f0|                  00                           |      .         |        unused2: 0 0x21f6.4-0x21f7 (0.4)
 0x21f0|                     00                        |       .        |        processor_specific: 0 0x21f7-0x21f7.4 (0.4)
 0x21f0|                     00                        |       .        |        os_specific_high: 0 0x21f7.4-0x21f8 (0.4)
+      |                                               |                |        os_specific: 0
 0x21f0|                        08 06 00 00            |        ....    |      addr: 0x608 0x21f8-0x21fc (4)
 0x21f0|                                    08 06 00 00|            ....|      offset: 1544 0x21fc-0x2200 (4)
 0x2200|0c 00 00 00                                    |....            |      size: 0xc 0x2200-0x2204 (4)
@@ -622,6 +633,7 @@ $ fq -d elf dv a_dynamic
 0x2210|                                          00   |              . |        unused2: 0 0x221e.4-0x221f (0.4)
 0x2210|                                             00|               .|        processor_specific: 0 0x221f-0x221f.4 (0.4)
 0x2210|                                             00|               .|        os_specific_high: 0 0x221f.4-0x2220 (0.4)
+      |                                               |                |        os_specific: 0
 0x2220|14 06 00 00                                    |....            |      addr: 0x614 0x2220-0x2224 (4)
 0x2220|            14 06 00 00                        |    ....        |      offset: 1556 0x2224-0x2228 (4)
 0x2220|                        24 01 00 00            |        $...    |      size: 0x124 0x2228-0x222c (4)
@@ -651,6 +663,7 @@ $ fq -d elf dv a_dynamic
 0x2240|                  00                           |      .         |        unused2: 0 0x2246.4-0x2247 (0.4)
 0x2240|                     00                        |       .        |        processor_specific: 0 0x2247-0x2247.4 (0.4)
 0x2240|                     00                        |       .        |        os_specific_high: 0 0x2247.4-0x2248 (0.4)
+      |                                               |                |        os_specific: 0
 0x2240|                        38 07 00 00            |        8...    |      addr: 0x738 0x2248-0x224c (4)
 0x2240|                                    38 07 00 00|            8...|      offset: 1848 0x224c-0x2250 (4)
 0x2250|04 00 00 00                                    |....            |      size: 0x4 0x2250-0x2254 (4)
@@ -680,6 +693,7 @@ $ fq -d elf dv a_dynamic
 0x2260|                                          00   |              . |        unused2: 0 0x226e.4-0x226f (0.4)
 0x2260|                                             00|               .|        processor_specific: 0 0x226f-0x226f.4 (0.4)
 0x2260|                                             00|               .|        os_specific_high: 0 0x226f.4-0x2270 (0.4)
+      |                                               |                |        os_specific: 0
 0x2270|cc 0e 01 00                                    |....            |      addr: 0x10ecc 0x2270-0x2274 (4)
 0x2270|            cc 0e 00 00                        |    ....        |      offset: 3788 0x2274-0x2278 (4)
 0x2270|                        04 00 00 00            |        ....    |      size: 0x4 0x2278-0x227c (4)
@@ -709,6 +723,7 @@ $ fq -d elf dv a_dynamic
 0x2290|                  00                           |      .         |        unused2: 0 0x2296.4-0x2297 (0.4)
 0x2290|                     00                        |       .        |        processor_specific: 0 0x2297-0x2297.4 (0.4)
 0x2290|                     00                        |       .        |        os_specific_high: 0 0x2297.4-0x2298 (0.4)
+      |                                               |                |        os_specific: 0
 0x2290|                        d0 0e 01 00            |        ....    |      addr: 0x10ed0 0x2298-0x229c (4)
 0x2290|                                    d0 0e 00 00|            ....|      offset: 3792 0x229c-0x22a0 (4)
 0x22a0|04 00 00 00                                    |....            |      size: 0x4 0x22a0-0x22a4 (4)
@@ -819,6 +834,7 @@ $ fq -d elf dv a_dynamic
 0x22b0|                                          00   |              . |        unused2: 0 0x22be.4-0x22bf (0.4)
 0x22b0|                                             00|               .|        processor_specific: 0 0x22bf-0x22bf.4 (0.4)
 0x22b0|                                             00|               .|        os_specific_high: 0 0x22bf.4-0x22c0 (0.4)
+      |                                               |                |        os_specific: 0
 0x22c0|d4 0e 01 00                                    |....            |      addr: 0x10ed4 0x22c0-0x22c4 (4)
 0x22c0|            d4 0e 00 00                        |    ....        |      offset: 3796 0x22c4-0x22c8 (4)
 0x22c0|                        e8 00 00 00            |        ....    |      size: 0xe8 0x22c8-0x22cc (4)
@@ -850,6 +866,7 @@ $ fq -d elf dv a_dynamic
 0x22e0|                  00                           |      .         |        unused2: 0 0x22e6.4-0x22e7 (0.4)
 0x22e0|                     00                        |       .        |        processor_specific: 0 0x22e7-0x22e7.4 (0.4)
 0x22e0|                     00                        |       .        |        os_specific_high: 0 0x22e7.4-0x22e8 (0.4)
+      |                                               |                |        os_specific: 0
 0x22e0|                        bc 0f 01 00            |        ....    |      addr: 0x10fbc 0x22e8-0x22ec (4)
 0x22e0|                                    bc 0f 00 00|            ....|      offset: 4028 0x22ec-0x22f0 (4)
 0x22f0|44 00 00 00                                    |D...            |      size: 0x44 0x22f0-0x22f4 (4)
@@ -879,6 +896,7 @@ $ fq -d elf dv a_dynamic
 0x2300|                                          00   |              . |        unused2: 0 0x230e.4-0x230f (0.4)
 0x2300|                                             00|               .|        processor_specific: 0 0x230f-0x230f.4 (0.4)
 0x2300|                                             00|               .|        os_specific_high: 0 0x230f.4-0x2310 (0.4)
+      |                                               |                |        os_specific: 0
 0x2310|00 10 01 00                                    |....            |      addr: 0x11000 0x2310-0x2314 (4)
 0x2310|            00 10 00 00                        |    ....        |      offset: 4096 0x2314-0x2318 (4)
 0x2310|                        04 00 00 00            |        ....    |      size: 0x4 0x2318-0x231c (4)
@@ -907,6 +925,7 @@ $ fq -d elf dv a_dynamic
 0x2330|                  00                           |      .         |        unused2: 0 0x2336.4-0x2337 (0.4)
 0x2330|                     00                        |       .        |        processor_specific: 0 0x2337-0x2337.4 (0.4)
 0x2330|                     00                        |       .        |        os_specific_high: 0 0x2337.4-0x2338 (0.4)
+      |                                               |                |        os_specific: 0
 0x2330|                        04 10 01 00            |        ....    |      addr: 0x11004 0x2338-0x233c (4)
 0x2330|                                    04 10 00 00|            ....|      offset: 4100 0x233c-0x2340 (4)
 0x2340|1c 00 00 00                                    |....            |      size: 0x1c 0x2340-0x2344 (4)
@@ -938,6 +957,7 @@ $ fq -d elf dv a_dynamic
 0x2350|                                          00   |              . |        unused2: 0 0x235e.4-0x235f (0.4)
 0x2350|                                             00|               .|        processor_specific: 0 0x235f-0x235f.4 (0.4)
 0x2350|                                             00|               .|        os_specific_high: 0 0x235f.4-0x2360 (0.4)
+      |                                               |                |        os_specific: 0
 0x2360|00 00 00 00                                    |....            |      addr: 0x0 0x2360-0x2364 (4)
 0x2360|            04 10 00 00                        |    ....        |      offset: 4100 0x2364-0x2368 (4)
 0x2360|                        31 00 00 00            |        1...    |      size: 0x31 0x2368-0x236c (4)
@@ -969,6 +989,7 @@ $ fq -d elf dv a_dynamic
 0x2380|                  00                           |      .         |        unused2: 0 0x2386.4-0x2387 (0.4)
 0x2380|                     00                        |       .        |        processor_specific: 0 0x2387-0x2387.4 (0.4)
 0x2380|                     00                        |       .        |        os_specific_high: 0 0x2387.4-0x2388 (0.4)
+      |                                               |                |        os_specific: 0
 0x2380|                        00 00 00 00            |        ....    |      addr: 0x0 0x2388-0x238c (4)
 0x2380|                                    35 10 00 00|            5...|      offset: 4149 0x238c-0x2390 (4)
 0x2390|33 00 00 00                                    |3...            |      size: 0x33 0x2390-0x2394 (4)
@@ -1000,6 +1021,7 @@ $ fq -d elf dv a_dynamic
 0x23a0|                                          00   |              . |        unused2: 0 0x23ae.4-0x23af (0.4)
 0x23a0|                                             00|               .|        processor_specific: 0 0x23af-0x23af.4 (0.4)
 0x23a0|                                             00|               .|        os_specific_high: 0 0x23af.4-0x23b0 (0.4)
+      |                                               |                |        os_specific: 0
 0x23b0|00 00 00 00                                    |....            |      addr: 0x0 0x23b0-0x23b4 (4)
 0x23b0|            68 10 00 00                        |    h...        |      offset: 4200 0x23b4-0x23b8 (4)
 0x23b0|                        70 00 00 00            |        p...    |      size: 0x70 0x23b8-0x23bc (4)
@@ -1031,6 +1053,7 @@ $ fq -d elf dv a_dynamic
 0x23d0|                  00                           |      .         |        unused2: 0 0x23d6.4-0x23d7 (0.4)
 0x23d0|                     00                        |       .        |        processor_specific: 0 0x23d7-0x23d7.4 (0.4)
 0x23d0|                     00                        |       .        |        os_specific_high: 0 0x23d7.4-0x23d8 (0.4)
+      |                                               |                |        os_specific: 0
 0x23d0|                        00 00 00 00            |        ....    |      addr: 0x0 0x23d8-0x23dc (4)
 0x23d0|                                    d8 10 00 00|            ....|      offset: 4312 0x23dc-0x23e0 (4)
 0x23e0|31 01 00 00                                    |1...            |      size: 0x131 0x23e0-0x23e4 (4)
@@ -1062,6 +1085,7 @@ $ fq -d elf dv a_dynamic
 0x23f0|                                          00   |              . |        unused2: 0 0x23fe.4-0x23ff (0.4)
 0x23f0|                                             00|               .|        processor_specific: 0 0x23ff-0x23ff.4 (0.4)
 0x23f0|                                             00|               .|        os_specific_high: 0 0x23ff.4-0x2400 (0.4)
+      |                                               |                |        os_specific: 0
 0x2400|00 00 00 00                                    |....            |      addr: 0x0 0x2400-0x2404 (4)
 0x2400|            09 12 00 00                        |    ....        |      offset: 4617 0x2404-0x2408 (4)
 0x2400|                        c5 00 00 00            |        ....    |      size: 0xc5 0x2408-0x240c (4)
@@ -1093,6 +1117,7 @@ $ fq -d elf dv a_dynamic
 0x2420|                  00                           |      .         |        unused2: 0 0x2426.4-0x2427 (0.4)
 0x2420|                     00                        |       .        |        processor_specific: 0 0x2427-0x2427.4 (0.4)
 0x2420|                     00                        |       .        |        os_specific_high: 0 0x2427.4-0x2428 (0.4)
+      |                                               |                |        os_specific: 0
 0x2420|                        00 00 00 00            |        ....    |      addr: 0x0 0x2428-0x242c (4)
 0x2420|                                    ce 12 00 00|            ....|      offset: 4814 0x242c-0x2430 (4)
 0x2430|eb 00 00 00                                    |....            |      size: 0xeb 0x2430-0x2434 (4)
@@ -1124,6 +1149,7 @@ $ fq -d elf dv a_dynamic
 0x2440|                                          00   |              . |        unused2: 0 0x244e.4-0x244f (0.4)
 0x2440|                                             00|               .|        processor_specific: 0 0x244f-0x244f.4 (0.4)
 0x2440|                                             00|               .|        os_specific_high: 0 0x244f.4-0x2450 (0.4)
+      |                                               |                |        os_specific: 0
 0x2450|00 00 00 00                                    |....            |      addr: 0x0 0x2450-0x2454 (4)
 0x2450|            bc 13 00 00                        |    ....        |      offset: 5052 0x2454-0x2458 (4)
 0x2450|                        28 00 00 00            |        (...    |      size: 0x28 0x2458-0x245c (4)
@@ -1155,6 +1181,7 @@ $ fq -d elf dv a_dynamic
 0x2470|                  00                           |      .         |        unused2: 0 0x2476.4-0x2477 (0.4)
 0x2470|                     00                        |       .        |        processor_specific: 0 0x2477-0x2477.4 (0.4)
 0x2470|                     00                        |       .        |        os_specific_high: 0 0x2477.4-0x2478 (0.4)
+      |                                               |                |        os_specific: 0
 0x2470|                        00 00 00 00            |        ....    |      addr: 0x0 0x2478-0x247c (4)
 0x2470|                                    e4 13 00 00|            ....|      offset: 5092 0x247c-0x2480 (4)
 0x2480|11 02 00 00                                    |....            |      size: 0x211 0x2480-0x2484 (4)
@@ -1186,6 +1213,7 @@ $ fq -d elf dv a_dynamic
 0x2490|                                          00   |              . |        unused2: 0 0x249e.4-0x249f (0.4)
 0x2490|                                             00|               .|        processor_specific: 0 0x249f-0x249f.4 (0.4)
 0x2490|                                             00|               .|        os_specific_high: 0 0x249f.4-0x24a0 (0.4)
+      |                                               |                |        os_specific: 0
 0x24a0|00 00 00 00                                    |....            |      addr: 0x0 0x24a0-0x24a4 (4)
 0x24a0|            f5 15 00 00                        |    ....        |      offset: 5621 0x24a4-0x24a8 (4)
 0x24a0|                        80 00 00 00            |        ....    |      size: 0x80 0x24a8-0x24ac (4)
@@ -1217,6 +1245,7 @@ $ fq -d elf dv a_dynamic
 0x24c0|                  00                           |      .         |        unused2: 0 0x24c6.4-0x24c7 (0.4)
 0x24c0|                     00                        |       .        |        processor_specific: 0 0x24c7-0x24c7.4 (0.4)
 0x24c0|                     00                        |       .        |        os_specific_high: 0 0x24c7.4-0x24c8 (0.4)
+      |                                               |                |        os_specific: 0
 0x24c0|                        00 00 00 00            |        ....    |      addr: 0x0 0x24c8-0x24cc (4)
 0x24c0|                                    78 16 00 00|            x...|      offset: 5752 0x24cc-0x24d0 (4)
 0x24d0|50 00 00 00                                    |P...            |      size: 0x50 0x24d0-0x24d4 (4)
@@ -2173,6 +2202,7 @@ $ fq -d elf dv a_dynamic
 0x24e0|                                          00   |              . |        unused2: 0 0x24ee.4-0x24ef (0.4)
 0x24e0|                                             00|               .|        processor_specific: 0 0x24ef-0x24ef.4 (0.4)
 0x24e0|                                             00|               .|        os_specific_high: 0 0x24ef.4-0x24f0 (0.4)
+      |                                               |                |        os_specific: 0
 0x24f0|00 00 00 00                                    |....            |      addr: 0x0 0x24f0-0x24f4 (4)
 0x24f0|            c8 16 00 00                        |    ....        |      offset: 5832 0x24f4-0x24f8 (4)
 0x24f0|                        70 06 00 00            |        p...    |      size: 0x670 0x24f8-0x24fc (4)
@@ -2204,6 +2234,7 @@ $ fq -d elf dv a_dynamic
 0x2510|                  00                           |      .         |        unused2: 0 0x2516.4-0x2517 (0.4)
 0x2510|                     00                        |       .        |        processor_specific: 0 0x2517-0x2517.4 (0.4)
 0x2510|                     00                        |       .        |        os_specific_high: 0 0x2517.4-0x2518 (0.4)
+      |                                               |                |        os_specific: 0
 0x2510|                        00 00 00 00            |        ....    |      addr: 0x0 0x2518-0x251c (4)
 0x2510|                                    38 1d 00 00|            8...|      offset: 7480 0x251c-0x2520 (4)
 0x2520|fe 01 00 00                                    |....            |      size: 0x1fe 0x2520-0x2524 (4)
@@ -2235,6 +2266,7 @@ $ fq -d elf dv a_dynamic
 0x2530|                                          00   |              . |        unused2: 0 0x253e.4-0x253f (0.4)
 0x2530|                                             00|               .|        processor_specific: 0 0x253f-0x253f.4 (0.4)
 0x2530|                                             00|               .|        os_specific_high: 0 0x253f.4-0x2540 (0.4)
+      |                                               |                |        os_specific: 0
 0x2540|00 00 00 00                                    |....            |      addr: 0x0 0x2540-0x2544 (4)
 0x2540|            36 1f 00 00                        |    6...        |      offset: 7990 0x2544-0x2548 (4)
 0x2540|                        23 01 00 00            |        #...    |      size: 0x123 0x2548-0x254c (4)
