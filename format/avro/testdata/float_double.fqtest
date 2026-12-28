@@ -1,0 +1,44 @@
+# python3 -c 'import fastavro; fastavro.writer(open("float_double.avro", "wb"), {"type": "record", "name": "r", "fields": [{"name": "f", "type": "float"}, {"name": "d", "type": "double"}]}, [{"f": 0.5, "d": 1.5}, {"f": -2.25, "d": 3.141592653589793}], sync_marker=bytes(16))'
+$ fq dv float_double.avro
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: float_double.avro (avro_ocf) 0x0-0xca (202)
+0x00|4f 62 6a 01                                    |Obj.            |  magic: raw bits (valid) 0x0-0x4 (4)
+    |                                               |                |  header{}: 0x4-0xa0 (156)
+    |                                               |                |    meta[0:2]: 0x4-0x90 (140)
+    |                                               |                |      [0]{}: block 0x4-0x8f (139)
+0x00|            04                                 |    .           |        count: 2 0x4-0x5 (1)
+    |                                               |                |        data[0:2]: 0x5-0x8f (138)
+    |                                               |                |          [0]{}: entry 0x5-0x15 (16)
+    |                                               |                |            key{}: 0x5-0x10 (11)
+0x00|               14                              |     .          |              length: 10 0x5-0x6 (1)
+0x00|                  61 76 72 6f 2e 63 6f 64 65 63|      avro.codec|              data: "avro.codec" 0x6-0x10 (10)
+    |                                               |                |            value{}: 0x10-0x15 (5)
+0x10|08                                             |.               |              length: 4 0x10-0x11 (1)
+0x10|   6e 75 6c 6c                                 | null           |              data: "null" 0x11-0x15 (4)
+    |                                               |                |          [1]{}: entry 0x15-0x8f (122)
+    |                                               |                |            key{}: 0x15-0x21 (12)
+0x10|               16                              |     .          |              length: 11 0x15-0x16 (1)
+0x10|                  61 76 72 6f 2e 73 63 68 65 6d|      avro.schem|              data: "avro.schema" 0x16-0x21 (11)
+0x20|61                                             |a               |
+    |                                               |                |            value{}: 0x21-0x8f (110)
+0x20|   d8 01                                       | ..             |              length: 108 0x21-0x23 (2)
+0x20|         7b 22 74 79 70 65 22 3a 20 22 72 65 63|   {"type": "rec|              data: "{\"type\": \"record\", \"name\": \"r\", \"fields\": [{\"name\": \"f\", \"type\": \"float\"}, {\"name\": \"d\", \"type\": \"double\"}]}" 0x23-0x8f (108)
+0x30|6f 72 64 22 2c 20 22 6e 61 6d 65 22 3a 20 22 72|ord", "name": "r|
+*   |until 0x8e.7 (108)                             |                |
+    |                                               |                |      [1]{}: block 0x8f-0x90 (1)
+0x80|                                             00|               .|        count: 0 0x8f-0x90 (1)
+    |                                               |                |        data[0:0]:
+0x90|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|    sync: raw bits 0x90-0xa0 (16)
+    |                                               |                |  blocks[0:1]: 0xa0-0xca (42)
+    |                                               |                |    [0]{}: block 0xa0-0xca (42)
+0xa0|04                                             |.               |      count: 2 0xa0-0xa1 (1)
+0xa0|   30                                          | 0              |      size: 24 0xa1-0xa2 (1)
+    |                                               |                |      data[0:2]: 0xa2-0xba (24)
+    |                                               |                |        [0]{}: datum 0xa2-0xae (12)
+0xa0|      00 00 00 3f                              |  ...?          |          f: 0.5 0xa2-0xa6 (4)
+0xa0|                  00 00 00 00 00 00 f8 3f      |      .......?  |          d: 1.5 0xa6-0xae (8)
+    |                                               |                |        [1]{}: datum 0xae-0xba (12)
+0xa0|                                          00 00|              ..|          f: -2.25 0xae-0xb2 (4)
+0xb0|10 c0                                          |..              |
+0xb0|      18 2d 44 54 fb 21 09 40                  |  .-DT.!.@      |          d: 3.141592653589793 0xb2-0xba (8)
+0xb0|                              00 00 00 00 00 00|          ......|      sync: raw bits (valid) 0xba-0xca (16)
+0xc0|00 00 00 00 00 00 00 00 00 00|                 |..........|     |
