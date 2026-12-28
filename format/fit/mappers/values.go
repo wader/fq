@@ -32,11 +32,6 @@ var invalidSint = map[string]int64{
 	"sint64": 0x7fff_ffff_ffff_ffff,
 }
 
-var invalidFloat = map[string]float64{
-	"float32": 0xffff_ffff,
-	"float64": 0xffff_ffff_ffff_ffff,
-}
-
 func GetUintFormatter(fDef LocalFieldDef) scalar.UintFn {
 	return scalar.UintFn(func(s scalar.Uint) (scalar.Uint, error) {
 		if s.Actual == invalidUint[fDef.Type] {
@@ -100,7 +95,8 @@ func GetSintFormatter(fDef LocalFieldDef) scalar.SintFn {
 
 func GetFloatFormatter(fDef LocalFieldDef) scalar.FltFn {
 	return scalar.FltFn(func(s scalar.Flt) (scalar.Flt, error) {
-		if s.Actual == invalidFloat[fDef.Type] {
+		// the invalid value has all bits set, which is a NaN
+		if math.IsNaN(s.Actual) {
 			s.Description = "invalid"
 			return s, nil
 		}
