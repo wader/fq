@@ -203,14 +203,9 @@ func decodeIPv6(d *decode.D) any {
 
 	payloadLen := int64(dataLength)*8 - extLen
 	if moreFragments || fragmentOffset > 0 || encrypted {
-		d.FieldRawLen("payload", payloadLen)
+		fieldPayload(d, payloadLen, nil, nil)
 	} else {
-		d.FieldFormatOrRawLen(
-			"payload",
-			payloadLen,
-			&ipv6IpPacketGroup,
-			format.IP_Packet_In{Protocol: int(nextHeader)},
-		)
+		fieldPayload(d, payloadLen, &ipv6IpPacketGroup, format.IP_Packet_In{Protocol: int(nextHeader)})
 	}
 
 	return nil

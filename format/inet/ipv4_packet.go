@@ -113,14 +113,9 @@ func decodeIPv4(d *decode.D) any {
 	}
 
 	if moreFragments || fragmentOffset > 0 {
-		d.FieldRawLen("payload", dataLen)
+		fieldPayload(d, dataLen, nil, nil)
 	} else {
-		d.FieldFormatOrRawLen(
-			"payload",
-			dataLen,
-			&ipv4IpPacketGroup,
-			format.IP_Packet_In{Protocol: int(protocol)},
-		)
+		fieldPayload(d, dataLen, &ipv4IpPacketGroup, format.IP_Packet_In{Protocol: int(protocol)})
 	}
 
 	return nil
