@@ -120,6 +120,7 @@ $ fq dv snaplen.pcap
 0x0150|00 00 01 31 01 65 01 36 01 30 01 38 01 39 01 65|...1.e.6.0.8.9.e|
 0x0160|01 63 01 37 01 64 01 39|                       |.c.7.d.9|       |
       |                                               |                |  ipv4_reassembled[0:0]:
+      |                                               |                |  ipv6_reassembled[0:0]:
       |                                               |                |  tcp_connections[0:1]: 0x168-0x168 (0)
       |                                               |                |    [0]{}: tcp_connection 0x168-0x168 (0)
       |                                               |                |      client{}: 0x168-0x168 (0)

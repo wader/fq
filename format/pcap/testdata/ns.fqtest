@@ -47,4 +47,5 @@ $ fq dv ns.pcap
 *   |until 0xc1.7 (112)                             |                |
 0xc0|      74 be 47 c0|                             |  t.G.|         |          gap0: raw bits 0xc2-0xc6 (4)
     |                                               |                |  ipv4_reassembled[0:0]:
+    |                                               |                |  ipv6_reassembled[0:0]:
     |                                               |                |  tcp_connections[0:0]:

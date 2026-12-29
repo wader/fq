@@ -11,6 +11,7 @@ import (
 
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/ip4defrag"
+	"github.com/gopacket/gopacket/ip6defrag"
 	"github.com/gopacket/gopacket/layers"
 	"github.com/gopacket/gopacket/reassembly"
 )
@@ -98,6 +99,46 @@ type IPV4Reassembled struct {
 	Datagram      []byte
 }
 
+type IPV6Reassembled struct {
+	SourceIP      net.IP
+	DestinationIP net.IP
+	Datagram      []byte
+}
+
+type serializableIPLayer interface {
+	gopacket.SerializableLayer
+	LayerPayload() []byte
+	NextLayerType() gopacket.LayerType
+}
+
+// serializeReassembledIP serializes a defragmented IP layer into a datagram and
+// replaces the packet's remaining layers with the layers decoded from its
+// payload, so that TCP reassembly sees the full packet.
+// see gopacket reassemblydump example
+func serializeReassembledIP(p gopacket.Packet, ip serializableIPLayer) ([]byte, error) {
+	payload := ip.LayerPayload()
+
+	sb := gopacket.NewSerializeBuffer()
+	b, _ := sb.PrependBytes(len(payload))
+	copy(b, payload)
+	if err := ip.SerializeTo(sb, gopacket.SerializeOptions{
+		FixLengths:       true,
+		ComputeChecksums: true,
+	}); err != nil {
+		return nil, err
+	}
+
+	pb, ok := p.(gopacket.PacketBuilder)
+	if !ok {
+		panic("not a PacketBuilder")
+	}
+	if err := ip.NextLayerType().Decode(payload, pb); err != nil {
+		return nil, err
+	}
+
+	return sb.Bytes(), nil
+}
+
 func (fd *Decoder) New(net, transport gopacket.Flow, tcp *layers.TCP, ac reassembly.AssemblerContext) reassembly.Stream {
 	fsmOptions := reassembly.TCPSimpleFSMOptions{
 		SupportMissingEstablishment: true,
@@ -151,8 +192,10 @@ type Decoder struct {
 
 	TCPConnections  []*TCPConnection
 	IPV4Reassembled []IPV4Reassembled
+	IPV6Reassembled []IPV6Reassembled
 
 	ipv4Defrag   *ip4defrag.IPv4Defragmenter
+	ipv6Defrag   *ip6defrag.IPv6Defragmenter
 	tcpAssembler *reassembly.Assembler
 }
 
@@ -168,6 +211,7 @@ func New(options DecoderOptions) *Decoder {
 	tcpAssembler := reassembly.NewAssembler(streamPool)
 	flowDecoder.tcpAssembler = tcpAssembler
 	flowDecoder.ipv4Defrag = ip4defrag.NewIPv4Defragmenter()
+	flowDecoder.ipv6Defrag = ip6defrag.NewIPv6Defragmenter()
 
 	return flowDecoder
 }
@@ -214,41 +258,47 @@ func (fd *Decoder) packet(p gopacket.Packet) error {
 	if ip4Layer != nil {
 		ip4, _ := ip4Layer.(*layers.IPv4)
 		l := ip4.Length
-		newIPv4, err := fd.ipv4Defrag.DefragIPv4(ip4)
-		if err != nil {
-			return err
-		} else if newIPv4 != nil {
-			// TODO: correct way to detect finished reassemble?
-			if newIPv4.Length != l {
-				// TODO: better way to reconstruct package?
-				sb := gopacket.NewSerializeBuffer()
-				b, _ := sb.PrependBytes(len(newIPv4.Payload))
-				copy(b, newIPv4.Payload)
-				if err := newIPv4.SerializeTo(sb, gopacket.SerializeOptions{
-					FixLengths:       true,
-					ComputeChecksums: true,
-				}); err != nil {
-					return err
-				}
-
-				fd.IPV4Reassembled = append(fd.IPV4Reassembled, IPV4Reassembled{
-					SourceIP:      ip4.SrcIP,
-					DestinationIP: ip4.DstIP,
-					Datagram:      sb.Bytes(),
-				})
-
-				// i think this replaces p with the newly defragmented ip packet and is
-				// used below when reassembling tcp streams
-				// see gopacket reassemblydump example
-				pb, ok := p.(gopacket.PacketBuilder)
-				if !ok {
-					panic("not a PacketBuilder")
-				}
-				nextDecoder := newIPv4.NextLayerType()
-				if err := nextDecoder.Decode(newIPv4.Payload, pb); err != nil {
-					return err
-				}
+		// nil until all fragments have arrived
+		newIPv4, _ := fd.ipv4Defrag.DefragIPv4(ip4)
+		if newIPv4 == nil {
+			return nil
+		}
+		// TODO: correct way to detect finished reassemble?
+		if newIPv4.Length != l {
+			// TODO: better way to reconstruct package?
+			datagram, err := serializeReassembledIP(p, newIPv4)
+			if err != nil {
+				return err
 			}
+
+			fd.IPV4Reassembled = append(fd.IPV4Reassembled, IPV4Reassembled{
+				SourceIP:      ip4.SrcIP,
+				DestinationIP: ip4.DstIP,
+				Datagram:      datagram,
+			})
+		}
+	}
+
+	ip6Layer := p.Layer(layers.LayerTypeIPv6)
+	if ip6Layer != nil {
+		ip6, _ := ip6Layer.(*layers.IPv6)
+		if fgLayer := p.Layer(layers.LayerTypeIPv6Fragment); fgLayer != nil {
+			fg, _ := fgLayer.(*layers.IPv6Fragment)
+			// nil until all fragments have arrived
+			newIPv6 := fd.ipv6Defrag.DefragIPv6(ip6, fg)
+			if newIPv6 == nil {
+				return nil
+			}
+			datagram, err := serializeReassembledIP(p, newIPv6)
+			if err != nil {
+				return err
+			}
+
+			fd.IPV6Reassembled = append(fd.IPV6Reassembled, IPV6Reassembled{
+				SourceIP:      ip6.SrcIP,
+				DestinationIP: ip6.DstIP,
+				Datagram:      datagram,
+			})
 		}
 	}
 
