@@ -14,7 +14,7 @@ func init() {
 		&decode.Format{
 			Description: "H.264/AVC Annex B",
 			DecodeFn: func(d *decode.D) any {
-				return annexBDecode(d, annexBAVCNALUGroup)
+				return annexBDecode(d, annexBAVCNALUGroup, nil, avcNALUNextInArg)
 			},
 			RootArray: true,
 			RootName:  "stream",

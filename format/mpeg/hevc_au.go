@@ -32,7 +32,7 @@ func hevcAUDecode(d *decode.D) any {
 
 	if hi.LengthSize == 0 {
 		// TODO: is annexb the correct name?
-		annexBDecode(d, hevcAUNALGroup)
+		annexBDecode(d, hevcAUNALGroup, nil, nil)
 		return nil
 	}
 
