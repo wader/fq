@@ -68,3 +68,8 @@ $ fq -n '"a,b" | from_csv({comment:","})'
 exitcode: 5
 stderr:
 error: error at position 0x3: csv: invalid field or comment delimiter
+$ fq -c -n '"\ufeff\"City, State\",Count\r\n\"Boston, MA\",7\r\n" | from_csv'
+[["City, State","Count"],["Boston, MA","7"]]
+$ fq -c -n '"\ufeffa,\ufeffb" | from_csv | (.[0] == ["a","\ufeffb"]), (tobytes | to_hex)'
+true
+"efbbbf612cefbbbf62"

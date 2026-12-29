@@ -44,8 +44,8 @@ func decodeCSV(d *decode.D) any {
 	d.ArgAs(&ci)
 
 	var rvs []any
-	br := d.RawLen(d.Len())
-	r := csv.NewReader(bitio.NewIOReader(br))
+	d.SkipUTF8BOM()
+	r := csv.NewReader(bitio.NewIOReader(d.RawLen(d.BitsLeft())))
 	r.LazyQuotes = true
 	if ci.Comma != "" {
 		r.Comma, _ = utf8.DecodeRuneInString(ci.Comma)
