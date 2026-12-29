@@ -1,0 +1,31 @@
+# clang -target x86_64-apple-macos11 -dynamiclib -framework CoreFoundation -o cfstring.dylib cfstring.c
+$ fq '.. | select(.cfstrings?) | .cfstrings | dv' cfstring.dylib
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.load_commands[1].sections[1].cfstrings[0:2]: 0x488-0x1050 (3016)
+      |                                               |                |  [0]{}: cfstring 0x488-0x1030 (2984)
+0x0480|                        68 65 6c 6c 6f         |        hello   |    string: "hello" 0x488-0x48d (5)
+0x1010|00 00 00 00 00 00 00 00                        |........        |    isa_vmaddr: 0 0x1010-0x1018 (8)
+0x1010|                        c8 07 00 00 00 00 00 00|        ........|    flags: "utf8" (0x7c8) 0x1018-0x1020 (8)
+0x1020|88 04 00 00 00 00 00 00                        |........        |    data_ptr: 0x488 0x1020-0x1028 (8)
+0x1020|                        05 00 00 00 00 00 00 00|        ........|    length: 5 0x1028-0x1030 (8)
+      |                                               |                |  [1]{}: cfstring 0x48e-0x1050 (3010)
+0x0480|                                          73 00|              s.|    string: "smörgås" 0x48e-0x49c (14)
+0x0490|6d 00 f6 00 72 00 67 00 e5 00 73 00            |m...r.g...s.    |
+0x1030|00 00 00 00 00 00 00 00                        |........        |    isa_vmaddr: 0 0x1030-0x1038 (8)
+0x1030|                        d0 07 00 00 00 00 00 00|        ........|    flags: "utf16" (0x7d0) 0x1038-0x1040 (8)
+0x1040|8e 04 00 00 00 00 00 00                        |........        |    data_ptr: 0x48e 0x1040-0x1048 (8)
+0x1040|                        07 00 00 00 00 00 00 00|        ........|    length: 7 0x1048-0x1050 (8)
+# clang -target x86_64-apple-macos12 -dynamiclib -framework CoreFoundation -o cfstring_chained_fixups.dylib cfstring.c
+$ fq '.. | select(.cfstrings?) | .cfstrings | dv' cfstring_chained_fixups.dylib
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.load_commands[1].sections[1].cfstrings[0:2]: 0x49e-0x1050 (2994)
+      |                                               |                |  [0]{}: cfstring 0x1010-0x1030 (32)
+0x1010|00 00 00 00 00 00 20 80                        |...... .        |    isa_vmaddr: 9232379236109516800 0x1010-0x1018 (8)
+0x1010|                        c8 07 00 00 00 00 00 00|        ........|    flags: "utf8" (0x7c8) 0x1018-0x1020 (8)
+0x1020|98 04 00 00 00 00 20 00                        |...... .        |    data_ptr: 0x20000000000498 0x1020-0x1028 (8)
+0x1020|                        05 00 00 00 00 00 00 00|        ........|    length: 5 0x1028-0x1030 (8)
+      |                                               |                |  [1]{}: cfstring 0x49e-0x1050 (2994)
+0x0490|                                          73 00|              s.|    string: "smörgås" 0x49e-0x4ac (14)
+0x04a0|6d 00 f6 00 72 00 67 00 e5 00 73 00            |m...r.g...s.    |
+0x1030|00 00 00 00 00 00 20 80                        |...... .        |    isa_vmaddr: 9232379236109516800 0x1030-0x1038 (8)
+0x1030|                        d0 07 00 00 00 00 00 00|        ........|    flags: "utf16" (0x7d0) 0x1038-0x1040 (8)
+0x1040|9e 04 00 00 00 00 00 00                        |........        |    data_ptr: 0x49e 0x1040-0x1048 (8)
+0x1040|                        07 00 00 00 00 00 00 00|        ........|    length: 7 0x1048-0x1050 (8)

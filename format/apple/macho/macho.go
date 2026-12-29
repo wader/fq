@@ -513,10 +513,13 @@ func machoDecode(d *decode.D) any {
 														length := int64(d.FieldU("length", archBits))
 
 														offset := ((dataPtr - vmaddr) + fileoff) * 8
-														switch flag {
-														case flagUTF8:
+														// with chained fixups (LC_DYLD_CHAINED_FIXUPS) data_ptr has other things than the address in it,
+														// skip string if it ends up outside the file
+														inFile := func(nBits int64) bool { return offset >= 0 && offset+nBits <= d.Len() }
+														switch {
+														case flag == flagUTF8 && inFile(length*8):
 															d.RangeFn(offset, length*8, func(d *decode.D) { d.FieldUTF8("string", int(length)) })
-														case flagUTF16:
+														case flag == flagUTF16 && inFile(length*8*2):
 															// TODO: endian?
 															d.RangeFn(offset, length*8*2, func(d *decode.D) { d.FieldUTF16("string", int(length*2)) })
 														}
