@@ -37,10 +37,47 @@ $ fq -d elf ".section_headers[] | select(.type == \"dynamic\") | .dynamic_tags[]
 0xf70|                        18 00 00 00 00 00 00 00|        ........|  val: 24
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[11]{}: dynamic_tags
 0xf80|1e 00 00 00 00 00 00 00                        |........        |  tag: "flags" (30) (Flag values specific to the object being loaded)
-0xf80|                        09 00 00 00 00 00 00 00|        ........|  val: 0x9 (origin, bind_now)
+     |                                               |                |  flags{}:
+0xf80|                        09                     |        .       |    unused0: 0
+0xf80|                        09                     |        .       |    static_tls: false
+0xf80|                        09                     |        .       |    bind_now: true
+0xf80|                        09                     |        .       |    textrel: false
+0xf80|                        09                     |        .       |    symbolic: false
+0xf80|                        09                     |        .       |    origin: true
+0xf80|                           00 00 00 00 00 00 00|         .......|    unused1: 0
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[12]{}: dynamic_tags
 0xf90|fb ff ff 6f 00 00 00 00                        |...o....        |  tag: "flags_1" (1879048187) (More flag values specific to the object being loaded)
-0xf90|                        89 00 00 00 00 00 00 00|        ........|  val: 0x89 (now, nodelete, origin)
+     |                                               |                |  flags{}:
+0xf90|                        89                     |        .       |    origin: true
+0xf90|                        89                     |        .       |    noopen: false
+0xf90|                        89                     |        .       |    initfirst: false
+0xf90|                        89                     |        .       |    loadfltr: false
+0xf90|                        89                     |        .       |    nodelete: true
+0xf90|                        89                     |        .       |    group: false
+0xf90|                        89                     |        .       |    global: false
+0xf90|                        89                     |        .       |    now: true
+0xf90|                           00                  |         .      |    dispreldne: false
+0xf90|                           00                  |         .      |    endfiltee: false
+0xf90|                           00                  |         .      |    confalt: false
+0xf90|                           00                  |         .      |    nodump: false
+0xf90|                           00                  |         .      |    nodeflib: false
+0xf90|                           00                  |         .      |    interpose: false
+0xf90|                           00                  |         .      |    trans: false
+0xf90|                           00                  |         .      |    direct: false
+0xf90|                              00               |          .     |    symintpose: false
+0xf90|                              00               |          .     |    noreloc: false
+0xf90|                              00               |          .     |    edited: false
+0xf90|                              00               |          .     |    nohdr: false
+0xf90|                              00               |          .     |    noksyms: false
+0xf90|                              00               |          .     |    ignmuldef: false
+0xf90|                              00               |          .     |    nodirect: false
+0xf90|                              00               |          .     |    disprelpnd: false
+0xf90|                                 00            |           .    |    unused0: 0
+0xf90|                                 00            |           .    |    pie: false
+0xf90|                                 00            |           .    |    stub: false
+0xf90|                                 00            |           .    |    singleton: false
+0xf90|                                 00            |           .    |    globaudit: false
+0xf90|                                    00 00 00 00|            ....|    unused1: 0
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[13]{}: dynamic_tags
 0xfa0|00 00 00 00 00 00 00 00                        |........        |  tag: "null" (0) (Marks end of dynamic section)
 0xfa0|                        00 00 00 00 00 00 00 00|        ........|  ignored: 0x0

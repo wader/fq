@@ -8,6 +8,7 @@ package elf
 // TODO: dwarf
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/wader/fq/format"
@@ -537,60 +538,72 @@ var dynamicTableMap = dynamicTableEntries{
 	{r: [2]uint64{DT_LOPROC, DT_HIPROC}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "proc", Description: "Processor-specific semantics"}},
 }
 
-// flagNames describes a value by the names of the flags set in it
-type flagNames []struct {
-	flag uint64
-	name string
-}
+// flagNames are the names of the flags of a value, from its lowest bit
+type flagNames []string
 
-func (m flagNames) MapUint(s scalar.Uint) (scalar.Uint, error) {
-	var names []string
-	for _, f := range m {
-		if s.Actual&f.flag != 0 {
-			names = append(names, f.name)
+// decode reads a value of nBits bits as one bool per flag. In little endian the lowest byte comes first.
+func (names flagNames) decode(d *decode.D, nBits int) {
+	unused := 0
+	unusedBits := 0
+	flushUnused := func() {
+		if unusedBits > 0 {
+			d.FieldU(fmt.Sprintf("unused%d", unused), unusedBits)
+			unused++
+			unusedBits = 0
 		}
 	}
-	s.Description = strings.Join(names, ", ")
-	return s, nil
+	for i := range nBits {
+		bit := nBits - 1 - i
+		if d.Endian == decode.LittleEndian {
+			bit = i/8*8 + 7 - i%8
+		}
+		if bit >= len(names) {
+			unusedBits++
+			continue
+		}
+		flushUnused()
+		d.FieldBool(names[bit])
+	}
+	flushUnused()
 }
 
 var dynamicFlagNames = flagNames{
-	{0x1, "origin"},
-	{0x2, "symbolic"},
-	{0x4, "textrel"},
-	{0x8, "bind_now"},
-	{0x10, "static_tls"},
+	"origin",
+	"symbolic",
+	"textrel",
+	"bind_now",
+	"static_tls",
 }
 
 var dynamicFlags1Names = flagNames{
-	{0x1, "now"},
-	{0x2, "global"},
-	{0x4, "group"},
-	{0x8, "nodelete"},
-	{0x10, "loadfltr"},
-	{0x20, "initfirst"},
-	{0x40, "noopen"},
-	{0x80, "origin"},
-	{0x100, "direct"},
-	{0x200, "trans"},
-	{0x400, "interpose"},
-	{0x800, "nodeflib"},
-	{0x1000, "nodump"},
-	{0x2000, "confalt"},
-	{0x4000, "endfiltee"},
-	{0x8000, "dispreldne"},
-	{0x10000, "disprelpnd"},
-	{0x20000, "nodirect"},
-	{0x40000, "ignmuldef"},
-	{0x80000, "noksyms"},
-	{0x100000, "nohdr"},
-	{0x200000, "edited"},
-	{0x400000, "noreloc"},
-	{0x800000, "symintpose"},
-	{0x1000000, "globaudit"},
-	{0x2000000, "singleton"},
-	{0x4000000, "stub"},
-	{0x8000000, "pie"},
+	"now",
+	"global",
+	"group",
+	"nodelete",
+	"loadfltr",
+	"initfirst",
+	"noopen",
+	"origin",
+	"direct",
+	"trans",
+	"interpose",
+	"nodeflib",
+	"nodump",
+	"confalt",
+	"endfiltee",
+	"dispreldne",
+	"disprelpnd",
+	"nodirect",
+	"ignmuldef",
+	"noksyms",
+	"nohdr",
+	"edited",
+	"noreloc",
+	"symintpose",
+	"globaudit",
+	"singleton",
+	"stub",
+	"pie",
 }
 
 var symbolTableBindingMap = scalar.UintMapSymStr{
@@ -1102,9 +1115,9 @@ func elfDecodeDynamicTag(d *decode.D, ec elfContext, dc dynamicContext) {
 		DT_FILTER:
 		d.FieldU(name, ec.archBits, dfMapper, strTable(dc.strTab))
 	case DT_FLAGS:
-		d.FieldU(name, ec.archBits, scalar.UintHex, dynamicFlagNames)
+		d.FieldStruct("flags", func(d *decode.D) { dynamicFlagNames.decode(d, ec.archBits) })
 	case DT_FLAGS_1:
-		d.FieldU(name, ec.archBits, scalar.UintHex, dynamicFlags1Names)
+		d.FieldStruct("flags", func(d *decode.D) { dynamicFlags1Names.decode(d, ec.archBits) })
 	case DT_HASH,
 		DT_GNU_HASH,
 		DT_VERSYM,
