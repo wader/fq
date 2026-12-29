@@ -1,6 +1,7 @@
 package dns
 
 // https://datatracker.ietf.org/doc/html/rfc1035
+// https://datatracker.ietf.org/doc/html/rfc2782
 // https://datatracker.ietf.org/doc/html/rfc6762
 // https://github.com/Forescout/namewreck/blob/main/rfc/draft-dashevskyi-dnsrr-antipatterns-00.txt
 
@@ -48,8 +49,10 @@ const (
 	typeCNAME = 5
 	typeSOA   = 6
 	typePTR   = 12
+	typeMX    = 15
 	typeTXT   = 16
 	typeAAAA  = 28
+	typeSRV   = 33
 )
 
 var typeNames = scalar.UintMapSymStr{
@@ -76,7 +79,7 @@ var typeNames = scalar.UintMapSymStr{
 	25:        "key",
 	36:        "kx",
 	29:        "loc",
-	15:        "mx",
+	typeMX:    "mx",
 	35:        "naptr",
 	typeNS:    "ns",
 	47:        "nsec",
@@ -89,7 +92,7 @@ var typeNames = scalar.UintMapSymStr{
 	24:        "sig",
 	53:        "smimea",
 	typeSOA:   "soa",
-	33:        "srv",
+	typeSRV:   "srv",
 	44:        "sshfp",
 	32768:     "ta",
 	249:       "tkey",
@@ -225,6 +228,15 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count
 							})
 						case class == classIN && typ == typeAAAA:
 							d.FieldStrFn("address", decodeAAAAStr)
+						// RFC 2136 updates have records without rdata, with class any or none
+						case class == classIN && typ == typeMX:
+							d.FieldU16("preference")
+							fieldDecodeLabel(d, pointerOffset, "exchange")
+						case class == classIN && typ == typeSRV:
+							d.FieldU16("priority")
+							d.FieldU16("weight")
+							d.FieldU16("port")
+							fieldDecodeLabel(d, pointerOffset, "target")
 						default:
 							d.FieldUTF8("rdata", int(rdLength))
 						}
