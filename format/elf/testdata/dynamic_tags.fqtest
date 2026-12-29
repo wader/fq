@@ -1,0 +1,83 @@
+$ fq -d elf ".section_headers[] | select(.type == \"dynamic\") | .dynamic_tags[] | d" dynamic_tags.so
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[0]{}: dynamic_tags
+0xed0|0e 00 00 00 00 00 00 00                        |........        |  tag: "soname" (14) (String table offset to name of shared object)
+0xed0|                        03 00 00 00 00 00 00 00|        ........|  val: "libdyn.so.1" (3)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[1]{}: dynamic_tags
+0xee0|1d 00 00 00 00 00 00 00                        |........        |  tag: "runpath" (29) (String table offset to library search path)
+0xee0|                        0f 00 00 00 00 00 00 00|        ........|  val: "$ORIGIN/lib" (15)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[2]{}: dynamic_tags
+0xef0|ff ff ff 7f 00 00 00 00                        |........        |  tag: "filter" (2147483647) (String table offset to name of filtee)
+0xef0|                        1b 00 00 00 00 00 00 00|        ........|  val: "filter.so" (27)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[3]{}: dynamic_tags
+0xf00|fd ff ff 7f 00 00 00 00                        |........        |  tag: "auxiliary" (2147483645) (String table offset to name of auxiliary filtee)
+0xf00|                        25 00 00 00 00 00 00 00|        %.......|  val: "aux.so" (37)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[4]{}: dynamic_tags
+0xf10|fc fe ff 6f 00 00 00 00                        |...o....        |  tag: "audit" (1879047932) (String table offset to names of audit libraries)
+0xf10|                        2c 00 00 00 00 00 00 00|        ,.......|  val: "audit.so" (44)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[5]{}: dynamic_tags
+0xf20|fb fe ff 6f 00 00 00 00                        |...o....        |  tag: "depaudit" (1879047931) (String table offset to names of audit libraries for dependencies)
+0xf20|                        35 00 00 00 00 00 00 00|        5.......|  val: "dep.so" (53)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[6]{}: dynamic_tags
+0xf30|f5 fe ff 6f 00 00 00 00                        |...o....        |  tag: "gnu_hash" (1879047925) (Address of GNU symbol hash table)
+0xf30|                        20 01 00 00 00 00 00 00|         .......|  ptr: 0x120
+     |                                               |                |  section_index: 1
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[7]{}: dynamic_tags
+0xf40|05 00 00 00 00 00 00 00                        |........        |  tag: "strtab" (5) (Address of string table)
+0xf40|                        78 01 00 00 00 00 00 00|        x.......|  ptr: 0x178
+     |                                               |                |  section_index: 3
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[8]{}: dynamic_tags
+0xf50|06 00 00 00 00 00 00 00                        |........        |  tag: "symtab" (6) (Address of symbol table)
+0xf50|                        48 01 00 00 00 00 00 00|        H.......|  ptr: 0x148
+     |                                               |                |  section_index: 2
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[9]{}: dynamic_tags
+0xf60|0a 00 00 00 00 00 00 00                        |........        |  tag: "strsz" (10) (Size in bytes of string table)
+0xf60|                        3c 00 00 00 00 00 00 00|        <.......|  val: 60
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[10]{}: dynamic_tags
+0xf70|0b 00 00 00 00 00 00 00                        |........        |  tag: "syment" (11) (Size in bytes of a symbol table entry)
+0xf70|                        18 00 00 00 00 00 00 00|        ........|  val: 24
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[11]{}: dynamic_tags
+0xf80|1e 00 00 00 00 00 00 00                        |........        |  tag: "flags" (30) (Flag values specific to the object being loaded)
+     |                                               |                |  flags{}:
+0xf80|                        09                     |        .       |    unused0: 0
+0xf80|                        09                     |        .       |    static_tls: false
+0xf80|                        09                     |        .       |    bind_now: true
+0xf80|                        09                     |        .       |    textrel: false
+0xf80|                        09                     |        .       |    symbolic: false
+0xf80|                        09                     |        .       |    origin: true
+0xf80|                           00 00 00 00 00 00 00|         .......|    unused1: 0
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[12]{}: dynamic_tags
+0xf90|fb ff ff 6f 00 00 00 00                        |...o....        |  tag: "flags_1" (1879048187) (More flag values specific to the object being loaded)
+     |                                               |                |  flags{}:
+0xf90|                        89                     |        .       |    origin: true
+0xf90|                        89                     |        .       |    noopen: false
+0xf90|                        89                     |        .       |    initfirst: false
+0xf90|                        89                     |        .       |    loadfltr: false
+0xf90|                        89                     |        .       |    nodelete: true
+0xf90|                        89                     |        .       |    group: false
+0xf90|                        89                     |        .       |    global: false
+0xf90|                        89                     |        .       |    now: true
+0xf90|                           00                  |         .      |    dispreldne: false
+0xf90|                           00                  |         .      |    endfiltee: false
+0xf90|                           00                  |         .      |    confalt: false
+0xf90|                           00                  |         .      |    nodump: false
+0xf90|                           00                  |         .      |    nodeflib: false
+0xf90|                           00                  |         .      |    interpose: false
+0xf90|                           00                  |         .      |    trans: false
+0xf90|                           00                  |         .      |    direct: false
+0xf90|                              00               |          .     |    symintpose: false
+0xf90|                              00               |          .     |    noreloc: false
+0xf90|                              00               |          .     |    edited: false
+0xf90|                              00               |          .     |    nohdr: false
+0xf90|                              00               |          .     |    noksyms: false
+0xf90|                              00               |          .     |    ignmuldef: false
+0xf90|                              00               |          .     |    nodirect: false
+0xf90|                              00               |          .     |    disprelpnd: false
+0xf90|                                 00            |           .    |    unused0: 0
+0xf90|                                 00            |           .    |    pie: false
+0xf90|                                 00            |           .    |    stub: false
+0xf90|                                 00            |           .    |    singleton: false
+0xf90|                                 00            |           .    |    globaudit: false
+0xf90|                                    00 00 00 00|            ....|    unused1: 0
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.section_headers[6].dynamic_tags[13]{}: dynamic_tags
+0xfa0|00 00 00 00 00 00 00 00                        |........        |  tag: "null" (0) (Marks end of dynamic section)
+0xfa0|                        00 00 00 00 00 00 00 00|        ........|  ignored: 0x0
