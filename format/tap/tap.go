@@ -52,9 +52,9 @@ func decodeTapBlock(d *decode.D) {
 	// Length of the following data.
 	length := d.FieldU16("length")
 
-	// Headers are always 19 bytes, but a ROM data block (flag 255) can also have
-	// that length, ex: a 17 byte long BASIC program.
-	isHeader := length == 19 && d.PeekUintBits(8) != 0xff
+	// Headers are always 19 bytes with flag 0. A data block (flag 255 or any other
+	// value) can also have that length, ex: a 17 byte long BASIC program.
+	isHeader := length == 19 && d.PeekUintBits(8) == 0x00
 
 	// read header, fragment, or data block
 	switch {
