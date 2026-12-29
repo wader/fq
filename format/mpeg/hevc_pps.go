@@ -73,8 +73,7 @@ func hevcPPSDecode(d *decode.D) any {
 	}
 	ppsScalingListDataPresentFlag := d.FieldBool("pps_scaling_list_data_present_flag")
 	if ppsScalingListDataPresentFlag {
-		// TODO: scaling_list_data
-		return nil
+		d.FieldArray("scaling_list_data", hevcScalingListData)
 	}
 	d.FieldBool("lists_modification_present_flag")
 	d.FieldUintFn("log2_parallel_merge_level_minus2", uEV)

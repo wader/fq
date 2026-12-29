@@ -1,0 +1,28 @@
+$ fq -d hevc_pps -c '.scaling_list_data[] | [.scaling_list_pred_matrix_id_delta, .scaling_list_dc_coef_minus8, (.scaling_list_delta_coefs | length)]' hevc_pps_scaling_lists
+[0,null,0]
+[1,null,0]
+[null,null,16]
+[null,null,16]
+[3,null,0]
+[null,null,16]
+[null,null,64]
+[null,null,64]
+[null,null,64]
+[1,null,0]
+[null,null,64]
+[null,null,64]
+[null,-4,64]
+[1,null,0]
+[1,null,0]
+[1,null,0]
+[null,12,64]
+[0,null,0]
+[null,13,64]
+[1,null,0]
+$ fq -d hevc_pps '.lists_modification_present_flag, .log2_parallel_merge_level_minus2, .pps_extension_present_flag' hevc_pps_scaling_lists
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x2b0|                              24|              |          $|    |.lists_modification_present_flag: false
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x2b0|                              24|              |          $|    |.log2_parallel_merge_level_minus2: 0
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x2b0|                              24|              |          $|    |.pps_extension_present_flag: false
