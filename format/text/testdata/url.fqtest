@@ -51,4 +51,16 @@ null> "https://example.com/docs#section%2Fone" | from_url | ., to_url
   "scheme": "https"
 }
 "https://example.com/docs#section%2Fone"
+null> "mailto:user@example.com?subject=hello" | from_url | ., to_url
+{
+  "opaque": "user@example.com",
+  "query": {
+    "subject": "hello"
+  },
+  "rawquery": "subject=hello",
+  "scheme": "mailto"
+}
+"mailto:user@example.com?subject=hello"
+null> "data:text/plain,a%2Fb" | from_url | to_url
+"data:text/plain,a%2Fb"
 null> ^D
