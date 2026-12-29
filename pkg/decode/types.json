@@ -563,6 +563,13 @@
                     "params": "nBytes int, e encoding.Encoding",
                     "call": "d.tryText(nBytes, e)",
                     "doc": "nBytes bytes using encoding e"
+                },
+                {
+                    "name": "Null",
+                    "args": "e",
+                    "params": "e encoding.Encoding",
+                    "call": "d.tryTextNull(1, e)",
+                    "doc": "null terminated string using encoding e"
                 }
             ]
         }

@@ -13,6 +13,7 @@ import (
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
 	"github.com/wader/fq/pkg/scalar"
+	"golang.org/x/text/encoding/charmap"
 )
 
 var iccProfileGroup decode.Group
@@ -115,10 +116,10 @@ func pngDecode(d *decode.D) any {
 					1: "adam7",
 				})
 			case "tEXt":
-				d.FieldUTF8Null("keyword")
-				d.FieldUTF8("text", int(d.BitsLeft())/8)
+				d.FieldStrNull("keyword", charmap.ISO8859_1)
+				d.FieldStr("text", int(d.BitsLeft()/8), charmap.ISO8859_1)
 			case "zTXt":
-				d.FieldUTF8Null("keyword")
+				d.FieldStrNull("keyword", charmap.ISO8859_1)
 				compressionMethod := d.FieldU8("compression_method", compressionNames)
 				dataLen := d.BitsLeft()
 
@@ -129,14 +130,14 @@ func pngDecode(d *decode.D) any {
 				switch compressionMethod {
 				case compressionDeflate:
 					d.FieldFormatReaderLen("uncompressed", dataLen, zlib.NewReader, decode.FormatFn(func(d *decode.D) any {
-						d.FieldUTF8("text", int(d.BitsLeft()/8))
+						d.FieldStr("text", int(d.BitsLeft()/8), charmap.ISO8859_1)
 						return nil
 					}))
 				default:
 					d.FieldRawLen("data", dataLen)
 				}
 			case "iTXt":
-				d.FieldUTF8Null("keyword")
+				d.FieldStrNull("keyword", charmap.ISO8859_1)
 				compressed := d.FieldU8("compression_flag", scalar.UintMapSymStr{
 					0: "uncompressed",
 					1: "compressed",
@@ -160,7 +161,7 @@ func pngDecode(d *decode.D) any {
 					d.FieldRawLen("data", dataLen)
 				}
 			case "iCCP":
-				d.FieldUTF8Null("profile_name")
+				d.FieldStrNull("profile_name", charmap.ISO8859_1)
 				compressionMethod := d.FieldU8("compression_method", compressionNames)
 				dataLen := d.BitsLeft()
 

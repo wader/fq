@@ -19639,3 +19639,49 @@ func (d *D) TryFieldStr(name string, nBytes int, e encoding.Encoding, sms ...sca
 func (d *D) FieldStr(name string, nBytes int, e encoding.Encoding, sms ...scalar.StrMapper) string {
 	return d.FieldScalarStr(name, nBytes, e, sms...).Actual
 }
+
+// Reader StrNull
+
+// TryStrNull tries to read null terminated string using encoding e
+func (d *D) TryStrNull(e encoding.Encoding) (string, error) { return d.tryTextNull(1, e) }
+
+// StrNull reads null terminated string using encoding e
+func (d *D) StrNull(e encoding.Encoding) string {
+	v, err := d.tryTextNull(1, e)
+	if err != nil {
+		d.IOPanic(err, "", "StrNull")
+	}
+	return v
+}
+
+// TryFieldScalarStrNull tries to add a field and read null terminated string using encoding e
+func (d *D) TryFieldScalarStrNull(name string, e encoding.Encoding, sms ...scalar.StrMapper) (*scalar.Str, error) {
+	s, err := d.TryFieldScalarStrFn(name, func(d *D) (scalar.Str, error) {
+		v, err := d.tryTextNull(1, e)
+		return scalar.Str{Actual: v}, err
+	}, sms...)
+	if err != nil {
+		return nil, err
+	}
+	return s, err
+}
+
+// FieldScalarStrNull adds a field and reads null terminated string using encoding e
+func (d *D) FieldScalarStrNull(name string, e encoding.Encoding, sms ...scalar.StrMapper) *scalar.Str {
+	s, err := d.TryFieldScalarStrNull(name, e, sms...)
+	if err != nil {
+		d.IOPanic(err, name, "StrNull")
+	}
+	return s
+}
+
+// TryFieldStrNull tries to add a field and read null terminated string using encoding e
+func (d *D) TryFieldStrNull(name string, e encoding.Encoding, sms ...scalar.StrMapper) (string, error) {
+	s, err := d.TryFieldScalarStrNull(name, e, sms...)
+	return s.Actual, err
+}
+
+// FieldStrNull adds a field and reads null terminated string using encoding e
+func (d *D) FieldStrNull(name string, e encoding.Encoding, sms ...scalar.StrMapper) string {
+	return d.FieldScalarStrNull(name, e, sms...).Actual
+}
