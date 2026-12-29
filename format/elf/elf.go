@@ -8,7 +8,6 @@ package elf
 // TODO: dwarf
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/wader/fq/format"
@@ -538,72 +537,67 @@ var dynamicTableMap = dynamicTableEntries{
 	{r: [2]uint64{DT_LOPROC, DT_HIPROC}, dUn: dUnUnspecified, s: scalar.Uint{Sym: "proc", Description: "Processor-specific semantics"}},
 }
 
-// flagNames are the names of the flags of a value, from its lowest bit
-type flagNames []string
-
-// decode reads a value of nBits bits as one bool per flag. In little endian the lowest byte comes first.
-func (names flagNames) decode(d *decode.D, nBits int) {
-	unused := 0
-	unusedBits := 0
-	flushUnused := func() {
-		if unusedBits > 0 {
-			d.FieldU(fmt.Sprintf("unused%d", unused), unusedBits)
-			unused++
-			unusedBits = 0
-		}
-	}
-	for i := range nBits {
-		bit := nBits - 1 - i
-		if d.Endian == decode.LittleEndian {
-			bit = i/8*8 + 7 - i%8
-		}
-		if bit >= len(names) {
-			unusedBits++
-			continue
-		}
-		flushUnused()
-		d.FieldBool(names[bit])
-	}
-	flushUnused()
+var programHeaderFlags = []decode.BitField{
+	{Name: "x"},
+	{Name: "w"},
+	{Name: "r"},
 }
 
-var dynamicFlagNames = flagNames{
-	"origin",
-	"symbolic",
-	"textrel",
-	"bind_now",
-	"static_tls",
+var sectionHeaderFlags = []decode.BitField{
+	{Name: "write"},
+	{Name: "alloc"},
+	{Name: "execinstr"},
+	{Bits: 1},
+	{Name: "merge"},
+	{Name: "strings"},
+	{Name: "info_link"},
+	{Name: "link_order"},
+	{Name: "os_nonconforming"},
+	{Name: "group"},
+	{Name: "tls"},
+	{Name: "compressed"},
+	{Bits: 8},
+	{Name: "os_specific", Bits: 8},
+	{Name: "processor_specific", Bits: 4},
 }
 
-var dynamicFlags1Names = flagNames{
-	"now",
-	"global",
-	"group",
-	"nodelete",
-	"loadfltr",
-	"initfirst",
-	"noopen",
-	"origin",
-	"direct",
-	"trans",
-	"interpose",
-	"nodeflib",
-	"nodump",
-	"confalt",
-	"endfiltee",
-	"dispreldne",
-	"disprelpnd",
-	"nodirect",
-	"ignmuldef",
-	"noksyms",
-	"nohdr",
-	"edited",
-	"noreloc",
-	"symintpose",
-	"globaudit",
-	"singleton",
-	"stub",
-	"pie",
+var dynamicFlags = []decode.BitField{
+	{Name: "origin"},
+	{Name: "symbolic"},
+	{Name: "textrel"},
+	{Name: "bind_now"},
+	{Name: "static_tls"},
+}
+
+var dynamicFlags1 = []decode.BitField{
+	{Name: "now"},
+	{Name: "global"},
+	{Name: "group"},
+	{Name: "nodelete"},
+	{Name: "loadfltr"},
+	{Name: "initfirst"},
+	{Name: "noopen"},
+	{Name: "origin"},
+	{Name: "direct"},
+	{Name: "trans"},
+	{Name: "interpose"},
+	{Name: "nodeflib"},
+	{Name: "nodump"},
+	{Name: "confalt"},
+	{Name: "endfiltee"},
+	{Name: "dispreldne"},
+	{Name: "disprelpnd"},
+	{Name: "nodirect"},
+	{Name: "ignmuldef"},
+	{Name: "noksyms"},
+	{Name: "nohdr"},
+	{Name: "edited"},
+	{Name: "noreloc"},
+	{Name: "symintpose"},
+	{Name: "globaudit"},
+	{Name: "singleton"},
+	{Name: "stub"},
+	{Name: "pie"},
 }
 
 var symbolTableBindingMap = scalar.UintMapSymStr{
@@ -1003,20 +997,7 @@ func elfDecodeHeader(d *decode.D, ec *elfContext) {
 
 func elfDecodeProgramHeader(d *decode.D, ec elfContext) {
 	pFlags := func(d *decode.D) {
-		d.FieldStruct("flags", func(d *decode.D) {
-			if d.Endian == decode.LittleEndian {
-				d.FieldU5("unused0")
-				d.FieldBool("r")
-				d.FieldBool("w")
-				d.FieldBool("x")
-				d.FieldU24("unused1")
-			} else {
-				d.FieldU29("unused0")
-				d.FieldBool("r")
-				d.FieldBool("w")
-				d.FieldBool("x")
-			}
-		})
+		d.FieldStruct("flags", func(d *decode.D) { d.FieldBitFields(32, programHeaderFlags) })
 	}
 
 	var typ uint64
@@ -1115,9 +1096,9 @@ func elfDecodeDynamicTag(d *decode.D, ec elfContext, dc dynamicContext) {
 		DT_FILTER:
 		d.FieldU(name, ec.archBits, dfMapper, strTable(dc.strTab))
 	case DT_FLAGS:
-		d.FieldStruct("flags", func(d *decode.D) { dynamicFlagNames.decode(d, ec.archBits) })
+		d.FieldStruct("flags", func(d *decode.D) { d.FieldBitFields(ec.archBits, dynamicFlags) })
 	case DT_FLAGS_1:
-		d.FieldStruct("flags", func(d *decode.D) { dynamicFlags1Names.decode(d, ec.archBits) })
+		d.FieldStruct("flags", func(d *decode.D) { d.FieldBitFields(ec.archBits, dynamicFlags1) })
 	case DT_HASH,
 		DT_GNU_HASH,
 		DT_VERSYM,
@@ -1148,55 +1129,7 @@ func elfDecodeDynamicTags(d *decode.D, ec elfContext, dc dynamicContext) {
 
 func elfDecodeSectionHeader(d *decode.D, ec elfContext, sh sectionHeader) {
 	shFlags := func(d *decode.D, archBits int) {
-		d.FieldStruct("flags", func(d *decode.D) {
-			if d.Endian == decode.LittleEndian {
-				// least significant byte first, so os_specific is split in two
-				d.FieldBool("link_order")
-				d.FieldBool("info_link")
-				d.FieldBool("strings")
-				d.FieldBool("merge")
-				d.FieldU1("unused0")
-				d.FieldBool("execinstr")
-				d.FieldBool("alloc")
-				d.FieldBool("write")
-
-				d.FieldU4("unused1")
-				d.FieldBool("compressed")
-				d.FieldBool("tls")
-				d.FieldBool("group")
-				d.FieldBool("os_nonconforming")
-
-				osSpecificLow := d.FieldU4("os_specific_low")
-				d.FieldU4("unused2")
-
-				d.FieldU4("processor_specific")
-				osSpecificHigh := d.FieldU4("os_specific_high")
-				d.FieldSynUint("os_specific", osSpecificHigh<<4|osSpecificLow)
-				if archBits == 64 {
-					d.FieldU32("unused3")
-				}
-			} else {
-				// TODO: add.FieldUnused that is per decoder?
-				if archBits == 64 {
-					d.FieldU32("unused0")
-				}
-				d.FieldU4("processor_specific")
-				d.FieldU8("os_specific")
-				d.FieldU8("unused1")
-				d.FieldBool("compressed")
-				d.FieldBool("tls")
-				d.FieldBool("group")
-				d.FieldBool("os_nonconforming")
-				d.FieldBool("link_order")
-				d.FieldBool("info_link")
-				d.FieldBool("strings")
-				d.FieldBool("merge")
-				d.FieldU1("unused2")
-				d.FieldBool("execinstr")
-				d.FieldBool("alloc")
-				d.FieldBool("write")
-			}
-		})
+		d.FieldStruct("flags", func(d *decode.D) { d.FieldBitFields(archBits, sectionHeaderFlags) })
 	}
 
 	var offset int64
