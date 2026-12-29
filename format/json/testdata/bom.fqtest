@@ -1,0 +1,35 @@
+# files start with a UTF-8 byte order mark
+$ fq . bom.json
+{
+  "a": 123
+}
+$ fq . bom.jsonl
+[
+  {
+    "a": 123
+  },
+  [
+    123
+  ]
+]
+# mark is not in the value but still in the range
+$ fq 'tobytes | hd' bom.json
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x0|ef bb bf 7b 22 61 22 3a 20 31 32 33 7d 0a|     |...{"a": 123}.| |.: raw bits 0x0-0xe (14)
+$ fq -n '"\ufeff[123]" | fromjson'
+[
+  123
+]
+# only one is skipped
+$ fq -n '"\ufeff\ufeff[123]" | fromjson'
+exitcode: 5
+stderr:
+error: error at position 0xb: invalid character '\ufeff' looking for beginning of value
+$ fq -n '"\ufeff" | fromjson'
+exitcode: 5
+stderr:
+error: error at position 0x3: EOF
+$ fq -n '"\ufeff" | from_jsonl'
+exitcode: 5
+stderr:
+error: error at position 0x3: no lines found
