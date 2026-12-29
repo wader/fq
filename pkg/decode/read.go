@@ -144,6 +144,13 @@ var UTF16BOM = unicode.UTF16(unicode.LittleEndian, unicode.UseBOM)
 var UTF16BE = unicode.UTF16(unicode.BigEndian, unicode.IgnoreBOM)
 var UTF16LE = unicode.UTF16(unicode.LittleEndian, unicode.IgnoreBOM)
 
+func (d *D) SkipUTF8BOM() {
+	bom := []byte("\xef\xbb\xbf")
+	if d.TryHasBytes(bom) {
+		d.SeekRel(int64(len(bom)) * 8)
+	}
+}
+
 func (d *D) tryText(nBytes int, e encoding.Encoding) (string, error) {
 	if nBytes < 0 {
 		return "", fmt.Errorf("tryText nBytes must be >= 0 (%d)", nBytes)
