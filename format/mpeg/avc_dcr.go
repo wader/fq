@@ -136,7 +136,7 @@ func avcDcrDecode(d *decode.D) any {
 		for i := uint64(0); i < numPicParamSets; i++ {
 			d.FieldStruct("set", func(d *decode.D) {
 				paramSetLen := d.FieldU16("length")
-				_, v := d.FieldFormatLen("nal", int64(paramSetLen)*8, &avcDCRNALFormat, nil)
+				_, v := d.FieldFormatLen("nal", int64(paramSetLen)*8, &avcDCRNALFormat, format.AVC_NALU_In{AVC_SPS_Info: ao.AVC_SPS_Info})
 				switch v := v.(type) {
 				case format.AVC_NALU_Out:
 					ao.AVC_PPS_Info = v.AVC_PPS_Info

@@ -25,6 +25,7 @@ func init() {
 			DecodeFn:    avcNALUDecode,
 			DefaultInArg: format.AVC_NALU_In{
 				AVC_SPS_Info: format.AVC_SPS_Info{
+					ChromaFormatIdc:              1,
 					SeparateColourPlaneFlag:      false,
 					Log2MaxFrameNum:              4,
 					FrameMbsOnlyFlag:             true,
@@ -189,7 +190,7 @@ func avcNALUDecode(d *decode.D) any {
 			}
 			ao.AVC_SPS_Info = sps.AVC_SPS_Info
 		case avcNALPictureParameterSet:
-			v := d.Format(&avcPPSFormat, nil)
+			v := d.Format(&avcPPSFormat, format.AVC_PPS_In{AVC_SPS_Info: ai.AVC_SPS_Info})
 			pps, ok := v.(format.AVC_PPS_Out)
 			if !ok {
 				panic(fmt.Sprintf("expected AVC_PPS_Out got %#+v", v))

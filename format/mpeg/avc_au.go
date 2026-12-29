@@ -19,6 +19,7 @@ func init() {
 			DefaultInArg: format.AVC_AU_In{
 				LengthSize: 0,
 				AVC_SPS_Info: format.AVC_SPS_Info{
+					ChromaFormatIdc:              1,
 					SeparateColourPlaneFlag:      false,
 					Log2MaxFrameNum:              4,
 					FrameMbsOnlyFlag:             true,

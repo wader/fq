@@ -1,0 +1,7 @@
+# number of picture scaling lists depend on chroma_format_idc in sequence parameter set
+$ fq -d avc_dcr -c '.sequence_parameter_sets[0].nal.rbsp.seq_scaling_lists, .picture_parameter_sets[0].nal.rbsp.pic_scaling_lists | map([.present_flag, (.delta_scales | length)])' avc_dcr_scaling_lists_444
+[[true,16],[true,1],[false,0],[true,2],[true,16],[true,1],[true,64],[true,2],[true,1],[false,0],[true,64],[false,0]]
+[[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0]]
+$ fq -d avc_dcr '.picture_parameter_sets[0].nal.rbsp.second_chroma_qp_index_offset' avc_dcr_scaling_lists_444
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0xa0|         04 40                                 |   .@           |.picture_parameter_sets[0].nal.rbsp.second_chroma_qp_index_offset: 4
