@@ -1,0 +1,140 @@
+# packets from other test files truncated to 96 bytes, same as tcpdump -s 96
+# fq -n '[inputs] | [(.[0].header | tobytes | .[0:16], 96, 0, 0, 0, .[20:24]), (.[0].packets[0], .[1].packets[3], .[2].packets[5] | tobytes | .[0:8], 96, 0, 0, 0, .[12:112])] | tobytes' ../../inet/testdata/flow_missing_synack.pcap tcp-ipv4frag.pcap ipv6_http.pcap > snaplen.pcap
+$ fq dv snaplen.pcap
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: snaplen.pcap (pcap) 0x0-0x168 (360)
+      |                                               |                |  header{}: 0x0-0x18 (24)
+0x0000|d4 c3 b2 a1                                    |....            |    magic: "little_endian" (0xd4c3b2a1) (valid) 0x0-0x4 (4)
+0x0000|            02 00                              |    ..          |    version_major: 2 0x4-0x6 (2)
+0x0000|                  04 00                        |      ..        |    version_minor: 4 0x6-0x8 (2)
+0x0000|                        00 00 00 00            |        ....    |    thiszone: 0 0x8-0xc (4)
+0x0000|                                    00 00 00 00|            ....|    sigfigs: 0 0xc-0x10 (4)
+0x0010|60 00 00 00                                    |`...            |    snaplen: 96 0x10-0x14 (4)
+0x0010|            01 00 00 00                        |    ....        |    network: "ethernet" (1) (IEEE 802.3 Ethernet) 0x14-0x18 (4)
+      |                                               |                |  packets[0:3]: 0x18-0x168 (336)
+      |                                               |                |    [0]{}: packet 0x18-0x88 (112)
+0x0010|                        9f 9c 83 50            |        ...P    |      ts_sec: 1350802591 0x18-0x1c (4)
+0x0010|                                    7b 82 0b 00|            {...|      ts_usec: 754299 0x1c-0x20 (4)
+0x0020|60 00 00 00                                    |`...            |      incl_len: 96 0x20-0x24 (4)
+0x0020|            d9 00 00 00                        |    ....        |      orig_len: 217 0x24-0x28 (4)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      packet{}: (ether8023_frame) 0x28-0x88 (96)
+0x0020|                        44 6d 57 4b ed 0b      |        DmWK..  |        destination: "44:6d:57:4b:ed:0b" (0x446d574bed0b) 0x28-0x2e (6)
+0x0020|                                          00 80|              ..|        source: "00:80:48:49:11:64" (0x8048491164) 0x2e-0x34 (6)
+0x0030|48 49 11 64                                    |HI.d            |
+0x0030|            08 00                              |    ..          |        ether_type: "ipv4" (0x800) (Internet Protocol version 4) 0x34-0x36 (2)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        payload{}: (ipv4_packet) 0x36-0x88 (82)
+0x0030|                  45                           |      E         |          version: 4 (valid) 0x36-0x36.4 (0.4)
+0x0030|                  45                           |      E         |          ihl: 5 0x36.4-0x37 (0.4)
+0x0030|                     00                        |       .        |          dscp: 0 0x37-0x37.6 (0.6)
+0x0030|                     00                        |       .        |          ecn: 0 0x37.6-0x38 (0.2)
+0x0030|                        00 cb                  |        ..      |          total_length: 203 0x38-0x3a (2)
+0x0030|                              47 09            |          G.    |          identification: 18185 0x3a-0x3c (2)
+0x0030|                                    40         |            @   |          reserved: 0 0x3c-0x3c.1 (0.1)
+0x0030|                                    40         |            @   |          dont_fragment: true 0x3c.1-0x3c.2 (0.1)
+0x0030|                                    40         |            @   |          more_fragments: false 0x3c.2-0x3c.3 (0.1)
+0x0030|                                    40 00      |            @.  |          fragment_offset: 0 0x3c.3-0x3e (1.5)
+0x0030|                                          80   |              . |          ttl: 128 0x3e-0x3f (1)
+0x0030|                                             06|               .|          protocol: "tcp" (6) (Transmission control protocol) 0x3f-0x40 (1)
+0x0040|2f cc                                          |/.              |          header_checksum: 0x2fcc (valid) 0x40-0x42 (2)
+0x0040|      c0 a8 01 04                              |  ....          |          source_ip: "192.168.1.4" (0xc0a80104) 0x42-0x46 (4)
+0x0040|                  c0 a8 01 03                  |      ....      |          destination_ip: "192.168.1.3" (0xc0a80103) 0x46-0x4a (4)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|          payload{}: truncated (tcp_segment) 0x4a-0x88 (62)
+0x0040|                              08 0d            |          ..    |            source_port: 2061 0x4a-0x4c (2)
+0x0040|                                    01 bb      |            ..  |            destination_port: "https" (443) (http protocol over TLS/SSL) 0x4c-0x4e (2)
+0x0040|                                          ad 5b|              .[|            sequence_number: 2908474314 0x4e-0x52 (4)
+0x0050|cb ca                                          |..              |
+0x0050|      19 2d a0 64                              |  .-.d          |            acknowledgment_number: 422420580 0x52-0x56 (4)
+0x0050|                  50                           |      P         |            data_offset: 5 0x56-0x56.4 (0.4)
+0x0050|                  50                           |      P         |            reserved: 0 0x56.4-0x56.7 (0.3)
+0x0050|                  50                           |      P         |            ns: false 0x56.7-0x57 (0.1)
+0x0050|                     18                        |       .        |            cwr: false 0x57-0x57.1 (0.1)
+0x0050|                     18                        |       .        |            ece: false 0x57.1-0x57.2 (0.1)
+0x0050|                     18                        |       .        |            urg: false 0x57.2-0x57.3 (0.1)
+0x0050|                     18                        |       .        |            ack: true 0x57.3-0x57.4 (0.1)
+0x0050|                     18                        |       .        |            psh: true 0x57.4-0x57.5 (0.1)
+0x0050|                     18                        |       .        |            rst: false 0x57.5-0x57.6 (0.1)
+0x0050|                     18                        |       .        |            syn: false 0x57.6-0x57.7 (0.1)
+0x0050|                     18                        |       .        |            fin: false 0x57.7-0x58 (0.1)
+0x0050|                        27 b4                  |        '.      |            window_size: 10164 0x58-0x5a (2)
+0x0050|                              1a 6b            |          .k    |            checksum: 0x1a6b 0x5a-0x5c (2)
+0x0050|                                    00 00      |            ..  |            urgent_pointer: 0 0x5c-0x5e (2)
+0x0050|                                          16 03|              ..|            payload: raw bits 0x5e-0x88 (42)
+0x0060|01 00 9e 01 00 00 9a 03 01 50 83 9c fa fe c1 10|.........P......|
+*     |until 0x87.7 (42)                              |                |
+      |                                               |                |    [1]{}: packet 0x88-0xf8 (112)
+0x0080|                        3c d3 81 41            |        <..A    |      ts_sec: 1099027260 0x88-0x8c (4)
+0x0080|                                    0a 25 06 00|            .%..|      ts_usec: 402698 0x8c-0x90 (4)
+0x0090|60 00 00 00                                    |`...            |      incl_len: 96 0x90-0x94 (4)
+0x0090|            b2 01 00 00                        |    ....        |      orig_len: 434 0x94-0x98 (4)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      packet{}: (ether8023_frame) 0x98-0xf8 (96)
+0x0090|                        00 c0 f0 2d 4a a3      |        ...-J.  |        destination: "00:c0:f0:2d:4a:a3" (0xc0f02d4aa3) 0x98-0x9e (6)
+0x0090|                                          00 0a|              ..|        source: "00:0a:95:67:49:3c" (0xa9567493c) 0x9e-0xa4 (6)
+0x00a0|95 67 49 3c                                    |.gI<            |
+0x00a0|            08 00                              |    ..          |        ether_type: "ipv4" (0x800) (Internet Protocol version 4) 0xa4-0xa6 (2)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        payload{}: (ipv4_packet) 0xa6-0xf8 (82)
+0x00a0|                  45                           |      E         |          version: 4 (valid) 0xa6-0xa6.4 (0.4)
+0x00a0|                  45                           |      E         |          ihl: 5 0xa6.4-0xa7 (0.4)
+0x00a0|                     00                        |       .        |          dscp: 0 0xa7-0xa7.6 (0.6)
+0x00a0|                     00                        |       .        |          ecn: 0 0xa7.6-0xa8 (0.2)
+0x00a0|                        01 a4                  |        ..      |          total_length: 420 0xa8-0xaa (2)
+0x00a0|                              f5 db            |          ..    |          identification: 62939 0xaa-0xac (2)
+0x00a0|                                    20         |                |          reserved: 0 0xac-0xac.1 (0.1)
+0x00a0|                                    20         |                |          dont_fragment: false 0xac.1-0xac.2 (0.1)
+0x00a0|                                    20         |                |          more_fragments: true 0xac.2-0xac.3 (0.1)
+0x00a0|                                    20 00      |             .  |          fragment_offset: 0 0xac.3-0xae (1.5)
+0x00a0|                                          40   |              @ |          ttl: 64 0xae-0xaf (1)
+0x00a0|                                             06|               .|          protocol: "tcp" (6) (Transmission control protocol) 0xaf-0xb0 (1)
+0x00b0|58 24                                          |X$              |          header_checksum: 0x5824 (valid) 0xb0-0xb2 (2)
+0x00b0|      c0 a8 45 02                              |  ..E.          |          source_ip: "192.168.69.2" (0xc0a84502) 0xb2-0xb6 (4)
+0x00b0|                  c0 a8 45 01                  |      ..E.      |          destination_ip: "192.168.69.1" (0xc0a84501) 0xb6-0xba (4)
+0x00b0|                              85 0b 00 50 8f f5|          ...P..|          payload: raw bits (truncated) 0xba-0xf8 (62)
+0x00c0|a2 33 96 18 93 27 80 18 00 2e 16 ca 00 00 01 01|.3...'..........|
+*     |until 0xf7.7 (62)                              |                |
+      |                                               |                |    [2]{}: packet 0xf8-0x168 (112)
+0x00f0|                        eb 20 b6 46            |        . .F    |      ts_sec: 1186341099 0xf8-0xfc (4)
+0x00f0|                                    c5 3b 09 00|            .;..|      ts_usec: 605125 0xfc-0x100 (4)
+0x0100|60 00 00 00                                    |`...            |      incl_len: 96 0x100-0x104 (4)
+0x0100|            d3 00 00 00                        |    ....        |      orig_len: 211 0x104-0x108 (4)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|      packet{}: (ether8023_frame) 0x108-0x168 (96)
+0x0100|                        33 33 00 00 00 fb      |        33....  |        destination: "33:33:00:00:00:fb" (0x3333000000fb) 0x108-0x10e (6)
+0x0100|                                          00 d0|              ..|        source: "00:d0:09:e3:e8:de" (0xd009e3e8de) 0x10e-0x114 (6)
+0x0110|09 e3 e8 de                                    |....            |
+0x0110|            86 dd                              |    ..          |        ether_type: "ipv6" (0x86dd) (Internet Protocol Version 6) 0x114-0x116 (2)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        payload{}: (ipv6_packet) 0x116-0x168 (82)
+0x0110|                  60                           |      `         |          version: 6 (valid) 0x116-0x116.4 (0.4)
+0x0110|                  60 00                        |      `.        |          ds: 0 0x116.4-0x117.2 (0.6)
+0x0110|                     00                        |       .        |          ecn: 0 0x117.2-0x117.4 (0.2)
+0x0110|                     00 00 00                  |       ...      |          flow_label: 0 0x117.4-0x11a (2.4)
+0x0110|                              00 9d            |          ..    |          payload_length: 157 0x11a-0x11c (2)
+0x0110|                                    11         |            .   |          next_header: "udp" (17) (User datagram protocol) 0x11c-0x11d (1)
+0x0110|                                       ff      |             .  |          hop_limit: 255 0x11d-0x11e (1)
+0x0110|                                          20 01|               .|          source_address: "2001:6f8:102d:0:1033:c4c:7e57:b19e" (raw bits) 0x11e-0x12e (16)
+0x0120|06 f8 10 2d 00 00 10 33 0c 4c 7e 57 b1 9e      |...-...3.L~W..  |
+0x0120|                                          ff 02|              ..|          destination_address: "ff02::fb" (raw bits) 0x12e-0x13e (16)
+0x0130|00 00 00 00 00 00 00 00 00 00 00 00 00 fb      |..............  |
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|          payload{}: truncated (udp_datagram) 0x13e-0x168 (42)
+0x0130|                                          14 e9|              ..|            source_port: "mdns" (5353) (Multicast DNS) 0x13e-0x140 (2)
+0x0140|14 e9                                          |..              |            destination_port: "mdns" (5353) (Multicast DNS) 0x140-0x142 (2)
+0x0140|      00 9d                                    |  ..            |            length: 157 0x142-0x144 (2)
+0x0140|            24 1d                              |    $.          |            checksum: 0x241d 0x144-0x146 (2)
+0x0140|                  00 00 00 00 00 02 00 00 00 02|      ..........|            payload: raw bits (truncated) 0x146-0x168 (34)
+0x0150|00 00 01 31 01 65 01 36 01 30 01 38 01 39 01 65|...1.e.6.0.8.9.e|
+0x0160|01 63 01 37 01 64 01 39|                       |.c.7.d.9|       |
+      |                                               |                |  ipv4_reassembled[0:0]:
+      |                                               |                |  tcp_connections[0:1]: 0x168-0x168 (0)
+      |                                               |                |    [0]{}: tcp_connection 0x168-0x168 (0)
+      |                                               |                |      client{}: 0x168-0x168 (0)
+      |                                               |                |        ip: "192.168.1.4"
+      |                                               |                |        port: 2061
+      |                                               |                |        has_start: false
+      |                                               |                |        has_end: false
+      |                                               |                |        skipped_bytes: 0
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x00|16 03 01 00 9e 01 00 00 9a 03 01 50 83 9c fa fe|...........P....|        stream: raw bits 0x0-0x2a (42)
+  *   |until 0x29.7 (end) (42)                        |                |
+      |                                               |                |      server{}: 0x168-0x168 (0)
+      |                                               |                |        ip: "192.168.1.3"
+      |                                               |                |        port: "https" (443) (http protocol over TLS/SSL)
+      |                                               |                |        has_start: false
+      |                                               |                |        has_end: false
+      |                                               |                |        skipped_bytes: 0
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        stream: raw bits 0x0-0x0 (0)
