@@ -1,0 +1,4 @@
+# tables with an address that isn't in the file are skipped
+$ fq -d bytes '. as $b | ($b | pe | .optional_header.data_directories.import_table.virtual_address | tobytesrange | .start) as $p | [$b[0:$p], [255,255,255,127], $b[$p+4:]] | tobytes | pe | has("import_table"), (.sections | length)' lld_amd64.exe
+false
+5

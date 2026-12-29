@@ -1,0 +1,6 @@
+LIBRARY hello.dll
+EXPORTS
+    answer
+    answer_alias = answer
+    answer_ordinal = answer @10 NONAME
+    beep = KERNEL32.Beep
