@@ -19,6 +19,7 @@ var pcapFS embed.FS
 var pcapLinkFrameGroup decode.Group
 var pcapTCPStreamGroup decode.Group
 var pcapIPv4PacketGroup decode.Group
+var pcapIPv6PacketGroup decode.Group
 
 // writing application writes 0xa1b2c3d4 in native endian
 const (
@@ -48,6 +49,7 @@ func init() {
 				{Groups: []*decode.Group{format.Link_Frame}, Out: &pcapLinkFrameGroup},
 				{Groups: []*decode.Group{format.TCP_Stream}, Out: &pcapTCPStreamGroup},
 				{Groups: []*decode.Group{format.IPv4Packet}, Out: &pcapIPv4PacketGroup},
+				{Groups: []*decode.Group{format.IPv6Packet}, Out: &pcapIPv6PacketGroup},
 			},
 			DecodeFn: decodePcap,
 		})
@@ -134,7 +136,7 @@ func decodePcap(d *decode.D) any {
 	})
 	fd.Flush()
 
-	fieldFlows(d, fd, pcapTCPStreamGroup, pcapIPv4PacketGroup)
+	fieldFlows(d, fd, pcapTCPStreamGroup, pcapIPv4PacketGroup, pcapIPv6PacketGroup)
 
 	return nil
 }

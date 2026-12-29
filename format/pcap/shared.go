@@ -18,7 +18,7 @@ var linkToDecodeFn = map[int]func(fd *flowsdecoder.Decoder, bs []byte) error{
 }
 
 // TODO: make some of this shared if more packet capture formats are added
-func fieldFlows(d *decode.D, fd *flowsdecoder.Decoder, tcpStreamFormat decode.Group, ipv4PacketFormat decode.Group) {
+func fieldFlows(d *decode.D, fd *flowsdecoder.Decoder, tcpStreamFormat decode.Group, ipv4PacketFormat decode.Group, ipv6PacketFormat decode.Group) {
 	d.FieldArray("ipv4_reassembled", func(d *decode.D) {
 		for _, p := range fd.IPV4Reassembled {
 			br := bitio.NewBitReader(p.Datagram, -1)
@@ -29,6 +29,19 @@ func fieldFlows(d *decode.D, fd *flowsdecoder.Decoder, tcpStreamFormat decode.Gr
 				nil,
 			); dv == nil {
 				d.FieldRootBitBuf("ipv4_packet", br)
+			}
+		}
+	})
+	d.FieldArray("ipv6_reassembled", func(d *decode.D) {
+		for _, p := range fd.IPV6Reassembled {
+			br := bitio.NewBitReader(p.Datagram, -1)
+			if dv, _, _ := d.TryFieldFormatBitBuf(
+				"ipv6_packet",
+				br,
+				&ipv6PacketFormat,
+				nil,
+			); dv == nil {
+				d.FieldRootBitBuf("ipv6_packet", br)
 			}
 		}
 	})
