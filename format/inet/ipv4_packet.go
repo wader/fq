@@ -71,7 +71,7 @@ func decodeIPv4(d *decode.D) any {
 	d.FieldU1("reserved")
 	d.FieldBool("dont_fragment")
 	moreFragments := d.FieldBool("more_fragments")
-	fragmentOffset := d.FieldU13("fragment_offset")
+	fragmentOffset := d.FieldU("fragment_offset", 13)
 	d.FieldU8("ttl")
 	protocol := d.FieldU8("protocol", format.IPv4ProtocolMap)
 	checksumStart := d.Pos()

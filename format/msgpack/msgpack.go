@@ -89,8 +89,8 @@ func decodeMsgPackValue(d *decode.D) {
 				case 4:
 					d.FieldU32("seconds", scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
 				case 8:
-					d.FieldU30("nanoseconds")
-					d.FieldU34("seconds", scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
+					d.FieldU("nanoseconds", 30)
+					d.FieldU("seconds", 34, scalar.UintActualUnixTimeDescription(time.Second, time.RFC3339))
 				case 12:
 					d.FieldU32("nanoseconds")
 					d.FieldS64("seconds", scalar.SintActualUnixTimeDescription(time.Second, time.RFC3339))

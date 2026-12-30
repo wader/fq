@@ -359,7 +359,7 @@ func readInternalKey(sharedBytes []byte, unsharedSize int, d *decode.D) error {
 	if len(sharedBytes) == 0 {
 		d.FieldUTF8("user_key", keySize-typeAndSequenceNumberSize)
 		d.FieldU8("type", valueTypes, scalar.UintHex)
-		d.FieldU56("sequence_number")
+		d.FieldU("sequence_number", 56)
 		return nil
 	}
 
@@ -368,7 +368,7 @@ func readInternalKey(sharedBytes []byte, unsharedSize int, d *decode.D) error {
 		suffix := fieldUTF8ReturnBytes("user_key_suffix", unsharedSize-typeAndSequenceNumberSize, d)
 		d.FieldSynStr("user_key", stringify(sharedBytes, suffix), strInferred)
 		d.FieldU8("type", valueTypes, scalar.UintHex)
-		d.FieldU56("sequence_number")
+		d.FieldU("sequence_number", 56)
 		return nil
 	}
 
@@ -378,7 +378,7 @@ func readInternalKey(sharedBytes []byte, unsharedSize int, d *decode.D) error {
 		lastIndex := len(sharedBytes) - 1
 		d.FieldSynStr("user_key", string(sharedBytes[:lastIndex]), strInferred)
 		d.FieldSynUint("type", uint64(sharedBytes[lastIndex]), valueTypes, scalar.UintHex, uintInferred)
-		d.FieldU56("sequence_number")
+		d.FieldU("sequence_number", 56)
 		return nil
 	}
 

@@ -173,14 +173,13 @@ import (
 	{{- $t := index $.types $r.type }}
 
 	{{- range $v := $r.variants }}
-		{{- $range_start := 1 }}
-		{{- $range_stop := 2 }}
+		{{- $ranges := slice (slice 1 2) }}
 		{{- if $v.range }}
-			{{- $range_start = index $v.range 0 }}
-			{{- $range_stop = index $v.range 1 }}
+			{{- $ranges = $v.range }}
 		{{- end}}
 
-		{{- range $n := xrange $range_start $range_stop }}
+		{{- range $rg := $ranges }}
+		{{- range $n := xrange (index $rg 0) (index $rg 1) }}
 
 			// Reader {{$r.name}}{{replace $v.name "$n" $n}}
 
@@ -227,6 +226,7 @@ import (
 			func (d *D) Field{{$r.name}}{{replace $v.name "$n" $n}}(name string{{if $v.params}}, {{$v.params}}{{end}}, sms ...scalar.{{$r.type}}Mapper) {{$t.go_type}} {
 				return d.FieldScalar{{$r.name}}{{replace $v.name "$n" $n}}(name{{if $v.args}}, {{$v.args}}{{end}}, sms...).Actual
 			}
+		{{- end}}
 		{{- end}}
 	{{- end}}
 {{- end}}

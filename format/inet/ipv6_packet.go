@@ -124,7 +124,7 @@ func decodeIPv6(d *decode.D) any {
 	d.FieldU4("version", d.UintAssert(6))
 	d.FieldU6("ds")
 	d.FieldU2("ecn")
-	d.FieldU20("flow_label")
+	d.FieldU("flow_label", 20)
 	dataLength := d.FieldU16("payload_length")
 	nextHeader := d.FieldU8("next_header", nextHeaderMap)
 	d.FieldU8("hop_limit")
@@ -183,7 +183,7 @@ func decodeIPv6(d *decode.D) any {
 								}
 							})
 						case nextHeaderFragment:
-							fragmentOffset = d.FieldU13("fragment_offset")
+							fragmentOffset = d.FieldU("fragment_offset", 13)
 							d.FieldU2("reserved")
 							moreFragments = d.FieldBool("more_fragments")
 							d.FieldU32("identification")

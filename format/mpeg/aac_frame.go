@@ -93,7 +93,7 @@ func aacLTPData(d *decode.D, objectType int, windowSequence int) {
 	case format.MPEGAudioObjectTypeER_AAC_LD:
 		// TODO:
 	default:
-		d.FieldU11("ltp_lag")
+		d.FieldU("ltp_lag", 11)
 		d.FieldU3("ltp_coef")
 
 		_ = windowSequenceNumWindows[windowSequence]
