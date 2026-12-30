@@ -14,6 +14,14 @@ $ fq -cn '$ARGS' --args -- a b c
 {"named":{},"positional":["a","b","c"]}
 $ fq -cn --args -- '$ARGS' a b c
 {"named":{},"positional":["a","b","c"]}
+/args.jq:
+$ARGS
+# -f reads expr from file so --args collects all args
+$ fq -cn -f args.jq --args a b c
+{"named":{},"positional":["a","b","c"]}
+# -f reads expr from file so --jsonargs collects all args
+$ fq -cn -f args.jq --jsonargs 1 2 3
+{"named":{},"positional":[1,2,3]}
 # TODO: mix --args and --jsonargs
 $ fq -cn --jsonargs '$ARGS' '"a"' --args b --jsonargs '"c"'
 exitcode: 2
