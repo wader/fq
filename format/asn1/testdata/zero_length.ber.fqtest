@@ -1,0 +1,61 @@
+# elements with length zero inside a sequence with indefinite length
+# echo 30803000310004000c00090005000201010000 | xxd -r -p > zero_length.ber
+$ fq -d asn1_ber dv,torepr zero_length.ber
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: zero_length.ber (asn1_ber) 0x0-0x13 (19)
+0x00|30                                             |0               |  class: "universal" (0) 0x0-0x0.2 (0.2)
+0x00|30                                             |0               |  form: "constructed" (1) 0x0.2-0x0.3 (0.1)
+0x00|30                                             |0               |  tag: "sequence" (0x10) 0x0.3-0x1 (0.5)
+0x00|   80                                          | .              |  length: "indefinite" (0) 0x1-0x2 (1)
+    |                                               |                |  constructed[0:7]: 0x2-0x11 (15)
+    |                                               |                |    [0]{}: object 0x2-0x4 (2)
+0x00|      30                                       |  0             |      class: "universal" (0) 0x2-0x2.2 (0.2)
+0x00|      30                                       |  0             |      form: "constructed" (1) 0x2.2-0x2.3 (0.1)
+0x00|      30                                       |  0             |      tag: "sequence" (0x10) 0x2.3-0x3 (0.5)
+0x00|         00                                    |   .            |      length: 0 0x3-0x4 (1)
+    |                                               |                |      constructed[0:0]:
+    |                                               |                |    [1]{}: object 0x4-0x6 (2)
+0x00|            31                                 |    1           |      class: "universal" (0) 0x4-0x4.2 (0.2)
+0x00|            31                                 |    1           |      form: "constructed" (1) 0x4.2-0x4.3 (0.1)
+0x00|            31                                 |    1           |      tag: "set" (0x11) 0x4.3-0x5 (0.5)
+0x00|               00                              |     .          |      length: 0 0x5-0x6 (1)
+    |                                               |                |      constructed[0:0]:
+    |                                               |                |    [2]{}: object 0x6-0x8 (2)
+0x00|                  04                           |      .         |      class: "universal" (0) 0x6-0x6.2 (0.2)
+0x00|                  04                           |      .         |      form: "primitive" (0) 0x6.2-0x6.3 (0.1)
+0x00|                  04                           |      .         |      tag: "octet_string" (0x4) 0x6.3-0x7 (0.5)
+0x00|                     00                        |       .        |      length: 0 0x7-0x8 (1)
+    |                                               |                |      value: raw bits 0x8-0x8 (0)
+    |                                               |                |    [3]{}: object 0x8-0xa (2)
+0x00|                        0c                     |        .       |      class: "universal" (0) 0x8-0x8.2 (0.2)
+0x00|                        0c                     |        .       |      form: "primitive" (0) 0x8.2-0x8.3 (0.1)
+0x00|                        0c                     |        .       |      tag: "utf8_string" (0xc) 0x8.3-0x9 (0.5)
+0x00|                           00                  |         .      |      length: 0 0x9-0xa (1)
+    |                                               |                |      value: "" 0xa-0xa (0)
+    |                                               |                |    [4]{}: object 0xa-0xc (2)
+0x00|                              09               |          .     |      class: "universal" (0) 0xa-0xa.2 (0.2)
+0x00|                              09               |          .     |      form: "primitive" (0) 0xa.2-0xa.3 (0.1)
+0x00|                              09               |          .     |      tag: "real" (0x9) 0xa.3-0xb (0.5)
+0x00|                                 00            |           .    |      length: 0 0xb-0xc (1)
+    |                                               |                |      value: 0
+    |                                               |                |    [5]{}: object 0xc-0xe (2)
+0x00|                                    05         |            .   |      class: "universal" (0) 0xc-0xc.2 (0.2)
+0x00|                                    05         |            .   |      form: "primitive" (0) 0xc.2-0xc.3 (0.1)
+0x00|                                    05         |            .   |      tag: "null" (0x5) 0xc.3-0xd (0.5)
+0x00|                                       00      |             .  |      length: 0 0xd-0xe (1)
+    |                                               |                |      value: null
+    |                                               |                |    [6]{}: object 0xe-0x11 (3)
+0x00|                                          02   |              . |      class: "universal" (0) 0xe-0xe.2 (0.2)
+0x00|                                          02   |              . |      form: "primitive" (0) 0xe.2-0xe.3 (0.1)
+0x00|                                          02   |              . |      tag: "integer" (0x2) 0xe.3-0xf (0.5)
+0x00|                                             01|               .|      length: 1 0xf-0x10 (1)
+0x10|01                                             |.               |      value: 1 0x10-0x11 (1)
+0x10|   00 00|                                      | ..|            |  end_marker: 0 0x11-0x13 (2)
+[
+  [],
+  [],
+  "",
+  "",
+  0,
+  null,
+  1
+]

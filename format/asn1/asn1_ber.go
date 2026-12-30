@@ -125,10 +125,7 @@ var universalTypeMap = scalar.UintMapSymStr{
 	universalTypeUniversalString:  "universal_string",
 }
 
-const (
-	lengthIndefinite = 0
-	lengthEndMarker  = 0x00_00
-)
+const lengthEndMarker = 0x00_00
 
 const (
 	decimalPlusInfinity  = 0b00_00_00
@@ -137,24 +134,21 @@ const (
 	decimalMinusZero     = 0b00_00_11
 )
 
-var lengthMap = scalar.UintMapSymStr{
-	0: "indefinite",
-}
-
-func decodeLength(d *decode.D) uint64 {
+// indefinite is true for the length octet 0x80, a length of zero is definite
+func decodeLength(d *decode.D) (length uint64, indefinite bool) {
 	n := d.U8()
 	if n&0b1000_0000 != 0 {
 		n = n & 0b0111_1111
 		if n == 0 {
-			return lengthIndefinite
+			return 0, true
 		}
 		if n == 127 {
 			d.Errorf("length 127 reserved")
 		}
 		// TODO: bigint
-		return d.U(int(n) * 8)
+		return d.U(int(n) * 8), false
 	}
-	return n & 0b0111_1111
+	return n & 0b0111_1111, false
 }
 
 // TODO: bigint?
@@ -195,17 +189,21 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 		tag = d.FieldUintFn("tag", decodeTagNumber)
 	}
 
-	length := d.FieldUintFn("length", decodeLength, lengthMap)
-	var l int64
-	switch length {
-	case lengthIndefinite:
-		// null has zero length byte
-		if (class != classUniversal || tag != universalTypeNull) && form == formPrimitive {
+	var indefinite bool
+	length := d.FieldScalarUintFn("length", func(d *decode.D) scalar.Uint {
+		var n uint64
+		n, indefinite = decodeLength(d)
+		if indefinite {
+			return scalar.Uint{Actual: n, Sym: "indefinite"}
+		}
+		return scalar.Uint{Actual: n}
+	}).Actual
+	l := int64(length) * 8
+	if indefinite {
+		if form == formPrimitive {
 			d.Fatalf("primitive with indefinite length")
 		}
 		l = d.BitsLeft()
-	default:
-		l = int64(length) * 8
 	}
 
 	d.LimitedFn(l, func(d *decode.D) {
@@ -213,7 +211,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 		case form == formConstructed || tag == universalTypeSequence || tag == universalTypeSet:
 			d.FieldArray("constructed", func(d *decode.D) {
 				for !d.End() {
-					if length == lengthIndefinite && d.PeekUintBits(16) == lengthEndMarker {
+					if indefinite && d.PeekUintBits(16) == lengthEndMarker {
 						break
 					}
 
@@ -240,7 +238,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 				}
 			})
 
-			if length == lengthIndefinite {
+			if indefinite {
 				d.FieldU16("end_marker")
 			}
 			if form == formConstructed {

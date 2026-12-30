@@ -67,7 +67,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' sig-p256-der.p7m
 0x0020|                           05                  |         .      |                      class: "universal" (0) 0x29-0x29.2 (0.2)
 0x0020|                           05                  |         .      |                      form: "primitive" (0) 0x29.2-0x29.3 (0.1)
 0x0020|                           05                  |         .      |                      tag: "null" (0x5) 0x29.3-0x2a (0.5)
-0x0020|                              00               |          .     |                      length: "indefinite" (0) 0x2a-0x2b (1)
+0x0020|                              00               |          .     |                      length: 0 0x2a-0x2b (1)
       |                                               |                |                      value: null
       |                                               |                |            [2]{}: object 0x2b-0x2774 (10057)
 0x0020|                                 30            |           0    |              class: "universal" (0) 0x2b-0x2b.2 (0.2)
@@ -504,7 +504,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' sig-p256-der.p7m
 0x2920|                     05                        |       .        |                          class: "universal" (0) 0x2927-0x2927.2 (0.2)
 0x2920|                     05                        |       .        |                          form: "primitive" (0) 0x2927.2-0x2927.3 (0.1)
 0x2920|                     05                        |       .        |                          tag: "null" (0x5) 0x2927.3-0x2928 (0.5)
-0x2920|                        00                     |        .       |                          length: "indefinite" (0) 0x2928-0x2929 (1)
+0x2920|                        00                     |        .       |                          length: 0 0x2928-0x2929 (1)
       |                                               |                |                          value: null
       |                                               |                |                    [3]{}: object 0x2929-0x2a23 (250)
 0x2920|                           a0                  |         .      |                      class: "context" (2) 0x2929-0x2929.2 (0.2)
@@ -638,7 +638,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' sig-p256-der.p7m
 0x2980|      05                                       |  .             |                                          class: "universal" (0) 0x2982-0x2982.2 (0.2)
 0x2980|      05                                       |  .             |                                          form: "primitive" (0) 0x2982.2-0x2982.3 (0.1)
 0x2980|      05                                       |  .             |                                          tag: "null" (0x5) 0x2982.3-0x2983 (0.5)
-0x2980|         00                                    |   .            |                                          length: "indefinite" (0) 0x2983-0x2984 (1)
+0x2980|         00                                    |   .            |                                          length: 0 0x2983-0x2984 (1)
       |                                               |                |                                          value: null
       |                                               |                |                                    [1]{}: object 0x2984-0x2990 (12)
 0x2980|            a1                                 |    .           |                                      class: "context" (2) 0x2984-0x2984.2 (0.2)

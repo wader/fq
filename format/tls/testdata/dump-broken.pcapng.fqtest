@@ -224,7 +224,7 @@ $ fq '.[0].tcp_connections[0] | dv' dump-broken.pcapng
   0x0008|                              05               |          .     |                              class: "universal" (0) 0x8a-0x8a.2 (0.2)
   0x0008|                              05               |          .     |                              form: "primitive" (0) 0x8a.2-0x8a.3 (0.1)
   0x0008|                              05               |          .     |                              tag: "null" (0x5) 0x8a.3-0x8b (0.5)
-  0x0008|                                 00            |           .    |                              length: "indefinite" (0) 0x8b-0x8c (1)
+  0x0008|                                 00            |           .    |                              length: 0 0x8b-0x8c (1)
         |                                               |                |                              value: null
         |                                               |                |                        [3]{}: object 0x8c-0xb1 (37)
   0x0008|                                    30         |            0   |                          class: "universal" (0) 0x8c-0x8c.2 (0.2)
@@ -348,7 +348,7 @@ $ fq '.[0].tcp_connections[0] | dv' dump-broken.pcapng
   0x0010|                     05                        |       .        |                                  class: "universal" (0) 0x107-0x107.2 (0.2)
   0x0010|                     05                        |       .        |                                  form: "primitive" (0) 0x107.2-0x107.3 (0.1)
   0x0010|                     05                        |       .        |                                  tag: "null" (0x5) 0x107.3-0x108 (0.5)
-  0x0010|                        00                     |        .       |                                  length: "indefinite" (0) 0x108-0x109 (1)
+  0x0010|                        00                     |        .       |                                  length: 0 0x108-0x109 (1)
         |                                               |                |                                  value: null
         |                                               |                |                            [1]{}: object 0x109-0x21c (275)
   0x0010|                           03                  |         .      |                              class: "universal" (0) 0x109-0x109.2 (0.2)
@@ -465,7 +465,7 @@ $ fq '.[0].tcp_connections[0] | dv' dump-broken.pcapng
   0x0027|                                 05            |           .    |                          class: "universal" (0) 0x27b-0x27b.2 (0.2)
   0x0027|                                 05            |           .    |                          form: "primitive" (0) 0x27b.2-0x27b.3 (0.1)
   0x0027|                                 05            |           .    |                          tag: "null" (0x5) 0x27b.3-0x27c (0.5)
-  0x0027|                                    00         |            .   |                          length: "indefinite" (0) 0x27c-0x27d (1)
+  0x0027|                                    00         |            .   |                          length: 0 0x27c-0x27d (1)
         |                                               |                |                          value: null
         |                                               |                |                    [2]{}: object 0x27d-0x382 (261)
   0x0027|                                       03      |             .  |                      class: "universal" (0) 0x27d-0x27d.2 (0.2)
