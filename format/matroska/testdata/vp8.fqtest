@@ -360,13 +360,13 @@ $ fq -d matroska dv vp8.mkv
       |                                               |                |                  reconstruction: "Bicubic"
       |                                               |                |                  loop: "Normal"
 0x0230|   9d 01 2a                                    | ..*            |                start_code: 0x9d012a (valid) 0x231-0x234 (3)
-0x0230|            40                                 |    @           |                width0: 64 0x234-0x235 (1)
+0x0230|            40                                 |    @           |                width_part0: 64 0x234-0x235 (1)
 0x0230|               01                              |     .          |                horizontal_scale: 0 0x235-0x235.2 (0.2)
-0x0230|               01                              |     .          |                width1: 1 0x235.2-0x236 (0.6)
+0x0230|               01                              |     .          |                width_part1: 1 0x235.2-0x236 (0.6)
       |                                               |                |                width: 320
-0x0230|                  f0                           |      .         |                height0: 240 0x236-0x237 (1)
+0x0230|                  f0                           |      .         |                height_part0: 240 0x236-0x237 (1)
 0x0230|                     00                        |       .        |                vertical_scale: 0 0x237-0x237.2 (0.2)
-0x0230|                     00                        |       .        |                height1: 0 0x237.2-0x238 (0.6)
+0x0230|                     00                        |       .        |                height_part1: 0 0x237.2-0x238 (0.6)
       |                                               |                |                height: 240
 0x0230|                        00 07 08 85 85 88 85 84|        ........|                data: raw bits 0x238-0x1470 (4664)
 0x0240|88 02 02 1b e4 4f a5 86 bf 08 fc 18 e9 e4 7f 7c|.....O.........||

@@ -63,12 +63,6 @@ func init() {
 		})
 }
 
-func vp9DecodeFrameSyncCode(d *decode.D) {
-	d.FieldU8("frame_sync_byte_0")
-	d.FieldU8("frame_sync_byte_1")
-	d.FieldU8("frame_sync_byte_2")
-}
-
 func vp9DecodeColorConfig(d *decode.D, profile int) {
 	bitDepth := 8
 	if profile >= 2 {
@@ -102,11 +96,6 @@ func vp9DecodeColorConfig(d *decode.D, profile int) {
 	}
 }
 
-func vp9DecodeFrameSize(d *decode.D) {
-	d.FieldUintFn("frame_width", func(d *decode.D) uint64 { return d.U16() + 1 })
-	d.FieldUintFn("frame_height", func(d *decode.D) uint64 { return d.U16() + 1 })
-}
-
 func vp9Decode(d *decode.D) any {
 
 	// TODO: header_size at end? even for show_existing_frame?
@@ -131,9 +120,12 @@ func vp9Decode(d *decode.D) any {
 
 	if !frameType {
 		// is key frame
-		vp9DecodeFrameSyncCode(d)
+		d.FieldU8("frame_sync_byte_0")
+		d.FieldU8("frame_sync_byte_1")
+		d.FieldU8("frame_sync_byte_2")
 		vp9DecodeColorConfig(d, profile)
-		vp9DecodeFrameSize(d)
+		d.FieldU16("frame_width", scalar.UintActualAdd(1))
+		d.FieldU16("frame_height", scalar.UintActualAdd(1))
 	}
 
 	d.FieldRawLen("data", d.BitsLeft())

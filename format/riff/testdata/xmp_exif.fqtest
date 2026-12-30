@@ -32,13 +32,13 @@ $ fq -d webp dv xmp_exif.webp
      |                                               |                |        reconstruction: "Bicubic"
      |                                               |                |        loop: "Normal"
 0x020|                           9d 01 2a            |         ..*    |      start_code: 0x9d012a (valid) 0x29-0x2c (3)
-0x020|                                    04         |            .   |      width0: 4 0x2c-0x2d (1)
+0x020|                                    04         |            .   |      width_part0: 4 0x2c-0x2d (1)
 0x020|                                       00      |             .  |      horizontal_scale: 0 0x2d-0x2d.2 (0.2)
-0x020|                                       00      |             .  |      width1: 0 0x2d.2-0x2e (0.6)
+0x020|                                       00      |             .  |      width_part1: 0 0x2d.2-0x2e (0.6)
      |                                               |                |      width: 4
-0x020|                                          04   |              . |      height0: 4 0x2e-0x2f (1)
+0x020|                                          04   |              . |      height_part0: 4 0x2e-0x2f (1)
 0x020|                                             00|               .|      vertical_scale: 0 0x2f-0x2f.2 (0.2)
-0x020|                                             00|               .|      height1: 0 0x2f.2-0x30 (0.6)
+0x020|                                             00|               .|      height_part1: 0 0x2f.2-0x30 (0.6)
      |                                               |                |      height: 4
 0x030|02 00 34 25 a4 00 03 70 00 fe fb fd 50 00      |..4%...p....P.  |      data: raw bits 0x30-0x3e (14)
      |                                               |                |    [2]{}: chunk 0x3e-0x102 (196)
