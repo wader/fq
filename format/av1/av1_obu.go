@@ -223,7 +223,7 @@ func obuDecode(d *decode.D) any {
 				d.FieldArray("operating_points", func(d *decode.D) {
 					for i := uint64(0); i <= operatingPointsCntMinus1; i++ {
 						d.FieldStruct("operating_point", func(d *decode.D) {
-							d.FieldU12("operating_point_idc")
+							d.FieldU("operating_point_idc", 12)
 							seqLevelIdx := d.FieldU5("seq_level_idx")
 
 							if seqLevelIdx > 7 {

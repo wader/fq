@@ -78,14 +78,14 @@ func pesPacketDecode(d *decode.D) any {
 
 	switch {
 	case startCode == sequenceHeader:
-		d.FieldU12("horizontal_size")
-		d.FieldU12("vertical_size")
+		d.FieldU("horizontal_size", 12)
+		d.FieldU("vertical_size", 12)
 		d.FieldU4("aspect_ratio")
 		d.FieldU4("frame_rate_code")
 		// TODO: bit rate * 400, rounded upwards. Use 0x3FFFF for variable bit rate
-		d.FieldU18("bit_rate")
+		d.FieldU("bit_rate", 18)
 		d.FieldU1("marker_bit")
-		d.FieldU10("vbv_buf_size")
+		d.FieldU("vbv_buf_size", 10)
 		d.FieldU1("constrained_parameters_flag")
 		loadIntraQuantizerMatrix := d.FieldBool("load_intra_quantizer_matrix")
 		if loadIntraQuantizerMatrix {
@@ -106,17 +106,17 @@ func pesPacketDecode(d *decode.D) any {
 		}
 		scr0 := d.FieldU3("system_clock0")
 		d.FieldU1("marker_bits1")
-		scr1 := d.FieldU15("system_clock1")
+		scr1 := d.FieldU("system_clock1", 15)
 		d.FieldU1("marker_bits2")
-		scr2 := d.FieldU15("system_clock2")
+		scr2 := d.FieldU("system_clock2", 15)
 		d.FieldU1("marker_bits3")
 		if isMPEG2 {
-			d.FieldU9("scr_ext")
+			d.FieldU("scr_ext", 9)
 		}
 		d.FieldU1("marker_bits4")
 		scr := scr0<<30 | scr1<<15 | scr2
 		d.FieldSynUint("scr", scr)
-		d.FieldU22("mux_rate")
+		d.FieldU("mux_rate", 22)
 		d.FieldU1("marker_bits5")
 		if isMPEG2 {
 			d.FieldU1("marker_bits6")
@@ -129,7 +129,7 @@ func pesPacketDecode(d *decode.D) any {
 	case startCode == systemHeader:
 		d.FieldU16("length")
 		d.FieldU1("skip0")
-		d.FieldU22("rate_bound")
+		d.FieldU("rate_bound", 22)
 		d.FieldU1("skip1")
 		d.FieldU6("audio_bound")
 		d.FieldU1("fixed_flag")
@@ -146,7 +146,7 @@ func pesPacketDecode(d *decode.D) any {
 					d.FieldU8("stream_id")
 					d.FieldU2("skip0")
 					d.FieldU1("pstd_buffer_bound_scale")
-					d.FieldU13("pstd_buffer_size_bound")
+					d.FieldU("pstd_buffer_size_bound", 13)
 				})
 			}
 		})

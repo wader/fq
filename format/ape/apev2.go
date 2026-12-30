@@ -51,7 +51,7 @@ func apev2Decode(d *decode.D) any {
 				d.FieldStruct("item_flags", func(d *decode.D) {
 					d.FieldU6("unused0")
 					binaryItem = d.FieldBool("binary")
-					d.FieldU25("unused1")
+					d.FieldU("unused1", 25)
 				})
 				keyLen := d.PeekFindByte(0, -1)
 				d.FieldUTF8("key", int(keyLen))

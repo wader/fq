@@ -5544,6 +5544,7 @@ $ fq -d pcapng dv many_interfaces.pcapng
 0x051b0|      00 00                                    |  ..            |            length: 0 0x51b2-0x51b4 (2)
 0x051b0|            6c 00 00 00|                       |    l...|       |        footer_length: 108 0x51b4-0x51b8 (4)
        |                                               |                |    ipv4_reassembled[0:0]:
+       |                                               |                |    ipv6_reassembled[0:0]:
        |                                               |                |    tcp_connections[0:2]: 0x51b8-0x51b8 (0)
        |                                               |                |      [0]{}: tcp_connection 0x51b8-0x51b8 (0)
        |                                               |                |        client{}: 0x51b8-0x51b8 (0)

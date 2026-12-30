@@ -286,7 +286,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_ECDHE_RSA_WITH_3DES_ED
   0x000007|                  05                           |      .         |                              class: "universal" (0) 0x76-0x76.2 (0.2)
   0x000007|                  05                           |      .         |                              form: "primitive" (0) 0x76.2-0x76.3 (0.1)
   0x000007|                  05                           |      .         |                              tag: "null" (0x5) 0x76.3-0x77 (0.5)
-  0x000007|                     00                        |       .        |                              length: "indefinite" (0) 0x77-0x78 (1)
+  0x000007|                     00                        |       .        |                              length: 0 0x77-0x78 (1)
           |                                               |                |                              value: null
           |                                               |                |                        [2]{}: object 0x78-0x99 (33)
   0x000007|                        30                     |        0       |                          class: "universal" (0) 0x78-0x78.2 (0.2)
@@ -407,7 +407,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_ECDHE_RSA_WITH_3DES_ED
   0x00000e|                              05               |          .     |                                  class: "universal" (0) 0xea-0xea.2 (0.2)
   0x00000e|                              05               |          .     |                                  form: "primitive" (0) 0xea.2-0xea.3 (0.1)
   0x00000e|                              05               |          .     |                                  tag: "null" (0x5) 0xea.3-0xeb (0.5)
-  0x00000e|                                 00            |           .    |                                  length: "indefinite" (0) 0xeb-0xec (1)
+  0x00000e|                                 00            |           .    |                                  length: 0 0xeb-0xec (1)
           |                                               |                |                                  value: null
           |                                               |                |                            [1]{}: object 0xec-0x17c (144)
   0x00000e|                                    03         |            .   |                              class: "universal" (0) 0xec-0xec.2 (0.2)
@@ -440,7 +440,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_ECDHE_RSA_WITH_3DES_ED
   0x000018|                           05                  |         .      |                          class: "universal" (0) 0x189-0x189.2 (0.2)
   0x000018|                           05                  |         .      |                          form: "primitive" (0) 0x189.2-0x189.3 (0.1)
   0x000018|                           05                  |         .      |                          tag: "null" (0x5) 0x189.3-0x18a (0.5)
-  0x000018|                              00               |          .     |                          length: "indefinite" (0) 0x18a-0x18b (1)
+  0x000018|                              00               |          .     |                          length: 0 0x18a-0x18b (1)
           |                                               |                |                          value: null
           |                                               |                |                    [2]{}: object 0x18b-0x20f (132)
   0x000018|                                 03            |           .    |                      class: "universal" (0) 0x18b-0x18b.2 (0.2)

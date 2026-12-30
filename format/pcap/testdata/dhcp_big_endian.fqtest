@@ -197,4 +197,5 @@ $ fq -d pcapng dv dhcp_big_endian.pcapng
      |                                               |                |        options[0:0]:
 0x5f0|                        00 00 01 78|           |        ...x|   |        footer_length: 376 0x5f8-0x5fc (4)
      |                                               |                |    ipv4_reassembled[0:0]:
+     |                                               |                |    ipv6_reassembled[0:0]:
      |                                               |                |    tcp_connections[0:0]:

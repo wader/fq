@@ -164,7 +164,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_RC4_128_MD5.p
   0x000008|               05                              |     .          |                              class: "universal" (0) 0x85-0x85.2 (0.2)
   0x000008|               05                              |     .          |                              form: "primitive" (0) 0x85.2-0x85.3 (0.1)
   0x000008|               05                              |     .          |                              tag: "null" (0x5) 0x85.3-0x86 (0.5)
-  0x000008|                  00                           |      .         |                              length: "indefinite" (0) 0x86-0x87 (1)
+  0x000008|                  00                           |      .         |                              length: 0 0x86-0x87 (1)
           |                                               |                |                              value: null
           |                                               |                |                        [2]{}: object 0x87-0xa8 (33)
   0x000008|                     30                        |       0        |                          class: "universal" (0) 0x87-0x87.2 (0.2)
@@ -285,7 +285,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_RC4_128_MD5.p
   0x00000f|                           05                  |         .      |                                  class: "universal" (0) 0xf9-0xf9.2 (0.2)
   0x00000f|                           05                  |         .      |                                  form: "primitive" (0) 0xf9.2-0xf9.3 (0.1)
   0x00000f|                           05                  |         .      |                                  tag: "null" (0x5) 0xf9.3-0xfa (0.5)
-  0x00000f|                              00               |          .     |                                  length: "indefinite" (0) 0xfa-0xfb (1)
+  0x00000f|                              00               |          .     |                                  length: 0 0xfa-0xfb (1)
           |                                               |                |                                  value: null
           |                                               |                |                            [1]{}: object 0xfb-0x18b (144)
   0x00000f|                                 03            |           .    |                              class: "universal" (0) 0xfb-0xfb.2 (0.2)
@@ -319,7 +319,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_RC4_128_MD5.p
   0x000019|                        05                     |        .       |                          class: "universal" (0) 0x198-0x198.2 (0.2)
   0x000019|                        05                     |        .       |                          form: "primitive" (0) 0x198.2-0x198.3 (0.1)
   0x000019|                        05                     |        .       |                          tag: "null" (0x5) 0x198.3-0x199 (0.5)
-  0x000019|                           00                  |         .      |                          length: "indefinite" (0) 0x199-0x19a (1)
+  0x000019|                           00                  |         .      |                          length: 0 0x199-0x19a (1)
           |                                               |                |                          value: null
           |                                               |                |                    [2]{}: object 0x19a-0x21e (132)
   0x000019|                              03               |          .     |                      class: "universal" (0) 0x19a-0x19a.2 (0.2)

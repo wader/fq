@@ -1,0 +1,22 @@
+# B-frames stored after the keyframe that starts a new cluster have negative timestamps relative to the cluster
+# ffmpeg -f lavfi -i testsrc=size=16x16:rate=10 -c:v mpeg2video -g 4 -bf 2 -f matroska -cluster_time_limit 400 -t 700ms -fflags +bitexact -flags:v +bitexact negative_block_timestamp.mkv
+$ fq -c -d matroska '.elements[1].elements[] | select(.id == "cluster") | [grep_by(.id == "timestamp").value, grep_by(.id == "simple_block").timestamp] | tovalue' negative_block_timestamp.mkv
+[0,0,300,100,200]
+[600,0,-200,-100]
+$ fq -o decode_samples=false -d matroska '.elements[1].elements[6].elements[3] | dv' negative_block_timestamp.mkv
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.elements[1].elements[6].elements[3]{}: element 0x62c-0x65c (48)
+0x620|                                    a3         |            .   |  id: "simple_block" (0xa3) (Similar to Block ) but without all the extra information) 0x62c-0x62d (1)
+     |                                               |                |  type: "binary"
+0x620|                                       ae      |             .  |  size: 46 0x62d-0x62e (1)
+0x620|                                          81   |              . |  track_number: 1 0x62e-0x62f (1)
+0x620|                                             ff|               .|  timestamp: -200 0x62f-0x631 (2)
+0x630|38                                             |8               |
+     |                                               |                |  flags{}: 0x631-0x632 (1)
+0x630|   00                                          | .              |    key_frame: false 0x631-0x631.1 (0.1)
+0x630|   00                                          | .              |    reserved: 0 0x631.1-0x631.4 (0.3)
+0x630|   00                                          | .              |    invisible: false 0x631.4-0x631.5 (0.1)
+0x630|   00                                          | .              |    lacing: "none" (0) 0x631.5-0x631.7 (0.2)
+0x630|   00                                          | .              |    discardable: false 0x631.7-0x632 (0.1)
+0x630|      00 00 01 00 00 1f ff fb b8 00 00 01 b5 81|  ..............|  packet: raw bits 0x632-0x65c (42)
+0x640|11 13 41 80 00 00 01 01 1b f8 db a9 cd 63 85 9a|..A..........c..|
+0x650|07 26 5b 0b 3c 51 80 c2 00 30 e7 80            |.&[.<Q...0..    |

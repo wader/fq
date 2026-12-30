@@ -172,6 +172,8 @@ func jpegDecode(d *decode.D) any {
 	}
 
 	var extendedXMP []byte
+	iccProfileChunks := map[uint64][]byte{}
+	iccProfileNumChunks := uint64(0)
 	soiMarkerFound := false
 	eoiMarkerFound := false
 
@@ -336,10 +338,15 @@ func jpegDecode(d *decode.D) any {
 								})
 							case markerCode == APP2 && d.TryHasBytes(app2ICCProfile):
 								d.FieldUTF8("icc_profile_prefix", len(app2ICCProfile))
-								// TODO: support multimarker?
-								d.FieldU8("cur_marker")
-								d.FieldU8("num_markers")
-								d.FieldFormatLen("icc_profile", d.BitsLeft(), &iccProfileFormat, nil)
+								curMarker := d.FieldU8("cur_marker")
+								numMarkers := d.FieldU8("num_markers")
+								if numMarkers > 1 {
+									// profile is split over several markers, decoded below when all chunks have been read
+									iccProfileChunks[curMarker] = d.ReadAllBits(d.FieldRawLen("data", d.BitsLeft()))
+									iccProfileNumChunks = numMarkers
+								} else {
+									d.FieldFormatLen("icc_profile", d.BitsLeft(), &iccProfileFormat, nil)
+								}
 							case markerCode == APP13 && d.TryHasBytes(app13PhotoshopPrefix):
 								d.FieldUTF8("identifier", len(app13PhotoshopPrefix))
 								signature := d.FieldUTF8("signature", 4)
@@ -367,6 +374,17 @@ func jpegDecode(d *decode.D) any {
 
 	if extendedXMP != nil {
 		d.FieldRootBitBuf("extended_xmp", bitio.NewBitReader(extendedXMP, -1))
+	}
+	if iccProfileNumChunks > 0 && uint64(len(iccProfileChunks)) == iccProfileNumChunks {
+		var iccProfile []byte
+		// cur_marker starts at 1
+		for i := uint64(1); i <= iccProfileNumChunks; i++ {
+			iccProfile = append(iccProfile, iccProfileChunks[i]...)
+		}
+		br := bitio.NewBitReader(iccProfile, -1)
+		if dv, _, _ := d.TryFieldFormatBitBuf("icc_profile", br, &iccProfileFormat, nil); dv == nil {
+			d.FieldRootBitBuf("icc_profile", br)
+		}
 	}
 
 	return nil

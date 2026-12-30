@@ -118,7 +118,7 @@ func frameDecode(d *decode.D) any {
 
 	d.FieldStruct("header", func(d *decode.D) {
 		// <14> 11111111111110
-		d.FieldU14("sync", d.UintAssert(0b11111111111110), scalar.UintBin)
+		d.FieldU("sync", 14, d.UintAssert(0b11111111111110), scalar.UintBin)
 
 		// <1> Reserved
 		// 0 : mandatory value

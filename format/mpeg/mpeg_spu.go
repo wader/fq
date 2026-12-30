@@ -156,10 +156,10 @@ func spuDecode(d *decode.D) any {
 								d.FieldU4("a2")
 								d.FieldU4("a3")
 							case SET_DAREA:
-								startX := d.FieldU12("start_x")
-								endX := d.FieldU12("end_x")
-								startY := d.FieldU12("start_y")
-								endY := d.FieldU12("end_y")
+								startX := d.FieldU("start_x", 12)
+								endX := d.FieldU("end_x", 12)
+								startY := d.FieldU("start_y", 12)
+								endY := d.FieldU("end_y", 12)
 								width = endX - startX + 1
 								height = endY - startY + 1
 							case SET_DSPXA:

@@ -72,12 +72,12 @@ func mp3FrameTagXingDecode(d *decode.D) any {
 		d.FieldU16("audiophile_replay_gain")
 		d.FieldU4("lame_flags")
 		d.FieldU4("lame_ath_type")
-		d.FieldU8("abr_vbr")          // TODO:
-		d.FieldU12("encoder_delay")   // TODO:
-		d.FieldU12("encoder_padding") // TODO:
-		d.FieldU8("misc")             // TODO:
-		d.FieldU8("mp3_gain")         // TODO:
-		d.FieldU16("preset")          // TODO:
+		d.FieldU8("abr_vbr")            // TODO:
+		d.FieldU("encoder_delay", 12)   // TODO:
+		d.FieldU("encoder_padding", 12) // TODO:
+		d.FieldU8("misc")               // TODO:
+		d.FieldU8("mp3_gain")           // TODO:
+		d.FieldU16("preset")            // TODO:
 		d.FieldU32("length")
 		d.FieldU16("music_crc") // TODO:
 		d.FieldU16("tag_crc")   // TODO:

@@ -89,6 +89,9 @@ func init() {
 		if u.Scheme != "" {
 			m["scheme"] = u.Scheme
 		}
+		if u.Opaque != "" {
+			m["opaque"] = u.Opaque
+		}
 		if u.User != nil {
 			um := map[string]any{
 				"username": u.User.Username(),
@@ -129,6 +132,7 @@ func init() {
 		str := func(v any) string { s, _ := gojqx.Cast[string](v); return s }
 		u := url.URL{
 			Scheme:      str(c["scheme"]),
+			Opaque:      str(c["opaque"]),
 			Host:        str(c["host"]),
 			Path:        str(c["path"]),
 			RawPath:     str(c["rawpath"]),

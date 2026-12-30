@@ -3537,6 +3537,7 @@ $ fq -d pcap dv ipv6_http.pcap
 0x023c0|               00 00|                          |     ..|        |            urgent_pointer: 0 0x23c5-0x23c7 (2)
        |                                               |                |            payload: raw bits 0x23c7-0x23c7 (0)
        |                                               |                |  ipv4_reassembled[0:0]:
+       |                                               |                |  ipv6_reassembled[0:0]:
        |                                               |                |  tcp_connections[0:1]: 0x23c7-0x23c7 (0)
        |                                               |                |    [0]{}: tcp_connection 0x23c7-0x23c7 (0)
        |                                               |                |      client{}: 0x23c7-0x23c7 (0)
