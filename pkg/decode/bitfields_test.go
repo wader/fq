@@ -127,10 +127,19 @@ func TestFieldBitFieldsRandom(t *testing.T) {
 			if c.Range.Start != pos {
 				t.Fatalf("%v %v: %s at %d, expected %d", endian, fields, c.Name, c.Range.Start, pos)
 			}
-			pos += c.Range.Len
 			if !strings.HasPrefix(c.Name, "f") || strings.Contains(c.Name, "_part") {
+				// unused bits and the parts of a split field are the bits at their position
+				var bits uint64
+				for i := pos; i < pos+c.Range.Len; i++ {
+					bits = bits<<1 | uint64(b[i/8]>>(7-i%8)&1)
+				}
+				if actual := toScalar(t, c).ScalarActual(); actual != bits {
+					t.Fatalf("%v %v: %s expected %v got %v", endian, fields, c.Name, bits, actual)
+				}
+				pos += c.Range.Len
 				continue
 			}
+			pos += c.Range.Len
 			if actual := toScalar(t, c).ScalarActual(); !reflect.DeepEqual(actual, values[c.Name]) {
 				t.Fatalf("%v %v: %s expected %v got %v", endian, fields, c.Name, values[c.Name], actual)
 			}
