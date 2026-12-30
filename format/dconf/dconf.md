@@ -5,8 +5,7 @@ with `dconf compile`, ex in `/etc/dconf/db`.
 
 Each hash item has a synthetic `path` field with the full key, resolved by following
 `parent` items. `hash_value` is validated against the hash of `path`. GVariant values
-are fully decoded including alignment padding and framing offsets. Zero padding
-between 4 or 8 byte aligned chunks in the file shows up as `gap` fields.
+are fully decoded including alignment padding and framing offsets.
 
 ### Convert database to JSON object with full key paths and values
 

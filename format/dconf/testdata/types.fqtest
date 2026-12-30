@@ -72,6 +72,7 @@ $ fq dv types.db
 0x0e0|1c 05 00 00                                    |....            |          end: 1308 0xe0-0xe4 (4)
      |                                               |                |        path: ".locks"
 0x4d0|            2e 6c 6f 63 6b 73                  |    .locks      |        key: ".locks" 0x4d4-0x4da (6)
+0x4d0|                              00 00            |          ..    |        key_padding: raw bits (all zero) 0x4da-0x4dc (2)
      |                                               |                |        table{}: 0x4dc-0x563 (135)
      |                                               |                |          header{}: 0x4dc-0x4e4 (8)
 0x4d0|                                    00 00 00 28|            ...(|            bloom_header: 0x28000000 0x4dc-0x4e0 (4)
@@ -97,6 +98,7 @@ $ fq dv types.db
 0x510|                                    2f 6f 72 67|            /org|              key: "/org/example/container/" 0x51c-0x533 (23)
 0x520|2f 65 78 61 6d 70 6c 65 2f 63 6f 6e 74 61 69 6e|/example/contain|
 0x530|65 72 2f                                       |er/             |
+0x530|         00 00 00 00 00                        |   .....        |              key_padding: raw bits (all zero) 0x533-0x538 (5)
      |                                               |                |              value{}: 0x538-0x53b (3)
 0x530|                        00                     |        .       |                value: "" 0x538-0x539 (1)
 0x530|                           00                  |         .      |                separator: 0 (valid) 0x539-0x53a (1)
@@ -115,6 +117,7 @@ $ fq dv types.db
 0x530|                                 2f 6f 72 67 2f|           /org/|              key: "/org/example/basic/boolean-true" 0x53b-0x55a (31)
 0x540|65 78 61 6d 70 6c 65 2f 62 61 73 69 63 2f 62 6f|example/basic/bo|
 0x550|6f 6c 65 61 6e 2d 74 72 75 65                  |olean-true      |
+0x550|                              00 00 00 00 00 00|          ......|              key_padding: raw bits (all zero) 0x55a-0x560 (6)
      |                                               |                |              value{}: 0x560-0x563 (3)
 0x560|00                                             |.               |                value: "" 0x560-0x561 (1)
 0x560|   00                                          | .              |                separator: 0 (valid) 0x561-0x562 (1)
@@ -131,6 +134,7 @@ $ fq dv types.db
 0x0f0|                        73 05 00 00            |        s...    |          end: 1395 0xf8-0xfc (4)
      |                                               |                |        path: "/org/example/basic/string-empty"
 0x560|         73 74 72 69 6e 67 2d 65 6d 70 74 79   |   string-empty |        key: "string-empty" 0x563-0x56f (12)
+0x560|                                             00|               .|        key_padding: raw bits (all zero) 0x56f-0x570 (1)
      |                                               |                |        value{}: 0x570-0x573 (3)
 0x570|00                                             |.               |          value: "" 0x570-0x571 (1)
 0x570|   00                                          | .              |          separator: 0 (valid) 0x571-0x572 (1)
@@ -163,6 +167,7 @@ $ fq dv types.db
 0x120|                        94 05 00 00            |        ....    |          end: 1428 0x128-0x12c (4)
      |                                               |                |        path: "/org/example/basic/uint16"
 0x580|         75 69 6e 74 31 36                     |   uint16       |        key: "uint16" 0x583-0x589 (6)
+0x580|                           00 00 00 00 00 00 00|         .......|        key_padding: raw bits (all zero) 0x589-0x590 (7)
      |                                               |                |        value{}: 0x590-0x594 (4)
 0x590|ff ff                                          |..              |          value: 65535 0x590-0x592 (2)
 0x590|      00                                       |  .             |          separator: 0 (valid) 0x592-0x593 (1)
@@ -179,6 +184,7 @@ $ fq dv types.db
 0x140|a0 05 00 00                                    |....            |          end: 1440 0x140-0x144 (4)
      |                                               |                |        path: "/org/example/deep/nested/"
 0x590|            6e 65 73 74 65 64 2f               |    nested/     |        key: "nested/" 0x594-0x59b (7)
+0x590|                                 00            |           .    |        key_padding: raw bits (all zero) 0x59b-0x59c (1)
      |                                               |                |        children[0:1]: 0x59c-0x5a0 (4)
 0x590|                                    1e 00 00 00|            ....|          [0]: "/org/example/deep/nested/path/" (30) child (valid) 0x59c-0x5a0 (4)
      |                                               |                |      [5]{}: item 0x144-0x5ac (1128)
@@ -193,6 +199,7 @@ $ fq dv types.db
 0x150|                        ac 05 00 00            |        ....    |          end: 1452 0x158-0x15c (4)
      |                                               |                |        path: "/org/example/basic/int16"
 0x5a0|69 6e 74 31 36                                 |int16           |        key: "int16" 0x5a0-0x5a5 (5)
+0x5a0|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x5a5-0x5a8 (3)
      |                                               |                |        value{}: 0x5a8-0x5ac (4)
 0x5a0|                        00 80                  |        ..      |          value: -32768 0x5a8-0x5aa (2)
 0x5a0|                              00               |          .     |          separator: 0 (valid) 0x5aa-0x5ab (1)
@@ -210,6 +217,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/array-int32"
 0x5a0|                                    61 72 72 61|            arra|        key: "array-int32" 0x5ac-0x5b7 (11)
 0x5b0|79 2d 69 6e 74 33 32                           |y-int32         |
+0x5b0|                     00                        |       .        |        key_padding: raw bits (all zero) 0x5b7-0x5b8 (1)
      |                                               |                |        value{}: 0x5b8-0x5c7 (15)
      |                                               |                |          value{}: 0x5b8-0x5c4 (12)
      |                                               |                |            elements[0:3]: 0x5b8-0x5c4 (12)
@@ -230,6 +238,7 @@ $ fq dv types.db
 0x180|                        14 06 00 00            |        ....    |          end: 1556 0x188-0x18c (4)
      |                                               |                |        path: "/org/example/basic/"
 0x5c0|                     62 61 73 69 63 2f         |       basic/   |        key: "basic/" 0x5c7-0x5cd (6)
+0x5c0|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x5cd-0x5d0 (3)
      |                                               |                |        children[0:17]: 0x5d0-0x614 (68)
 0x5d0|02 00 00 00                                    |....            |          [0]: "/org/example/basic/boolean-false" (2) child (valid) 0x5d0-0x5d4 (4)
 0x5d0|            19 00 00 00                        |    ....        |          [1]: "/org/example/basic/boolean-true" (25) child (valid) 0x5d4-0x5d8 (4)
@@ -261,6 +270,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/string-unicode"
 0x610|            73 74 72 69 6e 67 2d 75 6e 69 63 6f|    string-unico|        key: "string-unicode" 0x614-0x622 (14)
 0x620|64 65                                          |de              |
+0x620|      00 00 00 00 00 00                        |  ......        |        key_padding: raw bits (all zero) 0x622-0x628 (6)
      |                                               |                |        value{}: 0x628-0x63c (20)
 0x620|                        72 c3 a4 6b 73 6d c3 b6|        r..ksm..|          value: "räksmörgås ✓" 0x628-0x63a (18)
 0x630|72 67 c3 a5 73 20 e2 9c 93 00                  |rg..s ....      |
@@ -299,6 +309,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/tuple-nested"
 0x650|                                 74 75 70 6c 65|           tuple|        key: "tuple-nested" 0x65b-0x667 (12)
 0x660|2d 6e 65 73 74 65 64                           |-nested         |
+0x660|                     00                        |       .        |        key_padding: raw bits (all zero) 0x667-0x668 (1)
      |                                               |                |        value{}: 0x668-0x680 (24)
      |                                               |                |          value{}: 0x668-0x675 (13)
      |                                               |                |            members[0:2]: 0x668-0x675 (13)
@@ -326,6 +337,7 @@ $ fq dv types.db
 0x1e0|                        93 06 00 00            |        ....    |          end: 1683 0x1e8-0x1ec (4)
      |                                               |                |        path: "/org/example/container/maybe-nothing"
 0x680|6d 61 79 62 65 2d 6e 6f 74 68 69 6e 67         |maybe-nothing   |        key: "maybe-nothing" 0x680-0x68d (13)
+0x680|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x68d-0x690 (3)
      |                                               |                |        value{}: 0x690-0x693 (3)
      |                                               |                |          value{}:
 0x690|00                                             |.               |          separator: 0 (valid) 0x690-0x691 (1)
@@ -342,6 +354,7 @@ $ fq dv types.db
 0x200|b6 06 00 00                                    |....            |          end: 1718 0x200-0x204 (4)
      |                                               |                |        path: "/org/example/container/dict-ss"
 0x690|         64 69 63 74 2d 73 73                  |   dict-ss      |        key: "dict-ss" 0x693-0x69a (7)
+0x690|                              00 00 00 00 00 00|          ......|        key_padding: raw bits (all zero) 0x69a-0x6a0 (6)
      |                                               |                |        value{}: 0x6a0-0x6b6 (22)
      |                                               |                |          value{}: 0x6a0-0x6b0 (16)
      |                                               |                |            entries[0:2]: 0x6a0-0x6ae (14)
@@ -372,6 +385,7 @@ $ fq dv types.db
 0x210|                        c0 06 00 00            |        ....    |          end: 1728 0x218-0x21c (4)
      |                                               |                |        path: "/org/"
 0x6b0|                  6f 72 67 2f                  |      org/      |        key: "org/" 0x6b6-0x6ba (4)
+0x6b0|                              00 00            |          ..    |        key_padding: raw bits (all zero) 0x6ba-0x6bc (2)
      |                                               |                |        children[0:1]: 0x6bc-0x6c0 (4)
 0x6b0|                                    1a 00 00 00|            ....|          [0]: "/org/example/" (26) child (valid) 0x6bc-0x6c0 (4)
      |                                               |                |      [14]{}: item 0x21c-0x6d7 (1211)
@@ -386,6 +400,7 @@ $ fq dv types.db
 0x230|d7 06 00 00                                    |....            |          end: 1751 0x230-0x234 (4)
      |                                               |                |        path: "/org/example/container/maybe-just"
 0x6c0|6d 61 79 62 65 2d 6a 75 73 74                  |maybe-just      |        key: "maybe-just" 0x6c0-0x6ca (10)
+0x6c0|                              00 00 00 00 00 00|          ......|        key_padding: raw bits (all zero) 0x6ca-0x6d0 (6)
      |                                               |                |        value{}: 0x6d0-0x6d7 (7)
      |                                               |                |          value{}: 0x6d0-0x6d4 (4)
 0x6d0|05 00 00 00                                    |....            |            value: 5 0x6d0-0x6d4 (4)
@@ -417,6 +432,7 @@ $ fq dv types.db
 0x260|f3 06 00 00                                    |....            |          end: 1779 0x260-0x264 (4)
      |                                               |                |        path: "/org/example/container/array-empty"
 0x6e0|61 72 72 61 79 2d 65 6d 70 74 79               |array-empty     |        key: "array-empty" 0x6e0-0x6eb (11)
+0x6e0|                                 00 00 00 00 00|           .....|        key_padding: raw bits (all zero) 0x6eb-0x6f0 (5)
      |                                               |                |        value{}: 0x6f0-0x6f3 (3)
      |                                               |                |          value{}:
      |                                               |                |            elements[0:0]:
@@ -434,6 +450,7 @@ $ fq dv types.db
 0x270|                        27 07 00 00            |        '...    |          end: 1831 0x278-0x27c (4)
      |                                               |                |        path: "/org/example/container/dict-sv"
 0x6f0|         64 69 63 74 2d 73 76                  |   dict-sv      |        key: "dict-sv" 0x6f3-0x6fa (7)
+0x6f0|                              00 00 00 00 00 00|          ......|        key_padding: raw bits (all zero) 0x6fa-0x700 (6)
      |                                               |                |        value{}: 0x700-0x727 (39)
      |                                               |                |          value{}: 0x700-0x721 (33)
      |                                               |                |            entries[0:2]: 0x700-0x71f (31)
@@ -476,6 +493,7 @@ $ fq dv types.db
 0x290|3a 07 00 00                                    |:...            |          end: 1850 0x290-0x294 (4)
      |                                               |                |        path: "/org/example/basic/double"
 0x720|                     64 6f 75 62 6c 65         |       double   |        key: "double" 0x727-0x72d (6)
+0x720|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x72d-0x730 (3)
      |                                               |                |        value{}: 0x730-0x73a (10)
 0x730|6e 86 1b f0 f9 21 09 40                        |n....!.@        |          value: 3.14159 0x730-0x738 (8)
 0x730|                        00                     |        .       |          separator: 0 (valid) 0x738-0x739 (1)
@@ -493,6 +511,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/double-negative"
 0x730|                              64 6f 75 62 6c 65|          double|        key: "double-negative" 0x73a-0x749 (15)
 0x740|2d 6e 65 67 61 74 69 76 65                     |-negative       |
+0x740|                           00 00 00 00 00 00 00|         .......|        key_padding: raw bits (all zero) 0x749-0x750 (7)
      |                                               |                |        value{}: 0x750-0x75a (10)
 0x750|00 00 00 00 00 00 e0 bf                        |........        |          value: -0.5 0x750-0x758 (8)
 0x750|                        00                     |        .       |          separator: 0 (valid) 0x758-0x759 (1)
@@ -510,6 +529,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/array-byte"
 0x750|                              61 72 72 61 79 2d|          array-|        key: "array-byte" 0x75a-0x764 (10)
 0x760|62 79 74 65                                    |byte            |
+0x760|            00 00 00 00                        |    ....        |        key_padding: raw bits (all zero) 0x764-0x768 (4)
      |                                               |                |        value{}: 0x768-0x76e (6)
      |                                               |                |          value{}: 0x768-0x76b (3)
      |                                               |                |            elements[0:3]: 0x768-0x76b (3)
@@ -531,6 +551,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/deep/nested/path/key"
 0x760|                                          6b 65|              ke|        key: "key" 0x76e-0x771 (3)
 0x770|79                                             |y               |
+0x770|   00 00 00 00 00 00 00                        | .......        |        key_padding: raw bits (all zero) 0x771-0x778 (7)
      |                                               |                |        value{}: 0x778-0x77f (7)
 0x770|                        64 65 65 70 00         |        deep.   |          value: "deep" 0x778-0x77d (5)
 0x770|                                       00      |             .  |          separator: 0 (valid) 0x77d-0x77e (1)
@@ -548,6 +569,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/uint32"
 0x770|                                             75|               u|        key: "uint32" 0x77f-0x785 (6)
 0x780|69 6e 74 33 32                                 |int32           |
+0x780|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x785-0x788 (3)
      |                                               |                |        value{}: 0x788-0x78e (6)
 0x780|                        ff ff ff ff            |        ....    |          value: 4294967295 0x788-0x78c (4)
 0x780|                                    00         |            .   |          separator: 0 (valid) 0x78c-0x78d (1)
@@ -565,6 +587,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/int32"
 0x780|                                          69 6e|              in|        key: "int32" 0x78e-0x793 (5)
 0x790|74 33 32                                       |t32             |
+0x790|         00 00 00 00 00                        |   .....        |        key_padding: raw bits (all zero) 0x793-0x798 (5)
      |                                               |                |        value{}: 0x798-0x79e (6)
 0x790|                        00 00 00 80            |        ....    |          value: -2147483648 0x798-0x79c (4)
 0x790|                                    00         |            .   |          separator: 0 (valid) 0x79c-0x79d (1)
@@ -582,6 +605,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/variant-nested"
 0x790|                                          76 61|              va|        key: "variant-nested" 0x79e-0x7ac (14)
 0x7a0|72 69 61 6e 74 2d 6e 65 73 74 65 64            |riant-nested    |
+0x7a0|                                    00 00 00 00|            ....|        key_padding: raw bits (all zero) 0x7ac-0x7b0 (4)
      |                                               |                |        value{}: 0x7b0-0x7b8 (8)
      |                                               |                |          value{}: 0x7b0-0x7b6 (6)
      |                                               |                |            value{}: 0x7b0-0x7b4 (4)
@@ -605,6 +629,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/boolean-true"
 0x7b0|                        62 6f 6f 6c 65 61 6e 2d|        boolean-|        key: "boolean-true" 0x7b8-0x7c4 (12)
 0x7c0|74 72 75 65                                    |true            |
+0x7c0|            00 00 00 00                        |    ....        |        key_padding: raw bits (all zero) 0x7c4-0x7c8 (4)
      |                                               |                |        value{}: 0x7c8-0x7cb (3)
 0x7c0|                        01                     |        .       |          value: true (1) 0x7c8-0x7c9 (1)
 0x7c0|                           00                  |         .      |          separator: 0 (valid) 0x7c9-0x7ca (1)
@@ -622,6 +647,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/"
 0x7c0|                                 65 78 61 6d 70|           examp|        key: "example/" 0x7cb-0x7d3 (8)
 0x7d0|6c 65 2f                                       |le/             |
+0x7d0|         00                                    |   .            |        key_padding: raw bits (all zero) 0x7d3-0x7d4 (1)
      |                                               |                |        children[0:3]: 0x7d4-0x7e0 (12)
 0x7d0|            07 00 00 00                        |    ....        |          [0]: "/org/example/basic/" (7) child (valid) 0x7d4-0x7d8 (4)
 0x7d0|                        1b 00 00 00            |        ....    |          [1]: "/org/example/container/" (27) child (valid) 0x7d8-0x7dc (4)
@@ -638,6 +664,7 @@ $ fq dv types.db
 0x360|                        2c 08 00 00            |        ,...    |          end: 2092 0x368-0x36c (4)
      |                                               |                |        path: "/org/example/container/"
 0x7e0|63 6f 6e 74 61 69 6e 65 72 2f                  |container/      |        key: "container/" 0x7e0-0x7ea (10)
+0x7e0|                              00 00            |          ..    |        key_padding: raw bits (all zero) 0x7ea-0x7ec (2)
      |                                               |                |        children[0:16]: 0x7ec-0x82c (64)
 0x7e0|                                    21 00 00 00|            !...|          [0]: "/org/example/container/array-boolean" (33) child (valid) 0x7ec-0x7f0 (4)
 0x7f0|14 00 00 00                                    |....            |          [1]: "/org/example/container/array-byte" (20) child (valid) 0x7f0-0x7f4 (4)
@@ -705,6 +732,7 @@ $ fq dv types.db
 0x3b0|54 08 00 00                                    |T...            |          end: 2132 0x3b0-0x3b4 (4)
      |                                               |                |        path: "/org/example/deep/nested/path/"
 0x840|                        70 61 74 68 2f         |        path/   |        key: "path/" 0x848-0x84d (5)
+0x840|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x84d-0x850 (3)
      |                                               |                |        children[0:1]: 0x850-0x854 (4)
 0x850|15 00 00 00                                    |....            |          [0]: "/org/example/deep/nested/path/key" (21) child (valid) 0x850-0x854 (4)
      |                                               |                |      [31]{}: item 0x3b4-0x85c (1192)
@@ -719,6 +747,7 @@ $ fq dv types.db
 0x3c0|                        5c 08 00 00            |        \...    |          end: 2140 0x3c8-0x3cc (4)
      |                                               |                |        path: "/"
 0x850|            2f                                 |    /           |        key: "/" 0x854-0x855 (1)
+0x850|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x855-0x858 (3)
      |                                               |                |        children[0:1]: 0x858-0x85c (4)
 0x850|                        0d 00 00 00            |        ....    |          [0]: "/org/" (13) child (valid) 0x858-0x85c (4)
      |                                               |                |      [32]{}: item 0x3cc-0x872 (1190)
@@ -734,6 +763,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/variant"
 0x850|                                    76 61 72 69|            vari|        key: "variant" 0x85c-0x863 (7)
 0x860|61 6e 74                                       |ant             |
+0x860|         00 00 00 00 00                        |   .....        |        key_padding: raw bits (all zero) 0x863-0x868 (5)
      |                                               |                |        value{}: 0x868-0x872 (10)
      |                                               |                |          value{}: 0x868-0x870 (8)
 0x860|                        69 6e 6e 65 72 00      |        inner.  |            value: "inner" 0x868-0x86e (6)
@@ -753,6 +783,7 @@ $ fq dv types.db
 0x3f0|                        86 08 00 00            |        ....    |          end: 2182 0x3f8-0x3fc (4)
      |                                               |                |        path: "/org/example/container/array-boolean"
 0x870|      61 72 72 61 79 2d 62 6f 6f 6c 65 61 6e   |  array-boolean |        key: "array-boolean" 0x872-0x87f (13)
+0x870|                                             00|               .|        key_padding: raw bits (all zero) 0x87f-0x880 (1)
      |                                               |                |        value{}: 0x880-0x886 (6)
      |                                               |                |          value{}: 0x880-0x883 (3)
      |                                               |                |            elements[0:3]: 0x880-0x883 (3)
@@ -773,6 +804,7 @@ $ fq dv types.db
 0x410|96 08 00 00                                    |....            |          end: 2198 0x410-0x414 (4)
      |                                               |                |        path: "/org/example/basic/handle"
 0x880|                  68 61 6e 64 6c 65            |      handle    |        key: "handle" 0x886-0x88c (6)
+0x880|                                    00 00 00 00|            ....|        key_padding: raw bits (all zero) 0x88c-0x890 (4)
      |                                               |                |        value{}: 0x890-0x896 (6)
 0x890|07 00 00 00                                    |....            |          value: 7 0x890-0x894 (4)
 0x890|            00                                 |    .           |          separator: 0 (valid) 0x894-0x895 (1)
@@ -789,6 +821,7 @@ $ fq dv types.db
 0x420|                        ae 08 00 00            |        ....    |          end: 2222 0x428-0x42c (4)
      |                                               |                |        path: "/org/example/basic/string"
 0x890|                  73 74 72 69 6e 67            |      string    |        key: "string" 0x896-0x89c (6)
+0x890|                                    00 00 00 00|            ....|        key_padding: raw bits (all zero) 0x89c-0x8a0 (4)
      |                                               |                |        value{}: 0x8a0-0x8ae (14)
 0x8a0|68 65 6c 6c 6f 20 77 6f 72 6c 64 00            |hello world.    |          value: "hello world" 0x8a0-0x8ac (12)
 0x8a0|                                    00         |            .   |          separator: 0 (valid) 0x8ac-0x8ad (1)
@@ -806,6 +839,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/array-of-tuples"
 0x8a0|                                          61 72|              ar|        key: "array-of-tuples" 0x8ae-0x8bd (15)
 0x8b0|72 61 79 2d 6f 66 2d 74 75 70 6c 65 73         |ray-of-tuples   |
+0x8b0|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x8bd-0x8c0 (3)
      |                                               |                |        value{}: 0x8c0-0x8d6 (22)
      |                                               |                |          value{}: 0x8c0-0x8d0 (16)
      |                                               |                |            elements[0:2]: 0x8c0-0x8ce (14)
@@ -837,6 +871,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/container/array-of-arrays"
 0x8d0|                  61 72 72 61 79 2d 6f 66 2d 61|      array-of-a|        key: "array-of-arrays" 0x8d6-0x8e5 (15)
 0x8e0|72 72 61 79 73                                 |rrays           |
+0x8e0|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x8e5-0x8e8 (3)
      |                                               |                |        value{}: 0x8e8-0x8fa (18)
      |                                               |                |          value{}: 0x8e8-0x8f6 (14)
      |                                               |                |            elements[0:2]: 0x8e8-0x8f4 (12)
@@ -865,6 +900,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/object-path"
 0x8f0|                              6f 62 6a 65 63 74|          object|        key: "object-path" 0x8fa-0x905 (11)
 0x900|2d 70 61 74 68                                 |-path           |
+0x900|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x905-0x908 (3)
      |                                               |                |        value{}: 0x908-0x91e (22)
 0x900|                        2f 6f 72 67 2f 65 78 61|        /org/exa|          value: "/org/example/Object" 0x908-0x91c (20)
 0x910|6d 70 6c 65 2f 4f 62 6a 65 63 74 00            |mple/Object.    |
@@ -883,6 +919,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/int64"
 0x910|                                          69 6e|              in|        key: "int64" 0x91e-0x923 (5)
 0x920|74 36 34                                       |t64             |
+0x920|         00 00 00 00 00                        |   .....        |        key_padding: raw bits (all zero) 0x923-0x928 (5)
      |                                               |                |        value{}: 0x928-0x932 (10)
 0x920|                        00 00 00 00 00 00 00 80|        ........|          value: -9223372036854775808 0x928-0x930 (8)
 0x930|00                                             |.               |          separator: 0 (valid) 0x930-0x931 (1)
@@ -899,6 +936,7 @@ $ fq dv types.db
 0x4a0|4f 09 00 00                                    |O...            |          end: 2383 0x4a0-0x4a4 (4)
      |                                               |                |        path: "/org/example/container/array-string"
 0x930|      61 72 72 61 79 2d 73 74 72 69 6e 67      |  array-string  |        key: "array-string" 0x932-0x93e (12)
+0x930|                                          00 00|              ..|        key_padding: raw bits (all zero) 0x93e-0x940 (2)
      |                                               |                |        value{}: 0x940-0x94f (15)
      |                                               |                |          value{}: 0x940-0x94c (12)
      |                                               |                |            elements[0:3]: 0x940-0x949 (9)
@@ -924,6 +962,7 @@ $ fq dv types.db
      |                                               |                |        path: "/org/example/basic/uint64"
 0x940|                                             75|               u|        key: "uint64" 0x94f-0x955 (6)
 0x950|69 6e 74 36 34                                 |int64           |
+0x950|               00 00 00                        |     ...        |        key_padding: raw bits (all zero) 0x955-0x958 (3)
      |                                               |                |        value{}: 0x958-0x962 (10)
 0x950|                        ff ff ff ff ff ff ff ff|        ........|          value: 18446744073709551615 0x958-0x960 (8)
 0x960|00                                             |.               |          separator: 0 (valid) 0x960-0x961 (1)
@@ -940,50 +979,11 @@ $ fq dv types.db
 0x4d0|78 09 00 00                                    |x...            |          end: 2424 0x4d0-0x4d4 (4)
      |                                               |                |        path: "/org/example/basic/signature"
 0x960|      73 69 67 6e 61 74 75 72 65               |  signature     |        key: "signature" 0x962-0x96b (9)
+0x960|                                 00 00 00 00 00|           .....|        key_padding: raw bits (all zero) 0x96b-0x970 (5)
      |                                               |                |        value{}: 0x970-0x978 (8)
 0x970|61 7b 73 76 7d 00                              |a{sv}.          |          value: "a{sv}" 0x970-0x976 (6)
 0x970|                  00                           |      .         |          separator: 0 (valid) 0x976-0x977 (1)
 0x970|                     67|                       |       g|       |          type: "g" 0x977-0x978 (1)
-0x4d0|                              00 00            |          ..    |  gap0: raw bits 0x4da-0x4dc (2)
-0x530|         00 00 00 00 00                        |   .....        |  gap1: raw bits 0x533-0x538 (5)
-0x550|                              00 00 00 00 00 00|          ......|  gap2: raw bits 0x55a-0x560 (6)
-0x560|                                             00|               .|  gap3: raw bits 0x56f-0x570 (1)
-0x580|                           00 00 00 00 00 00 00|         .......|  gap4: raw bits 0x589-0x590 (7)
-0x590|                                 00            |           .    |  gap5: raw bits 0x59b-0x59c (1)
-0x5a0|               00 00 00                        |     ...        |  gap6: raw bits 0x5a5-0x5a8 (3)
-0x5b0|                     00                        |       .        |  gap7: raw bits 0x5b7-0x5b8 (1)
-0x5c0|                                       00 00 00|             ...|  gap8: raw bits 0x5cd-0x5d0 (3)
-0x620|      00 00 00 00 00 00                        |  ......        |  gap9: raw bits 0x622-0x628 (6)
-0x660|                     00                        |       .        |  gap10: raw bits 0x667-0x668 (1)
-0x680|                                       00 00 00|             ...|  gap11: raw bits 0x68d-0x690 (3)
-0x690|                              00 00 00 00 00 00|          ......|  gap12: raw bits 0x69a-0x6a0 (6)
-0x6b0|                              00 00            |          ..    |  gap13: raw bits 0x6ba-0x6bc (2)
-0x6c0|                              00 00 00 00 00 00|          ......|  gap14: raw bits 0x6ca-0x6d0 (6)
-0x6e0|                                 00 00 00 00 00|           .....|  gap15: raw bits 0x6eb-0x6f0 (5)
-0x6f0|                              00 00 00 00 00 00|          ......|  gap16: raw bits 0x6fa-0x700 (6)
-0x720|                                       00 00 00|             ...|  gap17: raw bits 0x72d-0x730 (3)
-0x740|                           00 00 00 00 00 00 00|         .......|  gap18: raw bits 0x749-0x750 (7)
-0x760|            00 00 00 00                        |    ....        |  gap19: raw bits 0x764-0x768 (4)
-0x770|   00 00 00 00 00 00 00                        | .......        |  gap20: raw bits 0x771-0x778 (7)
-0x780|               00 00 00                        |     ...        |  gap21: raw bits 0x785-0x788 (3)
-0x790|         00 00 00 00 00                        |   .....        |  gap22: raw bits 0x793-0x798 (5)
-0x7a0|                                    00 00 00 00|            ....|  gap23: raw bits 0x7ac-0x7b0 (4)
-0x7c0|            00 00 00 00                        |    ....        |  gap24: raw bits 0x7c4-0x7c8 (4)
-0x7d0|         00                                    |   .            |  gap25: raw bits 0x7d3-0x7d4 (1)
-0x7e0|                              00 00            |          ..    |  gap26: raw bits 0x7ea-0x7ec (2)
-0x840|                                       00 00 00|             ...|  gap27: raw bits 0x84d-0x850 (3)
-0x850|               00 00 00                        |     ...        |  gap28: raw bits 0x855-0x858 (3)
-0x860|         00 00 00 00 00                        |   .....        |  gap29: raw bits 0x863-0x868 (5)
-0x870|                                             00|               .|  gap30: raw bits 0x87f-0x880 (1)
-0x880|                                    00 00 00 00|            ....|  gap31: raw bits 0x88c-0x890 (4)
-0x890|                                    00 00 00 00|            ....|  gap32: raw bits 0x89c-0x8a0 (4)
-0x8b0|                                       00 00 00|             ...|  gap33: raw bits 0x8bd-0x8c0 (3)
-0x8e0|               00 00 00                        |     ...        |  gap34: raw bits 0x8e5-0x8e8 (3)
-0x900|               00 00 00                        |     ...        |  gap35: raw bits 0x905-0x908 (3)
-0x920|         00 00 00 00 00                        |   .....        |  gap36: raw bits 0x923-0x928 (5)
-0x930|                                          00 00|              ..|  gap37: raw bits 0x93e-0x940 (2)
-0x950|               00 00 00                        |     ...        |  gap38: raw bits 0x955-0x958 (3)
-0x960|                                 00 00 00 00 00|           .....|  gap39: raw bits 0x96b-0x970 (5)
 $ fq torepr types.db
 {
   "/org/example/basic/boolean-false": false,

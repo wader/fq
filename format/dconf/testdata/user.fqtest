@@ -54,6 +54,7 @@ $ fq dv user
 0x070|                        6e 01 00 00            |        n...    |          end: 366 0x78-0x7c (4)
      |                                               |                |        path: "/org/example/counter"
 0x160|63 6f 75 6e 74 65 72                           |counter         |        key: "counter" 0x160-0x167 (7)
+0x160|                     00                        |       .        |        key_padding: raw bits (all zero) 0x167-0x168 (1)
      |                                               |                |        value{}: 0x168-0x16e (6)
 0x160|                        03 00 00 00            |        ....    |          value: 3 0x168-0x16c (4)
 0x160|                                    00         |            .   |          separator: 0 (valid) 0x16c-0x16d (1)
@@ -87,6 +88,7 @@ $ fq dv user
      |                                               |                |        path: "/org/gnome/desktop/interface/text-scaling-factor"
 0x180|74 65 78 74 2d 73 63 61 6c 69 6e 67 2d 66 61 63|text-scaling-fac|        key: "text-scaling-factor" 0x180-0x193 (19)
 0x190|74 6f 72                                       |tor             |
+0x190|         00 00 00 00 00                        |   .....        |        key_padding: raw bits (all zero) 0x193-0x198 (5)
      |                                               |                |        value{}: 0x198-0x1a2 (10)
 0x190|                        00 00 00 00 00 00 f4 3f|        .......?|          value: 1.25 0x198-0x1a0 (8)
 0x1a0|00                                             |.               |          separator: 0 (valid) 0x1a0-0x1a1 (1)
@@ -118,6 +120,7 @@ $ fq dv user
 0x0d0|                        b8 01 00 00            |        ....    |          end: 440 0xd8-0xdc (4)
      |                                               |                |        path: "/"
 0x1b0|2f                                             |/               |        key: "/" 0x1b0-0x1b1 (1)
+0x1b0|   00 00 00                                    | ...            |        key_padding: raw bits (all zero) 0x1b1-0x1b4 (3)
      |                                               |                |        children[0:1]: 0x1b4-0x1b8 (4)
 0x1b0|            09 00 00 00                        |    ....        |          [0]: "/org/" (9) child (valid) 0x1b4-0x1b8 (4)
      |                                               |                |      [6]{}: item 0xdc-0x1c4 (232)
@@ -163,6 +166,7 @@ $ fq dv user
      |                                               |                |        path: "/org/gnome/shell/favorite-apps"
 0x1d0|                                          66 61|              fa|        key: "favorite-apps" 0x1de-0x1eb (13)
 0x1e0|76 6f 72 69 74 65 2d 61 70 70 73               |vorite-apps     |
+0x1e0|                                 00 00 00 00 00|           .....|        key_padding: raw bits (all zero) 0x1eb-0x1f0 (5)
      |                                               |                |        value{}: 0x1f0-0x209 (25)
      |                                               |                |          value{}: 0x1f0-0x206 (22)
      |                                               |                |            elements[0:2]: 0x1f0-0x204 (20)
@@ -186,6 +190,7 @@ $ fq dv user
 0x130|                        18 02 00 00            |        ....    |          end: 536 0x138-0x13c (4)
      |                                               |                |        path: "/org/"
 0x200|                           6f 72 67 2f         |         org/   |        key: "org/" 0x209-0x20d (4)
+0x200|                                       00 00 00|             ...|        key_padding: raw bits (all zero) 0x20d-0x210 (3)
      |                                               |                |        children[0:2]: 0x210-0x218 (8)
 0x210|06 00 00 00                                    |....            |          [0]: "/org/example/" (6) child (valid) 0x210-0x214 (4)
 0x210|            04 00 00 00                        |    ....        |          [1]: "/org/gnome/" (4) child (valid) 0x214-0x218 (4)
@@ -201,14 +206,9 @@ $ fq dv user
 0x150|24 02 00 00                                    |$...            |          end: 548 0x150-0x154 (4)
      |                                               |                |        path: "/org/gnome/shell/"
 0x210|                        73 68 65 6c 6c 2f      |        shell/  |        key: "shell/" 0x218-0x21e (6)
+0x210|                                          00 00|              ..|        key_padding: raw bits (all zero) 0x21e-0x220 (2)
      |                                               |                |        children[0:1]: 0x220-0x224 (4)
 0x220|08 00 00 00|                                   |....|           |          [0]: "/org/gnome/shell/favorite-apps" (8) child (valid) 0x220-0x224 (4)
-0x160|                     00                        |       .        |  gap0: raw bits 0x167-0x168 (1)
-0x190|         00 00 00 00 00                        |   .....        |  gap1: raw bits 0x193-0x198 (5)
-0x1b0|   00 00 00                                    | ...            |  gap2: raw bits 0x1b1-0x1b4 (3)
-0x1e0|                                 00 00 00 00 00|           .....|  gap3: raw bits 0x1eb-0x1f0 (5)
-0x200|                                       00 00 00|             ...|  gap4: raw bits 0x20d-0x210 (3)
-0x210|                                          00 00|              ..|  gap5: raw bits 0x21e-0x220 (2)
 $ fq torepr user
 {
   "/org/example/counter": 3,

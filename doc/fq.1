@@ -2802,7 +2802,7 @@ $ fq \-d csv \*(Aq.[0] as $t | .[1:] | map(with_entries(.key = $t[.key]))\*(Aq f
 dconf database (GVDB)
 .sp
 dconf databases are GVDB (GVariant database) files: hash tables of keys pointing to GVariant serialized values, lists of child items or nested hash tables. This includes user databases like \f(CR~/.config/dconf/user\fP and system databases compiled with \f(CRdconf compile\fP, ex in \f(CR/etc/dconf/db\fP.
-Each hash item has a synthetic \f(CRpath\fP field with the full key, resolved by following \f(CRparent\fP items. \f(CRhash_value\fP is validated against the hash of \f(CRpath\fP. GVariant values are fully decoded including alignment padding and framing offsets. Zero padding between 4 or 8 byte aligned chunks in the file shows up as \f(CRgap\fP fields.
+Each hash item has a synthetic \f(CRpath\fP field with the full key, resolved by following \f(CRparent\fP items. \f(CRhash_value\fP is validated against the hash of \f(CRpath\fP. GVariant values are fully decoded including alignment padding and framing offsets.
 .sp
 Convert database to JSON object with full key paths and values
 .RS 4

@@ -248,6 +248,15 @@ func (dc *decoder) decodeHashItem(d *decode.D, it *hashItem, items []hashItem, i
 		return
 	}
 
+	// gvdb writes an item's value, list or table right after its key, aligned
+	// to 8 or 4 bytes, so the zero padding in between belongs to the item
+	keyEnd := it.keyStart + it.keySize
+	if pad := value.start - keyEnd; pad > 0 && pad < 8 {
+		d.SeekAbs(keyEnd*8, func(d *decode.D) {
+			d.FieldRawLen("key_padding", pad*8, d.BitBufIsZero())
+		})
+	}
+
 	switch typ {
 	case itemTypeValue:
 		t, _ := gvParseSingleType("v")
