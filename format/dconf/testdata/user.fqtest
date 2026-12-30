@@ -170,8 +170,10 @@ $ fq dv user
      |                                               |                |        value{}: 0x1f0-0x209 (25)
      |                                               |                |          value{}: 0x1f0-0x206 (22)
      |                                               |                |            elements[0:2]: 0x1f0-0x204 (20)
-0x1f0|61 2e 64 65 73 6b 74 6f 70 00                  |a.desktop.      |              [0]: "a.desktop" element 0x1f0-0x1fa (10)
-0x1f0|                              62 2e 64 65 73 6b|          b.desk|              [1]: "b.desktop" element 0x1fa-0x204 (10)
+     |                                               |                |              [0]{}: element 0x1f0-0x1fa (10)
+0x1f0|61 2e 64 65 73 6b 74 6f 70 00                  |a.desktop.      |                value: "a.desktop" 0x1f0-0x1fa (10)
+     |                                               |                |              [1]{}: element 0x1fa-0x204 (10)
+0x1f0|                              62 2e 64 65 73 6b|          b.desk|                value: "b.desktop" 0x1fa-0x204 (10)
 0x200|74 6f 70 00                                    |top.            |
      |                                               |                |            framing_offsets[0:2]: 0x204-0x206 (2)
 0x200|            0a                                 |    .           |              [0]: 10 offset 0x204-0x205 (1)

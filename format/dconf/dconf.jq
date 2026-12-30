@@ -2,13 +2,13 @@
 def _dconf_gvariant_torepr:
   def _f:
     if type == "object" then
-      if has("elements") then .elements | map(_f)
+      if has("elements") then .elements | map(.value | _f)
       elif has("entries") then
         ( .entries
         | map({key: (.key | _f | tostring), value: (.value | _f)})
         | from_entries
         )
-      elif has("members") then .members | map(_f)
+      elif has("members") then .members | map(.value | _f)
       elif has("value") then .value | _f # variant or maybe with value
       else null # maybe nothing
       end

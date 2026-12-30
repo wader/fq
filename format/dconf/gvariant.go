@@ -246,23 +246,36 @@ func gvDecodeMaybe(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	})
 }
 
-type gvRange struct{ start, end int64 }
-
-func gvDecodePadding(d *decode.D, paddings []gvRange) {
-	if len(paddings) == 0 {
+// gvFieldPadding adds alignment padding in absolute byte range [start, end) if not empty
+func gvFieldPadding(d *decode.D, name string, start int64, end int64) {
+	if end <= start {
 		return
 	}
-	d.FieldArray("padding", func(d *decode.D) {
-		for _, p := range paddings {
-			d.RangeFn(p.start*8, (p.end-p.start)*8, func(d *decode.D) {
-				d.FieldRawLen("padding", d.BitsLeft())
-			})
+	d.RangeFn(start*8, (end-start)*8, func(d *decode.D) {
+		d.FieldRawLen(name, d.BitsLeft(), d.BitBufIsZero())
+	})
+}
+
+// gvFieldElement adds an array element or tuple member as a struct with the
+// value and the alignment padding up to padEnd. Dict entries are the struct
+// themselves with key, value and padding fields.
+func gvFieldElement(d *decode.D, name string, t *gvType, start int64, end int64, padEnd int64, depth int) {
+	d.FieldStruct(name, func(d *decode.D) {
+		if t.kind == '{' {
+			if depth > gvMaxDepth {
+				d.Fatalf("%s: value nested too deep", name)
+			}
+			gvDecodeTuple(d, t, start, end, depth)
+		} else {
+			gvDecodeValue(d, "value", t, start, end, depth)
 		}
+		gvFieldPadding(d, "padding", end, padEnd)
 	})
 }
 
 // gvDecodeArray decodes an array, dictionaries (array of dict entries) use
 // "entries" instead of "elements" so that they can be told apart also when empty.
+// Elements are structs with a value and the alignment padding after it.
 func gvDecodeArray(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	size := end - start
 	elemsName, elemName := "elements", "element"
@@ -276,7 +289,7 @@ func gvDecodeArray(d *decode.D, t *gvType, start int64, end int64, depth int) {
 		}
 		d.FieldArray(elemsName, func(d *decode.D) {
 			for p := start; p < end; p += t.elem.fixedSize {
-				gvDecodeValue(d, elemName, t.elem, p, p+t.elem.fixedSize, depth+1)
+				gvFieldElement(d, elemName, t.elem, p, p+t.elem.fixedSize, p+t.elem.fixedSize, depth+1)
 			}
 		})
 		return
@@ -294,26 +307,31 @@ func gvDecodeArray(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	}
 	n := (size - offsetsStart) / osize
 
-	var paddings []gvRange
-	d.FieldArray(elemsName, func(d *decode.D) {
-		pos := int64(0)
-		for i := range n {
-			elemStart := alignUp(pos, t.elem.align)
-			elemEnd := int64(uintAt(d, start+offsetsStart+i*osize, osize))
-			if elemStart > elemEnd || elemEnd > offsetsStart {
-				d.Fatalf("invalid array element %d range %d-%d", i, elemStart, elemEnd)
-			}
-			if elemStart > pos {
-				paddings = append(paddings, gvRange{start + pos, start + elemStart})
-			}
-			gvDecodeValue(d, elemName, t.elem, start+elemStart, start+elemEnd, depth+1)
-			pos = elemEnd
+	type elem struct{ start, end int64 }
+	elems := make([]elem, n)
+	pos := int64(0)
+	for i := range n {
+		elemStart := alignUp(pos, t.elem.align)
+		elemEnd := int64(uintAt(d, start+offsetsStart+i*osize, osize))
+		if elemStart > elemEnd || elemEnd > offsetsStart {
+			d.Fatalf("invalid array element %d range %d-%d", i, elemStart, elemEnd)
 		}
-		if pos != offsetsStart {
-			d.Fatalf("array elements end at %d but framing offsets start at %d", pos, offsetsStart)
+		elems[i] = elem{elemStart, elemEnd}
+		pos = elemEnd
+	}
+	if pos != offsetsStart {
+		d.Fatalf("array elements end at %d but framing offsets start at %d", pos, offsetsStart)
+	}
+	d.FieldArray(elemsName, func(d *decode.D) {
+		for i, e := range elems {
+			// padding up to the next element
+			padEnd := e.end
+			if i+1 < len(elems) {
+				padEnd = elems[i+1].start
+			}
+			gvFieldElement(d, elemName, t.elem, start+e.start, start+e.end, start+padEnd, depth+1)
 		}
 	})
-	gvDecodePadding(d, paddings)
 	d.FieldArray("framing_offsets", func(d *decode.D) {
 		d.RangeFn((start+offsetsStart)*8, (size-offsetsStart)*8, func(d *decode.D) {
 			for range n {
@@ -323,7 +341,8 @@ func gvDecodeArray(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	})
 }
 
-// gvDecodeTuple decodes tuple members, as "members", or a dict entry as "key" and "value"
+// gvDecodeTuple decodes tuple members, as "members" with structs with a value and the
+// alignment padding after it, or a dict entry as "key", "key_padding", "value" and "padding"
 func gvDecodeTuple(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	size := end - start
 	osize := gvOffsetSize(size)
@@ -336,11 +355,10 @@ func gvDecodeTuple(d *decode.D, t *gvType, start int64, end int64, depth int) {
 	}
 
 	type member struct {
-		t          *gvType
-		start, end int64
+		t                  *gvType
+		start, end, padEnd int64
 	}
 	var members []member
-	var paddings []gvRange
 	// framing offsets are read from the end of the container backwards
 	offsetsEnd := size
 	pos := int64(0)
@@ -362,28 +380,29 @@ func gvDecodeTuple(d *decode.D, t *gvType, start int64, end int64, depth int) {
 		if mStart > mEnd || mEnd > offsetsEnd {
 			d.Fatalf("invalid tuple member %d range %d-%d", i, mStart, mEnd)
 		}
-		if mStart > pos {
-			paddings = append(paddings, gvRange{start + pos, start + mStart})
+		if i > 0 {
+			// padding after the previous member
+			members[i-1].padEnd = start + mStart
 		}
-		members = append(members, member{t: m, start: start + mStart, end: start + mEnd})
+		members = append(members, member{t: m, start: start + mStart, end: start + mEnd, padEnd: start + mEnd})
 		pos = mEnd
 	}
 	// trailing padding of fixed size tuples
-	if pos < offsetsEnd {
-		paddings = append(paddings, gvRange{start + pos, start + offsetsEnd})
-	}
+	members[len(members)-1].padEnd = start + offsetsEnd
 
 	if t.kind == '{' {
-		gvDecodeValue(d, "key", members[0].t, members[0].start, members[0].end, depth+1)
-		gvDecodeValue(d, "value", members[1].t, members[1].start, members[1].end, depth+1)
+		key, value := members[0], members[1]
+		gvDecodeValue(d, "key", key.t, key.start, key.end, depth+1)
+		gvFieldPadding(d, "key_padding", key.end, key.padEnd)
+		gvDecodeValue(d, "value", value.t, value.start, value.end, depth+1)
+		gvFieldPadding(d, "padding", value.end, value.padEnd)
 	} else {
 		d.FieldArray("members", func(d *decode.D) {
 			for _, m := range members {
-				gvDecodeValue(d, "member", m.t, m.start, m.end, depth+1)
+				gvFieldElement(d, "member", m.t, m.start, m.end, m.padEnd, depth+1)
 			}
 		})
 	}
-	gvDecodePadding(d, paddings)
 	if offsetsEnd < size {
 		d.FieldArray("framing_offsets", func(d *decode.D) {
 			d.RangeFn((start+offsetsEnd)*8, (size-offsetsEnd)*8, func(d *decode.D) {
