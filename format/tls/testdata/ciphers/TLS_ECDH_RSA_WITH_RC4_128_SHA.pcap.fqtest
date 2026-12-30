@@ -287,7 +287,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_ECDH_RSA_WITH_RC4_128_
   0x000006|                                             05|               .|                              class: "universal" (0) 0x6f-0x6f.2 (0.2)
   0x000006|                                             05|               .|                              form: "primitive" (0) 0x6f.2-0x6f.3 (0.1)
   0x000006|                                             05|               .|                              tag: "null" (0x5) 0x6f.3-0x70 (0.5)
-  0x000007|00                                             |.               |                              length: "indefinite" (0) 0x70-0x71 (1)
+  0x000007|00                                             |.               |                              length: 0 0x70-0x71 (1)
           |                                               |                |                              value: null
           |                                               |                |                        [2]{}: object 0x71-0x92 (33)
   0x000007|   30                                          | 0              |                          class: "universal" (0) 0x71-0x71.2 (0.2)
@@ -448,7 +448,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_ECDH_RSA_WITH_RC4_128_
   0x000015|                           05                  |         .      |                          class: "universal" (0) 0x159-0x159.2 (0.2)
   0x000015|                           05                  |         .      |                          form: "primitive" (0) 0x159.2-0x159.3 (0.1)
   0x000015|                           05                  |         .      |                          tag: "null" (0x5) 0x159.3-0x15a (0.5)
-  0x000015|                              00               |          .     |                          length: "indefinite" (0) 0x15a-0x15b (1)
+  0x000015|                              00               |          .     |                          length: 0 0x15a-0x15b (1)
           |                                               |                |                          value: null
           |                                               |                |                    [2]{}: object 0x15b-0x1df (132)
   0x000015|                                 03            |           .    |                      class: "universal" (0) 0x15b-0x15b.2 (0.2)

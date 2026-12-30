@@ -228,7 +228,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_CAMELLIA_256_
   0x006|                                          05   |              . |                              class: "universal" (0) 0x6e-0x6e.2 (0.2)
   0x006|                                          05   |              . |                              form: "primitive" (0) 0x6e.2-0x6e.3 (0.1)
   0x006|                                          05   |              . |                              tag: "null" (0x5) 0x6e.3-0x6f (0.5)
-  0x006|                                             00|               .|                              length: "indefinite" (0) 0x6f-0x70 (1)
+  0x006|                                             00|               .|                              length: 0 0x6f-0x70 (1)
        |                                               |                |                              value: null
        |                                               |                |                        [2]{}: object 0x70-0x91 (33)
   0x007|30                                             |0               |                          class: "universal" (0) 0x70-0x70.2 (0.2)
@@ -351,7 +351,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_CAMELLIA_256_
   0x00e|      05                                       |  .             |                                  class: "universal" (0) 0xe2-0xe2.2 (0.2)
   0x00e|      05                                       |  .             |                                  form: "primitive" (0) 0xe2.2-0xe2.3 (0.1)
   0x00e|      05                                       |  .             |                                  tag: "null" (0x5) 0xe2.3-0xe3 (0.5)
-  0x00e|         00                                    |   .            |                                  length: "indefinite" (0) 0xe3-0xe4 (1)
+  0x00e|         00                                    |   .            |                                  length: 0 0xe3-0xe4 (1)
        |                                               |                |                                  value: null
        |                                               |                |                            [1]{}: object 0xe4-0x174 (144)
   0x00e|            03                                 |    .           |                              class: "universal" (0) 0xe4-0xe4.2 (0.2)
@@ -385,7 +385,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_RSA_WITH_CAMELLIA_256_
   0x018|   05                                          | .              |                          class: "universal" (0) 0x181-0x181.2 (0.2)
   0x018|   05                                          | .              |                          form: "primitive" (0) 0x181.2-0x181.3 (0.1)
   0x018|   05                                          | .              |                          tag: "null" (0x5) 0x181.3-0x182 (0.5)
-  0x018|      00                                       |  .             |                          length: "indefinite" (0) 0x182-0x183 (1)
+  0x018|      00                                       |  .             |                          length: 0 0x182-0x183 (1)
        |                                               |                |                          value: null
        |                                               |                |                    [2]{}: object 0x183-0x207 (132)
   0x018|         03                                    |   .            |                      class: "universal" (0) 0x183-0x183.2 (0.2)
