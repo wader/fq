@@ -3,6 +3,7 @@ package decode
 import (
 	"fmt"
 
+	"github.com/wader/fq/pkg/bitio"
 	"github.com/wader/fq/pkg/scalar"
 )
 
@@ -28,6 +29,11 @@ func (d *D) FieldBitFields(nBits int, fields []BitField) uint64 {
 	littleEndian := d.Endian == LittleEndian && nBits > 8
 	if nBits < 1 || nBits > 64 || littleEndian && nBits%8 != 0 {
 		d.Fatalf("can't decode bit fields of %d bits", nBits)
+	}
+
+	value := d.PeekUintBits(nBits)
+	if littleEndian {
+		value = bitio.ReverseBytes64(nBits, value)
 	}
 
 	const unused = -1
@@ -58,7 +64,6 @@ func (d *D) FieldBitFields(nBits int, fields []BitField) uint64 {
 		return nBits - 1 - offset
 	}
 
-	var value uint64
 	unusedCount := 0
 	partCounts := make([]int, len(fields))
 	partBits := make([]int, len(fields))
@@ -67,13 +72,16 @@ func (d *D) FieldBitFields(nBits int, fields []BitField) uint64 {
 		bit := readBit(offset)
 		owner := owners[bit]
 
+		// a little endian field that is a number of whole bytes is continuous and can be read as is
 		if owner != unused && littleEndian && lows[owner]%8 == 0 && widths[owner]%8 == 0 {
 			f := fields[owner]
-			value |= d.FieldUE(f.Name, widths[owner], LittleEndian, f.mappers()...) << lows[owner]
+			d.FieldUE(f.Name, widths[owner], LittleEndian, f.mappers()...)
 			offset += widths[owner]
 			continue
 		}
 
+		// find how many bits can be read as one field. In little endian the bit after the lowest bit of a byte is the
+		// highest bit of the next byte, not the next lower bit, so a field is split there.
 		n := 1
 		for offset+n < nBits {
 			b := readBit(offset + n)
@@ -83,23 +91,17 @@ func (d *D) FieldBitFields(nBits int, fields []BitField) uint64 {
 			n++
 		}
 
-		var v uint64
 		switch {
 		case owner == unused:
-			v = d.FieldUE(fmt.Sprintf("unused%d", unusedCount), n, BigEndian)
+			d.FieldUE(fmt.Sprintf("unused%d", unusedCount), n, BigEndian)
 			unusedCount++
 		case n < widths[owner]:
-			v = d.FieldUE(fmt.Sprintf("%s_part%d", fields[owner].Name, partCounts[owner]), n, BigEndian)
+			d.FieldUE(fmt.Sprintf("%s_part%d", fields[owner].Name, partCounts[owner]), n, BigEndian)
 			partCounts[owner]++
 		case n == 1:
-			if d.FieldBool(fields[owner].Name) {
-				v = 1
-			}
+			d.FieldBool(fields[owner].Name)
 		default:
-			v = d.FieldUE(fields[owner].Name, n, BigEndian, fields[owner].mappers()...)
-		}
-		for i := range n {
-			value |= v >> (n - 1 - i) & 1 << readBit(offset+i)
+			d.FieldUE(fields[owner].Name, n, BigEndian, fields[owner].mappers()...)
 		}
 		offset += n
 
