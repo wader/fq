@@ -53,12 +53,12 @@ func profileLayerDecode(d *decode.D, prefix string, profilePresent bool, levelPr
 					(generalProfileIdc == 9 || generalProfileCompatibilityFlags[9] ||
 						generalProfileIdc == 10 || generalProfileCompatibilityFlags[10])) {
 				d.FieldBool(prefix + "max_14bit_constraint_flag")
-				d.FieldU33(prefix + "reserved_zero_33bits")
+				d.FieldU(prefix+"reserved_zero_33bits", 33)
 			} else {
-				d.FieldU34(prefix + "reserved_zero_34bits")
+				d.FieldU(prefix+"reserved_zero_34bits", 34)
 			}
 		} else {
-			d.FieldU43(prefix + "reserved_zero_43bits")
+			d.FieldU(prefix+"reserved_zero_43bits", 43)
 		}
 		if (generalProfileIdc >= 1 && generalProfileIdc <= 5) ||
 			generalProfileIdc == 9 ||

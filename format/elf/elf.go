@@ -1011,7 +1011,7 @@ func elfDecodeProgramHeader(d *decode.D, ec elfContext) {
 				d.FieldBool("x")
 				d.FieldU24("unused1")
 			} else {
-				d.FieldU29("unused0")
+				d.FieldU("unused0", 29)
 				d.FieldBool("r")
 				d.FieldBool("w")
 				d.FieldBool("x")

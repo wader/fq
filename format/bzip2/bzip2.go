@@ -68,7 +68,7 @@ func bzip2Decode(d *decode.D) any {
 		// 	moreStreams = false
 		// 	return
 		// }
-		d.FieldU48("magic", d.UintAssert(blockMagic), scalar.UintHex)
+		d.FieldU("magic", 48, d.UintAssert(blockMagic), scalar.UintHex)
 		d.FieldU32("crc", scalar.UintHex)
 		blockCRCValue = d.FieldGet("crc")
 		d.FieldU1("randomised")
@@ -84,7 +84,7 @@ func bzip2Decode(d *decode.D) any {
 		}
 		d.FieldRawLen("syncmapl2", int64(ranges)*16)
 		numTrees := d.FieldU3("num_trees")
-		selectorsUsed := d.FieldU15("num_sels")
+		selectorsUsed := d.FieldU("num_sels", 15)
 		selectorsI := uint64(0)
 		d.FieldArrayLoop("selector_list", func() bool { return selectorsI < selectorsUsed }, func(d *decode.D) {
 			d.FieldU1("selector")
@@ -139,7 +139,7 @@ func bzip2Decode(d *decode.D) any {
 		d.FieldRawLen("compressed", compressedSize)
 
 		d.FieldStruct("footer", func(d *decode.D) {
-			d.FieldU48("magic", d.UintAssert(footerMagic), scalar.UintHex)
+			d.FieldU("magic", 48, d.UintAssert(footerMagic), scalar.UintHex)
 			// TODO: crc of block crcs
 			d.FieldU32("crc", scalar.UintHex, d.UintValidate(uint64(streamCRCN)))
 			d.FieldRawLen("padding", int64(d.ByteAlignBits()))
