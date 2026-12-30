@@ -1,0 +1,4 @@
+package name="hello" {
+    dep "fq"
+    dep "gojq" optional=#true
+}
