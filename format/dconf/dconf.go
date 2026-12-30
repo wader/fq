@@ -107,7 +107,7 @@ func (dc *decoder) readItems(d *decode.D, itemsStart int64, n int64) []hashItem 
 			it.keyStart = int64(d.U32())
 			it.keySize = int64(d.U16())
 			it.typ = byte(d.U8())
-			d.U8()
+			d.U8() // unused
 			it.value.start = int64(d.U32())
 			it.value.end = int64(d.U32())
 		})
