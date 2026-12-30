@@ -85,6 +85,19 @@ TODO: there are some more (BitBuf etc, should be renamed)
 
 To add a struct or array use `d.FieldStruct(...)` and `d.FieldArray(...)`.
 
+Flags and other values packed into an integer can be decoded with `d.FieldBitFields(...)`. The list starts at the lowest bit and is the same for both endians. One bit is a boolean and more bits is an integer:
+
+```go
+d.FieldStruct("flags", func(d *decode.D) {
+    d.FieldBitFields(16, []decode.BitField{
+        {Name: "write"},
+        {Name: "alloc"},
+        {Bits: 2}, // not used, added as unused0
+        {Name: "version", Bits: 4},
+    })
+})
+```
+
 TODO: nested formats, buffers, own decoders, scalar mappers
 
 TODO: seeking, framed/limited/range decode

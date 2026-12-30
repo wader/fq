@@ -6,7 +6,7 @@ $ fq -c '.section_headers[] | [.name, (.flags | with_entries(select(.value != fa
 [".bss",{"alloc":true,"write":true}]
 [".tdata",{"alloc":true,"tls":true,"write":true}]
 [".text.group",{"alloc":true,"execinstr":true,"group":true}]
-[".text.retain",{"alloc":true,"execinstr":true,"os_specific":2,"os_specific_low":2}]
+[".text.retain",{"alloc":true,"execinstr":true,"os_specific":2,"os_specific_part0":2}]
 [".excluded",{"processor_specific":8}]
 [".compressed",{"compressed":true}]
 [".symtab",{}]
