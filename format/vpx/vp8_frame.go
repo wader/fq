@@ -53,17 +53,15 @@ func vp8Decode(d *decode.D) any {
 
 	if isKeyFrame {
 		d.FieldU24("start_code", d.UintValidate(0x9d012a), scalar.UintHex)
-
-		// width and height are not contiguous bits
-		width0 := d.FieldU8("width0")
-		d.FieldU2("horizontal_scale")
-		width1 := d.FieldU6("width1")
-		d.FieldSynUint("width", width0|width1<<8)
-
-		height0 := d.FieldU8("height0")
-		d.FieldU2("vertical_scale")
-		height1 := d.FieldU6("height1")
-		d.FieldSynUint("height", height0|height1<<8)
+		d.FramedFn(32, func(d *decode.D) {
+			d.Endian = decode.LittleEndian
+			d.FieldBitFields(32, []decode.BitField{
+				{Name: "width", Bits: 14},
+				{Name: "horizontal_scale", Bits: 2},
+				{Name: "height", Bits: 14},
+				{Name: "vertical_scale", Bits: 2},
+			})
+		})
 	}
 
 	d.FieldRawLen("data", d.BitsLeft())
