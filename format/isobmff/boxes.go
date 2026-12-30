@@ -1525,7 +1525,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 					}
 				}
 			case "roll":
-				d.FieldU16("roll_distance")
+				d.FieldS16("roll_distance")
 			default:
 				d.FieldRawLen("data", int64(entryLen)*8)
 			}

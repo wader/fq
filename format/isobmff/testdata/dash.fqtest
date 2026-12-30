@@ -335,7 +335,7 @@ $ fq -d mp4 dv dash_audio_init.mp4
 0x310|            00 00 00 01                        |    ....        |                          entry_count: 1 0x314-0x318 (4)
      |                                               |                |                          entries[0:1]: 0x318-0x31a (2)
      |                                               |                |                            [0]{}: entry 0x318-0x31a (2)
-0x310|                        ff ff                  |        ..      |                              roll_distance: 65535 0x318-0x31a (2)
+0x310|                        ff ff                  |        ..      |                              roll_distance: -1 0x318-0x31a (2)
      |                                               |                |                    [2]{}: box 0x31a-0x32a (16)
 0x310|                              00 00 00 10      |          ....  |                      size: 16 0x31a-0x31e (4)
 0x310|                                          73 6d|              sm|                      type: "smhd" (Sound media header, overall information (sound track only)) 0x31e-0x322 (4)
