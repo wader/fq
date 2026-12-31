@@ -1,0 +1,35 @@
+# ffmpeg -f lavfi -i sine=sample_rate=8000 -t 10ms -bitexact sine.wav
+# afconvert -f AIFC -d alaw sine.wav alaw.aifc (macOS)
+$ fq dv alaw.aifc
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: alaw.aifc (aiff) 0x0-0x1050 (4176)
+0x0000|46 4f 52 4d                                    |FORM            |  id: "FORM" 0x0-0x4 (4)
+0x0000|            00 00 10 48                        |    ...H        |  size: 4168 0x4-0x8 (4)
+0x0000|                        41 49 46 43            |        AIFC    |  format: "AIFC" (valid) 0x8-0xc (4)
+      |                                               |                |  chunks[0:4]: 0xc-0x1050 (4164)
+      |                                               |                |    [0]{}: chunk 0xc-0x18 (12)
+0x0000|                                    46 56 45 52|            FVER|      id: "FVER" 0xc-0x10 (4)
+0x0010|00 00 00 04                                    |....            |      size: 4 0x10-0x14 (4)
+0x0010|            a2 80 51 40                        |    ..Q@        |      timestamp: "aifc_version_1" (0xa2805140) 0x14-0x18 (4)
+      |                                               |                |    [1]{}: chunk 0x18-0x40 (40)
+0x0010|                        43 4f 4d 4d            |        COMM    |      id: "COMM" 0x18-0x1c (4)
+0x0010|                                    00 00 00 20|            ... |      size: 32 0x1c-0x20 (4)
+0x0020|00 01                                          |..              |      num_channels: 1 0x20-0x22 (2)
+0x0020|      00 00 00 50                              |  ...P          |      num_sample_frames: 80 0x22-0x26 (4)
+0x0020|                  00 08                        |      ..        |      sample_size: 8 0x26-0x28 (2)
+0x0020|                        40 0b fa 00 00 00 00 00|        @.......|      sample_rate: 8000 0x28-0x32 (10)
+0x0030|00 00                                          |..              |
+0x0030|      61 6c 61 77                              |  alaw          |      compression_type: "alaw" 0x32-0x36 (4)
+0x0030|                  09 41 2d 4c 61 77 20 32 3a 31|      .A-Law 2:1|      compression_name: "A-Law 2:1" 0x36-0x40 (10)
+      |                                               |                |    [2]{}: chunk 0x40-0xff0 (4016)
+0x0040|46 4c 4c 52                                    |FLLR            |      id: "FLLR" 0x40-0x44 (4)
+0x0040|            00 00 0f a8                        |    ....        |      size: 4008 0x44-0x48 (4)
+0x0040|                        00 00 00 00 00 00 00 00|        ........|      data: raw bits 0x48-0xff0 (4008)
+0x0050|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
+*     |until 0xfef.7 (4008)                           |                |
+      |                                               |                |    [3]{}: chunk 0xff0-0x1050 (96)
+0x0ff0|53 53 4e 44                                    |SSND            |      id: "SSND" 0xff0-0xff4 (4)
+0x0ff0|            00 00 00 58                        |    ...X        |      size: 88 0xff4-0xff8 (4)
+0x0ff0|                        00 00 00 00            |        ....    |      offset: 0 0xff8-0xffc (4)
+0x0ff0|                                    00 00 00 00|            ....|      block_size: 0 0xffc-0x1000 (4)
+0x1000|d5 e0 91 9e 9a 9a 99 90 e2 dd 66 16 1e 1a 1a 19|..........f.....|      data: raw bits 0x1000-0x1050 (80)
+*     |until 0x104f.7 (end) (80)                      |                |

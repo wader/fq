@@ -1,6 +1,7 @@
 package riff
 
 // http://midi.teragonaudio.com/tech/aiff.htm
+// AIFF-C: https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-C.9.26.91.pdf
 
 import (
 	"github.com/wader/fq/format"
@@ -20,16 +21,26 @@ func init() {
 		})
 }
 
-const aiffRiffType = "AIFF"
+const (
+	aiffRiffType = "AIFF"
+	aifcRiffType = "AIFC"
+)
+
+var aifcVersionNames = scalar.UintMapSymStr{
+	0xa2805140: "aifc_version_1",
+}
 
 // pstring:
 // > Pascal-style string, a one-byte count followed by that many text bytes. The total number of bytes in this data type should be even.
 // > A pad byte can be added to the end of the text to accomplish this. This pad byte is not reflected in the count.
 func aiffPString(d *decode.D) string {
 	l := d.U8()
-	pad := (l + 1) % 2
-	s := d.UTF8(int(l + pad))
-	return s[0:l]
+	s := d.UTF8(int(l))
+	// pad byte might not be included in the chunk size
+	if l%2 == 0 && d.BitsLeft() >= 8 {
+		d.SeekRel(8)
+	}
+	return s
 }
 
 func aiffDecode(d *decode.D) any {
@@ -57,8 +68,11 @@ func aiffDecode(d *decode.D) any {
 		func(d *decode.D, id string, path path) (bool, any) {
 			switch id {
 			case "FORM":
-				riffType = d.FieldUTF8("format", 4, d.StrAssert(aiffRiffType))
+				riffType = d.FieldUTF8("format", 4, d.StrAssert(aiffRiffType, aifcRiffType))
 				return true, nil
+			case "FVER":
+				d.FieldU32("timestamp", aifcVersionNames, scalar.UintHex)
+				return false, nil
 			case "COMT":
 				numComments := d.FieldU16("num_comments")
 				d.FieldArray("comments", func(d *decode.D) {
@@ -82,6 +96,10 @@ func aiffDecode(d *decode.D) any {
 				d.FieldU16("sample_size")
 				// TODO: support big float?
 				d.FieldF80("sample_rate")
+				if riffType == aifcRiffType {
+					d.FieldUTF8("compression_type", 4)
+					d.FieldStrFn("compression_name", aiffPString)
+				}
 				return false, nil
 			case "SSND":
 				d.FieldU32("offset")
@@ -107,7 +125,7 @@ func aiffDecode(d *decode.D) any {
 		},
 	)
 
-	if riffType != aiffRiffType {
+	if riffType != aiffRiffType && riffType != aifcRiffType {
 		d.Errorf("wrong or no AIFF riff type found (%s)", riffType)
 	}
 
