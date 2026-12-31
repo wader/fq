@@ -38,34 +38,34 @@ $ fq -d protobuf dv golden_message
 0x000|                                          3d   |              = |      key_n: 61 0xe-0xf (1)
      |                                               |                |      field_number: 7
      |                                               |                |      wire_type: "32bit" (5)
-0x000|                                             6b|               k|      wire_value: 1795162112 0xf-0x13 (4)
+0x000|                                             6b|               k|      wire_value: 107 0xf-0x13 (4)
 0x010|00 00 00                                       |...             |
      |                                               |                |    [7]{}: field 0x13-0x1c (9)
 0x010|         41                                    |   A            |      key_n: 65 0x13-0x14 (1)
      |                                               |                |      field_number: 8
      |                                               |                |      wire_type: "64bit" (1)
-0x010|            6c 00 00 00 00 00 00 00            |    l.......    |      wire_value: 7782220156096217088 0x14-0x1c (8)
+0x010|            6c 00 00 00 00 00 00 00            |    l.......    |      wire_value: 108 0x14-0x1c (8)
      |                                               |                |    [8]{}: field 0x1c-0x21 (5)
 0x010|                                    4d         |            M   |      key_n: 77 0x1c-0x1d (1)
      |                                               |                |      field_number: 9
      |                                               |                |      wire_type: "32bit" (5)
-0x010|                                       6d 00 00|             m..|      wire_value: 1828716544 0x1d-0x21 (4)
+0x010|                                       6d 00 00|             m..|      wire_value: 109 0x1d-0x21 (4)
 0x020|00                                             |.               |
      |                                               |                |    [9]{}: field 0x21-0x2a (9)
 0x020|   51                                          | Q              |      key_n: 81 0x21-0x22 (1)
      |                                               |                |      field_number: 10
      |                                               |                |      wire_type: "64bit" (1)
-0x020|      6e 00 00 00 00 00 00 00                  |  n.......      |      wire_value: 7926335344172072960 0x22-0x2a (8)
+0x020|      6e 00 00 00 00 00 00 00                  |  n.......      |      wire_value: 110 0x22-0x2a (8)
      |                                               |                |    [10]{}: field 0x2a-0x2f (5)
 0x020|                              5d               |          ]     |      key_n: 93 0x2a-0x2b (1)
      |                                               |                |      field_number: 11
      |                                               |                |      wire_type: "32bit" (5)
-0x020|                                 00 00 de 42   |           ...B |      wire_value: 56898 0x2b-0x2f (4)
+0x020|                                 00 00 de 42   |           ...B |      wire_value: 1121845248 0x2b-0x2f (4)
      |                                               |                |    [11]{}: field 0x2f-0x38 (9)
 0x020|                                             61|               a|      key_n: 97 0x2f-0x30 (1)
      |                                               |                |      field_number: 12
      |                                               |                |      wire_type: "64bit" (1)
-0x030|00 00 00 00 00 00 5c 40                        |......\@        |      wire_value: 23616 0x30-0x38 (8)
+0x030|00 00 00 00 00 00 5c 40                        |......\@        |      wire_value: 4637581716284768256 0x30-0x38 (8)
      |                                               |                |    [12]{}: field 0x38-0x3a (2)
 0x030|                        68                     |        h       |      key_n: 104 0x38-0x39 (1)
      |                                               |                |      field_number: 13
@@ -221,68 +221,68 @@ $ fq -d protobuf dv golden_message
 0x0a0|                           ad 02               |         ..     |      key_n: 301 0xa9-0xab (2)
      |                                               |                |      field_number: 37
      |                                               |                |      wire_type: "32bit" (5)
-0x0a0|                                 cf 00 00 00   |           .... |      wire_value: 3472883712 0xab-0xaf (4)
+0x0a0|                                 cf 00 00 00   |           .... |      wire_value: 207 0xab-0xaf (4)
      |                                               |                |    [41]{}: field 0xaf-0xb5 (6)
 0x0a0|                                             ad|               .|      key_n: 301 0xaf-0xb1 (2)
 0x0b0|02                                             |.               |
      |                                               |                |      field_number: 37
      |                                               |                |      wire_type: "32bit" (5)
-0x0b0|   33 01 00 00                                 | 3...           |      wire_value: 855703552 0xb1-0xb5 (4)
+0x0b0|   33 01 00 00                                 | 3...           |      wire_value: 307 0xb1-0xb5 (4)
      |                                               |                |    [42]{}: field 0xb5-0xbf (10)
 0x0b0|               b1 02                           |     ..         |      key_n: 305 0xb5-0xb7 (2)
      |                                               |                |      field_number: 38
      |                                               |                |      wire_type: "64bit" (1)
-0x0b0|                     d0 00 00 00 00 00 00 00   |       ........ |      wire_value: 14987979559889010688 0xb7-0xbf (8)
+0x0b0|                     d0 00 00 00 00 00 00 00   |       ........ |      wire_value: 208 0xb7-0xbf (8)
      |                                               |                |    [43]{}: field 0xbf-0xc9 (10)
 0x0b0|                                             b1|               .|      key_n: 305 0xbf-0xc1 (2)
 0x0c0|02                                             |.               |
      |                                               |                |      field_number: 38
      |                                               |                |      wire_type: "64bit" (1)
-0x0c0|   34 01 00 00 00 00 00 00                     | 4.......       |      wire_value: 3747276364948963328 0xc1-0xc9 (8)
+0x0c0|   34 01 00 00 00 00 00 00                     | 4.......       |      wire_value: 308 0xc1-0xc9 (8)
      |                                               |                |    [44]{}: field 0xc9-0xcf (6)
 0x0c0|                           bd 02               |         ..     |      key_n: 317 0xc9-0xcb (2)
      |                                               |                |      field_number: 39
      |                                               |                |      wire_type: "32bit" (5)
-0x0c0|                                 d1 00 00 00   |           .... |      wire_value: 3506438144 0xcb-0xcf (4)
+0x0c0|                                 d1 00 00 00   |           .... |      wire_value: 209 0xcb-0xcf (4)
      |                                               |                |    [45]{}: field 0xcf-0xd5 (6)
 0x0c0|                                             bd|               .|      key_n: 317 0xcf-0xd1 (2)
 0x0d0|02                                             |.               |
      |                                               |                |      field_number: 39
      |                                               |                |      wire_type: "32bit" (5)
-0x0d0|   35 01 00 00                                 | 5...           |      wire_value: 889257984 0xd1-0xd5 (4)
+0x0d0|   35 01 00 00                                 | 5...           |      wire_value: 309 0xd1-0xd5 (4)
      |                                               |                |    [46]{}: field 0xd5-0xdf (10)
 0x0d0|               c1 02                           |     ..         |      key_n: 321 0xd5-0xd7 (2)
      |                                               |                |      field_number: 40
      |                                               |                |      wire_type: "64bit" (1)
-0x0d0|                     d2 00 00 00 00 00 00 00   |       ........ |      wire_value: 15132094747964866560 0xd7-0xdf (8)
+0x0d0|                     d2 00 00 00 00 00 00 00   |       ........ |      wire_value: 210 0xd7-0xdf (8)
      |                                               |                |    [47]{}: field 0xdf-0xe9 (10)
 0x0d0|                                             c1|               .|      key_n: 321 0xdf-0xe1 (2)
 0x0e0|02                                             |.               |
      |                                               |                |      field_number: 40
      |                                               |                |      wire_type: "64bit" (1)
-0x0e0|   36 01 00 00 00 00 00 00                     | 6.......       |      wire_value: 3891391553024819200 0xe1-0xe9 (8)
+0x0e0|   36 01 00 00 00 00 00 00                     | 6.......       |      wire_value: 310 0xe1-0xe9 (8)
      |                                               |                |    [48]{}: field 0xe9-0xef (6)
 0x0e0|                           cd 02               |         ..     |      key_n: 333 0xe9-0xeb (2)
      |                                               |                |      field_number: 41
      |                                               |                |      wire_type: "32bit" (5)
-0x0e0|                                 00 00 53 43   |           ..SC |      wire_value: 21315 0xeb-0xef (4)
+0x0e0|                                 00 00 53 43   |           ..SC |      wire_value: 1129512960 0xeb-0xef (4)
      |                                               |                |    [49]{}: field 0xef-0xf5 (6)
 0x0e0|                                             cd|               .|      key_n: 333 0xef-0xf1 (2)
 0x0f0|02                                             |.               |
      |                                               |                |      field_number: 41
      |                                               |                |      wire_type: "32bit" (5)
-0x0f0|   00 80 9b 43                                 | ...C           |      wire_value: 8428355 0xf1-0xf5 (4)
+0x0f0|   00 80 9b 43                                 | ...C           |      wire_value: 1134264320 0xf1-0xf5 (4)
      |                                               |                |    [50]{}: field 0xf5-0xff (10)
 0x0f0|               d1 02                           |     ..         |      key_n: 337 0xf5-0xf7 (2)
      |                                               |                |      field_number: 42
      |                                               |                |      wire_type: "64bit" (1)
-0x0f0|                     00 00 00 00 00 80 6a 40   |       ......j@ |      wire_value: 8415808 0xf7-0xff (8)
+0x0f0|                     00 00 00 00 00 80 6a 40   |       ......j@ |      wire_value: 4641663103447072768 0xf7-0xff (8)
      |                                               |                |    [51]{}: field 0xff-0x109 (10)
 0x0f0|                                             d1|               .|      key_n: 337 0xff-0x101 (2)
 0x100|02                                             |.               |
      |                                               |                |      field_number: 42
      |                                               |                |      wire_type: "64bit" (1)
-0x100|   00 00 00 00 00 80 73 40                     | ......s@       |      wire_value: 8418112 0x101-0x109 (8)
+0x100|   00 00 00 00 00 80 73 40                     | ......s@       |      wire_value: 4644196378237468672 0x101-0x109 (8)
      |                                               |                |    [52]{}: field 0x109-0x10c (3)
 0x100|                           d8 02               |         ..     |      key_n: 344 0x109-0x10b (2)
      |                                               |                |      field_number: 43
@@ -486,35 +486,35 @@ $ fq -d protobuf dv golden_message
 0x1a0|                           9d 04               |         ..     |      key_n: 541 0x1a9-0x1ab (2)
      |                                               |                |      field_number: 67
      |                                               |                |      wire_type: "32bit" (5)
-0x1a0|                                 97 01 00 00   |           .... |      wire_value: 2533425152 0x1ab-0x1af (4)
+0x1a0|                                 97 01 00 00   |           .... |      wire_value: 407 0x1ab-0x1af (4)
      |                                               |                |    [89]{}: field 0x1af-0x1b9 (10)
 0x1a0|                                             a1|               .|      key_n: 545 0x1af-0x1b1 (2)
 0x1b0|04                                             |.               |
      |                                               |                |      field_number: 68
      |                                               |                |      wire_type: "64bit" (1)
-0x1b0|   98 01 00 00 00 00 00 00                     | ........       |      wire_value: 10953035768741756928 0x1b1-0x1b9 (8)
+0x1b0|   98 01 00 00 00 00 00 00                     | ........       |      wire_value: 408 0x1b1-0x1b9 (8)
      |                                               |                |    [90]{}: field 0x1b9-0x1bf (6)
 0x1b0|                           ad 04               |         ..     |      key_n: 557 0x1b9-0x1bb (2)
      |                                               |                |      field_number: 69
      |                                               |                |      wire_type: "32bit" (5)
-0x1b0|                                 99 01 00 00   |           .... |      wire_value: 2566979584 0x1bb-0x1bf (4)
+0x1b0|                                 99 01 00 00   |           .... |      wire_value: 409 0x1bb-0x1bf (4)
      |                                               |                |    [91]{}: field 0x1bf-0x1c9 (10)
 0x1b0|                                             b1|               .|      key_n: 561 0x1bf-0x1c1 (2)
 0x1c0|04                                             |.               |
      |                                               |                |      field_number: 70
      |                                               |                |      wire_type: "64bit" (1)
-0x1c0|   9a 01 00 00 00 00 00 00                     | ........       |      wire_value: 11097150956817612800 0x1c1-0x1c9 (8)
+0x1c0|   9a 01 00 00 00 00 00 00                     | ........       |      wire_value: 410 0x1c1-0x1c9 (8)
      |                                               |                |    [92]{}: field 0x1c9-0x1cf (6)
 0x1c0|                           bd 04               |         ..     |      key_n: 573 0x1c9-0x1cb (2)
      |                                               |                |      field_number: 71
      |                                               |                |      wire_type: "32bit" (5)
-0x1c0|                                 00 80 cd 43   |           ...C |      wire_value: 8441155 0x1cb-0x1cf (4)
+0x1c0|                                 00 80 cd 43   |           ...C |      wire_value: 1137541120 0x1cb-0x1cf (4)
      |                                               |                |    [93]{}: field 0x1cf-0x1d9 (10)
 0x1c0|                                             c1|               .|      key_n: 577 0x1cf-0x1d1 (2)
 0x1d0|04                                             |.               |
      |                                               |                |      field_number: 72
      |                                               |                |      wire_type: "64bit" (1)
-0x1d0|   00 00 00 00 00 c0 79 40                     | ......y@       |      wire_value: 12613952 0x1d1-0x1d9 (8)
+0x1d0|   00 00 00 00 00 c0 79 40                     | ......y@       |      wire_value: 4645955596841910272 0x1d1-0x1d9 (8)
      |                                               |                |    [94]{}: field 0x1d9-0x1dc (3)
 0x1d0|                           c8 04               |         ..     |      key_n: 584 0x1d9-0x1db (2)
      |                                               |                |      field_number: 73
