@@ -323,6 +323,18 @@ func (b Binary) toBytesBuffer(r ranges.Range) (*bytes.Buffer, error) {
 	if err != nil {
 		return nil, err
 	}
+	// For small operands (e.g. add on single-byte binaries), avoid the
+	// scratch buffers and growth of bytes.Buffer.ReadFrom. Larger ranges
+	// still use the streaming path, regardless of their declared length.
+	if r.Len <= bytes.MinRead*8 {
+		data := make([]byte, bitio.BitsByteCount(r.Len))
+		n, err := bitio.ReadFull(br, data, r.Len)
+		if err != nil && !errors.Is(err, io.EOF) {
+			return nil, err
+		}
+		return bytes.NewBuffer(data[:bitio.BitsByteCount(n)]), nil
+	}
+
 	buf := &bytes.Buffer{}
 	if _, err := bitiox.CopyBits(buf, br); err != nil {
 		return nil, err
