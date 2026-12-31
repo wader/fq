@@ -142,12 +142,11 @@ func init() {
 
 		if um, ok := gojqx.Cast[map[string]any](c["user"]); ok {
 			username, password := str(um["username"]), str(um["password"])
-			if username != "" {
-				if password == "" {
-					u.User = url.User(username)
-				} else {
-					u.User = url.UserPassword(username, password)
-				}
+			if password != "" {
+				// username can be empty, ex: redis://:password@host
+				u.User = url.UserPassword(username, password)
+			} else if username != "" {
+				u.User = url.User(username)
 			}
 		}
 		if s, ok := gojqx.Cast[string](c["rawquery"]); ok {

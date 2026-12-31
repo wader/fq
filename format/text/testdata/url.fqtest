@@ -35,6 +35,22 @@ null> "schema://user@host" | from_url | ., to_url
   }
 }
 "schema://user@host"
+null> "redis://:pass@host:6379/0" | from_url | ., to_url
+{
+  "host": "host:6379",
+  "path": "/0",
+  "scheme": "redis",
+  "user": {
+    "password": "pass",
+    "username": ""
+  }
+}
+"redis://:pass@host:6379/0"
+null> {scheme: "schema", host: "host", user: ({}, {username: "user"}, {password: "pass"}, {username: "user", password: null})} | to_url
+"schema://host"
+"schema://user@host"
+"schema://:pass@host"
+"schema://user@host"
 null> "schema://" | from_url | ., to_url
 {
   "scheme": "schema"
