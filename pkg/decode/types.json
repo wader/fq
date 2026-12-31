@@ -588,6 +588,13 @@
                     "params": "e encoding.Encoding",
                     "call": "d.tryTextNull(1, e)",
                     "doc": "null terminated string using encoding e"
+                },
+                {
+                    "name": "NullFixedLen",
+                    "args": "fixedBytes, e",
+                    "params": "fixedBytes int, e encoding.Encoding",
+                    "call": "d.tryTextNullLen(fixedBytes, e)",
+                    "doc": "fixedBytes bytes long null terminated string using encoding e"
                 }
             ]
         }

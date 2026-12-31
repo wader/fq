@@ -3,12 +3,11 @@ package id3
 // https://id3.org/ID3v1
 
 import (
-	"bytes"
-
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
 	"github.com/wader/fq/pkg/scalar"
+	"golang.org/x/text/encoding/charmap"
 )
 
 func init() {
@@ -27,24 +26,17 @@ func id3v1Decode(d *decode.D) any {
 	if d.PeekUintBits(8) == uint64('+') {
 		d.Errorf("looks like id3v11")
 	}
-	// null terminated if shorter than field
-	fieldText := func(name string, nBytes int) {
-		d.FieldStrFn(name, func(d *decode.D) string {
-			b, _, _ := bytes.Cut(d.BytesLen(nBytes), []byte{0})
-			return decodeToString(encodingISO8859_1, b)
-		})
-	}
-	fieldText("song_name", 30)
-	fieldText("artist", 30)
-	fieldText("album_name", 30)
-	fieldText("year", 4)
+	d.FieldStrNullFixedLen("song_name", 30, charmap.ISO8859_1)
+	d.FieldStrNullFixedLen("artist", 30, charmap.ISO8859_1)
+	d.FieldStrNullFixedLen("album_name", 30, charmap.ISO8859_1)
+	d.FieldStrNullFixedLen("year", 4, charmap.ISO8859_1)
 	// ID3v1.1, if second last comment byte is zero and last is not, last byte is track number
 	if b := d.PeekBytes(30); b[28] == 0 && b[29] != 0 {
-		fieldText("comment", 28)
+		d.FieldStrNullFixedLen("comment", 28, charmap.ISO8859_1)
 		d.FieldU8("zero", d.UintAssert(0))
 		d.FieldU8("track")
 	} else {
-		fieldText("comment", 30)
+		d.FieldStrNullFixedLen("comment", 30, charmap.ISO8859_1)
 	}
 	// from https://en.wikipedia.org/wiki/List_of_ID3v1_Genres
 	d.FieldU8("genre", scalar.UintMap{

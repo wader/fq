@@ -5333,3 +5333,51 @@ func (d *D) TryFieldStrNull(name string, e encoding.Encoding, sms ...scalar.StrM
 func (d *D) FieldStrNull(name string, e encoding.Encoding, sms ...scalar.StrMapper) string {
 	return d.FieldScalarStrNull(name, e, sms...).Actual
 }
+
+// Reader StrNullFixedLen
+
+// TryStrNullFixedLen tries to read fixedBytes bytes long null terminated string using encoding e
+func (d *D) TryStrNullFixedLen(fixedBytes int, e encoding.Encoding) (string, error) {
+	return d.tryTextNullLen(fixedBytes, e)
+}
+
+// StrNullFixedLen reads fixedBytes bytes long null terminated string using encoding e
+func (d *D) StrNullFixedLen(fixedBytes int, e encoding.Encoding) string {
+	v, err := d.tryTextNullLen(fixedBytes, e)
+	if err != nil {
+		d.IOPanic(err, "", "StrNullFixedLen")
+	}
+	return v
+}
+
+// TryFieldScalarStrNullFixedLen tries to add a field and read fixedBytes bytes long null terminated string using encoding e
+func (d *D) TryFieldScalarStrNullFixedLen(name string, fixedBytes int, e encoding.Encoding, sms ...scalar.StrMapper) (*scalar.Str, error) {
+	s, err := d.TryFieldScalarStrFn(name, func(d *D) (scalar.Str, error) {
+		v, err := d.tryTextNullLen(fixedBytes, e)
+		return scalar.Str{Actual: v}, err
+	}, sms...)
+	if err != nil {
+		return nil, err
+	}
+	return s, err
+}
+
+// FieldScalarStrNullFixedLen adds a field and reads fixedBytes bytes long null terminated string using encoding e
+func (d *D) FieldScalarStrNullFixedLen(name string, fixedBytes int, e encoding.Encoding, sms ...scalar.StrMapper) *scalar.Str {
+	s, err := d.TryFieldScalarStrNullFixedLen(name, fixedBytes, e, sms...)
+	if err != nil {
+		d.IOPanic(err, name, "StrNullFixedLen")
+	}
+	return s
+}
+
+// TryFieldStrNullFixedLen tries to add a field and read fixedBytes bytes long null terminated string using encoding e
+func (d *D) TryFieldStrNullFixedLen(name string, fixedBytes int, e encoding.Encoding, sms ...scalar.StrMapper) (string, error) {
+	s, err := d.TryFieldScalarStrNullFixedLen(name, fixedBytes, e, sms...)
+	return s.Actual, err
+}
+
+// FieldStrNullFixedLen adds a field and reads fixedBytes bytes long null terminated string using encoding e
+func (d *D) FieldStrNullFixedLen(name string, fixedBytes int, e encoding.Encoding, sms ...scalar.StrMapper) string {
+	return d.FieldScalarStrNullFixedLen(name, fixedBytes, e, sms...).Actual
+}
