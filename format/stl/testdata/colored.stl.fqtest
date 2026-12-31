@@ -1,0 +1,2 @@
+$ fq -c -V -d stl '[.facets[] | {x: .vertices[0].x, attribute_byte_count, attribute: (.attribute // null)}]' colored.stl
+[{"attribute":null,"attribute_byte_count":64543,"x":0},{"attribute":null,"attribute_byte_count":32769,"x":1}]

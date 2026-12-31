@@ -26,6 +26,7 @@ func init() {
 
 const (
 	headerLength = 80
+	facetLength  = 50
 )
 
 func decodeVector(d *decode.D) {
@@ -34,13 +35,13 @@ func decodeVector(d *decode.D) {
 	d.FieldF32("z")
 }
 
-func decodeFacet(d *decode.D) {
+func decodeFacet(d *decode.D, fixedSize bool) {
 	d.FieldStruct("normal", decodeVector)
 	d.FieldStructNArray("vertices", "vertex", 3, decodeVector)
-	// TODO support color of VisCAM and SolidView
-	// TODO support color of Materialise Magics
+	// In fixed-size files this field itself may store a color (VisCAM/SolidView
+	// and Materialise Magics); no additional bytes follow the facet.
 	attributeByteCount := d.FieldU16("attribute_byte_count")
-	if attributeByteCount > 0 {
+	if attributeByteCount > 0 && !fixedSize {
 		d.FieldRawLen("attribute", int64(attributeByteCount)*8)
 	}
 }
@@ -50,7 +51,11 @@ func decodeSTLModel(d *decode.D) {
 	d.FieldUTF8NullFixedLen("header", headerLength)
 
 	numFacets := d.FieldU32("num_facets")
-	d.FieldStructNArray("facets", "facet", int64(numFacets), decodeFacet)
+	bitsLeft, err := d.TryBitsLeft()
+	fixedSize := err == nil && bitsLeft == int64(numFacets)*facetLength*8
+	d.FieldStructNArray("facets", "facet", int64(numFacets), func(d *decode.D) {
+		decodeFacet(d, fixedSize)
+	})
 }
 
 func decodeSTL(d *decode.D) any {
