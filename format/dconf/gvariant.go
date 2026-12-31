@@ -23,11 +23,12 @@ type gvType struct {
 	fixedSize int64     // 0 if variable size
 }
 
-var gvBasicFixed = map[byte]struct{ size int64 }{
-	'b': {1}, 'y': {1},
-	'n': {2}, 'q': {2},
-	'i': {4}, 'u': {4}, 'h': {4},
-	'x': {8}, 't': {8}, 'd': {8},
+// size of fixed size basic types, also their alignment
+var gvBasicFixed = map[byte]int64{
+	'b': 1, 'y': 1,
+	'n': 2, 'q': 2,
+	'i': 4, 'u': 4, 'h': 4,
+	'x': 8, 't': 8, 'd': 8,
 }
 
 func gvIsBasic(c byte) bool {
@@ -56,9 +57,9 @@ func gvParseType(s string, depth int) (*gvType, int, error) {
 	switch {
 	case gvIsBasic(c):
 		t.align = 1
-		if f, ok := gvBasicFixed[c]; ok {
-			t.align = f.size
-			t.fixedSize = f.size
+		if size, ok := gvBasicFixed[c]; ok {
+			t.align = size
+			t.fixedSize = size
 		}
 	case c == 'v':
 		t.align = 8
