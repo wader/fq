@@ -425,7 +425,7 @@ func decodeFrame(d *decode.D, version int, tagUnsync bool) uint64 {
 			d.FieldU32("end_time")
 			d.FieldU32("start_offset")
 			d.FieldU32("end_offset")
-			// already unsynced if needed
+			// tag unsync is already done for the whole frame, embedded frames can still have their own flag
 			decodeFrames(d, version, uint64(d.BitsLeft()/8), false)
 		},
 
@@ -451,7 +451,7 @@ func decodeFrame(d *decode.D, version int, tagUnsync bool) uint64 {
 					d.FieldStrFn("entry", textNullFn(encodingUTF8))
 				}
 			})
-			// already unsynced if needed
+			// tag unsync is already done for the whole frame, embedded frames can still have their own flag
 			decodeFrames(d, version, uint64(d.BitsLeft()/8), false)
 		},
 
