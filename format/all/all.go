@@ -32,6 +32,7 @@ import (
 	_ "github.com/wader/fq/format/isobmff"
 	_ "github.com/wader/fq/format/jpeg"
 	_ "github.com/wader/fq/format/json"
+	_ "github.com/wader/fq/format/kdl"
 	_ "github.com/wader/fq/format/leveldb"
 	_ "github.com/wader/fq/format/luajit"
 	_ "github.com/wader/fq/format/markdown"

@@ -2,6 +2,7 @@
 
 ## Changes
 
+- KDL documents can be decoded with `-d kdl`. A node maps to an object the way an XML element does: arguments are `#arg`, properties keep their names, and children are nested. #1322
 - Improved documentation in more formats. #1346
   - HTML version available at https://wader.github.io/fq/.
   - Man page available at `doc/fq.1`.

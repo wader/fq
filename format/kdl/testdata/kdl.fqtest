@@ -1,0 +1,6 @@
+/probe.kdl:
+node
+$ fq -d kdl 'keys' probe.kdl
+[
+  "node"
+]
