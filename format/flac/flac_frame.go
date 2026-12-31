@@ -79,8 +79,8 @@ var ResidualCodingMethodMap = scalar.UintMap{
 	ResidualCodingMethodRice2: scalar.Uint{Sym: uint64(5), Description: "rice2"},
 }
 
-// TODO: generic enough?
-func utf8Uint(d *decode.D) uint64 {
+// Coded number in RFC 9639, UTF-8 style but up to 7 bytes
+func codedNumber(d *decode.D) uint64 {
 	n := d.U8()
 	// leading ones, bit negate and count zeroes
 	c := bits.LeadingZeros8(^uint8(n))
@@ -100,7 +100,7 @@ func utf8Uint(d *decode.D) uint64 {
 			n = n<<6 | d.U8()&0x3f
 		}
 	default:
-		d.Errorf("invalid UTF8Uint")
+		d.Errorf("invalid coded number")
 	}
 	return n
 }
@@ -293,9 +293,9 @@ func frameDecode(d *decode.D) any {
 			// 1 : variable-blocksize stream; frame header encodes the sample number
 			switch blockingStrategy {
 			case BlockingStrategyVariable:
-				d.FieldUintFn("sample_number", utf8Uint)
+				d.FieldUintFn("sample_number", codedNumber)
 			case BlockingStrategyFixed:
-				d.FieldUintFn("frame_number", utf8Uint)
+				d.FieldUintFn("frame_number", codedNumber)
 			}
 
 			// if(blocksize bits == 011x)
