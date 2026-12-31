@@ -168,12 +168,14 @@ def _opt_eval($rest):
         else null
         end
       )
+    # with no -f and no expr arg, the first --args/--jsonargs value is the expr,
+    # so skip it here to not include it in $ARGS.positional
     , args:
-        if $rest[0] == null and .jsonargs[0] == null then .args[1:]
+        if .expr_file == null and $rest[0] == null and .jsonargs[0] == null then .args[1:]
         else null
         end
     , jsonargs:
-        ( if $rest[0] == null and .args[0] == null then .jsonargs[1:]
+        ( if .expr_file == null and $rest[0] == null and .args[0] == null then .jsonargs[1:]
           else .jsonargs
           end
         | if . then

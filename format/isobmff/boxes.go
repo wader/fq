@@ -437,7 +437,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		var trackID int
 		version := d.FieldU8("version")
 		d.FieldStruct("flags", func(d *decode.D) {
-			d.FieldU20("unused")
+			d.FieldU("unused", 20)
 			d.FieldBool("size_is_aspect_ratio")
 			d.FieldBool("in_preview")
 			d.FieldBool("in_movie")
@@ -945,11 +945,11 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		var i uint64
 		d.FieldStructArrayLoop("entries", "entry", func() bool { return i < numEntries }, func(d *decode.D) {
 			d.FieldU1("reference_type")
-			d.FieldU31("size")
+			d.FieldU("size", 31)
 			d.FieldU32("duration")
 			d.FieldU1("starts_with_sap")
 			d.FieldU3("sap_type")
-			d.FieldU28("sap_delta_time")
+			d.FieldU("sap_delta_time", 28)
 			i++
 		})
 	case "udta":
@@ -1012,7 +1012,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		d.FieldStruct("flags", func(d *decode.D) {
 			d.FieldU7("unused0")
 			d.FieldBool("duration_is_empty")
-			d.FieldU10("unused1")
+			d.FieldU("unused1", 10)
 			defaultSampleFlagsPresent = d.FieldBool("default_sample_flags_present")
 			defaultSampleSizePresent = d.FieldBool("default_sample_size_present")
 			defaultSampleDurationPresent = d.FieldBool("default_sample_duration_present")
@@ -1057,7 +1057,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		firstSampleFlagsPresent := false
 		dataOffsetPresent := false
 		d.FieldStruct("flags", func(d *decode.D) {
-			d.FieldU12("unused0")
+			d.FieldU("unused0", 12)
 			sampleCompositionTimeOffsetsPresent = d.FieldBool("sample_composition_time_offsets_present")
 			sampleFlagsPresent = d.FieldBool("sample_flags_present")
 			sampleSizePresent = d.FieldBool("sample_size_present")
@@ -1147,7 +1147,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		version := d.FieldU8("version")
 		d.FieldU24("flags")
 		d.FieldU32("track_id")
-		d.FieldU26("reserved")
+		d.FieldU("reserved", 26)
 		lengthSizeOfTrafNum := d.FieldU2("length_size_of_traf_num")
 		sampleLengthSizeOfTrunNum := d.FieldU2("sample_length_size_of_trun_num")
 		lengthSizeOfSampleNum := d.FieldU2("length_size_of_sample_num")
@@ -1215,7 +1215,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 					var constructionMethod uint64
 					switch version {
 					case 1, 2:
-						d.FieldU12("reserved")
+						d.FieldU("reserved", 12)
 						constructionMethod = d.FieldU4("construction_method")
 					}
 					d.FieldU16("data_reference_index")
@@ -1525,7 +1525,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 					}
 				}
 			case "roll":
-				d.FieldU16("roll_distance")
+				d.FieldS16("roll_distance")
 			default:
 				d.FieldRawLen("data", int64(entryLen)*8)
 			}
@@ -1569,7 +1569,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		d.FieldU8("version")
 		hasSubSamples := false
 		d.FieldStruct("flags", func(d *decode.D) {
-			d.FieldU22("unused0")
+			d.FieldU("unused0", 22)
 			hasSubSamples = d.FieldBool("use_subsample_encryption")
 			d.FieldU1("unused1")
 		})
@@ -1638,7 +1638,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 	case "covr":
 		decodeBoxes(ctx, d)
 	case "dec3":
-		d.FieldU13("data_rate")
+		d.FieldU("data_rate", 13)
 		d.FieldU3("num_ind_sub")
 		d.FieldU2("fscod")
 		d.FieldU5("bsid")
@@ -1648,7 +1648,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		d.FieldU3("reserved0")
 		numDepSub := d.FieldU4("num_dep_sub")
 		if numDepSub > 0 {
-			d.FieldU9("chan_loc")
+			d.FieldU("chan_loc", 9)
 		} else {
 			d.FieldU1("reserved1")
 		}
@@ -1665,7 +1665,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 		bitstreamVersion := d.FieldU7("bitstream_version")
 		d.FieldU1("fs_index")
 		d.FieldU4("frame_rate_index")
-		d.FieldU9("n_presentation")
+		d.FieldU("n_presentation", 9)
 
 		if bitstreamVersion > 1 {
 			hasProgramID := d.FieldBool("has_program_id")
@@ -1786,7 +1786,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 								essential := d.FieldBool("essential")
 								var propertyIndex uint64
 								if flags&0b1 != 0 {
-									propertyIndex = d.FieldU15("property_index")
+									propertyIndex = d.FieldU("property_index", 15)
 								} else {
 									propertyIndex = d.FieldU7("property_index")
 								}

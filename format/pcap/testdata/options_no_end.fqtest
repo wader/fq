@@ -54,4 +54,5 @@ $ fq dv options_no_end.pcapng
 0x80|                                             00|               .|            padding: raw bits 0x8f-0x90 (1)
 0x90|54 00 00 00|                                   |T...|           |        footer_length: 84 0x90-0x94 (4)
     |                                               |                |    ipv4_reassembled[0:0]:
+    |                                               |                |    ipv6_reassembled[0:0]:
     |                                               |                |    tcp_connections[0:0]:

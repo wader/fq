@@ -16,6 +16,7 @@ import (
 var pcapngLinkFrameGroup decode.Group
 var pcapngTCPStreamGroup decode.Group
 var pcapngIPvPacket4Group decode.Group
+var pcapngIPvPacket6Group decode.Group
 
 func init() {
 	interp.RegisterFormat(
@@ -28,6 +29,7 @@ func init() {
 				{Groups: []*decode.Group{format.Link_Frame}, Out: &pcapngLinkFrameGroup},
 				{Groups: []*decode.Group{format.TCP_Stream}, Out: &pcapngTCPStreamGroup},
 				{Groups: []*decode.Group{format.IPv4Packet}, Out: &pcapngIPvPacket4Group},
+				{Groups: []*decode.Group{format.IPv6Packet}, Out: &pcapngIPvPacket6Group},
 			},
 			DecodeFn: decodePcapng,
 		})
@@ -407,7 +409,7 @@ func decodePcapng(d *decode.D) any {
 		d.FieldStruct("section", func(d *decode.D) {
 			decodeSection(d, &dc)
 			fd.Flush()
-			fieldFlows(d, dc.flowDecoder, pcapngTCPStreamGroup, pcapngIPvPacket4Group)
+			fieldFlows(d, dc.flowDecoder, pcapngTCPStreamGroup, pcapngIPvPacket4Group, pcapngIPvPacket6Group)
 		})
 		if dc.sectionHeaderFound {
 			sectionHeaders++

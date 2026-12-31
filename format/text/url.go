@@ -89,6 +89,9 @@ func init() {
 		if u.Scheme != "" {
 			m["scheme"] = u.Scheme
 		}
+		if u.Opaque != "" {
+			m["opaque"] = u.Opaque
+		}
 		if u.User != nil {
 			um := map[string]any{
 				"username": u.User.Username(),
@@ -129,6 +132,7 @@ func init() {
 		str := func(v any) string { s, _ := gojqx.Cast[string](v); return s }
 		u := url.URL{
 			Scheme:      str(c["scheme"]),
+			Opaque:      str(c["opaque"]),
 			Host:        str(c["host"]),
 			Path:        str(c["path"]),
 			RawPath:     str(c["rawpath"]),
@@ -138,12 +142,11 @@ func init() {
 
 		if um, ok := gojqx.Cast[map[string]any](c["user"]); ok {
 			username, password := str(um["username"]), str(um["password"])
-			if username != "" {
-				if password == "" {
-					u.User = url.User(username)
-				} else {
-					u.User = url.UserPassword(username, password)
-				}
+			if password != "" {
+				// username can be empty, ex: redis://:password@host
+				u.User = url.UserPassword(username, password)
+			} else if username != "" {
+				u.User = url.User(username)
 			}
 		}
 		if s, ok := gojqx.Cast[string](c["rawquery"]); ok {

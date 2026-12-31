@@ -73,4 +73,5 @@ $ fq dv link_type_raw.pcap
     |                                               |                |            nameservers[0:0]:
     |                                               |                |            additionals[0:0]:
     |                                               |                |  ipv4_reassembled[0:0]:
+    |                                               |                |  ipv6_reassembled[0:0]:
     |                                               |                |  tcp_connections[0:0]:

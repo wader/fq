@@ -145,7 +145,7 @@ func fieldDecodeLabel(d *decode.D, pointerOffset int64, name string) {
 				d.FieldStruct("label", func(d *decode.D) {
 					if d.PeekUintBits(2) == 0b11 {
 						d.FieldU2("is_pointer")
-						pointer := d.FieldU14("pointer")
+						pointer := d.FieldU("pointer", 14)
 						if endPos == 0 {
 							endPos = d.Pos()
 						}
@@ -187,7 +187,7 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count
 					} else {
 						d.FieldBool("unicast_response")
 					}
-					class = d.FieldU15("class", classNames)
+					class = d.FieldU("class", 15, classNames)
 				} else {
 					class = d.FieldU16("class", classNames)
 				}

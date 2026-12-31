@@ -129,7 +129,7 @@ func decodeBTMetaPageData(d *decode.D) {
 	d.FieldU32("hole0")
 	d.FieldF64("btm_last_cleanup_num_heap_tuples")
 	d.FieldU8("btm_allequalimage")
-	d.FieldU56("padding0")
+	d.FieldU("padding0", 56)
 
 	if btmMagic != BTREE_MAGIC {
 		d.Fatalf("invalid btmMagic = %X, must be %X", btmMagic, BTREE_MAGIC)

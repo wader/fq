@@ -124,7 +124,7 @@ func decodeIPv6(d *decode.D) any {
 	d.FieldU4("version", d.UintAssert(6))
 	d.FieldU6("ds")
 	d.FieldU2("ecn")
-	d.FieldU20("flow_label")
+	d.FieldU("flow_label", 20)
 	dataLength := d.FieldU16("payload_length")
 	nextHeader := d.FieldU8("next_header", nextHeaderMap)
 	d.FieldU8("hop_limit")
@@ -133,15 +133,24 @@ func decodeIPv6(d *decode.D) any {
 
 	moreFragments := false
 	fragmentOffset := uint64(0)
+	encrypted := false
 
 	extStart := d.Pos()
 	if isIpv6Option(nextHeader) {
 		// TODO: own format?
 		d.FieldArray("extensions", func(d *decode.D) {
 			// next header after a non-first fragment describes data that is in the first fragment
-			for isIpv6Option(nextHeader) && fragmentOffset == 0 {
+			for isIpv6Option(nextHeader) && fragmentOffset == 0 && !encrypted {
 				d.FieldStruct("extension", func(d *decode.D) {
 					currentHeader := nextHeader
+					if currentHeader == nextHeaderEncapsulatingSecurityPayload {
+						// RFC 4303 2: ESP header is only SPI and sequence number, rest is encrypted
+						// and the next header field is in the encrypted trailer.
+						d.FieldU32("spi")
+						d.FieldU32("sequence_number")
+						encrypted = true
+						return
+					}
 					nextHeader = d.FieldU8("next_header", nextHeaderMap)
 					extLen := d.FieldU8("length")
 					var extBodyBytes uint64
@@ -174,7 +183,7 @@ func decodeIPv6(d *decode.D) any {
 								}
 							})
 						case nextHeaderFragment:
-							fragmentOffset = d.FieldU13("fragment_offset")
+							fragmentOffset = d.FieldU("fragment_offset", 13)
 							d.FieldU2("reserved")
 							moreFragments = d.FieldBool("more_fragments")
 							d.FieldU32("identification")
@@ -193,15 +202,10 @@ func decodeIPv6(d *decode.D) any {
 	// TODO: nextHeader 59 skip
 
 	payloadLen := int64(dataLength)*8 - extLen
-	if moreFragments || fragmentOffset > 0 {
-		d.FieldRawLen("payload", payloadLen)
+	if moreFragments || fragmentOffset > 0 || encrypted {
+		fieldPayload(d, payloadLen, nil, nil)
 	} else {
-		d.FieldFormatOrRawLen(
-			"payload",
-			payloadLen,
-			&ipv6IpPacketGroup,
-			format.IP_Packet_In{Protocol: int(nextHeader)},
-		)
+		fieldPayload(d, payloadLen, &ipv6IpPacketGroup, format.IP_Packet_In{Protocol: int(nextHeader)})
 	}
 
 	return nil

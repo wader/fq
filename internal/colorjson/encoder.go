@@ -25,13 +25,14 @@ package colorjson
 
 import (
 	"bytes"
-	"cmp"
+	"encoding/json"
 	"fmt"
 	"io"
 	"math"
 	"math/big"
 	"slices"
 	"strconv"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -103,6 +104,8 @@ func (e *Encoder) encode(v any) error {
 		e.encodeFloat64(v)
 	case *big.Int:
 		e.write(v.Append(e.buf[:0], 10), e.opts.Colors.Number)
+	case json.Number:
+		e.w.WriteString(v.String())
 	case string:
 		e.encodeString(v, e.opts.Colors.String)
 	case []any:
@@ -110,7 +113,7 @@ func (e *Encoder) encode(v any) error {
 			return err
 		}
 	case map[string]any:
-		if err := e.encodeMap(v); err != nil {
+		if err := e.encodeObject(v); err != nil {
 			return err
 		}
 	case error:
@@ -139,11 +142,7 @@ func (e *Encoder) encodeFloat64(f float64) {
 		e.write([]byte("null"), e.opts.Colors.Null)
 		return
 	}
-	if f >= math.MaxFloat64 {
-		f = math.MaxFloat64
-	} else if f <= -math.MaxFloat64 {
-		f = -math.MaxFloat64
-	}
+	f = min(max(f, -math.MaxFloat64), math.MaxFloat64)
 	format := byte('f')
 	if x := math.Abs(f); x != 0 && x < 1e-6 || x >= 1e21 {
 		format = 'e'
@@ -228,7 +227,7 @@ func (e *Encoder) encodeArray(vs []any) error {
 		if i > 0 {
 			e.writeByte(',', e.opts.Colors.Array)
 		}
-		if e.opts.Indent != 0 {
+		if e.opts.Indent >= 0 {
 			e.writeIndent()
 		}
 		if err := e.encode(v); err != nil {
@@ -236,39 +235,46 @@ func (e *Encoder) encodeArray(vs []any) error {
 		}
 	}
 	e.depth -= e.opts.Indent
-	if len(vs) > 0 && e.opts.Indent != 0 {
+	if len(vs) > 0 && e.opts.Indent >= 0 {
 		e.writeIndent()
 	}
 	e.writeByte(']', e.opts.Colors.Array)
 	return nil
 }
 
-func (e *Encoder) encodeMap(vs map[string]any) error {
+func (e *Encoder) encodeObject(vs map[string]any) error {
 	e.writeByte('{', e.opts.Colors.Object)
 	e.depth += e.opts.Indent
 	type keyVal struct {
 		key string
 		val any
 	}
-	kvs := make([]keyVal, len(vs))
+	// Keep the sort buffer on the stack for small objects.
+	var buf [8]keyVal
+	var kvs []keyVal
+	if len(vs) <= len(buf) {
+		kvs = buf[:len(vs)]
+	} else {
+		kvs = make([]keyVal, len(vs))
+	}
 	var i int
 	for k, v := range vs {
 		kvs[i] = keyVal{k, v}
 		i++
 	}
-	slices.SortFunc(kvs, func(a, b keyVal) int {
-		return cmp.Compare(a.key, b.key)
+	slices.SortFunc(kvs, func(x, y keyVal) int {
+		return strings.Compare(x.key, y.key)
 	})
 	for i, kv := range kvs {
 		if i > 0 {
 			e.writeByte(',', e.opts.Colors.Object)
 		}
-		if e.opts.Indent != 0 {
+		if e.opts.Indent >= 0 {
 			e.writeIndent()
 		}
 		e.encodeString(kv.key, e.opts.Colors.ObjectKey)
 		e.writeByte(':', e.opts.Colors.Object)
-		if e.opts.Indent != 0 {
+		if e.opts.Indent >= 0 {
 			e.w.WriteByte(' ')
 		}
 		if err := e.encode(kv.val); err != nil {
@@ -276,7 +282,7 @@ func (e *Encoder) encodeMap(vs map[string]any) error {
 		}
 	}
 	e.depth -= e.opts.Indent
-	if len(vs) > 0 && e.opts.Indent != 0 {
+	if len(vs) > 0 && e.opts.Indent >= 0 {
 		e.writeIndent()
 	}
 	e.writeByte('}', e.opts.Colors.Object)
@@ -318,7 +324,7 @@ func (e *Encoder) writeByte(b byte, color []byte) {
 	}
 }
 
-func (e *Encoder) write(bs []byte, color []byte) {
+func (e *Encoder) write(bs, color []byte) {
 	if color == nil {
 		e.w.Write(bs)
 	} else {

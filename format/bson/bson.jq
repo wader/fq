@@ -9,6 +9,11 @@ def _bson_torepr:
       | map({key: .name, value: _f})
       | from_entries
       )
+    elif .type == "javascript_with_scope" then
+      { code: (.value.code | tovalue)
+      , scope: ({type: "document", value: .value.scope} | _f)
+      }
+    elif .type == "db_pointer" then .value | {ref: (.ref | tovalue), id: (.id | tovalue)}
     elif .type == "boolean" then .value != 0
     else .value | tovalue
     end;

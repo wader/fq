@@ -39,7 +39,10 @@ const (
 	elementTypeDatetime   = 0x09
 	elementTypeNull       = 0x0a
 	elementTypeRegexp     = 0x0b
+	elementTypeDBPointer  = 0x0c
 	elementTypeJavaScript = 0x0d
+	elementTypeSymbol     = 0x0e
+	elementTypeCodeWScope = 0x0f
 	elementTypeInt32      = 0x10
 	elementTypeTimestamp  = 0x11
 	elementTypeInt64      = 0x12
@@ -60,7 +63,10 @@ var elementTypeMap = scalar.UintMap{
 	elementTypeDatetime:   {Sym: "datetime", Description: "UTC datetime"},
 	elementTypeNull:       {Sym: "null", Description: "Null value"},
 	elementTypeRegexp:     {Sym: "regexp", Description: "Regular expression"},
+	elementTypeDBPointer:  {Sym: "db_pointer", Description: "DBPointer (deprecated)"},
 	elementTypeJavaScript: {Sym: "javascript", Description: "JavaScript code"},
+	elementTypeSymbol:     {Sym: "symbol", Description: "Symbol (deprecated)"},
+	elementTypeCodeWScope: {Sym: "javascript_with_scope", Description: "JavaScript code with scope (deprecated)"},
 	elementTypeInt32:      {Sym: "int32", Description: "32-bit integer"},
 	elementTypeTimestamp:  {Sym: "timestamp", Description: "Timestamp"},
 	elementTypeInt64:      {Sym: "int64", Description: "64-bit integer"},
@@ -107,9 +113,27 @@ func decodeBSONDocument(d *decode.D) {
 					case elementTypeRegexp:
 						d.FieldUTF8Null("value")
 						d.FieldUTF8Null("options")
+					case elementTypeDBPointer:
+						d.FieldStruct("value", func(d *decode.D) {
+							length := d.FieldU32("length")
+							d.FieldUTF8("ref", int(length), trimTerminator)
+							d.FieldRawLen("id", 12*8)
+						})
 					case elementTypeJavaScript:
 						length := d.FieldS32("length")
 						d.FieldUTF8("value", int(length), trimTerminator)
+					case elementTypeSymbol:
+						length := d.FieldU32("length")
+						d.FieldUTF8("value", int(length), trimTerminator)
+					case elementTypeCodeWScope:
+						d.FieldStruct("value", func(d *decode.D) {
+							size := d.FieldS32("size")
+							d.FramedFn((size-4)*8, func(d *decode.D) {
+								length := d.FieldU32("length")
+								d.FieldUTF8("code", int(length), trimTerminator)
+								d.FieldStruct("scope", decodeBSONDocument)
+							})
+						})
 					case elementTypeInt32:
 						d.FieldS32("value")
 					case elementTypeTimestamp:

@@ -489,7 +489,7 @@ func matroskaDecode(d *decode.D) any {
 		b.d.RangeFn(b.r.Start, b.r.Len, func(d *decode.D) {
 			var lacing uint64
 			trackNumber := d.FieldUintFn("track_number", ebml.DecodeVint)
-			d.FieldU16("timestamp")
+			d.FieldS16("timestamp")
 			if b.simple {
 				d.FieldStruct("flags", func(d *decode.D) {
 					d.FieldBool("key_frame")

@@ -25,7 +25,7 @@ func tsDecode(d *decode.D) any {
 	d.FieldBool("transport_error_indicator")
 	d.FieldBool("payload_unit_start")
 	d.FieldBool("transport_priority")
-	d.FieldU13("pid")
+	d.FieldU("pid", 13)
 	d.FieldU2("transport_scrambling_control")
 	d.FieldU2("adaptation_field_control")
 	d.FieldU4("continuity_counter")

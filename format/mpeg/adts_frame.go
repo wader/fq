@@ -66,7 +66,7 @@ func adtsFrameDecoder(d *decode.D) any {
 	// P	2	Number of AAC frames (RDBs) in ADTS frame minus 1, for maximum compatibility always use 1 AAC frame per ADTS frame
 	// Q	16	CRC if protection absent is 0
 
-	d.FieldU12("syncword", d.UintAssert(0b1111_1111_1111), scalar.UintBin)
+	d.FieldU("syncword", 12, d.UintAssert(0b1111_1111_1111), scalar.UintBin)
 	d.FieldU1("mpeg_version", scalar.UintMapSymStr{0: "mpeg4", 1: "mpeg2_aac"})
 	d.FieldU2("layer", d.UintAssert(0))
 	protectionAbsent := d.FieldBool("protection_absent", protectionAbsentNames)
@@ -79,14 +79,14 @@ func adtsFrameDecoder(d *decode.D) any {
 	d.FieldU1("home")
 	d.FieldU1("copyrighted")
 	d.FieldU1("copyright")
-	frameLength := d.FieldU13("frame_length")
+	frameLength := d.FieldU("frame_length", 13)
 	dataLength := int64(frameLength - 7)
 	if !protectionAbsent {
 		// TODO: multuple RDBs CRCs
 		dataLength -= 2
 	}
 
-	d.FieldU11("buffer_fullness")
+	d.FieldU("buffer_fullness", 11)
 	numberOfRDBs := d.FieldU2("number_of_rdbs", scalar.UintActualAdd(1))
 	if !protectionAbsent {
 		d.FieldU16("crc")

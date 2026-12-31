@@ -160,7 +160,7 @@ func frameDecode(d *decode.D) any {
 	var lsf bool // low sampling frequencies, 1 granule if true
 
 	d.FieldStruct("header", func(d *decode.D) {
-		d.FieldU11("sync", d.UintAssert(0b111_1111_1111), scalar.UintBin)
+		d.FieldU("sync", 11, d.UintAssert(0b111_1111_1111), scalar.UintBin)
 
 		// v = 3 means version 2.5
 		mpegVersion := d.FieldU2("mpeg_version", mpegVersionNames)
@@ -305,7 +305,7 @@ func frameDecode(d *decode.D) any {
 			// TODO: naming
 			d.FieldU("private_bits", channelCount)
 		} else {
-			d.FieldU9("main_data_begin")
+			d.FieldU("main_data_begin", 9)
 			if isStereo {
 				// TODO: naming
 				d.FieldU3("share")
@@ -324,11 +324,11 @@ func frameDecode(d *decode.D) any {
 					for range channelCount {
 						d.FieldStruct("channel", func(d *decode.D) {
 							// TODO: tables and interpret values a bit
-							d.FieldU12("part2_3_length")
-							d.FieldU9("big_values")
+							d.FieldU("part2_3_length", 12)
+							d.FieldU("big_values", 9)
 							d.FieldU8("global_gain")
 							if lsf {
-								d.FieldU9("scalefac_compress")
+								d.FieldU("scalefac_compress", 9)
 							} else {
 								d.FieldU4("scalefac_compress")
 							}

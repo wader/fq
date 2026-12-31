@@ -103,7 +103,7 @@ func DecodePgControl(d *decode.D) any {
 		d.FieldU32("this_time_line_id")
 		d.FieldU32("prev_time_line_id")
 		d.FieldU8("full_page_writes")
-		d.FieldU56("hole1")
+		d.FieldU("hole1", 56)
 
 		/*   24      |     8 */ // FullTransactionId nextXid;
 		/*   32      |     4 */ // Oid nextOid;

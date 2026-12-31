@@ -5965,7 +5965,7 @@ Select values in \f(CR<doc>\fP, remove \f(CR<child>\fP, add a \f(CR<new>\fP elem
 .  sp -1
 .  IP \(bu 2.3
 .\}
-\f(CR{indent: number}\fP Indent depth.
+\f(CR{indent: number}\fP Indent depth (\f(CR\-1 for compact\fP).
 .RE
 .RE
 .br
@@ -6251,7 +6251,7 @@ To work with tab separated values you can use \f(CRfrom_csv({comma: "\(rst"})\fP
 .  sp -1
 .  IP \(bu 2.3
 .\}
-\f(CRfrom_url\fP Decode URL into object. The \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP keys are only set when present in the URL, and hold the encoded form of \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP.
+\f(CRfrom_url\fP Decode URL into object. The \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP keys are only set when present in the URL, and hold the encoded form of \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP. For URLs without a slash after the scheme, like \f(CRurn:isbn:0451450523\fP, \f(CRopaque\fP is set instead of \f(CRuser\fP, \f(CRhost\fP and \f(CRpath\fP.
 .sp
 .if n .RS 4
 .nf
@@ -6284,7 +6284,7 @@ To work with tab separated values you can use \f(CRfrom_csv({comma: "\(rst"})\fP
 .  sp -1
 .  IP \(bu 2.3
 .\}
-\f(CRto_url\fP Encode object into URL string. If set, \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP are used instead of encoding \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP (\f(CRquery\fP takes precedence over \f(CRrawquery\fP).
+\f(CRto_url\fP Encode object into URL string. If set, \f(CRrawpath\fP, \f(CRrawquery\fP and \f(CRrawfragment\fP are used instead of encoding \f(CRpath\fP, \f(CRquery\fP and \f(CRfragment\fP (\f(CRquery\fP takes precedence over \f(CRrawquery\fP). If set, \f(CRopaque\fP is used instead of \f(CRuser\fP, \f(CRhost\fP and \f(CRpath\fP.
 .RE
 .SS "PEM"
 .sp

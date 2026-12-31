@@ -33,10 +33,9 @@ func decodeUDP(d *decode.D) any {
 	length := d.FieldU16("length")
 	d.FieldU16("checksum", scalar.UintHex)
 
-	payloadLen := int64(length-8) * 8
-	d.FieldFormatOrRawLen(
-		"payload",
-		payloadLen,
+	fieldPayload(
+		d,
+		int64(length-8)*8,
 		&udpPayloadGroup,
 		format.UDP_Payload_In{
 			SourcePort:      int(sourcePort),

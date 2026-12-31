@@ -35,10 +35,10 @@ func init() {
 }
 
 func decodeYAML(d *decode.D) any {
-	br := d.RawLen(d.Len())
 	var r any
 
-	yd := yaml.NewDecoder(bitio.NewIOReader(br))
+	d.SkipUTF8BOM()
+	yd := yaml.NewDecoder(bitio.NewIOReader(d.RawLen(d.BitsLeft())))
 	if err := yd.Decode(&r); err != nil {
 		d.Fatalf("%s", err)
 	}

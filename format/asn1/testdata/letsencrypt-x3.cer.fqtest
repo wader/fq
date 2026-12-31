@@ -53,7 +53,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' letsencrypt-x3.cer
 0x00020|                                    05         |            .   |              class: "universal" (0) 0x2c-0x2c.2 (0.2)
 0x00020|                                    05         |            .   |              form: "primitive" (0) 0x2c.2-0x2c.3 (0.1)
 0x00020|                                    05         |            .   |              tag: "null" (0x5) 0x2c.3-0x2d (0.5)
-0x00020|                                       00      |             .  |              length: "indefinite" (0) 0x2d-0x2e (1)
+0x00020|                                       00      |             .  |              length: 0 0x2d-0x2e (1)
        |                                               |                |              value: null
        |                                               |                |        [3]{}: object 0x2e-0x6f (65)
 0x00020|                                          30   |              0 |          class: "universal" (0) 0x2e-0x2e.2 (0.2)
@@ -258,7 +258,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' letsencrypt-x3.cer
 0x000e0|                                    05         |            .   |                  class: "universal" (0) 0xec-0xec.2 (0.2)
 0x000e0|                                    05         |            .   |                  form: "primitive" (0) 0xec.2-0xec.3 (0.1)
 0x000e0|                                    05         |            .   |                  tag: "null" (0x5) 0xec.3-0xed (0.5)
-0x000e0|                                       00      |             .  |                  length: "indefinite" (0) 0xed-0xee (1)
+0x000e0|                                       00      |             .  |                  length: 0 0xed-0xee (1)
        |                                               |                |                  value: null
        |                                               |                |            [1]{}: object 0xee-0x201 (275)
 0x000e0|                                          03   |              . |              class: "universal" (0) 0xee-0xee.2 (0.2)
@@ -488,7 +488,7 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' letsencrypt-x3.cer
 0x00380|                                             05|               .|          class: "universal" (0) 0x38f-0x38f.2 (0.2)
 0x00380|                                             05|               .|          form: "primitive" (0) 0x38f.2-0x38f.3 (0.1)
 0x00380|                                             05|               .|          tag: "null" (0x5) 0x38f.3-0x390 (0.5)
-0x00390|00                                             |.               |          length: "indefinite" (0) 0x390-0x391 (1)
+0x00390|00                                             |.               |          length: 0 0x390-0x391 (1)
        |                                               |                |          value: null
        |                                               |                |    [2]{}: object 0x391-0x496 (261)
 0x00390|   03                                          | .              |      class: "universal" (0) 0x391-0x391.2 (0.2)

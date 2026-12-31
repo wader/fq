@@ -1,0 +1,3 @@
+$ fq -c -n '"\ufeffname: a" | from_yaml | ., (tobytes | to_hex)'
+{"name":"a"}
+"efbbbf6e616d653a2061"

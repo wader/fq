@@ -35,6 +35,22 @@ null> "schema://user@host" | from_url | ., to_url
   }
 }
 "schema://user@host"
+null> "redis://:pass@host:6379/0" | from_url | ., to_url
+{
+  "host": "host:6379",
+  "path": "/0",
+  "scheme": "redis",
+  "user": {
+    "password": "pass",
+    "username": ""
+  }
+}
+"redis://:pass@host:6379/0"
+null> {scheme: "schema", host: "host", user: ({}, {username: "user"}, {password: "pass"}, {username: "user", password: null})} | to_url
+"schema://host"
+"schema://user@host"
+"schema://:pass@host"
+"schema://user@host"
 null> "schema://" | from_url | ., to_url
 {
   "scheme": "schema"
@@ -51,4 +67,16 @@ null> "https://example.com/docs#section%2Fone" | from_url | ., to_url
   "scheme": "https"
 }
 "https://example.com/docs#section%2Fone"
+null> "mailto:user@example.com?subject=hello" | from_url | ., to_url
+{
+  "opaque": "user@example.com",
+  "query": {
+    "subject": "hello"
+  },
+  "rawquery": "subject=hello",
+  "scheme": "mailto"
+}
+"mailto:user@example.com?subject=hello"
+null> "data:text/plain,a%2Fb" | from_url | to_url
+"data:text/plain,a%2Fb"
 null> ^D
