@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"math/big"
 	"path"
 	"slices"
@@ -270,7 +271,12 @@ func toBigInt(v any) (*big.Int, error) {
 	case int:
 		return new(big.Int).SetInt64(int64(v)), nil
 	case float64:
-		return new(big.Int).SetInt64(int64(v)), nil
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			return nil, fmt.Errorf("%v can't be converted to an integer", v)
+		}
+		// truncates towards zero, don't go via int64 as it might not fit
+		bi, _ := big.NewFloat(v).Int(nil)
+		return bi, nil
 	case *big.Int:
 		return v, nil
 	default:

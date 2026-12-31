@@ -29,6 +29,16 @@ $ fq -n '[("11" | fromhex), ("22" | fromhex)] | tobits  | hd'
 $ fq -n '[("12" | fromhex | .bits[4:]), ("34" | fromhex | .bits[0:4])] | tobits  | hd'
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
 0x0|23|                                            |#|              |.: raw bits 0x0-0x1 (1)
+# floats that don't fit in 64 bits
+$ fq -n '(pow(2; 64), 1e20, 1.5) | tobytes | tonumber'
+18446744073709551616
+100000000000000000000
+1
+$ fq -n '(nan, infinite, [100000000000000000000], [1e20]) | try tobytes catch .'
+"NaN can't be converted to an integer"
+"+Inf can't be converted to an integer"
+"byte in binary list must be bytes (0-255) got 100000000000000000000"
+"byte in binary list must be bytes (0-255) got 100000000000000000000"
 $ fq -d mp3 '.frames[]._bits[0:12] | tonumber' test.mp3
 4095
 4095
