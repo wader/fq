@@ -281,6 +281,8 @@ const (
 	LC_VERSION_MIN_WATCHOS      = 0x30
 	LC_NOTE                     = 0x31 // not implemented
 	LC_BUILD_VERSION            = 0x32
+	LC_DYLD_EXPORTS_TRIE        = 0x80000033
+	LC_DYLD_CHAINED_FIXUPS      = 0x80000034
 )
 
 var loadCommands = scalar.UintMapSymStr{
@@ -336,6 +338,8 @@ var loadCommands = scalar.UintMapSymStr{
 	LC_VERSION_MIN_WATCHOS:      "version_min_watchos",
 	LC_NOTE:                     "note",
 	LC_BUILD_VERSION:            "build_version",
+	LC_DYLD_EXPORTS_TRIE:        "dyld_exports_trie",
+	LC_DYLD_CHAINED_FIXUPS:      "dyld_chained_fixups",
 }
 
 var sectionTypes = scalar.UintMapSymStr{
@@ -688,7 +692,9 @@ func machoDecode(d *decode.D) any {
 					LC_FUNCTION_STARTS,
 					LC_DATA_IN_CODE,
 					LC_DYLIB_CODE_SIGN_DRS,
-					LC_LINKER_OPTIMIZATION_HINT:
+					LC_LINKER_OPTIMIZATION_HINT,
+					LC_DYLD_EXPORTS_TRIE,
+					LC_DYLD_CHAINED_FIXUPS:
 					d.FieldStruct("linkedit_data", func(d *decode.D) {
 						d.FieldU32("off")
 						d.FieldU32("size")
