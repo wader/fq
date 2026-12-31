@@ -1,6 +1,6 @@
 # overrides jq's standard tojson
-def tojson($opts): _to_json($opts);
-def tojson: _to_json(null);
+def tojson($opts): _to_json({indent: -1} + $opts);
+def tojson: tojson({});
 # overrides jq's standard fromjson
 # NOTE:
 # should be kept in sync with format_decode.jq and can't use from_json as

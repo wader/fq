@@ -690,7 +690,7 @@ func (i *Interp) _printColorJSON(c any, v any) gojq.Iter {
 
 	indent := 2
 	if opts.Compact {
-		indent = 0
+		indent = -1
 	}
 
 	cj := colorjson.NewEncoder(colorjson.Options{

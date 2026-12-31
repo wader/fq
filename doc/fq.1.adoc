@@ -3052,7 +3052,7 @@ Select values in `<doc>`, remove `<child>`, add a `<new>` element, serialize to 
 
 * `fromjson` Parse JSON into jq value.
 * `tojson`/`tojson($opts)` Serialize jq value into JSON. `$opts` are:
-** `{indent: number}` Indent depth.
+** `{indent: number}` Indent depth (`-1 for compact`).
 * `from_jsonl` Parse JSON lines into jq array.
 * `to_jsonl` Serialize jq array into JSONL.
 
