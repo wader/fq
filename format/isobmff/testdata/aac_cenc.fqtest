@@ -380,7 +380,7 @@ $ fq -d mp4 dv aac_cenc.mp4
 0x700|               00 00 00 01                     |     ....       |                          entry_count: 1 0x705-0x709 (4)
      |                                               |                |                          entries[0:1]: 0x709-0x70b (2)
      |                                               |                |                            [0]{}: entry 0x709-0x70b (2)
-0x700|                           ff ff               |         ..     |                              roll_distance: 65535 0x709-0x70b (2)
+0x700|                           ff ff               |         ..     |                              roll_distance: -1 0x709-0x70b (2)
      |                                               |                |                        [9]{}: box 0x70b-0x727 (28)
 0x700|                                 00 00 00 1c   |           .... |                          size: 28 0x70b-0x70f (4)
 0x700|                                             73|               s|                          type: "sbgp" (Sample to Group box) 0x70f-0x713 (4)
