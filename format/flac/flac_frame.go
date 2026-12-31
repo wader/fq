@@ -88,10 +88,13 @@ func utf8Uint(d *decode.D) uint64 {
 	// 0b110xxxxx 2 byte
 	// 0b1110xxxx 3 byte
 	// 0b11110xxx 4 byte
+	// 0b111110xx 5 byte
+	// 0b1111110x 6 byte
+	// 0b11111110 7 byte, only for sample number which can be 36 bits
 	switch c {
 	case 0:
 		// nop
-	case 2, 3, 4:
+	case 2, 3, 4, 5, 6, 7:
 		n = n & ((1 << (8 - c - 1)) - 1)
 		for i := 1; i < c; i++ {
 			n = n<<6 | d.U8()&0x3f

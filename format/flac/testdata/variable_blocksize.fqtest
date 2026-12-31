@@ -1,0 +1,12 @@
+# 16 bit mono silence, sample number of last two frames is above 2^21 and uses 5 bytes
+$ fq -d flac '.frames[-3:][].header.end_of_header | dv' variable_blocksize.flac
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.frames[63].header.end_of_header{}: 0x39c-0x3a0 (4)
+0x390|                                    f7 b8 80 80|            ....|  sample_number: 2064384 0x39c-0x3a0 (4)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.frames[64].header.end_of_header{}: 0x3aa-0x3af (5)
+0x3a0|                              f8 88 80 80 80   |          ..... |  sample_number: 2097152 0x3aa-0x3af (5)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.frames[65].header.end_of_header{}: 0x3b9-0x3be (5)
+0x3b0|                           f8 88 81 80 80      |         .....  |  sample_number: 2101248 0x3b9-0x3be (5)
+$ fq -d flac '.md5_calculated, .decoded_samples | dv' variable_blocksize.flac
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x00|2c 9c 7f 27 77 f6 39 0d 17 4d a7 ed 41 d4 e6 7c|,..'w.9..M..A..||.md5_calculated: "2c9c7f2777f6390d174da7ed41d4e67c" (raw bits) (valid) 0x0-0x10 (16)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.decoded_samples: 2102272
