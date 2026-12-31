@@ -1,0 +1,55 @@
+$ fq -n '"li0ei-5ei9223372036854775807ei-9223372036854775808ei9223372036854775808ei-18446744073709551616ee" | bencode | dv, torepr'
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (bencode) 0x0-0x60 (96)
+0x00|6c                                             |l               |  type: "list" ("l") 0x0-0x1 (1)
+    |                                               |                |  values[0:6]: 0x1-0x5f (94)
+    |                                               |                |    [0]{}: value 0x1-0x4 (3)
+0x00|   69                                          | i              |      type: "integer" ("i") 0x1-0x2 (1)
+0x00|      30                                       |  0             |      value: 0 0x2-0x3 (1)
+0x00|         65                                    |   e            |      end: "e" (valid) 0x3-0x4 (1)
+    |                                               |                |    [1]{}: value 0x4-0x8 (4)
+0x00|            69                                 |    i           |      type: "integer" ("i") 0x4-0x5 (1)
+0x00|               2d 35                           |     -5         |      value: -5 0x5-0x7 (2)
+0x00|                     65                        |       e        |      end: "e" (valid) 0x7-0x8 (1)
+    |                                               |                |    [2]{}: value 0x8-0x1d (21)
+0x00|                        69                     |        i       |      type: "integer" ("i") 0x8-0x9 (1)
+0x00|                           39 32 32 33 33 37 32|         9223372|      value: 9223372036854775807 0x9-0x1c (19)
+0x10|30 33 36 38 35 34 37 37 35 38 30 37            |036854775807    |
+0x10|                                    65         |            e   |      end: "e" (valid) 0x1c-0x1d (1)
+    |                                               |                |    [3]{}: value 0x1d-0x33 (22)
+0x10|                                       69      |             i  |      type: "integer" ("i") 0x1d-0x1e (1)
+0x10|                                          2d 39|              -9|      value: -9223372036854775808 0x1e-0x32 (20)
+0x20|32 32 33 33 37 32 30 33 36 38 35 34 37 37 35 38|2233720368547758|
+0x30|30 38                                          |08              |
+0x30|      65                                       |  e             |      end: "e" (valid) 0x32-0x33 (1)
+    |                                               |                |    [4]{}: value 0x33-0x48 (21)
+0x30|         69                                    |   i            |      type: "integer" ("i") 0x33-0x34 (1)
+0x30|            39 32 32 33 33 37 32 30 33 36 38 35|    922337203685|      value: 9223372036854775808 0x34-0x47 (19)
+0x40|34 37 37 35 38 30 38                           |4775808         |
+0x40|                     65                        |       e        |      end: "e" (valid) 0x47-0x48 (1)
+    |                                               |                |    [5]{}: value 0x48-0x5f (23)
+0x40|                        69                     |        i       |      type: "integer" ("i") 0x48-0x49 (1)
+0x40|                           2d 31 38 34 34 36 37|         -184467|      value: -18446744073709551616 0x49-0x5e (21)
+0x50|34 34 30 37 33 37 30 39 35 35 31 36 31 36      |44073709551616  |
+0x50|                                          65   |              e |      end: "e" (valid) 0x5e-0x5f (1)
+0x50|                                             65|               e|  end: "e" (valid) 0x5f-0x60 (1)
+[
+  0,
+  -5,
+  9223372036854775807,
+  -9223372036854775808,
+  9223372036854775808,
+  -18446744073709551616
+]
+$ fq -n '("ie", "i-e", "i1.5e", "i12") | [bencode({force: true}) | ._error.error]'
+[
+  "error at position 0x1: decodeInteger: invalid integer \"\""
+]
+[
+  "error at position 0x1: decodeInteger: invalid integer \"-\""
+]
+[
+  "error at position 0x1: decodeInteger: invalid integer \"1.5\""
+]
+[
+  "PeekFindByte: failed at position 1 (read size 0 seek pos 0): EOF"
+]

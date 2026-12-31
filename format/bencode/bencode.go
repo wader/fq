@@ -4,6 +4,7 @@ package bencode
 
 import (
 	"embed"
+	"math/big"
 	"strconv"
 
 	"github.com/wader/fq/format"
@@ -59,6 +60,29 @@ func decodeStrIntUntil(b byte) func(d *decode.D) int64 {
 	}
 }
 
+// decodeInteger decodes an integer value, which has no size limit
+func decodeInteger(d *decode.D) {
+	// some limit to not read a whole broken file as one integer
+	const maxLen = 1024
+	i := d.PeekFindByte('e', maxLen)
+	if i == -1 {
+		d.Fatalf("decodeInteger: failed to find end")
+	}
+	s := string(d.PeekBytes(int(i)))
+	n, ok := new(big.Int).SetString(s, 10)
+	if !ok {
+		d.Fatalf("decodeInteger: invalid integer %q", s)
+	}
+	if n.IsInt64() {
+		d.FieldSintFn("value", decodeStrIntUntil('e'))
+		return
+	}
+	d.FieldBigIntFn("value", func(d *decode.D) *big.Int {
+		d.SeekRel(i * 8)
+		return n
+	})
+}
+
 func decodeBencodeValue(d *decode.D) {
 	typ := d.FieldUTF8("type", 1, typeToNames)
 	switch typ {
@@ -68,7 +92,7 @@ func decodeBencodeValue(d *decode.D) {
 		d.FieldUTF8("separator", 1, d.StrAssert(":"))
 		d.FieldUTF8("value", int(length))
 	case "i":
-		d.FieldSintFn("value", decodeStrIntUntil('e'))
+		decodeInteger(d)
 		d.FieldUTF8("end", 1, d.StrAssert("e"))
 	case "l":
 		d.FieldArray("values", func(d *decode.D) {
