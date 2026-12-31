@@ -45,10 +45,10 @@ func ToBitReader(v any) (bitio.ReaderAtSeeker, error) {
 	return toBitReaderEx(v, false)
 }
 
-type byteRangeError int
+type byteRangeError struct{ n *big.Int }
 
 func (b byteRangeError) Error() string {
-	return fmt.Sprintf("byte in binary list must be bytes (0-255) got %d", int(b))
+	return fmt.Sprintf("byte in binary list must be bytes (0-255) got %d", b.n)
 
 }
 
@@ -70,7 +70,7 @@ func toBitReaderEx(v any, inArray bool) (bitio.ReaderAtSeeker, error) {
 
 		if inArray {
 			if bi.Cmp(big.NewInt(255)) > 0 || bi.Cmp(big.NewInt(0)) < 0 {
-				return nil, byteRangeError(bi.Int64())
+				return nil, byteRangeError{n: bi}
 			}
 			n := bi.Uint64()
 			b := [1]byte{byte(n)}
