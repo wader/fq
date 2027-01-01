@@ -47,6 +47,7 @@ func decodeCSV(d *decode.D) any {
 	d.SkipUTF8BOM()
 	r := csv.NewReader(bitio.NewIOReader(d.RawLen(d.BitsLeft())))
 	r.LazyQuotes = true
+	r.ReuseRecord = true // Each row is copied into its own []any before the next Read.
 	if ci.Comma != "" {
 		r.Comma, _ = utf8.DecodeRuneInString(ci.Comma)
 	}
@@ -62,9 +63,9 @@ func decodeCSV(d *decode.D) any {
 		} else if err != nil {
 			d.Fatalf("%s", err)
 		}
-		var vs []any
-		for _, s := range r {
-			vs = append(vs, s)
+		vs := make([]any, len(r))
+		for i, s := range r {
+			vs[i] = s
 		}
 		rvs = append(rvs, vs)
 	}
