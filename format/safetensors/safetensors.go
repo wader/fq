@@ -10,6 +10,7 @@ import (
 
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/internal/mapstruct"
+	"github.com/wader/fq/internal/mathx"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
 	"github.com/wader/fq/pkg/scalar"
@@ -68,21 +69,61 @@ func bfloat16_bits_to_float(bits uint16) float32 {
 	return math.Float32frombits(uint32(bits) << 16)
 }
 
-var dataDecoders = map[string]func(d *decode.D){
-	"F64": func(d *decode.D) { d.FieldF64("x") },
-	"F32": func(d *decode.D) { d.FieldF32("x") },
-	"F16": func(d *decode.D) { d.FieldF16("x") },
-	"BF16": func(d *decode.D) {
-		d.FieldFltFn("x", func(d *decode.D) float64 {
+// float8 e4m3 ("fn" variant, as in PyTorch's float8_e4m3fn): 1 sign bit,
+// 4 exponent bits with bias 7 and 3 fraction bits. There are no infinities,
+// all exponent and fraction bits set is NaN.
+func float8e4m3_bits_to_float(bits uint8) float64 {
+	exp := int((bits >> 3) & 0xf)
+	frac := float64(bits & 0x7)
+	var v float64
+	switch {
+	case exp == 0xf && frac == 0x7:
+		return math.NaN()
+	case exp == 0:
+		v = math.Ldexp(frac/8, -6)
+	default:
+		v = math.Ldexp(1+frac/8, exp-7)
+	}
+	if bits&0x80 != 0 {
+		return -v
+	}
+	return v
+}
+
+// float8 e5m2 is the upper byte of a float16: 1 sign bit, 5 exponent bits and
+// 2 fraction bits.
+func float8e5m2_bits_to_float(bits uint8) float64 {
+	return float64(mathx.Float16(uint16(bits) << 8).Float32())
+}
+
+var dataDecoders = map[string]func(d *decode.D, name string){
+	"F64": func(d *decode.D, name string) { d.FieldF64(name) },
+	"F32": func(d *decode.D, name string) { d.FieldF32(name) },
+	"F16": func(d *decode.D, name string) { d.FieldF16(name) },
+	"BF16": func(d *decode.D, name string) {
+		d.FieldFltFn(name, func(d *decode.D) float64 {
 			return float64(bfloat16_bits_to_float(uint16(d.U16())))
 		})
 	},
-	"I64":  func(d *decode.D) { d.FieldS64("x") },
-	"I32":  func(d *decode.D) { d.FieldS32("x") },
-	"I16":  func(d *decode.D) { d.FieldS16("x") },
-	"I8":   func(d *decode.D) { d.FieldS8("x") },
-	"U8":   func(d *decode.D) { d.FieldU8("x") },
-	"BOOL": func(d *decode.D) { d.FieldBool("x") },
+	"F8_E4M3": func(d *decode.D, name string) {
+		d.FieldFltFn(name, func(d *decode.D) float64 {
+			return float8e4m3_bits_to_float(uint8(d.U8()))
+		})
+	},
+	"F8_E5M2": func(d *decode.D, name string) {
+		d.FieldFltFn(name, func(d *decode.D) float64 {
+			return float8e5m2_bits_to_float(uint8(d.U8()))
+		})
+	},
+	"I64":  func(d *decode.D, name string) { d.FieldS64(name) },
+	"I32":  func(d *decode.D, name string) { d.FieldS32(name) },
+	"I16":  func(d *decode.D, name string) { d.FieldS16(name) },
+	"I8":   func(d *decode.D, name string) { d.FieldS8(name) },
+	"U64":  func(d *decode.D, name string) { d.FieldU64(name) },
+	"U32":  func(d *decode.D, name string) { d.FieldU32(name) },
+	"U16":  func(d *decode.D, name string) { d.FieldU16(name) },
+	"U8":   func(d *decode.D, name string) { d.FieldU8(name) },
+	"BOOL": func(d *decode.D, name string) { d.FieldBool(name) },
 }
 
 func decodeSafeTensors(d *decode.D) any {
@@ -129,17 +170,19 @@ func decodeSafeTensors(d *decode.D) any {
 					}
 				})
 
-				if len(tensorInfo.Shape) == 0 {
-					return
-				}
-
 				d.SeekAbs(8*(8+int64(headerSize)+int64(begin)), func(d *decode.D) {
+					// A tensor with shape [] is a scalar, one value
+					if len(tensorInfo.Shape) == 0 {
+						decoder(d, "data")
+						return
+					}
+
 					var reshape func(d *decode.D, i int)
 					reshape = func(d *decode.D, i int) {
 						d.FieldArray("data", func(d *decode.D) {
 							if i == len(tensorInfo.Shape)-1 {
 								for range tensorInfo.Shape[i] {
-									decoder(d)
+									decoder(d, "x")
 								}
 							} else {
 								for range tensorInfo.Shape[i] {
