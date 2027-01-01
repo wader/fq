@@ -45,6 +45,9 @@ null> -255 | to_base(2,8,10,16) | ., from_base
 -255
 "-0xff"
 -255
+null> -0.5, -1.5 | to_base(16)
+"0x0"
+"-0x1"
 null> "-", "--1", "0x-ff" | try from_base catch .
 "invalid character '-' for base 10 number"
 "invalid character '-' for base 10 number"

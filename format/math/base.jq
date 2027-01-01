@@ -115,6 +115,7 @@ def to_base($base; prefix; $table):
     );
   ( if type != "number" then error("cannot convert: \(.)") end
   | if $base > ($table | length) then error("base too large") end
+  # not ". < 0", -0.5 is truncated to 0 and nan is less than any number
   | (-. >= 1) as $negative
   | if . < 0 then -. end
   | ( if $negative then "-" else "" end
