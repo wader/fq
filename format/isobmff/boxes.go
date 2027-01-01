@@ -762,25 +762,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 			ctx.current.data = &dfLaBox{formatInArg: format.FLAC_Frame_In{BitsPerSample: int(flacMetadatablockOut.StreamInfo.BitsPerSample)}}
 		}
 	case "dOps":
-		// https://opus-codec.org/docs/opus_in_isobmff.html section 4.3.2
-		// same fields as OpusHead but without magic and in big endian
-		d.FieldStruct("descriptor", func(d *decode.D) {
-			d.FieldU8("version")
-			channelCount := d.FieldU8("channel_count")
-			d.FieldU16("pre_skip")
-			d.FieldU32("sample_rate")
-			d.FieldQ("output_gain", 7, 8, scalar.FltDescription("dB"))
-			mapFamily := d.FieldU8("map_family", format.OpusMapFamilyMap)
-			if mapFamily != 0 {
-				d.FieldU8("stream_count")
-				d.FieldU8("coupled_count")
-				d.FieldArray("channel_mappings", func(d *decode.D) {
-					for range channelCount {
-						d.FieldU8("channel_mapping")
-					}
-				})
-			}
-		})
+		d.FieldFormat("descriptor", &mp4OpusHeadGroup, nil)
 	case "av1C":
 		d.FieldFormat("descriptor", &mp4AV1CCRGroup, nil)
 	case "vpcC":

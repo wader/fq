@@ -23,15 +23,6 @@ const (
 	ProtoBufTypeFloat
 )
 
-// https://www.iana.org/assignments/opus-channel-mapping-families
-var OpusMapFamilyMap = scalar.UintMap{
-	0:   {Sym: "mono_stereo", Description: "Mono, L/R stereo"},
-	1:   {Sym: "surround", Description: "1-8 channel surround"},
-	2:   {Sym: "ambisonics", Description: "Ambisonics as individual channels"},
-	3:   {Sym: "ambisonics_demixing", Description: "Ambisonics with demixing matrix"},
-	255: {Sym: "discrete", Description: "Discrete channels"},
-}
-
 var ProtoBufTypeNames = scalar.UintMapSymStr{
 	ProtoBufTypeInt32:          "int32",
 	ProtoBufTypeInt64:          "int64",

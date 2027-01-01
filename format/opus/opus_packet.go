@@ -8,10 +8,10 @@ import (
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
-	"github.com/wader/fq/pkg/scalar"
 )
 
 var vorbisComment decode.Group
+var opusHead decode.Group
 
 func init() {
 	interp.RegisterFormat(
@@ -21,6 +21,7 @@ func init() {
 			DecodeFn:    opusDecode,
 			Dependencies: []decode.Dependency{
 				{Groups: []*decode.Group{format.Vorbis_Comment}, Out: &vorbisComment},
+				{Groups: []*decode.Group{format.Opus_Head}, Out: &opusHead},
 			},
 		})
 }
@@ -33,24 +34,9 @@ func opusDecode(d *decode.D) any {
 		prefix = d.PeekBytes(8)
 	}
 	switch {
-	case bytes.Equal(prefix, []byte("OpusHead")):
+	case bytes.Equal(prefix, opusHeadPrefix):
 		d.FieldSynStr("type", "head")
-		d.FieldUTF8("prefix", 8)
-		d.FieldU8("version")
-		channelCount := d.FieldU8("channel_count")
-		d.FieldU16("pre_skip")
-		d.FieldU32("sample_rate")
-		d.FieldQ("output_gain", 7, 8, scalar.FltDescription("dB"))
-		mapFamily := d.FieldU8("map_family", format.OpusMapFamilyMap)
-		if mapFamily != 0 {
-			d.FieldU8("stream_count")
-			d.FieldU8("coupled_count")
-			i := uint64(0)
-			d.FieldArrayLoop("channel_mappings", func() bool { return i < channelCount }, func(d *decode.D) {
-				d.FieldU8("channel_mapping")
-				i++
-			})
-		}
+		d.Format(&opusHead, nil)
 	case bytes.Equal(prefix, []byte("OpusTags")):
 		d.FieldSynStr("type", "tags")
 		d.FieldUTF8("prefix", 8)

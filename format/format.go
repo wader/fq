@@ -153,6 +153,7 @@ var (
 	Ogg                 = &decode.Group{Name: "ogg"}
 	Ogg_Page            = &decode.Group{Name: "ogg_page"}
 	Opentimestamps      = &decode.Group{Name: "opentimestamps"}
+	Opus_Head           = &decode.Group{Name: "opus_head"}
 	Opus_Packet         = &decode.Group{Name: "opus_packet"}
 	PCAP                = &decode.Group{Name: "pcap"}
 	PCAPNG              = &decode.Group{Name: "pcapng"}

@@ -206,7 +206,7 @@ $ fq -d mp4 dv opus.mp4
      |                                               |                |                                [0]{}: box 0x360-0x373 (19)
 0x360|00 00 00 13                                    |....            |                                  size: 19 0x360-0x364 (4)
 0x360|            64 4f 70 73                        |    dOps        |                                  type: "dOps" 0x364-0x368 (4)
-     |                                               |                |                                  descriptor{}: 0x368-0x373 (11)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|                                  descriptor{}: (opus_head) 0x368-0x373 (11)
 0x360|                        00                     |        .       |                                    version: 0 0x368-0x369 (1)
 0x360|                           01                  |         .      |                                    channel_count: 1 0x369-0x36a (1)
 0x360|                              00 78            |          .x    |                                    pre_skip: 120 0x36a-0x36c (2)

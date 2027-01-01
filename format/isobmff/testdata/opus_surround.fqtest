@@ -1,0 +1,22 @@
+# ffmpeg -f lavfi -i sine -t 10ms -af "pan=5.1|c0=c0|c1=c0|c2=c0|c3=c0|c4=c0|c5=c0" -c:a libopus -mapping_family 1 -fflags +bitexact -flags:a +bitexact opus_surround.mp4
+$ fq -d mp4 'grep_by(.type == "dOps") | dv' opus_surround.mp4
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.boxes[3].boxes[1].boxes[2].boxes[2].boxes[2].boxes[0].boxes[0].boxes[0]{}: box 0x80d-0x828 (27)
+0x800|                                       00 00 00|             ...|  size: 27 0x80d-0x811 (4)
+0x810|1b                                             |.               |
+0x810|   64 4f 70 73                                 | dOps           |  type: "dOps" 0x811-0x815 (4)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|  descriptor{}: (opus_head) 0x815-0x828 (19)
+0x810|               00                              |     .          |    version: 0 0x815-0x816 (1)
+0x810|                  06                           |      .         |    channel_count: 6 0x816-0x817 (1)
+0x810|                     01 38                     |       .8       |    pre_skip: 312 0x817-0x819 (2)
+0x810|                           00 00 bb 80         |         ....   |    sample_rate: 48000 0x819-0x81d (4)
+0x810|                                       00 00   |             .. |    output_gain: 0 (dB) 0x81d-0x81f (2)
+0x810|                                             01|               .|    map_family: "surround" (1) (1-8 channel surround) 0x81f-0x820 (1)
+0x820|04                                             |.               |    stream_count: 4 0x820-0x821 (1)
+0x820|   02                                          | .              |    coupled_count: 2 0x821-0x822 (1)
+     |                                               |                |    channel_mappings[0:6]: 0x822-0x828 (6)
+0x820|      00                                       |  .             |      [0]: 0 channel_mapping 0x822-0x823 (1)
+0x820|         04                                    |   .            |      [1]: 4 channel_mapping 0x823-0x824 (1)
+0x820|            01                                 |    .           |      [2]: 1 channel_mapping 0x824-0x825 (1)
+0x820|               02                              |     .          |      [3]: 2 channel_mapping 0x825-0x826 (1)
+0x820|                  03                           |      .         |      [4]: 3 channel_mapping 0x826-0x827 (1)
+0x820|                     05                        |       .        |      [5]: 5 channel_mapping 0x827-0x828 (1)
