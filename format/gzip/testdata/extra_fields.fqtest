@@ -1,0 +1,32 @@
+# an unknown empty field and 3 bytes that are not a field, the rest is from gzip
+# (printf '\x1f\x8b\x08\x04\0\0\0\0\0\xff\x07\0ZZ\0\0\1\2\3'; echo test | gzip -n | tail -c +11) > extra_fields.gz
+$ fq -d gzip dv extra_fields.gz
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: extra_fields.gz (gzip) 0x0-0x22 (34)
+     |                                               |                |  members[0:1]: 0x0-0x22 (34)
+     |                                               |                |    [0]{}: member 0x0-0x22 (34)
+0x000|1f 8b                                          |..              |      identification: raw bits (valid) 0x0-0x2 (2)
+0x000|      08                                       |  .             |      compression_method: "deflate" (8) 0x2-0x3 (1)
+     |                                               |                |      flags{}: 0x3-0x4 (1)
+0x000|         04                                    |   .            |        reserved: 0 0x3-0x3.3 (0.3)
+0x000|         04                                    |   .            |        comment: false 0x3.3-0x3.4 (0.1)
+0x000|         04                                    |   .            |        name: false 0x3.4-0x3.5 (0.1)
+0x000|         04                                    |   .            |        extra: true 0x3.5-0x3.6 (0.1)
+0x000|         04                                    |   .            |        header_crc: false 0x3.6-0x3.7 (0.1)
+0x000|         04                                    |   .            |        text: false 0x3.7-0x4 (0.1)
+0x000|            00 00 00 00                        |    ....        |      mtime: 0 (1970-01-01T00:00:00Z) 0x4-0x8 (4)
+0x000|                        00                     |        .       |      extra_flags: 0 0x8-0x9 (1)
+0x000|                           ff                  |         .      |      os: 255 0x9-0xa (1)
+0x000|                              07 00            |          ..    |      xlen: 7 0xa-0xc (2)
+     |                                               |                |      extra_fields[0:1]: 0xc-0x10 (4)
+     |                                               |                |        [0]{}: extra_field 0xc-0x10 (4)
+0x000|                                    5a 5a      |            ZZ  |          id: "ZZ" 0xc-0xe (2)
+0x000|                                          00 00|              ..|          length: 0 0xe-0x10 (2)
+0x010|01 02 03                                       |...             |      extra_unknown: raw bits 0x10-0x13 (3)
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x0|74 65 73 74 0a|                                |test.|          |      uncompressed: raw bits 0x0-0x5 (5)
+0x010|         2b 49 2d 2e e1 02 00                  |   +I-....      |      compressed: raw bits 0x13-0x1a (7)
+0x010|                              c6 35 b9 3b      |          .5.;  |      crc32: 0x3bb935c6 (valid) 0x1a-0x1e (4)
+0x010|                                          05 00|              ..|      isize: 5 (valid) 0x1e-0x22 (4)
+0x020|00 00|                                         |..|             |
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+  0x0|74 65 73 74 0a|                                |test.|          |  uncompressed: raw bits 0x0-0x5 (5)

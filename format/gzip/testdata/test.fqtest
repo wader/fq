@@ -20,6 +20,6 @@ $ fq -d gzip dv test.gz
 0x000|                              2b 49 2d 2e e1 02|          +I-...|      compressed: raw bits 0xa-0x11 (7)
 0x010|00                                             |.               |
 0x010|   c6 35 b9 3b                                 | .5.;           |      crc32: 0x3bb935c6 (valid) 0x11-0x15 (4)
-0x010|               05 00 00 00|                    |     ....|      |      isize: 5 0x15-0x19 (4)
+0x010|               05 00 00 00|                    |     ....|      |      isize: 5 (valid) 0x15-0x19 (4)
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
   0x0|74 65 73 74 0a|                                |test.|          |  uncompressed: raw bits 0x0-0x5 (5)
