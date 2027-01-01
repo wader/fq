@@ -762,7 +762,12 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 			ctx.current.data = &dfLaBox{formatInArg: format.FLAC_Frame_In{BitsPerSample: int(flacMetadatablockOut.StreamInfo.BitsPerSample)}}
 		}
 	case "dOps":
-		d.FieldFormat("descriptor", &mp4OpusHeadGroup, nil)
+		_, v := d.FieldFormat("descriptor", &mp4OpusHeadGroup, nil)
+		opusHeadOut, ok := v.(format.Opus_Head_Out)
+		if !ok {
+			panic(fmt.Sprintf("expected OpusHeadOut got %#+v", v))
+		}
+		ctx.current.data = &dOpsBox{formatInArg: format.Opus_Packet_In(opusHeadOut)}
 	case "av1C":
 		d.FieldFormat("descriptor", &mp4AV1CCRGroup, nil)
 	case "vpcC":
