@@ -762,7 +762,7 @@ func decodeBoxType(ctx *decodeContext, d *decode.D, typ string) {
 			ctx.current.data = &dfLaBox{formatInArg: format.FLAC_Frame_In{BitsPerSample: int(flacMetadatablockOut.StreamInfo.BitsPerSample)}}
 		}
 	case "dOps":
-		d.FieldFormat("descriptor", &mp4OpusPacketFrameGroup, nil)
+		d.FieldFormat("descriptor", &mp4OpusHeadGroup, nil)
 	case "av1C":
 		d.FieldFormat("descriptor", &mp4AV1CCRGroup, nil)
 	case "vpcC":

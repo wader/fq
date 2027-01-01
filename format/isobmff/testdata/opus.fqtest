@@ -206,21 +206,13 @@ $ fq -d mp4 dv opus.mp4
      |                                               |                |                                [0]{}: box 0x360-0x373 (19)
 0x360|00 00 00 13                                    |....            |                                  size: 19 0x360-0x364 (4)
 0x360|            64 4f 70 73                        |    dOps        |                                  type: "dOps" 0x364-0x368 (4)
-     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|                                  descriptor{}: (opus_packet) 0x368-0x373 (11)
-     |                                               |                |                                    type: "audio"
-     |                                               |                |                                    toc{}: 0x368-0x373 (11)
-     |                                               |                |                                      config{}: 0x368-0x368.5 (0.5)
-0x360|                        00                     |        .       |                                        config: 0 0x368-0x368.5 (0.5)
-     |                                               |                |                                        mode: "silk_only"
-     |                                               |                |                                        bandwidth: "nb"
-     |                                               |                |                                        frame_size: 10
-0x360|                        00                     |        .       |                                      stereo: false 0x368.5-0x368.6 (0.1)
-     |                                               |                |                                      frames_per_packet{}: 0x368.6-0x369 (0.2)
-0x360|                        00                     |        .       |                                        config: 0 0x368.6-0x369 (0.2)
-     |                                               |                |                                        frames: 1
-     |                                               |                |                                        mode: "1 frame"
-0x360|                           01 00 78 00 00 bb 80|         ..x....|                                      data: raw bits 0x369-0x373 (10)
-0x370|00 00 00                                       |...             |
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|                                  descriptor{}: (opus_head) 0x368-0x373 (11)
+0x360|                        00                     |        .       |                                    version: 0 0x368-0x369 (1)
+0x360|                           01                  |         .      |                                    channel_count: 1 0x369-0x36a (1)
+0x360|                              00 78            |          .x    |                                    pre_skip: 120 0x36a-0x36c (2)
+0x360|                                    00 00 bb 80|            ....|                                    sample_rate: 48000 0x36c-0x370 (4)
+0x370|00 00                                          |..              |                                    output_gain: 0 (dB) 0x370-0x372 (2)
+0x370|      00                                       |  .             |                                    map_family: "mono_stereo" (0) (Mono, L/R stereo) 0x372-0x373 (1)
      |                                               |                |                        [1]{}: box 0x373-0x393 (32)
 0x370|         00 00 00 20                           |   ...          |                          size: 32 0x373-0x377 (4)
 0x370|                     73 74 74 73               |       stts     |                          type: "stts" (Sample time-to-sample) 0x377-0x37b (4)

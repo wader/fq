@@ -48,6 +48,7 @@ var mp4JPEGGroup decode.Group
 var mp4MP3FrameGroup decode.Group
 var mp4MPEGESGroup decode.Group
 var mp4MPEGPESPacketSampleGroup decode.Group
+var mp4OpusHeadGroup decode.Group
 var mp4OpusPacketFrameGroup decode.Group
 var mp4PNGGroup decode.Group
 var mp4ProResFrameGroup decode.Group
@@ -89,6 +90,7 @@ func init() {
 				{Groups: []*decode.Group{format.MP3_Frame}, Out: &mp4MP3FrameGroup},
 				{Groups: []*decode.Group{format.MPEG_ES}, Out: &mp4MPEGESGroup},
 				{Groups: []*decode.Group{format.MPEG_PES_Packet}, Out: &mp4MPEGPESPacketSampleGroup},
+				{Groups: []*decode.Group{format.Opus_Head}, Out: &mp4OpusHeadGroup},
 				{Groups: []*decode.Group{format.Opus_Packet}, Out: &mp4OpusPacketFrameGroup},
 				{Groups: []*decode.Group{format.PNG}, Out: &mp4PNGGroup},
 				{Groups: []*decode.Group{format.Prores_Frame}, Out: &mp4ProResFrameGroup},
