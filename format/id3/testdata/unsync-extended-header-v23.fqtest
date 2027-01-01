@@ -1,0 +1,6 @@
+# extended header, TIT2, TPE1 and 10 bytes padding, everything after header is unsynchronised
+$ fq -d id3v2 -c '.extended_header.size, [.frames[].text], (.padding | tobytes | length)' unsync-extended-header-v23
+   |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
+0x0|00 00 00 06                                    |....            |.extended_header.size: 6
+["title","artist"]
+10

@@ -6,6 +6,8 @@ package id3
 // https://id3.org/id3v2-chapters-1.0
 
 import (
+	"bytes"
+	"encoding/binary"
 	"io"
 	"strings"
 
@@ -331,12 +333,11 @@ func textNullFn(encoding int) func(d *decode.D) string {
 	return textNullLenFn(encoding, -1)
 }
 
-func decodeFrame(d *decode.D, version int) uint64 {
+func decodeFrame(d *decode.D, version int, tagUnsync bool) uint64 {
 	var id string
 	var size uint64
 	var dataSize uint64
-	// TODO: global tag unsync?
-	unsyncFlag := false
+	unsyncFlag := tagUnsync
 
 	switch version {
 	case 2:
@@ -394,7 +395,7 @@ func decodeFrame(d *decode.D, version int) uint64 {
 			d.FieldBool("compression")
 			// TODO: read encryption byte, skip decode of frame data?
 			d.FieldBool("encryption")
-			unsyncFlag = d.FieldBool("unsync")
+			unsyncFlag = d.FieldBool("unsync") || tagUnsync
 			dataLenFlag = d.FieldBool("data_length_indicator")
 		})
 
@@ -426,7 +427,8 @@ func decodeFrame(d *decode.D, version int) uint64 {
 			d.FieldU32("end_time")
 			d.FieldU32("start_offset")
 			d.FieldU32("end_offset")
-			decodeFrames(d, version, uint64(d.BitsLeft()/8))
+			// tag unsync is already done for the whole frame, embedded frames can still have their own flag
+			decodeFrames(d, version, uint64(d.BitsLeft()/8), false)
 		},
 
 		// <ID3v2.3 or ID3v2.4 frame header, ID: "CTOC">   (10 bytes)
@@ -451,7 +453,8 @@ func decodeFrame(d *decode.D, version int) uint64 {
 					d.FieldStrFn("entry", textNullFn(encodingUTF8))
 				}
 			})
-			decodeFrames(d, version, uint64(d.BitsLeft()/8))
+			// tag unsync is already done for the whole frame, embedded frames can still have their own flag
+			decodeFrames(d, version, uint64(d.BitsLeft()/8), false)
 		},
 
 		// id3v2.0
@@ -642,17 +645,9 @@ func decodeFrame(d *decode.D, version int) uint64 {
 	return size
 }
 
-func decodeFrames(d *decode.D, version int, size uint64) {
+func decodeFrames(d *decode.D, version int, size uint64, tagUnsync bool) {
 	d.FieldArray("frames", func(d *decode.D) {
-		for size > 0 {
-			if d.PeekUintBits(8) == 0 {
-				return
-			}
-
-			d.FieldStruct("frame", func(d *decode.D) {
-				size -= decodeFrame(d, version)
-			})
-		}
+		size -= decodeFrameEntries(d, version, size, tagUnsync)
 	})
 
 	if size > 0 {
@@ -660,8 +655,98 @@ func decodeFrames(d *decode.D, version int, size uint64) {
 	}
 }
 
+// decode frames until size or padding, returns size of the frames
+func decodeFrameEntries(d *decode.D, version int, size uint64, tagUnsync bool) uint64 {
+	var framesSize uint64
+	for framesSize < size {
+		if d.PeekUintBits(8) == 0 {
+			break
+		}
+
+		d.FieldStruct("frame", func(d *decode.D) {
+			framesSize += decodeFrame(d, version, tagUnsync)
+		})
+	}
+	return framesSize
+}
+
+// returns size including the size field
+func decodeExtendedHeader(d *decode.D, version int) uint64 {
+	var size uint64
+	switch version {
+	case 3:
+		size = d.FieldU32("size")
+		d.FieldRawLen("data", int64(size)*8)
+		// in v3 size does not include itself
+		size += 4
+	case 4:
+		size = d.FieldUintFn("size", decodeSyncSafeU32)
+		// in v4 synchsafe integer includes itself
+		d.FieldRawLen("data", (int64(size)-4)*8)
+	}
+	return size
+}
+
+// size of the frames before the padding in v2 and v3, all of b if a frame does not fit
+func framesSize(b []byte, version int) int {
+	idLen, sizeLen, headerLen := 4, 4, 10
+	if version == 2 {
+		idLen, sizeLen, headerLen = 3, 3, 6
+	}
+
+	n := 0
+	for n < len(b) && b[n] != 0 {
+		if len(b)-n < headerLen {
+			return len(b)
+		}
+		var size uint64
+		for _, v := range b[n+idLen : n+idLen+sizeLen] {
+			size = size<<8 | uint64(v)
+		}
+		if size > uint64(len(b)-n-headerLen) {
+			return len(b)
+		}
+		n += headerLen + int(size)
+	}
+	return n
+}
+
+// before v4 everything after the header is unsynced as a whole and extended header and frame
+// sizes are the sizes before it was. Extended header, frames and padding are decoded from their
+// own unsynced buffer to end up at the same place in the tree as without unsync.
+func decodeUnsyncedBody(d *decode.D, version int, size uint64, extendedHeader bool) {
+	bb := &bytes.Buffer{}
+	d.Copy(bb, &unsyncReader{Reader: bitio.NewIOReader(d.BitBufRange(d.Pos(), int64(size)*8))})
+	b := bb.Bytes()
+
+	if extendedHeader {
+		n := 0
+		if version == 3 {
+			n = len(b)
+			if len(b) >= 4 {
+				n = int(min(uint64(len(b)), uint64(binary.BigEndian.Uint32(b))+4))
+			}
+		}
+		d.FieldStructRootBitBufFn("extended_header", bitio.NewBitReader(b[:n], -1), func(d *decode.D) {
+			decodeExtendedHeader(d, version)
+		})
+		b = b[n:]
+	}
+
+	n := framesSize(b, version)
+	d.FieldArrayRootBitBufFn("frames", bitio.NewBitReader(b[:n], -1), func(d *decode.D) {
+		decodeFrameEntries(d, version, uint64(n), false)
+	})
+	if n < len(b) {
+		d.FieldRootBitBuf("padding", bitio.NewBitReader(b[n:], -1))
+	}
+
+	d.FieldRawLen("data", int64(size)*8)
+}
+
 func id3v2Decode(d *decode.D) any {
 	var version uint64
+	var unsync bool
 	var extendedHeader bool
 	var size uint64
 
@@ -671,7 +756,7 @@ func id3v2Decode(d *decode.D) any {
 		version = d.FieldU8("version", d.UintAssert(2, 3, 4))
 		d.FieldU8("revision")
 		d.FieldStruct("flags", func(d *decode.D) {
-			d.FieldBool("unsynchronisation")
+			unsync = d.FieldBool("unsynchronisation")
 			extendedHeader = d.FieldBool("extended_header")
 			d.FieldBool("experimental_indicator")
 			d.FieldU5("unused")
@@ -679,25 +764,21 @@ func id3v2Decode(d *decode.D) any {
 		size = d.FieldUintFn("size", decodeSyncSafeU32)
 	})
 
+	if unsync && version < 4 {
+		decodeUnsyncedBody(d, int(version), size, extendedHeader)
+		return nil
+	}
+
 	var extHeaderSize uint64
 	if extendedHeader {
 		d.FieldStruct("extended_header", func(d *decode.D) {
-			switch version {
-			case 3:
-				extHeaderSize = d.FieldU32("size")
-				d.FieldRawLen("data", int64(extHeaderSize)*8)
-				// in v3 size does not include itself
-				extHeaderSize += 4
-			case 4:
-				extHeaderSize = d.FieldUintFn("size", decodeSyncSafeU32)
-				// in v4 synchsafe integer includes itself
-				d.FieldRawLen("data", (int64(extHeaderSize)-4)*8)
-			}
+			extHeaderSize = decodeExtendedHeader(d, int(version))
 		})
 	}
 
 	// tag size includes the extended header
-	decodeFrames(d, int(version), size-extHeaderSize)
+	// in v4 each frame is unsynced and frame sizes are the sizes after it was
+	decodeFrames(d, int(version), size-extHeaderSize, unsync)
 
 	return nil
 }
