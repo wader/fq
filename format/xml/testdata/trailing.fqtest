@@ -10,3 +10,5 @@ $ fq -n '"<a></a> <?procinstr?>" | from_xml'
 {
   "a": ""
 }
+$ fq -nc '"<a/><!--end-->" | from_xml'
+{"a":""}

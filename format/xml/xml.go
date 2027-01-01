@@ -337,6 +337,8 @@ func decodeXML(d *decode.D) any {
 				d.Fatalf("root element has trailing non-whitespace %q", stringsx.TrimN(string(t), 50, "..."))
 			}
 			// ignore trailing whitespace
+		case xml.Comment:
+			// ignore trailing comments
 		case xml.ProcInst:
 			// ignore trailing process instructions <?elm?>
 		case xml.StartElement:
