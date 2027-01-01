@@ -208,14 +208,17 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 
 	d.LimitedFn(l, func(d *decode.D) {
 		switch {
-		case form == formConstructed || tag == universalTypeSequence || tag == universalTypeSet:
+		case form == formConstructed ||
+			class == classUniversal && tag == universalTypeSequence ||
+			class == classUniversal && tag == universalTypeSet:
 			d.FieldArray("constructed", func(d *decode.D) {
 				for !d.End() {
 					if indefinite && d.PeekUintBits(16) == lengthEndMarker {
 						break
 					}
 
-					if form == formConstructed && bib == nil && sb == nil {
+					// tag numbers are only string types in the universal class
+					if class == classUniversal && form == formConstructed && bib == nil && sb == nil {
 						switch tag {
 						case universalTypeBitString:
 							bib = &bitio.Buffer{}
@@ -241,7 +244,7 @@ func decodeASN1BERValue(d *decode.D, bib *bitio.Buffer, sb *strings.Builder, par
 			if indefinite {
 				d.FieldU16("end_marker")
 			}
-			if form == formConstructed {
+			if class == classUniversal && form == formConstructed {
 				switch tag {
 				case universalTypeBitString:
 					if bib != nil {
