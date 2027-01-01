@@ -1,4 +1,5 @@
-# ffmpeg -f lavfi -i anullsrc=cl=mono:r=44100 -t 1 cuesheet.flac, cuesheet added with mutagen
+# ffmpeg -f lavfi -i anullsrc=cl=mono:r=44100 -t 1 -bitexact cuesheet.flac
+# python3 -c 'import mutagen.flac as m; T, I = m.CueSheetTrack, m.CueSheetTrackIndex; f = m.FLAC("cuesheet.flac"); c = m.CueSheet(None); c.media_catalog_number = b"1234567890123"; c.tracks = [T(1, 0, b"ABCDE1234567"), T(2, 17640, pre_emphasis=True), T(3, 35280, type_=1), T(170, 44100)]; c.tracks[0].indexes = [I(1, 0)]; c.tracks[1].indexes = [I(0, 0), I(1, 1176)]; c.tracks[2].indexes = [I(1, 0)]; f.metadata_blocks.append(c); f.save(padding=lambda _: 0)'
 $ fq '.metadatablocks[] | select(.type == "cuesheet") | dv' cuesheet.flac
      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.metadatablocks[2]{}: metadatablock (flac_metadatablock) 0x3c-0x28c (592)
 0x030|                                    05         |            .   |  last_block: false 0x3c-0x3c.1 (0.1)
