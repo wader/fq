@@ -145,6 +145,9 @@ func protobufDecode(d *decode.D) any {
 	var pbi format.Protobuf_In
 	d.ArgAs(&pbi)
 
+	// fixed32, sfixed32, float, fixed64, sfixed64 and double are little-endian on the wire
+	d.Endian = decode.LittleEndian
+
 	protobufDecodeFields(d, &pbi.Message)
 
 	return nil
