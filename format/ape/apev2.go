@@ -3,6 +3,8 @@ package ape
 // http://wiki.hydrogenaud.io/index.php?title=APE_Tags_Header
 
 import (
+	"strings"
+
 	"github.com/wader/fq/format"
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
@@ -49,17 +51,27 @@ func apev2Decode(d *decode.D) any {
 				itemSize := d.FieldU32("item_size")
 				var binaryItem bool
 				d.FieldStruct("item_flags", func(d *decode.D) {
-					d.FieldU6("unused0")
+					d.FieldU5("unused0")
+					d.FieldBool("external")
 					binaryItem = d.FieldBool("binary")
-					d.FieldU("unused1", 25)
+					d.FieldBool("read_only")
+					d.FieldU("unused1", 24)
 				})
 				keyLen := d.PeekFindByte(0, -1)
-				d.FieldUTF8("key", int(keyLen))
+				key := d.FieldUTF8("key", int(keyLen))
 				d.FieldU8("key_terminator")
 				if binaryItem {
 					d.FramedFn(int64(itemSize)*8, func(d *decode.D) {
-						d.FieldUTF8Null("filename")
-						// assume image if binary
+						if strings.HasPrefix(strings.ToLower(key), "cover art") {
+							// some writers leave out the filename, so first try if the value is an image,
+							// otherwise it starts with a null terminated filename
+							if dv, _, _ := d.TryFieldFormat("value", &imageGroup, nil); dv != nil {
+								return
+							}
+							if n, _, err := d.TryPeekFind(8, 8, -1, func(v uint64) bool { return v == 0 }); err == nil && n >= 0 {
+								d.FieldUTF8Null("filename")
+							}
+						}
 						d.FieldFormatOrRaw("value", &imageGroup, nil)
 					})
 				} else {
