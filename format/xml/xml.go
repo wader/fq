@@ -405,7 +405,7 @@ func toXMLFromObject(c any, opts ToXMLOpts) any {
 				case strings.HasPrefix(k, opts.AttributePrefix):
 					s, _ := v.(string)
 					a := xml.Attr{
-						Name:  xmlNameFromStr(k[1:]),
+						Name:  xmlNameFromStr(k[len(opts.AttributePrefix):]),
 						Value: s,
 					}
 					n.Attrs = append(n.Attrs, a)

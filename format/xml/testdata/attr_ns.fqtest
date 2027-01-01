@@ -16,3 +16,7 @@ $ fq -d html -cr '., to_xml' icon.html
 $ fq -d html -o array=true -cr '., to_xml' icon.html
 ["html",null,[["head",null,[]],["body",null,[["svg",{"xml:space":"preserve","xmlns:xlink":"http://www.w3.org/1999/xlink"},[["use",{"href":"#b","xlink:href":"#a"},[]]]]]]]]
 <html><head></head><body><svg xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#b" xlink:href="#a"></use></svg></body></html>
+/item.xml:
+<a id="1">x</a>
+$ fq -d xml -o attribute_prefix=+@ -r 'to_xml({attribute_prefix:"+@"})' item.xml
+<a id="1">x</a>
