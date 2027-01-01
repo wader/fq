@@ -1,7 +1,6 @@
 package flac
 
 // TODO: 24 bit picture length truncate warning
-// TODO: Cuesheet
 
 import (
 	"fmt"
@@ -50,6 +49,43 @@ var metadataBlockNames = scalar.UintMapSymStr{
 	MetadataBlockPicture:       "picture",
 }
 
+// https://www.rfc-editor.org/rfc/rfc9639.html#name-cuesheet
+func cuesheetDecode(d *decode.D) {
+	d.FieldUTF8NullFixedLen("media_catalog_number", 128)
+	d.FieldU64("lead_in_samples")
+	d.FieldBool("cdda")
+	d.FieldRawLen("reserved", 7+258*8, d.BitBufIsZero())
+	trackCount := d.FieldU8("track_count")
+	d.FieldArray("tracks", func(d *decode.D) {
+		for range trackCount {
+			d.FieldStruct("track", func(d *decode.D) {
+				d.FieldU64("offset")
+				d.FieldU8("number", scalar.UintMapDescription{
+					170: "Lead-out (CD-DA)",
+					255: "Lead-out",
+				})
+				d.FieldUTF8NullFixedLen("isrc", 12)
+				d.FieldU1("type", scalar.UintMapSymStr{
+					0: "audio",
+					1: "non_audio",
+				})
+				d.FieldBool("pre_emphasis")
+				d.FieldRawLen("reserved", 6+13*8, d.BitBufIsZero())
+				indexCount := d.FieldU8("index_count")
+				d.FieldArray("indexes", func(d *decode.D) {
+					for range indexCount {
+						d.FieldStruct("index", func(d *decode.D) {
+							d.FieldU64("offset", scalar.UintDescription("Relative to track offset"))
+							d.FieldU8("number")
+							d.FieldRawLen("reserved", 3*8, d.BitBufIsZero())
+						})
+					}
+				})
+			})
+		}
+	})
+}
+
 func metadatablockDecode(d *decode.D) any {
 	var hasStreamInfo bool
 	var streamInfo format.FLAC_Stream_Info
@@ -83,6 +119,8 @@ func metadatablockDecode(d *decode.D) any {
 				})
 			}
 		})
+	case MetadataBlockCuesheet:
+		d.FramedFn(int64(length*8), cuesheetDecode)
 	case MetadataBlockApplication:
 		d.FieldUTF8("id", 4)
 		d.FieldRawLen("data", int64((length-4)*8))

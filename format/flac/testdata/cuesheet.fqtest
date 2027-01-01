@@ -1,0 +1,76 @@
+# ffmpeg -f lavfi -i anullsrc=cl=mono:r=44100 -t 1 -bitexact cuesheet.flac
+# python3 -c 'import mutagen.flac as m; T, I = m.CueSheetTrack, m.CueSheetTrackIndex; f = m.FLAC("cuesheet.flac"); c = m.CueSheet(None); c.media_catalog_number = b"1234567890123"; c.tracks = [T(1, 0, b"ABCDE1234567"), T(2, 17640, pre_emphasis=True), T(3, 35280, type_=1), T(170, 44100)]; c.tracks[0].indexes = [I(1, 0)]; c.tracks[1].indexes = [I(0, 0), I(1, 1176)]; c.tracks[2].indexes = [I(1, 0)]; f.metadata_blocks.append(c); f.save(padding=lambda _: 0)'
+$ fq '.metadatablocks[] | select(.type == "cuesheet") | dv' cuesheet.flac
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.metadatablocks[2]{}: metadatablock (flac_metadatablock) 0x3c-0x28c (592)
+0x030|                                    05         |            .   |  last_block: false 0x3c-0x3c.1 (0.1)
+0x030|                                    05         |            .   |  type: "cuesheet" (5) 0x3c.1-0x3d (0.7)
+0x030|                                       00 02 4c|             ..L|  length: 588 0x3d-0x40 (3)
+0x040|31 32 33 34 35 36 37 38 39 30 31 32 33 00 00 00|1234567890123...|  media_catalog_number: "1234567890123" 0x40-0xc0 (128)
+*    |until 0xbf.7 (128)                             |                |
+0x0c0|00 00 00 00 00 01 58 88                        |......X.        |  lead_in_samples: 88200 0xc0-0xc8 (8)
+0x0c0|                        80                     |        .       |  cdda: true 0xc8-0xc8.1 (0.1)
+0x0c0|                        80 00 00 00 00 00 00 00|        ........|  reserved: raw bits (all zero) 0xc8.1-0x1cb (258.7)
+0x0d0|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
+*    |until 0x1ca.7 (259)                            |                |
+0x1c0|                                 04            |           .    |  track_count: 4 0x1cb-0x1cc (1)
+     |                                               |                |  tracks[0:4]: 0x1cc-0x28c (192)
+     |                                               |                |    [0]{}: track 0x1cc-0x1fc (48)
+0x1c0|                                    00 00 00 00|            ....|      offset: 0 0x1cc-0x1d4 (8)
+0x1d0|00 00 00 00                                    |....            |
+0x1d0|            01                                 |    .           |      number: 1 0x1d4-0x1d5 (1)
+0x1d0|               41 42 43 44 45 31 32 33 34 35 36|     ABCDE123456|      isrc: "ABCDE1234567" 0x1d5-0x1e1 (12)
+0x1e0|37                                             |7               |
+0x1e0|   00                                          | .              |      type: "audio" (0) 0x1e1-0x1e1.1 (0.1)
+0x1e0|   00                                          | .              |      pre_emphasis: false 0x1e1.1-0x1e1.2 (0.1)
+0x1e0|   00 00 00 00 00 00 00 00 00 00 00 00 00 00   | .............. |      reserved: raw bits (all zero) 0x1e1.2-0x1ef (13.6)
+0x1e0|                                             01|               .|      index_count: 1 0x1ef-0x1f0 (1)
+     |                                               |                |      indexes[0:1]: 0x1f0-0x1fc (12)
+     |                                               |                |        [0]{}: index 0x1f0-0x1fc (12)
+0x1f0|00 00 00 00 00 00 00 00                        |........        |          offset: 0 (Relative to track offset) 0x1f0-0x1f8 (8)
+0x1f0|                        01                     |        .       |          number: 1 0x1f8-0x1f9 (1)
+0x1f0|                           00 00 00            |         ...    |          reserved: raw bits (all zero) 0x1f9-0x1fc (3)
+     |                                               |                |    [1]{}: track 0x1fc-0x238 (60)
+0x1f0|                                    00 00 00 00|            ....|      offset: 17640 0x1fc-0x204 (8)
+0x200|00 00 44 e8                                    |..D.            |
+0x200|            02                                 |    .           |      number: 2 0x204-0x205 (1)
+0x200|               00 00 00 00 00 00 00 00 00 00 00|     ...........|      isrc: "" 0x205-0x211 (12)
+0x210|00                                             |.               |
+0x210|   40                                          | @              |      type: "audio" (0) 0x211-0x211.1 (0.1)
+0x210|   40                                          | @              |      pre_emphasis: true 0x211.1-0x211.2 (0.1)
+0x210|   40 00 00 00 00 00 00 00 00 00 00 00 00 00   | @............. |      reserved: raw bits (all zero) 0x211.2-0x21f (13.6)
+0x210|                                             02|               .|      index_count: 2 0x21f-0x220 (1)
+     |                                               |                |      indexes[0:2]: 0x220-0x238 (24)
+     |                                               |                |        [0]{}: index 0x220-0x22c (12)
+0x220|00 00 00 00 00 00 00 00                        |........        |          offset: 0 (Relative to track offset) 0x220-0x228 (8)
+0x220|                        00                     |        .       |          number: 0 0x228-0x229 (1)
+0x220|                           00 00 00            |         ...    |          reserved: raw bits (all zero) 0x229-0x22c (3)
+     |                                               |                |        [1]{}: index 0x22c-0x238 (12)
+0x220|                                    00 00 00 00|            ....|          offset: 1176 (Relative to track offset) 0x22c-0x234 (8)
+0x230|00 00 04 98                                    |....            |
+0x230|            01                                 |    .           |          number: 1 0x234-0x235 (1)
+0x230|               00 00 00                        |     ...        |          reserved: raw bits (all zero) 0x235-0x238 (3)
+     |                                               |                |    [2]{}: track 0x238-0x268 (48)
+0x230|                        00 00 00 00 00 00 89 d0|        ........|      offset: 35280 0x238-0x240 (8)
+0x240|03                                             |.               |      number: 3 0x240-0x241 (1)
+0x240|   00 00 00 00 00 00 00 00 00 00 00 00         | ............   |      isrc: "" 0x241-0x24d (12)
+0x240|                                       80      |             .  |      type: "non_audio" (1) 0x24d-0x24d.1 (0.1)
+0x240|                                       80      |             .  |      pre_emphasis: false 0x24d.1-0x24d.2 (0.1)
+0x240|                                       80 00 00|             ...|      reserved: raw bits (all zero) 0x24d.2-0x25b (13.6)
+0x250|00 00 00 00 00 00 00 00 00 00 00               |...........     |
+0x250|                                 01            |           .    |      index_count: 1 0x25b-0x25c (1)
+     |                                               |                |      indexes[0:1]: 0x25c-0x268 (12)
+     |                                               |                |        [0]{}: index 0x25c-0x268 (12)
+0x250|                                    00 00 00 00|            ....|          offset: 0 (Relative to track offset) 0x25c-0x264 (8)
+0x260|00 00 00 00                                    |....            |
+0x260|            01                                 |    .           |          number: 1 0x264-0x265 (1)
+0x260|               00 00 00                        |     ...        |          reserved: raw bits (all zero) 0x265-0x268 (3)
+     |                                               |                |    [3]{}: track 0x268-0x28c (36)
+0x260|                        00 00 00 00 00 00 ac 44|        .......D|      offset: 44100 0x268-0x270 (8)
+0x270|aa                                             |.               |      number: 170 (Lead-out (CD-DA)) 0x270-0x271 (1)
+0x270|   00 00 00 00 00 00 00 00 00 00 00 00         | ............   |      isrc: "" 0x271-0x27d (12)
+0x270|                                       00      |             .  |      type: "audio" (0) 0x27d-0x27d.1 (0.1)
+0x270|                                       00      |             .  |      pre_emphasis: false 0x27d.1-0x27d.2 (0.1)
+0x270|                                       00 00 00|             ...|      reserved: raw bits (all zero) 0x27d.2-0x28b (13.6)
+0x280|00 00 00 00 00 00 00 00 00 00 00               |...........     |
+0x280|                                 00            |           .    |      index_count: 0 0x28b-0x28c (1)
+     |                                               |                |      indexes[0:0]:
