@@ -1,8 +1,8 @@
 package gz
 
 // https://tools.ietf.org/html/rfc1952
-// TODO: test name, comment etc
-// TODO: verify isize?
+// https://samtools.github.io/hts-specs/SAMv1.pdf (BGZF)
+// https://github.com/cheusov/dictzip (random access)
 
 import (
 	"compress/flate"
@@ -15,6 +15,7 @@ import (
 	"github.com/wader/fq/pkg/decode"
 	"github.com/wader/fq/pkg/interp"
 	"github.com/wader/fq/pkg/scalar"
+	"golang.org/x/text/encoding/charmap"
 )
 
 var probeGroup decode.Group
@@ -60,7 +61,60 @@ var deflateExtraFlagsNames = scalar.UintMapSymStr{
 	4: "fast",
 }
 
+const (
+	extraFieldBGZF         = "BC"
+	extraFieldRandomAccess = "RA"
+)
+
+var extraFieldNames = scalar.StrMapSymStr{
+	"AP":                   "apollo",
+	extraFieldBGZF:         "bgzf",
+	extraFieldRandomAccess: "random_access",
+}
+
+func gzipDecodeExtraField(d *decode.D) {
+	id := d.FieldStr("id", 2, charmap.ISO8859_1, extraFieldNames)
+	length := d.FieldU16("length")
+	d.FramedFn(int64(length)*8, func(d *decode.D) {
+		switch {
+		case id == extraFieldBGZF && length == 2:
+			d.FieldU16("block_size", scalar.UintActualAdd(1))
+		case id == extraFieldRandomAccess && length >= 6:
+			d.FieldU16("version")
+			d.FieldU16("chunk_length")
+			chunkCount := d.FieldU16("chunk_count")
+			d.FieldArray("chunk_sizes", func(d *decode.D) {
+				for i := uint64(0); i < chunkCount && d.BitsLeft() >= 16; i++ {
+					d.FieldU16("size")
+				}
+			})
+		}
+		if d.BitsLeft() > 0 {
+			d.FieldRawLen("data", d.BitsLeft())
+		}
+	})
+}
+
+// gzipDecodeExtraFields decodes the subfields, each has a 2 byte id and a 2 byte length.
+// Bytes that do not fit that structure end up in a raw field.
+func gzipDecodeExtraFields(d *decode.D) {
+	d.FieldArray("extra_fields", func(d *decode.D) {
+		for d.BitsLeft() >= 4*8 {
+			length := int64(d.PeekUintBits(32) & 0xffff)
+			length = length>>8 | length&0xff<<8
+			if (4+length)*8 > d.BitsLeft() {
+				break
+			}
+			d.FieldStruct("extra_field", gzipDecodeExtraField)
+		}
+	})
+	if d.BitsLeft() > 0 {
+		d.FieldRawLen("extra_unknown", d.BitsLeft())
+	}
+}
+
 func gzipDecodeMember(d *decode.D) bitio.ReaderAtSeeker {
+	memberStart := d.Pos()
 	d.FieldRawLen("identification", 2*8, d.AssertBitBuf([]byte("\x1f\x8b")))
 	compressionMethod := d.FieldU8("compression_method", compressionMethodNames)
 	hasHeaderCRC := false
@@ -85,9 +139,8 @@ func gzipDecodeMember(d *decode.D) bitio.ReaderAtSeeker {
 	}
 	d.FieldU8("os", osNames)
 	if hasExtra {
-		// TODO:
 		xLen := d.FieldU16("xlen")
-		d.FieldRawLen("extra_fields", int64(xLen*8))
+		d.FramedFn(int64(xLen)*8, gzipDecodeExtraFields)
 	}
 	if hasName {
 		d.FieldUTF8Null("name")
@@ -96,8 +149,10 @@ func gzipDecodeMember(d *decode.D) bitio.ReaderAtSeeker {
 		d.FieldUTF8Null("comment")
 	}
 	if hasHeaderCRC {
-		// TODO: validate
-		d.FieldRawLen("header_crc", 16, scalar.RawHex)
+		// the two least significant bytes of the CRC32 of all header bytes before it
+		headerCRC32W := crc32.NewIEEE()
+		d.CopyBits(headerCRC32W, d.BitBufRange(memberStart, d.Pos()-memberStart))
+		d.FieldU16("header_crc", d.UintValidate(uint64(headerCRC32W.Sum32()&0xffff)), scalar.UintHex)
 	}
 
 	var rFn func(r io.Reader) io.Reader
@@ -120,9 +175,10 @@ func gzipDecodeMember(d *decode.D) bitio.ReaderAtSeeker {
 		d.FieldRawLen("compressed", readCompressedSize)
 		crc32W := crc32.NewIEEE()
 		// TODO: cleanup clone
-		d.CopyBits(crc32W, d.CloneReadSeeker(uncompressedBR))
+		uncompressedSize := d.CopyBits(crc32W, d.CloneReadSeeker(uncompressedBR))
 		d.FieldU32("crc32", d.UintValidateBytes(crc32W.Sum(nil)), scalar.UintHex)
-		d.FieldU32("isize")
+		// size modulo 2^32
+		d.FieldU32("isize", d.UintValidate(uint64(uncompressedSize)&0xffff_ffff))
 	} else {
 		d.Fatalf("unknown compression method %d", compressionMethod)
 	}
