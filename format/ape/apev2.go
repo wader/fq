@@ -62,8 +62,9 @@ func apev2Decode(d *decode.D) any {
 				d.FieldU8("key_terminator")
 				if binaryItem {
 					d.FramedFn(int64(itemSize)*8, func(d *decode.D) {
-						// only cover art has a filename before the data, and some writers leave it out
 						if strings.HasPrefix(strings.ToLower(key), "cover art") {
+							// some writers leave out the filename, so first try if the value is an image,
+							// otherwise it starts with a null terminated filename
 							if dv, _, _ := d.TryFieldFormat("value", &imageGroup, nil); dv != nil {
 								return
 							}
