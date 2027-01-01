@@ -42,14 +42,16 @@ $ fq -n '"li0ei-5ei9223372036854775807ei-9223372036854775808ei922337203685477580
 ]
 $ fq -n '("ie", "i-e", "i1.5e", "i12") | [bencode({force: true}) | ._error.error]'
 [
-  "error at position 0x1: decodeInteger: invalid integer \"\""
+  "error at position 0x1: decodeStrIntUntil: invalid integer \"\""
 ]
 [
-  "error at position 0x1: decodeInteger: invalid integer \"-\""
+  "error at position 0x2: decodeStrIntUntil: invalid integer \"-\""
 ]
 [
-  "error at position 0x1: decodeInteger: invalid integer \"1.5\""
+  "error at position 0x4: decodeStrIntUntil: invalid integer \"1.5\""
 ]
 [
   "PeekFindByte: failed at position 1 (read size 0 seek pos 0): EOF"
 ]
+$ fq -n '"99999999999999999999:a" | bencode({force: true}) | ._error.error'
+"error at position 0x14: string length 99999999999999999999 is too large"
