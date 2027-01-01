@@ -17,3 +17,5 @@ $ fq -o date_strings=true torepr dates.plist
   "2500-01-01T00:00:00Z",
   1.25
 ]
+$ fq -n '{"$objects":["$null",{"$class":{"cfuid":2},"NS.time":700000000.5},{"$classname":"NSDate"}],"$top":{"root":{"cfuid":1}}} | from_ns_keyed_archiver'
+700000000.5

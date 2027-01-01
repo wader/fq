@@ -41,7 +41,7 @@ def from_ns_keyed_archiver(root):
                   | map(_r(.cfuid))
                   )
                 elif $cname == "NSData" or $cname == "NSMutableData" then ."NS.Data"
-                elif $cname == "NSDate" then "NS.time"
+                elif $cname == "NSDate" then ."NS.time"
                 elif $cname == "NSNull" then null
                 elif $cname == "NSAttributedString"
                   or $cname == "NSMutableAttributedString" then
