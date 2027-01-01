@@ -9,6 +9,9 @@
 # 9
 def from_base($base; $table):
   ( if type == "string" | not then error("cannot convert: \(.)") end
+  # a lone "-" or a "-" that is a digit in the table is not a sign
+  | (startswith("-") and length > 1 and $table["-"] == null) as $negative
+  | if $negative then .[1:] end
   | split("")
   | reverse
   | map(
@@ -26,6 +29,7 @@ def from_base($base; $table):
       )
     )
   | .[1]
+  | if $negative then -. end
   );
 # from_base($base) - Convert string to number in base.
 #
@@ -70,20 +74,23 @@ def from_base($base):
 #
 # Tests:
 # map(from_base)
-# ["0b10","0o10","10", "0x10", "0xff", "0xFF"]
-# [2,8,10,16,255,255]
+# ["0b10","0o10","10", "0x10", "0xff", "0xFF", "-0xff"]
+# [2,8,10,16,255,255,-255]
 #
 # try from_base catch .
 # "0xGF"
 # "invalid character 'G' for base 16 number"
 def from_base:
-  ( ( if startswith("0b") or startswith("0B") then [2, .[2:]]
+  ( (if startswith("-") then ["-", .[1:]] else ["", .] end) as [$sign, $s]
+  | $s
+  | ( if startswith("0b") or startswith("0B") then [2, .[2:]]
       elif startswith("0o") or startswith("0O") then [8, .[2:]]
       elif startswith("0x") or startswith("0X") then [16, .[2:]]
       else [10, .]
       end
     ) as [$base, $s]
-  | $s
+  | if $s | startswith("-") then error("invalid character '-' for base \($base) number") end
+  | $sign + $s
   | from_base($base)
   );
 
@@ -108,7 +115,11 @@ def to_base($base; prefix; $table):
     );
   ( if type != "number" then error("cannot convert: \(.)") end
   | if $base > ($table | length) then error("base too large") end
-  | ( ($base | prefix)
+  # not ". < 0", -0.5 is truncated to 0 and nan is less than any number
+  | (-. >= 1) as $negative
+  | if . < 0 then -. end
+  | ( if $negative then "-" else "" end
+    + ($base | prefix)
     + ( if . == 0 then [0]
         else
           ( [recurse(if . > 0 then _intdiv(.; $base) else empty end) | . % $base]
@@ -139,8 +150,8 @@ def to_base($base; prefix):
 #
 # Tests:
 # map(to_base(2,8,16))
-# [1,16,255,256]
-# ["0b1","0o1","0x1","0b10000","0o20","0x10","0b11111111","0o377","0xff","0b100000000","0o400","0x100"]
+# [1,16,255,256,-255]
+# ["0b1","0o1","0x1","0b10000","0o20","0x10","0b11111111","0o377","0xff","0b100000000","0o400","0x100","-0b11111111","-0o377","-0xff"]
 def to_base($base):
   to_base(
     $base;
