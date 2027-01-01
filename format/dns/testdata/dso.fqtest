@@ -1,0 +1,33 @@
+# RFC 8490 keepalive message, opcode 6 is not supported and shown as raw bits. dso-tcp has two messages, only the first is decoded
+$ fq -d dns dv dso
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: dso (dns) 0x0-0x18 (24)
+    |                                               |                |  header{}: 0x0-0x4 (4)
+0x00|12 36                                          |.6              |    id: 4662 0x0-0x2 (2)
+0x00|      30                                       |  0             |    qr: "query" (0) 0x2-0x2.1 (0.1)
+0x00|      30                                       |  0             |    opcode: 6 0x2.1-0x2.5 (0.4)
+0x00|      30                                       |  0             |    authoritative_answer: false 0x2.5-0x2.6 (0.1)
+0x00|      30                                       |  0             |    truncation: false 0x2.6-0x2.7 (0.1)
+0x00|      30                                       |  0             |    recursion_desired: false 0x2.7-0x3 (0.1)
+0x00|         00                                    |   .            |    recursion_available: false 0x3-0x3.1 (0.1)
+0x00|         00                                    |   .            |    z: 0 0x3.1-0x3.4 (0.3)
+0x00|         00                                    |   .            |    rcode: "no_error" (0) (No error) 0x3.4-0x4 (0.4)
+0x00|            00 00 00 00 00 00 00 00 00 01 00 08|    ............|  data: raw bits 0x4-0x18 (20)
+0x10|00 00 3a 98 00 00 3a 98|                       |..:...:.|       |
+$ fq -d dns_tcp dv dso-tcp
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: dso-tcp (dns_tcp) 0x0-0x34 (52)
+    |                                               |                |  header{}: 0x0-0x6 (6)
+0x00|00 18                                          |..              |    length: 24 0x0-0x2 (2)
+0x00|      12 36                                    |  .6            |    id: 4662 0x2-0x4 (2)
+0x00|            30                                 |    0           |    qr: "query" (0) 0x4-0x4.1 (0.1)
+0x00|            30                                 |    0           |    opcode: 6 0x4.1-0x4.5 (0.4)
+0x00|            30                                 |    0           |    authoritative_answer: false 0x4.5-0x4.6 (0.1)
+0x00|            30                                 |    0           |    truncation: false 0x4.6-0x4.7 (0.1)
+0x00|            30                                 |    0           |    recursion_desired: false 0x4.7-0x5 (0.1)
+0x00|               00                              |     .          |    recursion_available: false 0x5-0x5.1 (0.1)
+0x00|               00                              |     .          |    z: 0 0x5.1-0x5.4 (0.3)
+0x00|               00                              |     .          |    rcode: "no_error" (0) (No error) 0x5.4-0x6 (0.4)
+0x00|                  00 00 00 00 00 00 00 00 00 01|      ..........|  data: raw bits 0x6-0x1a (20)
+0x10|00 08 00 00 3a 98 00 00 3a 98                  |....:...:.      |
+0x10|                              00 18 12 36 30 00|          ...60.|  gap0: raw bits 0x1a-0x34 (26)
+0x20|00 00 00 00 00 00 00 00 00 01 00 08 00 00 3a 98|..............:.|
+0x30|00 00 3a 98|                                   |..:.|           |

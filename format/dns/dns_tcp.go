@@ -11,6 +11,7 @@ func init() {
 		format.DNS_TCP,
 		&decode.Format{
 			Description: "DNS packet (TCP)",
+			ProbeOrder:  format.ProbeOrderBinFuzzy, // after tls, can also be on port 53
 			Groups:      []*decode.Group{format.TCP_Stream},
 			DecodeFn:    dnsTCPDecode,
 		})
