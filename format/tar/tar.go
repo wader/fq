@@ -92,7 +92,7 @@ func tarDecode(d *decode.D) any {
 	d.FieldArray("files", func(d *decode.D) {
 		for !d.End() {
 			d.FieldStruct("file", func(d *decode.D) {
-				d.FieldUTF8("name", 100, mapTrimSpaceNull)
+				d.FieldUTF8NullFixedLen("name", 100)
 				d.FieldUTF8NullFixedLen("mode", 8, scalar.TryStrSymParseUint(8))
 				fieldID(d, "uid")
 				fieldID(d, "gid")
@@ -104,14 +104,14 @@ func tarDecode(d *decode.D) any {
 				fieldMtime(d)
 				d.FieldUTF8NullFixedLen("chksum", 8, scalar.TryStrSymParseUint(8))
 				d.FieldUTF8("typeflag", 1, mapTrimSpaceNull)
-				d.FieldUTF8("linkname", 100, mapTrimSpaceNull)
+				d.FieldUTF8NullFixedLen("linkname", 100)
 				d.FieldUTF8("magic", 6, mapTrimSpaceNull, d.StrAssert("ustar"))
 				d.FieldUTF8NullFixedLen("version", 2, scalar.TryStrSymParseUint(8))
 				d.FieldUTF8("uname", 32, mapTrimSpaceNull)
 				d.FieldUTF8("gname", 32, mapTrimSpaceNull)
 				d.FieldUTF8NullFixedLen("devmajor", 8, scalar.TryStrSymParseUint(8))
 				d.FieldUTF8NullFixedLen("devminor", 8, scalar.TryStrSymParseUint(8))
-				d.FieldUTF8("prefix", 155, mapTrimSpaceNull)
+				d.FieldUTF8NullFixedLen("prefix", 155)
 				d.FieldRawLen("header_block_padding", blockPadding(d), d.BitBufIsZero())
 
 				d.FieldFormatOrRawLen("data", size, &probeGroup, format.Probe_In{})
