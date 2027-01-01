@@ -13,15 +13,6 @@ import (
 
 var vorbisComment decode.Group
 
-// https://www.iana.org/assignments/opus-channel-mapping-families
-var mapFamilyMap = scalar.UintMap{
-	0:   {Sym: "mono_stereo", Description: "Mono, L/R stereo"},
-	1:   {Sym: "surround", Description: "1-8 channel surround"},
-	2:   {Sym: "ambisonics", Description: "Ambisonics as individual channels"},
-	3:   {Sym: "ambisonics_demixing", Description: "Ambisonics with demixing matrix"},
-	255: {Sym: "discrete", Description: "Discrete channels"},
-}
-
 func init() {
 	interp.RegisterFormat(
 		format.Opus_Packet,
@@ -50,7 +41,7 @@ func opusDecode(d *decode.D) any {
 		d.FieldU16("pre_skip")
 		d.FieldU32("sample_rate")
 		d.FieldQ("output_gain", 7, 8, scalar.FltDescription("dB"))
-		mapFamily := d.FieldU8("map_family", mapFamilyMap)
+		mapFamily := d.FieldU8("map_family", format.OpusMapFamilyMap)
 		if mapFamily != 0 {
 			d.FieldU8("stream_count")
 			d.FieldU8("coupled_count")
