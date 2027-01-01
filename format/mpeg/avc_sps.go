@@ -89,6 +89,7 @@ type avcVuiParametersOut struct {
 	ahdo                    avcHdrParametersOut
 	nalHrdParametersPresent bool
 	vclHrdParametersPresent bool
+	picStructPresentFlag    bool
 }
 
 func avcVuiParameters(d *decode.D) avcVuiParametersOut {
@@ -150,7 +151,7 @@ func avcVuiParameters(d *decode.D) avcVuiParametersOut {
 	if nalHrdParametersPresentFlag || vclHrdParametersPresentFlag {
 		d.FieldBool("low_delay_hrd_flag")
 	}
-	d.FieldBool("pic_struct_present_flag")
+	avpo.picStructPresentFlag = d.FieldBool("pic_struct_present_flag")
 	bitstreamRestrictionFlag := d.FieldBool("bitstream_restriction_flag")
 	if bitstreamRestrictionFlag {
 		d.FieldBool("motion_vectors_over_pic_boundaries_flag")
@@ -259,6 +260,7 @@ func avcSPSDecode(d *decode.D) any {
 			CpbRemovalDelayLength:        avpo.ahdo.cpbRemovalDelayLength,
 			DpbOutputDelayLength:         avpo.ahdo.dpbOutputDelayLength,
 			TimeOffsetLength:             avpo.ahdo.timeOffsetLength,
+			PicStructPresentFlag:         avpo.picStructPresentFlag,
 		},
 	}
 }

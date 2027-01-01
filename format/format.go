@@ -242,6 +242,7 @@ type AVC_SPS_Info struct {
 	CpbRemovalDelayLength        uint64 `doc:""`
 	DpbOutputDelayLength         uint64 `doc:""`
 	TimeOffsetLength             uint64 `doc:""`
+	PicStructPresentFlag         bool   `doc:""`
 }
 
 type AVC_SPS_Out struct {
