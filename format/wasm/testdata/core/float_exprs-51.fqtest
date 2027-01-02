@@ -70,7 +70,7 @@ $ fq -d wasm dv float_exprs-51.wasm
 0x30|            b2                                 |    .           |                    opcode: "f32.convert_i32_s" (0xb2) 0x34-0x35 (1)
     |                                               |                |                  [4]{}: in 0x35-0x3a (5)
 0x30|               43                              |     C          |                    opcode: "f32.const" (0x43) 0x35-0x36 (1)
-0x30|                  00 00 00 cb                  |      ....      |                    z: -8.388608e+06 0x36-0x3a (4)
+0x30|                  00 00 00 cb                  |      ....      |                    z: -8388608 0x36-0x3a (4)
     |                                               |                |                  [5]{}: in 0x3a-0x3b (1)
 0x30|                              92               |          .     |                    opcode: "f32.add" (0x92) 0x3a-0x3b (1)
     |                                               |                |                  [6]{}: in 0x3b-0x3c (1)

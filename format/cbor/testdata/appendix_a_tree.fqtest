@@ -103,7 +103,7 @@ $ fq -d json '.[] | select(.decoded | not) | "\(.diagnostic)", (.cbor | from_bas
    |                                               |                |  value{}: 0x1-0xa (9)
 0x0|   fb                                          | .              |    major_type: "special_float" (7) 0x1-0x1.3 (0.3)
 0x0|   fb                                          | .              |    short_count: "64bit" (27) 0x1.3-0x2 (0.5)
-0x0|      41 d4 52 d9 ec 20 00 00|                 |  A.R.. ..|     |    value: 1.3638962405e+09 0x2-0xa (8)
+0x0|      41 d4 52 d9 ec 20 00 00|                 |  A.R.. ..|     |    value: 1363896240.5 0x2-0xa (8)
 "23(h'01020304')"
    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: (cbor) 0x0-0x6 (6)
 0x0|d7                                             |.               |  major_type: "semantic" (6) 0x0-0x0.3 (0.3)

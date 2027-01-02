@@ -46,7 +46,7 @@ $ fq -d pg_control -o flavour=pgpro12 dv pg_control
 0x00c0|                        00                     |        .       |  track_commit_timestamp: 0 0xc8-0xc9 (1)
 0x00c0|                           00 00 00            |         ...    |  hole6: 0 0xc9-0xcc (3)
 0x00c0|                                    08 00 00 00|            ....|  max_align: 8 0xcc-0xd0 (4)
-0x00d0|00 00 00 00 87 d6 32 41                        |......2A        |  float_format: 1.234567e+06 0xd0-0xd8 (8)
+0x00d0|00 00 00 00 87 d6 32 41                        |......2A        |  float_format: 1234567 0xd0-0xd8 (8)
 0x00d0|                        00 20 00 00            |        . ..    |  blcksz: 8192 0xd8-0xdc (4)
 0x00d0|                                    00 00 02 00|            ....|  relseg_size: 131072 0xdc-0xe0 (4)
 0x00e0|00 20 00 00                                    |. ..            |  xlog_blcksz: 8192 0xe0-0xe4 (4)
