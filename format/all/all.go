@@ -43,6 +43,7 @@ import (
 	_ "github.com/wader/fq/format/mp3"
 	_ "github.com/wader/fq/format/mpeg"
 	_ "github.com/wader/fq/format/msgpack"
+	_ "github.com/wader/fq/format/nano"
 	_ "github.com/wader/fq/format/negentropy"
 	_ "github.com/wader/fq/format/nes"
 	_ "github.com/wader/fq/format/ogg"
