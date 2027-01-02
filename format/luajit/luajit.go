@@ -240,10 +240,10 @@ func LuaJITDecodeKGC(d *decode.D) {
 		LuaJITDecodeTab(d)
 
 	case 2:
-		LuaJITDecodeI64(d)
+		d.FieldSintFn("value", LuaJITDecodeI64)
 
 	case 3:
-		LuaJITDecodeU64(d)
+		d.FieldUintFn("value", LuaJITDecodeU64)
 
 	case 4:
 		// json does not support complex numbers,
