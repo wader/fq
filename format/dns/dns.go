@@ -1,6 +1,8 @@
 package dns
 
 // https://datatracker.ietf.org/doc/html/rfc1035
+// https://datatracker.ietf.org/doc/html/rfc2136
+// https://datatracker.ietf.org/doc/html/rfc2782
 // https://datatracker.ietf.org/doc/html/rfc6762
 // https://github.com/Forescout/namewreck/blob/main/rfc/draft-dashevskyi-dnsrr-antipatterns-00.txt
 
@@ -48,8 +50,10 @@ const (
 	typeCNAME = 5
 	typeSOA   = 6
 	typePTR   = 12
+	typeMX    = 15
 	typeTXT   = 16
 	typeAAAA  = 28
+	typeSRV   = 33
 )
 
 var typeNames = scalar.UintMapSymStr{
@@ -76,7 +80,7 @@ var typeNames = scalar.UintMapSymStr{
 	25:        "key",
 	36:        "kx",
 	29:        "loc",
-	15:        "mx",
+	typeMX:    "mx",
 	35:        "naptr",
 	typeNS:    "ns",
 	47:        "nsec",
@@ -89,7 +93,7 @@ var typeNames = scalar.UintMapSymStr{
 	24:        "sig",
 	53:        "smimea",
 	typeSOA:   "soa",
-	33:        "srv",
+	typeSRV:   "srv",
 	44:        "sshfp",
 	32768:     "ta",
 	249:       "tkey",
@@ -100,6 +104,22 @@ var typeNames = scalar.UintMapSymStr{
 	63:        "zonemd",
 	64:        "svcb",
 	65:        "https",
+}
+
+const (
+	opcodeQuery  = 0
+	opcodeIQuery = 1
+	opcodeStatus = 2
+	opcodeNotify = 4
+	opcodeUpdate = 5
+)
+
+var opcodeNames = scalar.UintMapSymStr{
+	opcodeQuery:  "query",
+	opcodeIQuery: "iquery",
+	opcodeStatus: "status",
+	opcodeNotify: "notify", // RFC 1996
+	opcodeUpdate: "update", // RFC 2136
 }
 
 var rcodeNames = scalar.UintMap{
@@ -197,6 +217,9 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count
 					d.FramedFn(int64(rdLength)*8, func(d *decode.D) {
 						// TODO: all only for classIN?
 						switch {
+						// RFC 2136 updates have records without rdata, with class any or none
+						case class != classIN && rdLength == 0:
+							d.FieldUTF8("rdata", int(rdLength))
 						case class == classIN && typ == typeA:
 							d.FieldStrFn("address", decodeAStr)
 						case typ == typeNS:
@@ -225,6 +248,14 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count
 							})
 						case class == classIN && typ == typeAAAA:
 							d.FieldStrFn("address", decodeAAAAStr)
+						case class == classIN && typ == typeMX:
+							d.FieldU16("preference")
+							fieldDecodeLabel(d, pointerOffset, "exchange")
+						case class == classIN && typ == typeSRV:
+							d.FieldU16("priority")
+							d.FieldU16("weight")
+							d.FieldU16("port")
+							fieldDecodeLabel(d, pointerOffset, "target")
 						default:
 							d.FieldUTF8("rdata", int(rdLength))
 						}
@@ -237,23 +268,19 @@ func dnsDecodeRR(d *decode.D, pointerOffset int64, isMDNS bool, resp bool, count
 
 func dnsDecode(d *decode.D, hasLengthHeader bool, isMDNS bool) any {
 	pointerOffset := int64(0)
+	var length uint64
+	var opcode uint64
 	d.FieldStruct("header", func(d *decode.D) {
 		if hasLengthHeader {
 			pointerOffset = 16
-			d.FieldU16("length")
+			length = d.FieldU16("length")
 		}
 		d.FieldU16("id")
 		d.FieldU1("qr", scalar.UintMapSymStr{
 			0: "query",
 			1: "response",
 		})
-		d.FieldU4("opcode", scalar.UintMapSymStr{
-			0: "query",
-			1: "iquery",
-			2: "status",
-			4: "notify", // RFC 1996
-			5: "update", // RFC 2136
-		})
+		opcode = d.FieldU4("opcode", opcodeNames)
 		d.FieldBool("authoritative_answer")
 		d.FieldBool("truncation")
 		d.FieldBool("recursion_desired")
@@ -262,14 +289,34 @@ func dnsDecode(d *decode.D, hasLengthHeader bool, isMDNS bool) any {
 		d.FieldU4("rcode", rcodeNames)
 	})
 
-	qdCount := d.FieldU16("qd_count")
-	anCount := d.FieldU16("an_count")
-	nsCount := d.FieldU16("ns_count")
-	arCount := d.FieldU16("ar_count")
-	dnsDecodeRR(d, pointerOffset, isMDNS, false, qdCount, "questions", "question")
-	dnsDecodeRR(d, pointerOffset, isMDNS, true, anCount, "answers", "answer")
-	dnsDecodeRR(d, pointerOffset, isMDNS, true, nsCount, "nameservers", "nameserver")
-	dnsDecodeRR(d, pointerOffset, isMDNS, true, arCount, "additionals", "additional")
+	switch opcode {
+	case opcodeQuery, opcodeIQuery, opcodeStatus, opcodeNotify:
+		qdCount := d.FieldU16("qd_count")
+		anCount := d.FieldU16("an_count")
+		nsCount := d.FieldU16("ns_count")
+		arCount := d.FieldU16("ar_count")
+		dnsDecodeRR(d, pointerOffset, isMDNS, false, qdCount, "questions", "question")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, anCount, "answers", "answer")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, nsCount, "nameservers", "nameserver")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, arCount, "additionals", "additional")
+	case opcodeUpdate:
+		zoCount := d.FieldU16("zo_count")
+		prCount := d.FieldU16("pr_count")
+		upCount := d.FieldU16("up_count")
+		adCount := d.FieldU16("ad_count")
+		dnsDecodeRR(d, pointerOffset, isMDNS, false, zoCount, "zones", "zone")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, prCount, "prerequisites", "prerequisite")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, upCount, "updates", "update")
+		dnsDecodeRR(d, pointerOffset, isMDNS, true, adCount, "additionals", "additional")
+	default:
+		// not supported or unassigned opcode
+		dataLen := d.BitsLeft()
+		if hasLengthHeader {
+			// length includes the 4 header bytes after it
+			dataLen = (int64(length) - 4) * 8
+		}
+		d.FieldRawLen("data", dataLen)
+	}
 
 	return nil
 }
