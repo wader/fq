@@ -76,7 +76,7 @@ $ fq dv nsdate.plist
 0x60|            23                                 |    #           |                    type: "real" (2) (Floating Point Number) 0x64-0x64.4 (0.4)
 0x60|            23                                 |    #           |                    size_bits: 3 0x64.4-0x65 (0.4)
     |                                               |                |                    size: 8
-0x60|               41 c4 dc 93 80 40 00 00         |     A....@..   |                    value: 7.000000005e+08 0x65-0x6d (8)
+0x60|               41 c4 dc 93 80 40 00 00         |     A....@..   |                    value: 700000000.5 0x65-0x6d (8)
     |                                               |                |            [2]{}: entry 0x47-0x99 (82)
 0x40|                     0d                        |       .        |              object_index: 13 0x47-0x48 (1)
 0x60|                                       d2      |             .  |              type: "dict" (13) (Dictionary) 0x6d-0x6d.4 (0.4)

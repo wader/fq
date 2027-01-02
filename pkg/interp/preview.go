@@ -28,7 +28,7 @@ func previewValue(v any, df scalar.DisplayFormat, opts *Options) string {
 		return mathx.PadFormatUint(vv, df.FormatBase(), true, 0)
 	case float64:
 		// TODO: float32? better truncated to significant digits?
-		return strconv.FormatFloat(vv, 'g', -1, 64)
+		return strconv.FormatFloat(vv, 'f', -1, 64)
 	case string:
 		runeLength := utf8.RuneCountInString(vv)
 		if opts.StringTruncate != 0 && runeLength > opts.StringTruncate {

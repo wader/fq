@@ -399,7 +399,7 @@ $ fq '.tcp_connections | dv' rtmp_sample.cap
     0x00|6c 69 65 6e 74 69 64                           |lientid         |
         |                                               |                |                    value{}: 0x87-0x90 (9)
     0x00|                     00                        |       .        |                      type: "number" (0) 0x87-0x88 (1)
-    0x00|                        41 9f a4 d2 c0 00 00 00|        A.......|                      value: 1.32723888e+08 0x88-0x90 (8)
+    0x00|                        41 9f a4 d2 c0 00 00 00|        A.......|                      value: 132723888 0x88-0x90 (8)
         |                                               |                |                  [4]{}: pair 0x90-0x93 (3)
         |                                               |                |                    key{}: 0x90-0x92 (2)
     0x00|00 00                                          |..              |                      length: 0 0x90-0x92 (2)

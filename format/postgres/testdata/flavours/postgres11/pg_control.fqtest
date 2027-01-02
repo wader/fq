@@ -46,7 +46,7 @@ $ fq -d pg_control -o flavour=postgres11 dv pg_control
 0x00b0|                                       00 00 00|             ...|  hole5: 0 0xbd-0xc0 (3)
 0x00c0|08 00 00 00                                    |....            |  max_align: 8 0xc0-0xc4 (4)
 0x00c0|            00 00 00 00                        |    ....        |  hole6: 0 0xc4-0xc8 (4)
-0x00c0|                        00 00 00 00 87 d6 32 41|        ......2A|  float_format: 1.234567e+06 0xc8-0xd0 (8)
+0x00c0|                        00 00 00 00 87 d6 32 41|        ......2A|  float_format: 1234567 0xc8-0xd0 (8)
 0x00d0|00 20 00 00                                    |. ..            |  blcksz: 8192 0xd0-0xd4 (4)
 0x00d0|            00 00 02 00                        |    ....        |  relseg_size: 131072 0xd4-0xd8 (4)
 0x00d0|                        00 20 00 00            |        . ..    |  xlog_blcksz: 8192 0xd8-0xdc (4)

@@ -48,7 +48,7 @@ $ fq -d pg_control -o flavour=pgproee10 dv pg_control
 0x00e0|                                       00 00 00|             ...|  hole8: 0 0xed-0xf0 (3)
 0x00f0|08 00 00 00                                    |....            |  max_align: 8 0xf0-0xf4 (4)
 0x00f0|            00 00 00 00                        |    ....        |  hole9: 0 0xf4-0xf8 (4)
-0x00f0|                        00 00 00 00 87 d6 32 41|        ......2A|  float_format: 1.234567e+06 0xf8-0x100 (8)
+0x00f0|                        00 00 00 00 87 d6 32 41|        ......2A|  float_format: 1234567 0xf8-0x100 (8)
 0x0100|00 20 00 00                                    |. ..            |  blcksz: 8192 0x100-0x104 (4)
 0x0100|            00 00 02 00                        |    ....        |  relseg_size: 131072 0x104-0x108 (4)
 0x0100|                        00 20 00 00            |        . ..    |  xlog_blcksz: 8192 0x108-0x10c (4)
