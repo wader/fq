@@ -1,0 +1,21 @@
+$ fq -d bitcoin_script dv script_pushdata
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.[0:4]: script_pushdata (bitcoin_script) 0x0-0x15a (346)
+     |                                               |                |  [0]{}: opcode 0x0-0x4e (78)
+0x000|4c                                             |L               |    op: "pushdata1" (76) 0x0-0x1 (1)
+0x000|   4c                                          | L              |    arg_length: 76 0x1-0x2 (1)
+0x000|      00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d|  ..............|    arg: raw bits 0x2-0x4e (76)
+0x010|0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d|................|
+*    |until 0x4d.7 (76)                              |                |
+     |                                               |                |  [1]{}: opcode 0x4e-0x151 (259)
+0x040|                                          4d   |              M |    op: "pushdata2" (77) 0x4e-0x4f (1)
+0x040|                                             00|               .|    arg_length: 256 0x4f-0x51 (2)
+0x050|01                                             |.               |
+0x050|   00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e| ...............|    arg: raw bits 0x51-0x151 (256)
+0x060|0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e|................|
+*    |until 0x150.7 (256)                            |                |
+     |                                               |                |  [2]{}: opcode 0x151-0x159 (8)
+0x150|   4e                                          | N              |    op: "pushdata4" (78) 0x151-0x152 (1)
+0x150|      03 00 00 00                              |  ....          |    arg_length: 3 0x152-0x156 (4)
+0x150|                  aa bb cc                     |      ...       |    arg: raw bits 0x156-0x159 (3)
+     |                                               |                |  [3]{}: opcode 0x159-0x15a (1)
+0x150|                           ac|                 |         .|     |    op: "checksig" (172) 0x159-0x15a (1)

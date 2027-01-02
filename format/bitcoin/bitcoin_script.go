@@ -45,6 +45,8 @@ func init() {
 }
 
 func decodeBitcoinScript(d *decode.D) any {
+	d.Endian = decode.LittleEndian
+
 	// based on https://en.bitcoin.it/wiki/Script
 	opcodeEntries := opcodeEntries{
 		{r: [2]byte{0x00, 0x00}, s: scalar.Uint{Sym: "false"}},
@@ -52,15 +54,15 @@ func decodeBitcoinScript(d *decode.D) any {
 		{r: [2]byte{0x01, 0x4b}, s: scalar.Uint{Sym: "pushself"}, d: func(d *decode.D, opcode byte) {
 			d.FieldRawLen("arg", int64(opcode)*8)
 		}},
-		{r: [2]byte{0x04c, 0x4e}, s: scalar.Uint{Sym: "pushdata1"}, d: func(d *decode.D, opcode byte) {
+		{r: [2]byte{0x4c, 0x4c}, s: scalar.Uint{Sym: "pushdata1"}, d: func(d *decode.D, opcode byte) {
 			argLen := d.FieldU8("arg_length")
 			d.FieldRawLen("arg", int64(argLen)*8)
 		}},
-		{r: [2]byte{0x04c, 0x4e}, s: scalar.Uint{Sym: "pushdata2"}, d: func(d *decode.D, opcode byte) {
+		{r: [2]byte{0x4d, 0x4d}, s: scalar.Uint{Sym: "pushdata2"}, d: func(d *decode.D, opcode byte) {
 			argLen := d.FieldU16("arg_length")
 			d.FieldRawLen("arg", int64(argLen)*8)
 		}},
-		{r: [2]byte{0x04c, 0x4e}, s: scalar.Uint{Sym: "pushdata4"}, d: func(d *decode.D, opcode byte) {
+		{r: [2]byte{0x4e, 0x4e}, s: scalar.Uint{Sym: "pushdata4"}, d: func(d *decode.D, opcode byte) {
 			argLen := d.FieldU32("arg_length")
 			d.FieldRawLen("arg", int64(argLen)*8)
 		}},
