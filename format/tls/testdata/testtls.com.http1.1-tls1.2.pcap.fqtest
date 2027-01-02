@@ -782,9 +782,6 @@ $ fq -o keylog=@testtls.com.http1.1-tls1.2.pcap.keylog '.tcp_connections[0] | dv
   0x00003b|                                          04 81|              ..|                                      value: raw bits 0x3be-0x4b3 (245)
   0x00003c|f2 00 f0 00 76 00 7a 32 8c 54 d8 b7 2d b6 20 ea|....v.z2.T..-. .|
   *       |until 0x4b2.7 (245)                            |                |
-          |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-    0x0000|03 02 05 a0 30 14 06 08 2b 06 01 05 05 07 03 01|....0...+.......|                          value: raw bits 0x0-0x1ff (511)
-    *     |until 0x1fe.7 (end) (511)                      |                |
           |                                               |                |                    [1]{}: object 0x4b3-0x4c2 (15)
   0x00004b|         30                                    |   0            |                      class: "universal" (0) 0x4b3-0x4b3.2 (0.2)
   0x00004b|         30                                    |   0            |                      form: "constructed" (1) 0x4b3.2-0x4b3.3 (0.1)
@@ -1125,9 +1122,6 @@ $ fq -o keylog=@testtls.com.http1.1-tls1.2.pcap.keylog '.tcp_connections[0] | dv
   0x00006c|02 15 28 cc f6 a0 94 d3 0f 12 ec 8d 55 92 c3 f8|..(.........U...|
   *       |until 0x7c3.7 (270)                            |                |
           |                                               |                |                        [7]{}: object 0x7c4-0x8d0 (268)
-          |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-    0x0000|03 02 01 86 30 14 06 08 2b 06 01 05 05 07 03 02|....0...+.......|                          value: raw bits 0x0-0xb1 (177)
-    *     |until 0xb0.7 (end) (177)                       |                |
   0x00007c|            a3                                 |    .           |                          class: "context" (2) 0x7c4-0x7c4.2 (0.2)
   0x00007c|            a3                                 |    .           |                          form: "constructed" (1) 0x7c4.2-0x7c4.3 (0.1)
   0x00007c|            a3                                 |    .           |                          tag: 3 0x7c4.3-0x7c5 (0.5)
@@ -1649,9 +1643,6 @@ $ fq -o keylog=@testtls.com.http1.1-tls1.2.pcap.keylog '.tcp_connections[0] | dv
   0x0000be|82 02 0a 02 82 02 01 00 ad e8 24 73 f4 14 37 f3|..........$s..7.|
   *       |until 0xdec.7 (526)                            |                |
           |                                               |                |                        [7]{}: object 0xded-0xf37 (330)
-          |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-    0x0000|30 03 01 01 ff 03 02 01 06 30 3d 30 3b 06 08 2b|0........0=0;..+|                          value: raw bits 0x0-0xf8 (248)
-    *     |until 0xf7.7 (end) (248)                       |                |
   0x0000de|                                       a3      |             .  |                          class: "context" (2) 0xded-0xded.2 (0.2)
   0x0000de|                                       a3      |             .  |                          form: "constructed" (1) 0xded.2-0xded.3 (0.1)
   0x0000de|                                       a3      |             .  |                          tag: 3 0xded.3-0xdee (0.5)

@@ -474,9 +474,6 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' sig-p256-ber.p7m
 0x002890|                                          30 16|              0.|                                      value: raw bits 0x289e-0x28b6 (24)
 0x0028a0|80 14 66 0d 2d d0 4b 45 ed 33 c8 a2 f9 71 49 85|..f.-.KE.3...qI.|
 0x0028b0|72 c2 08 57 b5 be                              |r..W..          |
-        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|
-  0x0000|03 02 04 f0 04 14 66 0d 2d d0 4b 45 ed 33 c8 a2|......f.-.KE.3..|                          value: raw bits 0x0-0x32 (50)
-  *     |until 0x31.7 (end) (50)                        |                |
         |                                               |                |                    [1]{}: object 0x28b6-0x28c2 (12)
 0x0028b0|                  30                           |      0         |                      class: "universal" (0) 0x28b6-0x28b6.2 (0.2)
 0x0028b0|                  30                           |      0         |                      form: "constructed" (1) 0x28b6.2-0x28b6.3 (0.1)
@@ -893,7 +890,6 @@ $ fq -d bytes 'from_pem | asn1_ber | dv' sig-p256-ber.p7m
 0x002a20|                                             0c|               .|                                                                      tag: "utf8_string" (0xc) 0x2a2f.3-0x2a30 (0.5)
 0x002a30|04                                             |.               |                                                                      length: 4 0x2a30-0x2a31 (1)
 0x002a30|   54 65 73 74                                 | Test           |                                                                      value: "Test" 0x2a31-0x2a35 (4)
-        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|                                                      value: raw bits 0x0-0x0 (0)
         |                                               |                |                                                [1]{}: object 0x2a35-0x2a47 (18)
 0x002a30|               02                              |     .          |                                                  class: "universal" (0) 0x2a35-0x2a35.2 (0.2)
 0x002a30|               02                              |     .          |                                                  form: "primitive" (0) 0x2a35.2-0x2a35.3 (0.1)

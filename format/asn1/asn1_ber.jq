@@ -4,5 +4,6 @@ def _asn1_ber_torepr:
       .constructed | map(_asn1_ber_torepr)
     else .value | tovalue
     end
-  else .constructed | map(_asn1_ber_torepr)
+  elif .form == "constructed" then .constructed | map(_asn1_ber_torepr)
+  else .value | tovalue
   end;
