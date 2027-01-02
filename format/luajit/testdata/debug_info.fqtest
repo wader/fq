@@ -1,0 +1,58 @@
+# luajit -b -g directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/debug_info.lua debug_info.luac
+$ fq dv debug_info.luac
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: debug_info.luac (luajit) 0x0-0xbd (189)
+    |                                               |                |  header{}: 0x0-0x98 (152)
+0x00|1b 4c 4a                                       |.LJ             |    magic: raw bits (valid) 0x0-0x3 (3)
+0x00|         02                                    |   .            |    version: 2 0x3-0x4 (1)
+    |                                               |                |    flags{}: 0x4-0x5 (1)
+0x00|            08                                 |    .           |      raw: 8 0x4-0x5 (1)
+    |                                               |                |      be: false
+    |                                               |                |      strip: false
+    |                                               |                |      ffi: false
+    |                                               |                |      fr2: true
+0x00|               91 01                           |     ..         |    namelen: 145 0x5-0x7 (2)
+0x00|                     40 64 69 72 65 63 74 6f 72|       @director|    name: "@directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/directory/debug_info.lua" 0x7-0x98 (145)
+0x10|79 2f 64 69 72 65 63 74 6f 72 79 2f 64 69 72 65|y/directory/dire|
+*   |until 0x97.7 (145)                             |                |
+    |                                               |                |  proto[0:1]: 0x98-0xbc (36)
+    |                                               |                |    [0]{}: proto 0x98-0xbc (36)
+0x90|                        23                     |        #       |      length: 35 0x98-0x99 (1)
+    |                                               |                |      pdata{}: 0x99-0xbc (35)
+    |                                               |                |        phead{}: 0x99-0xa4 (11)
+0x90|                           02                  |         .      |          flags: 2 0x99-0x9a (1)
+0x90|                              00               |          .     |          numparams: 0 0x9a-0x9b (1)
+0x90|                                 01            |           .    |          framesize: 1 0x9b-0x9c (1)
+0x90|                                    00         |            .   |          numuv: 0 0x9c-0x9d (1)
+0x90|                                       00      |             .  |          numkgc: 0 0x9d-0x9e (1)
+0x90|                                          01   |              . |          numkn: 1 0x9e-0x9f (1)
+0x90|                                             03|               .|          numbc: 3 0x9f-0xa0 (1)
+0xa0|0b                                             |.               |          debuglen: 11 0xa0-0xa1 (1)
+0xa0|   00                                          | .              |          firstline: 0 0xa1-0xa2 (1)
+0xa0|      b0 02                                    |  ..            |          numline: 304 0xa2-0xa4 (2)
+    |                                               |                |        bcins[0:3]: 0xa4-0xb0 (12)
+    |                                               |                |          [0]{}: ins 0xa4-0xa8 (4)
+0xa0|            29                                 |    )           |            op: "KSHORT" (41) 0xa4-0xa5 (1)
+0xa0|               00                              |     .          |            a: 0 0xa5-0xa6 (1)
+0xa0|                  01 00                        |      ..        |            d: 1 0xa6-0xa8 (2)
+    |                                               |                |          [1]{}: ins 0xa8-0xac (4)
+0xa0|                        16                     |        .       |            op: "ADDVN" (22) 0xa8-0xa9 (1)
+0xa0|                           00                  |         .      |            a: 0 0xa9-0xaa (1)
+0xa0|                              00               |          .     |            c: 0 0xaa-0xab (1)
+0xa0|                                 00            |           .    |            b: 0 0xab-0xac (1)
+    |                                               |                |          [2]{}: ins 0xac-0xb0 (4)
+0xa0|                                    4c         |            L   |            op: "RET1" (76) 0xac-0xad (1)
+0xa0|                                       00      |             .  |            a: 0 0xad-0xae (1)
+0xa0|                                          02 00|              ..|            d: 2 0xae-0xb0 (2)
+    |                                               |                |        uvdata[0:0]:
+    |                                               |                |        kgc[0:0]:
+    |                                               |                |        knum[0:1]: 0xb0-0xb1 (1)
+0xb0|02                                             |.               |          [0]: 1 knum 0xb0-0xb1 (1)
+    |                                               |                |        debug{}: 0xb1-0xbc (11)
+    |                                               |                |          lines[0:3]: 0xb1-0xb7 (6)
+0xb0|   01 00                                       | ..             |            [0]: 1 value 0xb1-0xb3 (2)
+0xb0|         2e 01                                 |   ..           |            [1]: 302 value 0xb3-0xb5 (2)
+0xb0|               2f 01                           |     /.         |            [2]: 303 value 0xb5-0xb7 (2)
+    |                                               |                |          annotations[0:2]: 0xb7-0xbc (5)
+0xb0|                     78 00                     |       x.       |            [0]: "x" value 0xb7-0xb9 (2)
+0xb0|                           02 02 00            |         ...    |            [1]: "\x02\x02" value 0xb9-0xbc (3)
+0xb0|                                    00|        |            .|  |  end: raw bits (valid) 0xbc-0xbd (1)
