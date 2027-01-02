@@ -112,7 +112,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_RSA_WITH_CAMELLIA_
   0x00b|      03 03                                    |  ..            |          version: "tls1.2" (0x303) (valid) 0xb2-0xb4 (2)
   0x00b|            00 01                              |    ..          |          length: 1 0xb4-0xb6 (2)
        |                                               |                |          message{}: 0xb6-0xb7 (1)
-  0x00b|                  01                           |      .         |            type: 1 0xb6-0xb7 (1)
+  0x00b|                  01                           |      .         |            type: "change_cipher_spec" (1) 0xb6-0xb7 (1)
        |                                               |                |        [3]{}: record 0xb7-0xfc (69)
   0x00b|                     16                        |       .        |          type: "handshake" (22) (valid) 0xb7-0xb8 (1)
   0x00b|                        03 03                  |        ..      |          version: "tls1.2" (0x303) (valid) 0xb8-0xba (2)
@@ -403,8 +403,27 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_RSA_WITH_CAMELLIA_
        |                                               |                |          message{}: 0x20c-0x31b (271)
   0x020|                                    0c         |            .   |            type: "server_key_exchange" (12) 0x20c-0x20d (1)
   0x020|                                       00 01 0b|             ...|            length: 267 0x20d-0x210 (3)
-  0x021|00 40 da 58 3c 16 d9 85 22 89 d0 e4 af 75 6f 4c|.@.X<..."....uoL|            data: raw bits 0x210-0x31b (267)
-  *    |until 0x31a.7 (267)                            |                |
+       |                                               |                |            dh_params{}: 0x210-0x210 (0)
+       |                                               |                |              p{}: 0x210-0x210 (0)
+  0x021|00 40                                          |.@              |                length: 64 0x210-0x212 (2)
+  0x021|      da 58 3c 16 d9 85 22 89 d0 e4 af 75 6f 4c|  .X<..."....uoL|                data: raw bits 0x212-0x252 (64)
+  0x022|ca 92 dd 4b e5 33 b8 04 fb 0f ed 94 ef 9c 8a 44|...K.3.........D|
+  *    |until 0x251.7 (64)                             |                |
+       |                                               |                |              g{}: 0x252-0x252 (0)
+  0x025|      00 01                                    |  ..            |                length: 1 0x252-0x254 (2)
+  0x025|            02                                 |    .           |                data: raw bits 0x254-0x255 (1)
+       |                                               |                |              public{}: 0x255-0x255 (0)
+  0x025|               00 40                           |     .@         |                length: 64 0x255-0x257 (2)
+  0x025|                     d3 c5 68 91 aa ec 19 2b 90|       ..h....+.|                data: raw bits 0x257-0x297 (64)
+  0x026|4f 7e 83 bd b4 b4 88 52 84 a8 ef 40 a8 23 67 9d|O~.....R...@.#g.|
+  *    |until 0x296.7 (64)                             |                |
+       |                                               |                |            signature_algorithm{}: 0x297-0x297 (0)
+  0x029|                     06                        |       .        |              hash: "sha512" (6) 0x297-0x298 (1)
+  0x029|                        01                     |        .       |              signature: "rsa" (1) 0x298-0x299 (1)
+  0x029|                           00 80               |         ..     |              length: 128 0x299-0x29b (2)
+  0x029|                                 6e ee 37 4f 33|           n.7O3|              data: raw bits 0x29b-0x31b (128)
+  0x02a|05 ba 49 d6 e9 81 a4 8f 39 71 06 29 a2 5e 16 9b|..I.....9q.).^..|
+  *    |until 0x31a.7 (128)                            |                |
        |                                               |                |        [3]{}: record 0x31b-0x324 (9)
   0x031|                                 16            |           .    |          type: "handshake" (22) (valid) 0x31b-0x31c (1)
   0x031|                                    03 03      |            ..  |          version: "tls1.2" (0x303) (valid) 0x31c-0x31e (2)
@@ -431,7 +450,7 @@ $ fq -o keylog=@all.keylog ".tcp_connections[0] | dv" TLS_DHE_RSA_WITH_CAMELLIA_
   0x03d|            03 03                              |    ..          |          version: "tls1.2" (0x303) (valid) 0x3d4-0x3d6 (2)
   0x03d|                  00 01                        |      ..        |          length: 1 0x3d6-0x3d8 (2)
        |                                               |                |          message{}: 0x3d8-0x3d9 (1)
-  0x03d|                        01                     |        .       |            type: 1 0x3d8-0x3d9 (1)
+  0x03d|                        01                     |        .       |            type: "change_cipher_spec" (1) 0x3d8-0x3d9 (1)
        |                                               |                |        [6]{}: record 0x3d9-0x41e (69)
   0x03d|                           16                  |         .      |          type: "handshake" (22) (valid) 0x3d9-0x3da (1)
   0x03d|                              03 03            |          ..    |          version: "tls1.2" (0x303) (valid) 0x3da-0x3dc (2)
