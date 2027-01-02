@@ -2647,6 +2647,34 @@ References:::
 `*vpx_ccr*`::
   VPX Codec Configuration Record
 
+`*wad*`::
+  Doom WAD archive
++
+--
+
+List lumps:::
+
+[source,shell]
+----
+$ fq -r '.lumps[] | [.name, .size] | @tsv' file.wad
+----
+
+Extract a lump:::
+
+[source,shell]
+----
+$ fq '.lumps[] | select(.name == "PLAYPAL") | .data | tobytes' file.wad > playpal
+----
+
+References:::
+
+
+- https://doomwiki.org/wiki/WAD
+
+//-
+--
++
+
 `*wasm*`::
   WebAssembly Binary Format
 +

@@ -1,0 +1,22 @@
+$ fq -h wad
+wad: Doom WAD archive decoder
+
+Decode examples
+===============
+
+  # Decode file as wad
+  $ fq -d wad . file
+  # Decode value as wad
+  ... | wad
+
+List lumps
+==========
+  $ fq -r '.lumps[] | [.name, .size] | @tsv' file.wad
+
+Extract a lump
+==============
+  $ fq '.lumps[] | select(.name == "PLAYPAL") | .data | tobytes' file.wad > playpal
+
+References
+==========
+- https://doomwiki.org/wiki/WAD
