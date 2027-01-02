@@ -104,20 +104,28 @@ def from_base:
 # 9
 # "2#baab"
 def to_base($base; prefix; $table):
-  # integer division
-  # inspired by https://github.com/itchyny/gojq/issues/63#issuecomment-765066351
-  def _intdiv($a; $b):
-    # TODO: figure out a saner way to force int
-    def _to_int: (. % (. + 1));
-    ( ($a | _to_int) as $a
-    | ($b | _to_int) as $b
-    | ($a - ($a % $b)) / $b
+  # TODO: figure out a saner way to force int
+  def _to_int:
+    ( . as $n
+    | . % (. + 1)
+    # is 0 for floats too large for % or + 1, halve those and add back the lowest bit
+    | if . == 0 and $n >= 1 then
+        ( ($n / 2 | floor) as $half
+        | ($half | _to_int) * 2 + ($n - $half * 2 | _to_int)
+        )
+      end
     );
+  # integer division, both have to be int
+  # inspired by https://github.com/itchyny/gojq/issues/63#issuecomment-765066351
+  def _intdiv($a; $b): ($a - ($a % $b)) / $b;
   ( if type != "number" then error("cannot convert: \(.)") end
+  | if isinfinite then error("cannot convert infinite number") end
   | if $base > ($table | length) then error("base too large") end
   # not ". < 0", -0.5 is truncated to 0 and nan is less than any number
   | (-. >= 1) as $negative
   | if . < 0 then -. end
+  | _to_int
+  | ($base | _to_int) as $base
   | ( if $negative then "-" else "" end
     + ($base | prefix)
     + ( if . == 0 then [0]

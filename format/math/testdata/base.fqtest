@@ -62,4 +62,28 @@ null> [0,1,2,9,-9] | map(to_base(2; "2#"; "ab"))
   "2#baab",
   "-2#baab"
 ]
+null> pow(2;53,60,64,70), 1e21, -1e18 | to_base(10,16)
+"9007199254740992"
+"0x20000000000000"
+"1152921504606846976"
+"0x1000000000000000"
+"18446744073709551616"
+"0x10000000000000000"
+"1180591620717411303424"
+"0x400000000000000000"
+"1000000000000000000000"
+"0x3635c9adc5dea00000"
+"-1000000000000000000"
+"-0xde0b6b3a7640000"
+null> pow(2;32)+1, pow(2;53)-1 | to_base(16)
+"0x100000001"
+"0x1fffffffffffff"
+null> 1.7976931348623157e+308 | to_base(16; "") | length, .[:16]
+256
+"fffffffffffff800"
+null> 99999999999999999999 | to_base(pow(2;4))
+"0x56bc75e2d630fffff"
+null> infinite, -infinite | try to_base(16) catch .
+"cannot convert infinite number"
+"cannot convert infinite number"
 null> ^D
