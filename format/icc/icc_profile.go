@@ -29,11 +29,28 @@ func textType(_ int64, d *decode.D) {
 	d.FieldUTF8NullFixedLen("text", int(d.BitsLeft()/8))
 }
 
+// parameters of each function type, named as in the specification
+var paraTypeParameters = map[uint64][]string{
+	0: {"g"},
+	1: {"g", "a", "b"},
+	2: {"g", "a", "b", "c"},
+	3: {"g", "a", "b", "c", "d"},
+	4: {"g", "a", "b", "c", "d", "e", "f"},
+}
+
 func paraType(_ int64, d *decode.D) {
-	d.FieldU32("reserved0")
-	d.FieldU16("function_type")
+	functionType := d.FieldU16("function_type")
 	d.FieldU16("reserved1")
-	d.FieldRawLen("parameters", d.BitsLeft())
+	names, ok := paraTypeParameters[functionType]
+	if !ok {
+		d.FieldRawLen("parameters", d.BitsLeft())
+		return
+	}
+	d.FieldStruct("parameters", func(d *decode.D) {
+		for _, name := range names {
+			d.FieldQ(name, 15, 16)
+		}
+	})
 }
 
 func descType(_ int64, d *decode.D) {
