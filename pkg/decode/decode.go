@@ -3,6 +3,7 @@ package decode
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 
@@ -497,45 +498,12 @@ func (d *D) TryPeekFind(nBits int, seekBits int64, maxLen int64, fn func(v uint6
 
 	var count int64
 
-	if sr, ok := d.bitBuf.(*bitio.SectionReader); ok && seekBits > 0 && nBits > 0 && nBits <= 64 {
-		// read forward in chunks instead of one read and seek per step,
-		// ReadBitsAt does not change the position
-		chunkBits := int64(32)
-		for {
-			readBits := chunkBits + int64(nBits)
-			buf := d.SharedReadBuf(int(bitio.BitsByteCount(readBits)))
-			rBits, rErr := sr.ReadBitsAt(buf, readBits, start+count)
-			if rErr != nil {
-				if rBits == 0 && (maxLen <= 0 || count < maxLen) {
-					// same error as a read at this position
-					return -1, 0, rErr
-				}
-				break
-			}
-			chunkStart := count
-			for p := int64(0); p < chunkBits && p+int64(nBits) <= rBits; p = count - chunkStart {
-				if maxLen > 0 && count >= maxLen {
-					return -1, 0, nil
-				}
-				v := bitio.Read64(buf, p, int64(nBits))
-				if d.Endian == LittleEndian {
-					v = bitio.ReverseBytes64(nBits, v)
-				}
-				if fn(v) {
-					return count, v, nil
-				}
-				count += seekBits
-			}
-			if rBits < readBits {
-				break
-			}
-			chunkBits = min(chunkBits*2, 4096*8)
-		}
-		// let the loop below handle the end
-		if count > 0 {
-			if _, err := d.bitBuf.SeekBits(start+count, io.SeekStart); err != nil {
-				return -1, 0, err
-			}
+	if seekBits > 0 && nBits > 0 && nBits <= 64 {
+		var v uint64
+		var done bool
+		count, v, done, err = d.peekFindChunks(start, nBits, seekBits, maxLen, fn)
+		if done {
+			return count, v, err
 		}
 	}
 
@@ -575,6 +543,57 @@ func (d *D) TryPeekFind(nBits int, seekBits int64, maxLen int64, fn func(v uint6
 	}
 
 	return count, v, nil
+}
+
+// peekFindChunks reads forward in chunks instead of one read and seek per step.
+// If done is false, the caller continues the search at count.
+func (d *D) peekFindChunks(start int64, nBits int, seekBits int64, maxLen int64, fn func(v uint64) bool) (count int64, v uint64, done bool, err error) {
+	chunkBits := int64(32)
+	for {
+		readBits := chunkBits + int64(nBits)
+		buf := d.SharedReadBuf(int(bitio.BitsByteCount(readBits)))
+		rBits, rErr := d.bitBuf.ReadBitsAt(buf, readBits, start+count)
+		if rErr != nil && (rBits == 0 || !errors.Is(rErr, io.EOF)) {
+			if rBits == 0 && count == 0 {
+				// same error as a read at start
+				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
+					return -1, 0, true, err
+				}
+				return -1, 0, true, rErr
+			}
+			break
+		}
+		chunkStart := count
+		for p := int64(0); p < chunkBits && p+int64(nBits) <= rBits; p = count - chunkStart {
+			if maxLen > 0 && count >= maxLen {
+				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
+					return -1, 0, true, err
+				}
+				return -1, 0, true, nil
+			}
+			v := bitio.Read64(buf, p, int64(nBits))
+			if d.Endian == LittleEndian {
+				v = bitio.ReverseBytes64(nBits, v)
+			}
+			if fn(v) {
+				// some readers change the position in ReadBitsAt
+				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
+					return -1, 0, true, err
+				}
+				return count, v, true, nil
+			}
+			count += seekBits
+		}
+		if rErr != nil || rBits < readBits {
+			break
+		}
+		chunkBits = min(chunkBits*2, 4096*8)
+	}
+	// the caller handles the end
+	if _, err := d.bitBuf.SeekBits(start+count, io.SeekStart); err != nil {
+		return -1, 0, true, err
+	}
+	return count, 0, false, nil
 }
 
 func (d *D) PeekFind(nBits int, seekBits int64, maxLen int64, fn func(v uint64) bool) (int64, uint64) {

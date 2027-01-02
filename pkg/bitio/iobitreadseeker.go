@@ -45,7 +45,7 @@ func (r *IOBitReadSeeker) ReadBitsAt(p []byte, nBits int64, bitOffset int64) (in
 	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) {
 		return 0, err
 	} else if errors.Is(err, io.ErrUnexpectedEOF) {
-		nBits = int64(readBytes) * 8
+		nBits = max(int64(readBytes)*8-readSkipBits, 0)
 		err = io.EOF
 	}
 
