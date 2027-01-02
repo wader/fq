@@ -848,6 +848,9 @@ References:::
 `*-o pic_order_cnt_type=0*`:::
   No description
 
+`*-o pic_struct_present_flag=false*`:::
+  No description
+
 `*-o redundant_pic_cnt_present_flag=false*`:::
   No description
 
@@ -905,6 +908,9 @@ References:::
 `*-o pic_order_cnt_type=0*`:::
   No description
 
+`*-o pic_struct_present_flag=false*`:::
+  No description
+
 `*-o redundant_pic_cnt_present_flag=false*`:::
   No description
 
@@ -957,6 +963,9 @@ References:::
   No description
 
 `*-o pic_order_cnt_type=0*`:::
+  No description
+
+`*-o pic_struct_present_flag=false*`:::
   No description
 
 `*-o separate_colour_plane_flag=false*`:::
@@ -2214,6 +2223,9 @@ References:::
 //-
 --
 +
+
+`*opus_head*`::
+  Opus identification header
 
 `*opus_packet*`::
   Opus packet

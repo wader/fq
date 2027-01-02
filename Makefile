@@ -41,6 +41,8 @@ cover: test
 doc: always
 doc: $(wildcard doc/*.svg.sh)
 doc: $(wildcard *.md doc/*.md)
+doc: doc/fq.1
+doc: doc/fq.1.adoc
 
 %.md: fq
 	@doc/mdsh.sh ./fq $@
