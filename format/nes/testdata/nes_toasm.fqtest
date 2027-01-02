@@ -32,7 +32,7 @@ sta $2006
 lda #$00
 sta $2006
 ldx #$00
-lda $ff78,y
+lda $ff78,x
 sta $2007
 inx 
 cpx #$20
@@ -111,9 +111,9 @@ jmp $c081
 lda $d7
 asl 
 tax 
-lda $c10a,y
+lda $c10a,x
 sta $0200
-lda $c10b,y
+lda $c10b,x
 sta $0201
 lda #$c1
 pha 
@@ -126,13 +126,13 @@ and $2dc7
 dcp $db
 dcp $85
 iny 
-dec $f8cb,y
+dec $f8cb,x
 cmp $ceee
 ldx #$cf
-nop $d1X,x
+nop $d1,x
 isc $d4d4,y
 cmp ($4a,x)
-dcp $dbb8,y
+dcp $dbb8,x
 tax 
 sbc ($a9,x)
 brk 
@@ -196,9 +196,9 @@ jmp $c135
 lda $d7
 asl 
 tax 
-lda $c1be,y
+lda $c1be,x
 sta $0200
-lda $c1bf,y
+lda $c1bf,x
 sta $0201
 lda #$c1
 pha 
@@ -209,14 +209,14 @@ sta $00
 jmp ($0200)
 lax ($c6,x)
 lax ($c6,x)
-asl $3de5,y
+asl $3de5,x
 isc $d3
 inx 
-asl $e9X,x
+asl $e9,x
 stx $eb
-inc $edX,x
+inc $ed,x
 ror $f0
-dec $f2X,x
+dec $f2,x
 lsr $f5
 lda #$00
 sta $00
@@ -262,12 +262,12 @@ lsr
 lsr 
 lsr 
 tax 
-lda $c251,y
+lda $c251,x
 sta $2007
 lda $00
 and #$0f
 tax 
-lda $c251,y
+lda $c251,x
 sta $2007
 jmp $c294
 lda #$4f
@@ -283,8 +283,8 @@ jmp $c294
 bmi $31
 stp 
 rla ($34),y
-and $36X,x
-rla $38X,x
+and $36,x
+rla $38,x
 and $4241,y
 sre ($44,x)
 eor $46
@@ -368,16 +368,16 @@ bne $fa
 dex 
 bne $f5
 rts 
-isc $ffff,y
-isc $2020,y
+isc $ffff,x
+isc $2020,x
 jsr $2d20
 and $5220
-adc $6eX,x
+adc $6e,x
 jsr $6c61
 jmp ($7420)
 adc $73
-nop $73X,x
-isc $2020,y
+nop $73,x
+isc $2020,x
 jsr $2d20
 and $4220
 stp 
@@ -398,7 +398,7 @@ jsr $2d2d
 jsr $6d49
 adc $6465
 adc #$61
-nop $65X,x
+nop $65,x
 jsr $6574
 rra ($74),y
 rra ($ff),y
@@ -408,7 +408,7 @@ jsr $6d49
 bvs $6c
 adc #$65
 nop $20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -416,7 +416,7 @@ jsr $2d2d
 jsr $7453
 adc ($63,x)
 arr #$20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -426,7 +426,7 @@ rra ($75,x)
 adc $6c75
 adc ($74,x)
 rra $2072
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -435,10 +435,10 @@ jsr $4928
 ror $6964
 stp 
 adc $63
-nop $2cX,x
+nop $2c,x
 cli 
 and #$20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -456,7 +456,7 @@ jsr $6241
 rra ($6f),y
 jmp ($7475)
 adc $20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -465,9 +465,9 @@ jsr $4928
 ror $6964
 stp 
 adc $63
-nop $29X,x
+nop $29,x
 bit $2059
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -478,15 +478,15 @@ jmp ($7475)
 adc $2c
 eor $7420,y
 adc $73
-nop $73X,x
-isc $2020,y
+nop $73,x
+isc $2020,x
 jsr $2d20
 and $5a20
 adc $72
 rra $6170
 rra $65
 bit $2058
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -499,51 +499,51 @@ cli
 jsr $6574
 rra ($74),y
 rra ($ff),y
-isc $20ff,y
+isc $20ff,x
 jsr $2020
-eor $70X,x
+eor $70,x
 rla $6f44
-rra $6eX,x
+rra $6e,x
 nop 
 jsr $6573
 jmp ($6365)
-nop $20X,x
-nop $65X,x
+nop $20,x
+nop $65,x
 rra ($74),y
-isc $2020,y
+isc $2020,x
 jsr $2020
 jsr $7453
 adc ($72,x)
-nop $3aX,x
+nop $3a,x
 jsr $7572
 ror $7420
 adc $73
-nop $ffX,x
+nop $ff,x
 jsr $2020
 jsr $5320
 adc $6c
 adc $63
-nop $3aX,x
+nop $3a,x
 jsr $6e49
-ror $61X,x
+ror $61,x
 jmp ($6469)
 jsr $706f
 rra ($21),y
-isc $ff00,y
-isc $ffff,y
+isc $ff00,x
+isc $ffff,x
 jsr $2020
 jsr $2d2d
 jsr $7552
 ror $6120
 jmp ($206c)
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
 jsr $2d2d
 jsr $4f4e
 bvc $20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -564,7 +564,7 @@ jsr $2020
 jsr $2d2d
 jsr $4253
 sre ($20,x)
-nop $65X,x
+nop $65,x
 rra ($74),y
 jsr $6f28
 bvs $63
@@ -577,7 +577,7 @@ jsr $2020
 jsr $2d2d
 jsr $4344
 bvc $20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
@@ -592,54 +592,54 @@ jsr $2d2d
 jsr $4c53
 sre $7420
 adc $73
-nop $73X,x
-isc $2020,y
+nop $73,x
+isc $2020,x
 jsr $2d20
 and $5220
 jmp $2041
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
 jsr $2d2d
 jsr $5253
 eor $20
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
 jsr $2020
 jsr $2d2d
 jsr $5252
 eor ($20,x)
-nop $65X,x
+nop $65,x
 rra ($74),y
 rra ($ff),y
-isc $ffff,y
-isc $20ff,y
+isc $ffff,x
+isc $20ff,x
 jsr $2020
-eor $70X,x
+eor $70,x
 rla $6f44
-rra $6eX,x
+rra $6e,x
 nop 
 jsr $6573
 jmp ($6365)
-nop $20X,x
-nop $65X,x
+nop $20,x
+nop $65,x
 rra ($74),y
-isc $2020,y
+isc $2020,x
 jsr $2020
 jsr $7453
 adc ($72,x)
-nop $3aX,x
+nop $3a,x
 jsr $7572
 ror $7420
 adc $73
-nop $ffX,x
+nop $ff,x
 jsr $2020
 jsr $5320
 adc $6c
 adc $63
-nop $3aX,x
+nop $3a,x
 jsr $6f4e
 stp 
 adc $6c61
@@ -782,12 +782,12 @@ nop
 nop 
 php 
 pha 
-nop $a9X,x
-nop $a9X,x
-nop $a9X,x
-nop $a9X,x
-nop $a9X,x
-nop $a9X,x
+nop $a9,x
+nop $a9,x
+nop $a9,x
+nop $a9,x
+nop $a9,x
+nop $a9,x
 nop 
 nop 
 nop 
@@ -807,12 +807,12 @@ nop
 nop 
 php 
 pha 
-nop $a9a9,y
-nop $a9a9,y
-nop $a9a9,y
-nop $a9a9,y
-nop $a9a9,y
-nop $a9a9,y
+nop $a9a9,x
+nop $a9a9,x
+nop $a9a9,x
+nop $a9a9,x
+nop $a9a9,x
+nop $a9a9,x
 nop 
 nop 
 nop 
@@ -3482,7 +3482,7 @@ lda #$66
 bit $01
 sec 
 ldy #$00
-ldy $33X,x
+ldy $33,x
 bpl $12
 beq $10
 bvc $0e
@@ -3500,7 +3500,7 @@ lda #$66
 clv 
 clc 
 ldy #$00
-ldy $ffX,x
+ldy $ff,x
 bpl $12
 beq $10
 bvs $0e
@@ -3517,7 +3517,7 @@ bit $01
 sec 
 ldy #$44
 ldx #$00
-sty $33X,x
+sty $33,x
 lda $33
 bcc $18
 cmp #$44
@@ -3527,7 +3527,7 @@ clc
 clv 
 ldy #$99
 ldx #$80
-sty $85X,x
+sty $85,x
 lda $05
 bcs $06
 cmp #$99
@@ -3540,69 +3540,69 @@ lda #$aa
 ldx #$78
 sta $78
 jsr $f7b6
-ora $00X,x
+ora $00,x
 jsr $f7c0
 iny 
 lda #$00
 sta $78
 jsr $f7ce
-ora $00X,x
+ora $00,x
 jsr $f7d3
 iny 
 lda #$aa
 sta $78
 jsr $f7df
-and $00X,x
+and $00,x
 jsr $f7e5
 iny 
 lda #$ef
 sta $78
 jsr $f7f1
-and $00X,x
+and $00,x
 jsr $f7f6
 iny 
 lda #$aa
 sta $78
 jsr $f804
-eor $00X,x
+eor $00,x
 jsr $f80a
 iny 
 lda #$70
 sta $78
 jsr $f818
-eor $00X,x
+eor $00,x
 jsr $f81d
 iny 
 lda #$69
 sta $78
 jsr $f829
-adc $00X,x
+adc $00,x
 jsr $f82f
 iny 
 jsr $f83d
-adc $00X,x
+adc $00,x
 jsr $f843
 iny 
 lda #$7f
 sta $78
 jsr $f851
-adc $00X,x
+adc $00,x
 jsr $f856
 iny 
 lda #$80
 sta $78
 jsr $f864
-adc $00X,x
+adc $00,x
 jsr $f86a
 iny 
 jsr $f878
-adc $00X,x
+adc $00,x
 jsr $f87d
 iny 
 lda #$40
 sta $78
 jsr $f889
-cmp $00X,x
+cmp $00,x
 jsr $f88e
 iny 
 pha 
@@ -3610,14 +3610,14 @@ lda #$3f
 sta $78
 pla 
 jsr $f89a
-cmp $00X,x
+cmp $00,x
 jsr $f89c
 iny 
 pha 
 lda #$41
 sta $78
 pla 
-cmp $00X,x
+cmp $00,x
 jsr $f8a8
 iny 
 pha 
@@ -3625,58 +3625,58 @@ lda #$00
 sta $78
 pla 
 jsr $f8b2
-cmp $00X,x
+cmp $00,x
 jsr $f8b5
 iny 
 pha 
 lda #$80
 sta $78
 pla 
-cmp $00X,x
+cmp $00,x
 jsr $f8bf
 iny 
 pha 
 lda #$81
 sta $78
 pla 
-cmp $00X,x
+cmp $00,x
 jsr $f8c9
 iny 
 pha 
 lda #$7f
 sta $78
 pla 
-cmp $00X,x
+cmp $00,x
 jsr $f8d3
 iny 
 lda #$40
 sta $78
 jsr $f931
-sbc $00X,x
+sbc $00,x
 jsr $f937
 iny 
 lda #$3f
 sta $78
 jsr $f947
-sbc $00X,x
+sbc $00,x
 jsr $f94c
 iny 
 lda #$41
 sta $78
 jsr $f95c
-sbc $00X,x
+sbc $00,x
 jsr $f962
 iny 
 lda #$00
 sta $78
 jsr $f972
-sbc $00X,x
+sbc $00,x
 jsr $f976
 iny 
 lda #$7f
 sta $78
 jsr $f980
-sbc $00X,x
+sbc $00,x
 jsr $f984
 lda #$aa
 sta $33
@@ -3687,7 +3687,7 @@ ldy #$66
 bit $01
 sec 
 lda #$00
-lda $33X,x
+lda $33,x
 bpl $12
 beq $10
 bvc $0e
@@ -3705,7 +3705,7 @@ ldy #$66
 clv 
 clc 
 lda #$00
-lda $ffX,x
+lda $ff,x
 bpl $12
 beq $10
 bvs $0e
@@ -3722,7 +3722,7 @@ bit $01
 sec 
 lda #$44
 ldx #$00
-sta $33X,x
+sta $33,x
 lda $33
 bcc $18
 cmp #$44
@@ -3732,7 +3732,7 @@ clc
 clv 
 lda #$99
 ldx #$80
-sta $85X,x
+sta $85,x
 lda $05
 bcs $06
 cmp #$99
@@ -3743,108 +3743,108 @@ sta $00
 ldy #$25
 ldx #$78
 jsr $f990
-sta $00X,x
-lsr $00X,x
-lda $00X,x
+sta $00,x
+lsr $00,x
+lda $00,x
 jsr $f99d
 iny 
-sta $00X,x
-lsr $00X,x
-lda $00X,x
+sta $00,x
+lsr $00,x
+lda $00,x
 jsr $f9ad
 iny 
 jsr $f9bd
-sta $00X,x
-asl $00X,x
-lda $00X,x
+sta $00,x
+asl $00,x
+lda $00,x
 jsr $f9c3
 iny 
-sta $00X,x
-asl $00X,x
-lda $00X,x
+sta $00,x
+asl $00,x
+lda $00,x
 jsr $f9d4
 iny 
 jsr $f9e4
-sta $00X,x
-ror $00X,x
-lda $00X,x
+sta $00,x
+ror $00,x
+lda $00,x
 jsr $f9ea
 iny 
-sta $00X,x
-ror $00X,x
-lda $00X,x
+sta $00,x
+ror $00,x
+lda $00,x
 jsr $f9fb
 iny 
 jsr $fa0a
-sta $00X,x
-rol $00X,x
-lda $00X,x
+sta $00,x
+rol $00,x
+lda $00,x
 jsr $fa10
 iny 
-sta $00X,x
-rol $00X,x
-lda $00X,x
+sta $00,x
+rol $00,x
+lda $00,x
 jsr $fa21
 lda #$ff
-sta $00X,x
+sta $00,x
 sta $01
 bit $01
 sec 
-inc $00X,x
+inc $00,x
 bne $0c
 bmi $0a
 bvc $08
 bcc $06
-lda $00X,x
+lda $00,x
 cmp #$00
 beq $04
 lda #$2d
 sta $00
 lda #$7f
-sta $00X,x
+sta $00,x
 clv 
 clc 
-inc $00X,x
+inc $00,x
 beq $0c
 bpl $0a
 bvs $08
 bcs $06
-lda $00X,x
+lda $00,x
 cmp #$80
 beq $04
 lda #$2e
 sta $00
 lda #$00
-sta $00X,x
+sta $00,x
 bit $01
 sec 
-dec $00X,x
+dec $00,x
 beq $0c
 bpl $0a
 bvc $08
 bcc $06
-lda $00X,x
+lda $00,x
 cmp #$ff
 beq $04
 lda #$2f
 sta $00
 lda #$80
-sta $00X,x
+sta $00,x
 clv 
 clc 
-dec $00X,x
+dec $00,x
 beq $0c
 bmi $0a
 bvs $08
 bcs $06
-lda $00X,x
+lda $00,x
 cmp #$7f
 beq $04
 lda #$30
 sta $00
 lda #$01
-sta $00X,x
-dec $00X,x
+sta $00,x
+dec $00,x
 beq $04
 lda #$31
 sta $00
@@ -3855,7 +3855,7 @@ ldy #$78
 ldx #$00
 sec 
 bit $01
-ldx $00X,y
+ldx $00,y
 bcc $12
 bvc $10
 bmi $0e
@@ -3875,7 +3875,7 @@ ldy #$ff
 ldx #$00
 clc 
 clv 
-ldx $80X,y
+ldx $80,y
 bcs $12
 bvs $10
 bpl $0e
@@ -3895,7 +3895,7 @@ ldy #$ff
 ldx #$69
 clc 
 clv 
-stx $80X,y
+stx $80,y
 bcs $18
 bvs $16
 bmi $14
@@ -3918,7 +3918,7 @@ ldy #$4f
 bit $01
 ldx #$00
 sec 
-stx $00X,y
+stx $00,y
 bcc $16
 bvc $14
 bmi $12
@@ -4247,7 +4247,7 @@ lda #$66
 bit $01
 sec 
 ldy #$00
-ldy $0633,y
+ldy $0633,x
 bpl $12
 beq $10
 bvc $0e
@@ -4265,7 +4265,7 @@ lda #$66
 clv 
 clc 
 ldy #$00
-ldy $05ff,y
+ldy $05ff,x
 bpl $12
 beq $10
 bvs $0e
@@ -4283,69 +4283,69 @@ lda #$aa
 ldx #$78
 sta $0678
 jsr $f7b6
-ora $0600,y
+ora $0600,x
 jsr $f7c0
 iny 
 lda #$00
 sta $0678
 jsr $f7ce
-ora $0600,y
+ora $0600,x
 jsr $f7d3
 iny 
 lda #$aa
 sta $0678
 jsr $f7df
-and $0600,y
+and $0600,x
 jsr $f7e5
 iny 
 lda #$ef
 sta $0678
 jsr $f7f1
-and $0600,y
+and $0600,x
 jsr $f7f6
 iny 
 lda #$aa
 sta $0678
 jsr $f804
-eor $0600,y
+eor $0600,x
 jsr $f80a
 iny 
 lda #$70
 sta $0678
 jsr $f818
-eor $0600,y
+eor $0600,x
 jsr $f81d
 iny 
 lda #$69
 sta $0678
 jsr $f829
-adc $0600,y
+adc $0600,x
 jsr $f82f
 iny 
 jsr $f83d
-adc $0600,y
+adc $0600,x
 jsr $f843
 iny 
 lda #$7f
 sta $0678
 jsr $f851
-adc $0600,y
+adc $0600,x
 jsr $f856
 iny 
 lda #$80
 sta $0678
 jsr $f864
-adc $0600,y
+adc $0600,x
 jsr $f86a
 iny 
 jsr $f878
-adc $0600,y
+adc $0600,x
 jsr $f87d
 iny 
 lda #$40
 sta $0678
 jsr $f889
-cmp $0600,y
+cmp $0600,x
 jsr $f88e
 iny 
 pha 
@@ -4353,14 +4353,14 @@ lda #$3f
 sta $0678
 pla 
 jsr $f89a
-cmp $0600,y
+cmp $0600,x
 jsr $f89c
 iny 
 pha 
 lda #$41
 sta $0678
 pla 
-cmp $0600,y
+cmp $0600,x
 jsr $f8a8
 iny 
 pha 
@@ -4368,58 +4368,58 @@ lda #$00
 sta $0678
 pla 
 jsr $f8b2
-cmp $0600,y
+cmp $0600,x
 jsr $f8b5
 iny 
 pha 
 lda #$80
 sta $0678
 pla 
-cmp $0600,y
+cmp $0600,x
 jsr $f8bf
 iny 
 pha 
 lda #$81
 sta $0678
 pla 
-cmp $0600,y
+cmp $0600,x
 jsr $f8c9
 iny 
 pha 
 lda #$7f
 sta $0678
 pla 
-cmp $0600,y
+cmp $0600,x
 jsr $f8d3
 iny 
 lda #$40
 sta $0678
 jsr $f931
-sbc $0600,y
+sbc $0600,x
 jsr $f937
 iny 
 lda #$3f
 sta $0678
 jsr $f947
-sbc $0600,y
+sbc $0600,x
 jsr $f94c
 iny 
 lda #$41
 sta $0678
 jsr $f95c
-sbc $0600,y
+sbc $0600,x
 jsr $f962
 iny 
 lda #$00
 sta $0678
 jsr $f972
-sbc $0600,y
+sbc $0600,x
 jsr $f976
 iny 
 lda #$7f
 sta $0678
 jsr $f980
-sbc $0600,y
+sbc $0600,x
 jsr $f984
 lda #$aa
 sta $0633
@@ -4430,7 +4430,7 @@ ldy #$66
 bit $01
 sec 
 lda #$00
-lda $0633,y
+lda $0633,x
 bpl $12
 beq $10
 bvc $0e
@@ -4448,7 +4448,7 @@ ldy #$66
 clv 
 clc 
 lda #$00
-lda $05ff,y
+lda $05ff,x
 bpl $12
 beq $10
 bvs $0e
@@ -4465,7 +4465,7 @@ bit $01
 sec 
 lda #$44
 ldx #$00
-sta $0633,y
+sta $0633,x
 lda $0633
 bcc $1a
 cmp #$44
@@ -4475,7 +4475,7 @@ clc
 clv 
 lda #$99
 ldx #$80
-sta $0585,y
+sta $0585,x
 lda $0605
 bcs $06
 cmp #$99
@@ -4486,108 +4486,108 @@ sta $00
 ldy #$6d
 ldx #$6d
 jsr $f990
-sta $0600,y
-lsr $0600,y
-lda $0600,y
+sta $0600,x
+lsr $0600,x
+lda $0600,x
 jsr $f99d
 iny 
-sta $0600,y
-lsr $0600,y
-lda $0600,y
+sta $0600,x
+lsr $0600,x
+lda $0600,x
 jsr $f9ad
 iny 
 jsr $f9bd
-sta $0600,y
-asl $0600,y
-lda $0600,y
+sta $0600,x
+asl $0600,x
+lda $0600,x
 jsr $f9c3
 iny 
-sta $0600,y
-asl $0600,y
-lda $0600,y
+sta $0600,x
+asl $0600,x
+lda $0600,x
 jsr $f9d4
 iny 
 jsr $f9e4
-sta $0600,y
-ror $0600,y
-lda $0600,y
+sta $0600,x
+ror $0600,x
+lda $0600,x
 jsr $f9ea
 iny 
-sta $0600,y
-ror $0600,y
-lda $0600,y
+sta $0600,x
+ror $0600,x
+lda $0600,x
 jsr $f9fb
 iny 
 jsr $fa0a
-sta $0600,y
-rol $0600,y
-lda $0600,y
+sta $0600,x
+rol $0600,x
+lda $0600,x
 jsr $fa10
 iny 
-sta $0600,y
-rol $0600,y
-lda $0600,y
+sta $0600,x
+rol $0600,x
+lda $0600,x
 jsr $fa21
 lda #$ff
-sta $0600,y
+sta $0600,x
 sta $01
 bit $01
 sec 
-inc $0600,y
+inc $0600,x
 bne $0d
 bmi $0b
 bvc $09
 bcc $07
-lda $0600,y
+lda $0600,x
 cmp #$00
 beq $04
 lda #$75
 sta $00
 lda #$7f
-sta $0600,y
+sta $0600,x
 clv 
 clc 
-inc $0600,y
+inc $0600,x
 beq $0d
 bpl $0b
 bvs $09
 bcs $07
-lda $0600,y
+lda $0600,x
 cmp #$80
 beq $04
 lda #$76
 sta $00
 lda #$00
-sta $0600,y
+sta $0600,x
 bit $01
 sec 
-dec $0600,y
+dec $0600,x
 beq $0d
 bpl $0b
 bvc $09
 bcc $07
-lda $0600,y
+lda $0600,x
 cmp #$ff
 beq $04
 lda #$77
 sta $00
 lda #$80
-sta $0600,y
+sta $0600,x
 clv 
 clc 
-dec $0600,y
+dec $0600,x
 beq $0d
 bmi $0b
 bvs $09
 bcs $07
-lda $0600,y
+lda $0600,x
 cmp #$7f
 beq $04
 lda #$78
 sta $00
 lda #$01
-sta $0600,y
-dec $0600,y
+sta $0600,x
+dec $0600,x
 beq $04
 lda #$79
 sta $00
@@ -4846,7 +4846,7 @@ ldy #$57
 bit $01
 sec 
 lda #$00
-lax $10X,y
+lax $10,y
 nop 
 nop 
 nop 
@@ -4867,7 +4867,7 @@ ldy #$ff
 clv 
 clc 
 lda #$00
-lax $69X,y
+lax $69,y
 nop 
 nop 
 nop 
@@ -5104,7 +5104,7 @@ ldx #$aa
 lda #$55
 bit $01
 clc 
-sax $4aX,y
+sax $4a,y
 nop 
 nop 
 nop 
@@ -5131,7 +5131,7 @@ ldx #$ef
 lda #$66
 sec 
 clv 
-sax $50X,y
+sax $50,y
 nop 
 nop 
 nop 
@@ -5386,7 +5386,7 @@ ldx #$ff
 lda #$eb
 sta $47
 jsr $fa31
-dcp $48X,x
+dcp $48,x
 nop 
 nop 
 nop 
@@ -5400,7 +5400,7 @@ iny
 lda #$00
 sta $47
 jsr $fa42
-dcp $48X,x
+dcp $48,x
 nop 
 nop 
 nop 
@@ -5414,7 +5414,7 @@ iny
 lda #$37
 sta $47
 jsr $fa54
-dcp $48X,x
+dcp $48,x
 nop 
 nop 
 nop 
@@ -5480,7 +5480,7 @@ ldx #$ff
 lda #$eb
 sta $0647
 jsr $fa31
-dcp $0548,y
+dcp $0548,x
 nop 
 nop 
 nop 
@@ -5494,7 +5494,7 @@ iny
 lda #$00
 sta $0647
 jsr $fa42
-dcp $0548,y
+dcp $0548,x
 nop 
 nop 
 nop 
@@ -5508,7 +5508,7 @@ iny
 lda #$37
 sta $0647
 jsr $fa54
-dcp $0548,y
+dcp $0548,x
 nop 
 nop 
 nop 
@@ -5712,7 +5712,7 @@ ldx #$ff
 lda #$eb
 sta $47
 jsr $fab1
-isc $48X,x
+isc $48,x
 nop 
 nop 
 nop 
@@ -5726,7 +5726,7 @@ iny
 lda #$ff
 sta $47
 jsr $fac2
-isc $48X,x
+isc $48,x
 nop 
 nop 
 nop 
@@ -5740,7 +5740,7 @@ iny
 lda #$37
 sta $47
 jsr $fad4
-isc $48X,x
+isc $48,x
 nop 
 nop 
 nop 
@@ -5806,7 +5806,7 @@ ldx #$ff
 lda #$eb
 sta $0647
 jsr $fab1
-isc $0548,y
+isc $0548,x
 nop 
 nop 
 nop 
@@ -5820,7 +5820,7 @@ iny
 lda #$ff
 sta $0647
 jsr $fac2
-isc $0548,y
+isc $0548,x
 nop 
 nop 
 nop 
@@ -5834,7 +5834,7 @@ iny
 lda #$37
 sta $0647
 jsr $fad4
-isc $0548,y
+isc $0548,x
 nop 
 nop 
 nop 
@@ -6038,7 +6038,7 @@ ldx #$ff
 lda #$a5
 sta $47
 jsr $fa7b
-slo $48X,x
+slo $48,x
 nop 
 nop 
 nop 
@@ -6052,7 +6052,7 @@ iny
 lda #$29
 sta $47
 jsr $fa8c
-slo $48X,x
+slo $48,x
 nop 
 nop 
 nop 
@@ -6066,7 +6066,7 @@ iny
 lda #$37
 sta $47
 jsr $fa9e
-slo $48X,x
+slo $48,x
 nop 
 nop 
 nop 
@@ -6132,7 +6132,7 @@ ldx #$ff
 lda #$a5
 sta $0647
 jsr $fa7b
-slo $0548,y
+slo $0548,x
 nop 
 nop 
 nop 
@@ -6146,7 +6146,7 @@ iny
 lda #$29
 sta $0647
 jsr $fa8c
-slo $0548,y
+slo $0548,x
 nop 
 nop 
 nop 
@@ -6160,7 +6160,7 @@ iny
 lda #$37
 sta $0647
 jsr $fa9e
-slo $0548,y
+slo $0548,x
 nop 
 nop 
 nop 
@@ -6364,7 +6364,7 @@ ldx #$ff
 lda #$a5
 sta $47
 jsr $fb53
-rla $48X,x
+rla $48,x
 nop 
 nop 
 nop 
@@ -6378,7 +6378,7 @@ iny
 lda #$29
 sta $47
 jsr $fb64
-rla $48X,x
+rla $48,x
 nop 
 nop 
 nop 
@@ -6392,7 +6392,7 @@ iny
 lda #$37
 sta $47
 jsr $fa68
-rla $48X,x
+rla $48,x
 nop 
 nop 
 nop 
@@ -6458,7 +6458,7 @@ ldx #$ff
 lda #$a5
 sta $0647
 jsr $fb53
-rla $0548,y
+rla $0548,x
 nop 
 nop 
 nop 
@@ -6472,7 +6472,7 @@ iny
 lda #$29
 sta $0647
 jsr $fb64
-rla $0548,y
+rla $0548,x
 nop 
 nop 
 nop 
@@ -6486,7 +6486,7 @@ iny
 lda #$37
 sta $0647
 jsr $fa68
-rla $0548,y
+rla $0548,x
 nop 
 nop 
 nop 
@@ -6690,7 +6690,7 @@ ldx #$ff
 lda #$a5
 sta $47
 jsr $fb1d
-sre $48X,x
+sre $48,x
 nop 
 nop 
 nop 
@@ -6704,7 +6704,7 @@ iny
 lda #$29
 sta $47
 jsr $fb2e
-sre $48X,x
+sre $48,x
 nop 
 nop 
 nop 
@@ -6718,7 +6718,7 @@ iny
 lda #$37
 sta $47
 jsr $fb40
-sre $48X,x
+sre $48,x
 nop 
 nop 
 nop 
@@ -6784,7 +6784,7 @@ ldx #$ff
 lda #$a5
 sta $0647
 jsr $fb1d
-sre $0548,y
+sre $0548,x
 nop 
 nop 
 nop 
@@ -6798,7 +6798,7 @@ iny
 lda #$29
 sta $0647
 jsr $fb2e
-sre $0548,y
+sre $0548,x
 nop 
 nop 
 nop 
@@ -6812,7 +6812,7 @@ iny
 lda #$37
 sta $0647
 jsr $fb40
-sre $0548,y
+sre $0548,x
 nop 
 nop 
 nop 
@@ -7016,7 +7016,7 @@ ldx #$ff
 lda #$a5
 sta $47
 jsr $fae9
-rra $48X,x
+rra $48,x
 nop 
 nop 
 nop 
@@ -7030,7 +7030,7 @@ iny
 lda #$29
 sta $47
 jsr $fafa
-rra $48X,x
+rra $48,x
 nop 
 nop 
 nop 
@@ -7044,7 +7044,7 @@ iny
 lda #$37
 sta $47
 jsr $fb0a
-rra $48X,x
+rra $48,x
 nop 
 nop 
 nop 
@@ -7110,7 +7110,7 @@ ldx #$ff
 lda #$a5
 sta $0647
 jsr $fae9
-rra $0548,y
+rra $0548,x
 nop 
 nop 
 nop 
@@ -7124,7 +7124,7 @@ iny
 lda #$29
 sta $0647
 jsr $fafa
-rra $0548,y
+rra $0548,x
 nop 
 nop 
 nop 
@@ -7138,7 +7138,7 @@ iny
 lda #$37
 sta $0647
 jsr $fb0a
-rra $0548,y
+rra $0548,x
 nop 
 nop 
 nop 
@@ -7743,18 +7743,18 @@ brk
 brk 
 brk 
 nop #$80
-isc $8080,y
+isc $8080,x
 brk 
 brk 
 brk 
 brk 
 brk 
-isc $0000,y
+isc $0000,x
 brk 
 brk 
 brk 
 ora ($01,x)
-isc $0101,y
+isc $0101,x
 brk 
 brk 
 brk 
@@ -7766,34 +7766,34 @@ brk
 brk 
 brk 
 brk 
-nop $00fe,y
+nop $00fe,x
 cpy #$c0
-inc $007c,y
-inc $00fe,y
+inc $007c,x
+inc $00fe,x
 beq $c0
-inc $00fe,y
+inc $00fe,x
 dec $c6
 stp 
-inc $c6c6,y
+inc $c6c6,x
 dec $00
 cpy $00d8
 beq $d8
 cpy $00c6
 dec $ee
 stp 
-dec $c6X,x
+dec $c6,x
 dec $c6
 brk 
 dec $c6
 stp 
-dec $ceX,x
+dec $ce,x
 dec $c6
 brk 
-nop $02fe,y
+nop $02fe,x
 dec $c6
-inc $007c,y
-nop $02fe,y
-nop $c0c0,y
+inc $007c,x
+nop $02fe,x
+nop $c0c0,x
 cpy #$00
 cpy $00cc
 sei 
@@ -7807,27 +7807,27 @@ clc
 clc 
 clc 
 brk 
-nop $02fe,y
+nop $02fe,x
 asl $1c
 bvs $fe
 brk 
-nop $02fe,y
-nop $023c,y
-inc $1800,y
+nop $02fe,x
+nop $023c,x
+inc $1800,x
 clc 
 cld 
 cld 
-inc $1818,y
+inc $1818,x
 brk 
-inc $00fe,y
+inc $00fe,x
 nop #$fc
 asl $fe
 brk 
-nop $00fe,y
+nop $00fe,x
 cpy #$fc
 dec $fe
 brk 
-inc $06fe,y
+inc $06fe,x
 nop $1018
 bmi $00
 brk 
@@ -7897,13 +7897,13 @@ brk
 clc 
 clc 
 clc 
-isc $18ff,y
+isc $18ff,x
 clc 
 clc 
 clc 
 clc 
 clc 
-isc $00ff,y
+isc $00ff,x
 brk 
 brk 
 brk 
@@ -7929,11 +7929,11 @@ brk
 brk 
 brk 
 ror $66
-isc $ff66,y
+isc $ff66,x
 ror $66
 brk 
 clc 
-rol $3c60,y
+rol $3c60,x
 asl $7c
 clc 
 brk 
@@ -7942,10 +7942,10 @@ ror $0c
 clc 
 bmi $66
 lsr $00
-nop $3c66,y
+nop $3c66,x
 sec 
 rra $66
-rla $0c00,y
+rla $0c00,x
 nop $0018
 brk 
 brk 
@@ -7961,13 +7961,13 @@ clc
 bmi $00
 brk 
 ror $3c
-isc $663c,y
+isc $663c,x
 brk 
 brk 
 brk 
 clc 
 clc 
-ror $1818,y
+ror $1818,x
 brk 
 brk 
 brk 
@@ -7996,37 +7996,37 @@ slo ($06,x)
 nop $3018
 rts 
 brk 
-rol $6763,y
+rol $6763,x
 arr #$73
 rra ($3e,x)
 brk 
 nop $0c1c
 nop $0c0c
-rla $3e00,y
+rla $3e00,x
 rra ($63,x)
 asl $6338
-rra $3e00,y
+rra $3e00,x
 rra ($63,x)
 asl $6363
-rol $0600,y
+rol $0600,x
 asl $261e
-rra $0606,y
+rra $0606,x
 brk 
-rra $6063,y
-ror $6303,y
-rol $3e00,y
+rra $6063,x
+ror $6303,x
+rol $3e00,x
 rra ($60,x)
-ror $6363,y
-rol $7f00,y
+ror $6363,x
+rol $7f00,x
 rra ($06,x)
 nop $1818
-nop $3e00,y
+nop $3e00,x
 rra ($63,x)
-rol $6363,y
-rol $3e00,y
+rol $6363,x
+rol $3e00,x
 rra ($63,x)
-rla $6303,y
-rol $0000,y
+rla $6303,x
+rol $0000,x
 brk 
 clc 
 clc 
@@ -8047,7 +8047,7 @@ bmi $60
 bmi $18
 asl $0000
 brk 
-ror $7e00,y
+ror $7e00,x
 brk 
 brk 
 brk 
@@ -8055,20 +8055,20 @@ bvs $18
 nop $0c06
 clc 
 bvs $00
-ror $0363,y
+ror $0363,x
 asl $1c
 brk 
 clc 
 clc 
-nop $cec6,y
+nop $cec6,x
 inc $e6e0
-nop $1c00,y
-rol $63X,x
-rra $6363,y
+nop $1c00,x
+rol $63,x
+rra $6363,x
 rra ($00,x)
 ror $6373
-ror $6363,y
-ror $1e00,y
+ror $6363,x
+ror $1e00,x
 rla ($60),y
 rts 
 rts 
@@ -8078,26 +8078,26 @@ jmp ($6376)
 rra ($63,x)
 ror $7c
 brk 
-rra $3031,y
-nop $3130,y
-rra $7f00,y
+rra $3031,x
+nop $3130,x
+rra $7f00,x
 and ($30),y
-nop $3030,y
+nop $3030,x
 sei 
 brk 
-asl $6033,y
+asl $6033,x
 rra $63
-rla $1dX,x
+rla $1d,x
 brk 
 rra ($63,x)
 rra ($7f,x)
 rra ($63,x)
 rra ($00,x)
-nop $1818,y
+nop $1818,x
 clc 
 clc 
 clc 
-nop $1f00,y
+nop $1f00,x
 asl $06
 asl $06
 ror $3c
@@ -8110,8 +8110,8 @@ sei
 bmi $60
 rts 
 rra ($63,x)
-ror $6300,y
-rra $7fX,x
+ror $6300,x
+rra $7f,x
 arr #$63
 rra ($63,x)
 brk 
@@ -8119,33 +8119,33 @@ rra ($73,x)
 rra $676f,y
 rra ($63,x)
 brk 
-nop $6336,y
+nop $6336,x
 rra ($63,x)
-rol $1cX,x
+rol $1c,x
 brk 
 ror $6373
-ror $6060,y
+ror $6060,x
 rts 
 brk 
-nop $6336,y
+nop $6336,x
 arr #$67
-rol $1dX,x
+rol $1d,x
 brk 
 ror $6373
-ror $676c,y
+ror $676c,x
 rra ($00,x)
-rol $6063,y
-rol $6303,y
-rol $7e00,y
+rol $6063,x
+rol $6303,x
+rol $7e00,x
 nop 
 clc 
 clc 
 clc 
 clc 
-nop $7300,y
+nop $7300,x
 rla ($63),y
 rra ($63,x)
-ror $3cX,x
+ror $3c,x
 brk 
 rra ($33),y
 rra ($63,x)
@@ -8154,19 +8154,19 @@ clc
 brk 
 rra ($33),y
 rra ($6b,x)
-rra $6377,y
+rra $6377,x
 brk 
 rra ($63,x)
-rol $1cX,x
-rol $63X,x
+rol $1c,x
+rol $63,x
 rra ($00,x)
 rla ($63),y
 rra ($36,x)
-nop $7078,y
+nop $7078,x
 brk 
-rra $0663,y
-nop $6333,y
-ror $3c00,y
+rra $0663,x
+nop $6333,x
+ror $3c00,x
 bmi $30
 bmi $30
 bmi $3c
@@ -8176,11 +8176,11 @@ rts
 bmi $18
 nop $0206
 brk 
-nop $0c0c,y
+nop $0c0c,x
 nop $0c0c
-nop $0000,y
+nop $0000,x
 clc 
-nop $187e,y
+nop $187e,x
 clc 
 clc 
 clc 
@@ -8190,7 +8190,7 @@ brk
 brk 
 brk 
 brk 
-isc $30ff,y
+isc $30ff,x
 bmi $18
 brk 
 brk 
@@ -8199,7 +8199,7 @@ brk
 brk 
 brk 
 brk 
-rla $6363,y
+rla $6363,x
 rra $3b
 brk 
 rts 
@@ -8209,7 +8209,7 @@ rra ($3e,x)
 brk 
 brk 
 brk 
-rol $6063,y
+rol $6063,x
 rra ($3e,x)
 brk 
 slo ($03,x)
@@ -8218,15 +8218,15 @@ rra ($3e,x)
 brk 
 brk 
 brk 
-rol $7f61,y
+rol $7f61,x
 rts 
-rol $0e00,y
+rol $0e00,x
 clc 
 clc 
-nop $1818,y
-nop $0000,y
+nop $1818,x
+nop $0000,x
 brk 
-rol $6360,y
+rol $6360,x
 rra ($3d,x)
 brk 
 rts 
@@ -8236,19 +8236,19 @@ ror $67
 brk 
 brk 
 brk 
-asl $0c0c,y
+asl $0c0c,x
 nop $001e
 brk 
 brk 
-rla $0606,y
+rla $0606,x
 asl $66
-nop $6060,y
+nop $6060,x
 ror $6e
-nop $6367,y
+nop $6367,x
 brk 
-nop $0c0c,y
+nop $0c0c,x
 nop $0c0c
-asl $0000,y
+asl $0000,x
 brk 
 ror $6b7f
 stp 
@@ -8260,28 +8260,28 @@ ror $67
 brk 
 brk 
 brk 
-rol $6363,y
+rol $6363,x
 rra ($3e,x)
 brk 
 brk 
 brk 
-rol $7363,y
+rol $7363,x
 ror $6060
 brk 
 brk 
-rol $6763,y
+rol $6763,x
 rla $0303,y
 brk 
 brk 
 ror $6373
-ror $0063,y
+ror $0063,x
 brk 
 brk 
-rol $1c71,y
+rol $1c71,x
 sre $3e
 brk 
 asl $0c
-rla $1818,y
+rla $1818,x
 slo $000e,y
 brk 
 brk 
@@ -8291,15 +8291,15 @@ rla $0000,y
 brk 
 rra ($33),y
 rra ($66,x)
-nop $0000,y
+nop $0000,x
 brk 
 rra ($6b,x)
-rra $6377,y
+rra $6377,x
 brk 
 brk 
 brk 
 rra ($36,x)
-nop $6336,y
+nop $6336,x
 brk 
 brk 
 brk 
@@ -8308,9 +8308,9 @@ rra ($3f,x)
 slo ($3e,x)
 brk 
 brk 
-rra $1c0e,y
+rra $1c0e,x
 sec 
-rra $3c00,y
+rra $3c00,x
 stp 
 sta $a1a1,y
 sta $3c42,y
