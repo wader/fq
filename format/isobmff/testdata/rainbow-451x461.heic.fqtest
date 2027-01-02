@@ -412,12 +412,15 @@ $ fq -d heif dv rainbow-451x461.heic
 0x0190|                              00 00 00 00      |          ....  |                      device_manufacturer: "" 0x19a-0x19e (4)
 0x0190|                                          00 00|              ..|                      device_model: "" 0x19e-0x1a2 (4)
 0x01a0|00 00                                          |..              |
-0x01a0|      00 00 00 00 00 00 00 00                  |  ........      |                      device_attribute: "" 0x1a2-0x1aa (8)
-0x01a0|                              00 00 00 00      |          ....  |                      render_intent: "" 0x1aa-0x1ae (4)
-0x01a0|                                          00 00|              ..|                      xyz_illuminant: "" 0x1ae-0x1ba (12)
-0x01b0|f6 d6 00 01 00 00 00 00 d3 2d                  |.........-      |
+0x01a0|      00 00 00 00 00 00 00 00                  |  ........      |                      device_attribute: 0x0 0x1a2-0x1aa (8)
+0x01a0|                              00 00 00 00      |          ....  |                      render_intent: "perceptual" (0) 0x1aa-0x1ae (4)
+      |                                               |                |                      xyz_illuminant{}: 0x1ae-0x1ba (12)
+0x01a0|                                          00 00|              ..|                        x: 0.964202880859375 0x1ae-0x1b2 (4)
+0x01b0|f6 d6                                          |..              |
+0x01b0|      00 01 00 00                              |  ....          |                        y: 1 0x1b2-0x1b6 (4)
+0x01b0|                  00 00 d3 2d                  |      ...-      |                        z: 0.8249053955078125 0x1b6-0x1ba (4)
 0x01b0|                              6c 63 6d 73      |          lcms  |                      profile_creator_signature: "lcms" 0x1ba-0x1be (4)
-0x01b0|                                          00 00|              ..|                      profile_id: "" 0x1be-0x1ce (16)
+0x01b0|                                          00 00|              ..|                      profile_id: "00000000000000000000000000000000" (raw bits) 0x1be-0x1ce (16)
 0x01c0|00 00 00 00 00 00 00 00 00 00 00 00 00 00      |..............  |
 0x01c0|                                          00 00|              ..|                      reserved: raw bits (all zero) 0x1ce-0x1ea (28)
 0x01d0|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
