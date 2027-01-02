@@ -100,11 +100,9 @@ func LuaJITDecodeHeader(di *DumpInfo, d *decode.D) {
 	}
 }
 
-type jumpBias struct{}
-
-func (j *jumpBias) MapUint(u scalar.Uint) (scalar.Uint, error) {
-	u.Actual -= 0x8000
-	return u, nil
+// jump targets are stored with a bias so that they can be negative
+func decodeJump(d *decode.D) int64 {
+	return int64(d.U16()) - 0x8000
 }
 
 func LuaJITDecodeBCIns(d *decode.D) {
@@ -114,7 +112,7 @@ func LuaJITDecodeBCIns(d *decode.D) {
 
 	if opcodes[int(op)].HasD() {
 		if opcodes[int(op)].IsJump() {
-			d.FieldU16("j", &jumpBias{})
+			d.FieldSintFn("j", decodeJump)
 		} else {
 			d.FieldU16("d")
 		}
@@ -158,8 +156,10 @@ func LuaJITDecodeKTabK(d *decode.D) {
 		d.FieldSynBool("value", true)
 
 	case 3:
-		// int
-		d.FieldULEB128("value")
+		// int, a (signed) int32 written as an unsigned 32 bit ULEB128
+		d.FieldSintFn("value", func(d *decode.D) int64 {
+			return int64(int32(uint32(d.ULEB128())))
+		})
 
 	case 4:
 		LuaJITDecodeNum(d)

@@ -219,7 +219,7 @@ $ fq dv simple_stripped.luac
 0x110|   73 6f 6d 65 69 6e 74                        | someint        |                  value: "someint" 0x111-0x118 (7)
      |                                               |                |                value{}: 0x118-0x11e (6)
 0x110|                        03                     |        .       |                  type: "int" (3) 0x118-0x119 (1)
-0x110|                           fd ff ff ff 0f      |         .....  |                  value: 4294967293 0x119-0x11e (5)
+0x110|                           fd ff ff ff 0f      |         .....  |                  value: -3 0x119-0x11e (5)
      |                                               |                |              [5]{}: pair 0x11e-0x129 (11)
      |                                               |                |                key{}: 0x11e-0x128 (10)
 0x110|                                          0e   |              . |                  type: "str" (14) 0x11e-0x11f (1)
