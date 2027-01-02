@@ -628,7 +628,7 @@ $ fq -d rtmp 'dv({array_truncate: 20})' ffmpeg_server_stream
        |                                               |                |      message_length: 315 (previous)
        |                                               |                |      message_type_id: 8 (previous)
        |                                               |                |      message_stream_id: 0 (previous)
-       |                                               |                |      calculated_timestamp: 46
+       |                                               |                |      calculated_timestamp: 23
 0x010f0|   8c b1 64 64 d7 6e 38 63 8e 18 e1 85 38 52 ec| ..dd.n8c....8R.|      data: raw bits 0x10f1-0x1171 (128)
 0x01100|ec ec d5 b3 b3 bb 3b 3b 7f 3d 5e 7e 9e ae 97 aa|......;;.=^~....|
 *      |until 0x1170.7 (128)                           |                |
@@ -638,7 +638,7 @@ $ fq -d rtmp 'dv({array_truncate: 20})' ffmpeg_server_stream
        |                                               |                |      message_length: 315 (previous)
        |                                               |                |      message_type_id: 8 (previous)
        |                                               |                |      message_stream_id: 0 (previous)
-       |                                               |                |      calculated_timestamp: 69
+       |                                               |                |      calculated_timestamp: 23
 0x01170|      d3 65 59 57 e5 3a 27 44 a5 38 13 76 d1 8c|  .eYW.:'D.8.v..|      data: raw bits 0x1172-0x11ad (59)
 0x01180|56 b3 a1 fc 79 d8 3d 7b 1e bd 8f 5e c1 7c 53 cf|V...y.={...^.|S.|
 *      |until 0x11ac.7 (59)                            |                |

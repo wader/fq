@@ -1,0 +1,64 @@
+# ffmpeg -f lavfi -i testsrc=s=32x32:r=4:d=0.75 -f lavfi -i sine=d=0.3 -c:v flv1 -b:v 20k -c:a adpcm_swf -ar 11025 -output_ts_offset 16800 -f flv rtmp://...
+$ fq -d rtmp -r '.chunks[] | [.fmt, .chunk_stream_id, .timestamp // .timestamp_delta, .extended_timestamp, .message_length, .calculated_timestamp] | map(tojson) | join(" ")' ffmpeg_extended_timestamp
+0 3 0 null 140 0
+3 3 null null 140 0
+0 2 0 null 4 0
+1 3 0 null 30 0
+1 3 0 null 26 0
+1 3 0 null 25 0
+1 3 0 null 21 0
+0 8 0 null 31 0
+0 4 0 null 309 0
+3 4 null null 309 0
+3 4 null null 309 0
+0 6 16777215 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+3 6 null 16800000 1572 16800000
+1 4 16777215 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+3 4 null 16800000 2052 16800000
+1 6 250 null 169 16800250
+3 6 null null 169 16800250
+1 6 250 null 196 16800500
+3 6 null null 196 16800500
+1 3 0 null 28 0
+1 3 0 null 34 0
+$ fq -d rtmp -r '.messages[] | "\(.message_type_id) \(tobytes.size)"' ffmpeg_extended_timestamp
+command_message 140
+set_chunk_size 4
+command_message 30
+command_message 26
+command_message 25
+command_message 21
+command_message 31
+data_message 309
+video_message 1572
+audio_message 2052
+video_message 169
+video_message 196
+command_message 28
+command_message 34
