@@ -2,6 +2,7 @@ package bitio_test
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"strings"
@@ -148,5 +149,31 @@ func Test(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestIOBitReadSeekerShortRead(t *testing.T) {
+	r := bitio.NewIOBitReadSeeker(bytes.NewReader([]byte{0b1010_1010, 0b1111_0000}))
+	p := make([]byte, 3)
+	n, err := r.ReadBitsAt(p, 24, 3)
+	if n != 13 || !errors.Is(err, io.EOF) {
+		t.Fatalf("got %d %v, want 13 EOF", n, err)
+	}
+	if got := bitio.Read64(p, 0, 13); got != 0b0_1010_1111_0000 {
+		t.Errorf("got %b", got)
+	}
+}
+
+func TestIOBitReadSeekerSeekCurrent(t *testing.T) {
+	r := bitio.NewIOBitReadSeeker(bytes.NewReader(make([]byte, 8)))
+	p := make([]byte, 8)
+	if _, err := r.ReadBits(p, 3); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.ReadBitsAt(p, 16, 32); err != nil {
+		t.Fatal(err)
+	}
+	if pos, err := r.SeekBits(2, io.SeekCurrent); pos != 5 || err != nil {
+		t.Fatalf("got %d %v, want 5", pos, err)
 	}
 }
