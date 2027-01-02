@@ -1,0 +1,1 @@
+return -1234567890123LL, 0xffffffffffffffffULL, 0x1122334455667788ULL
