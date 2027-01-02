@@ -165,6 +165,16 @@ var seqProfileNames = scalar.UintMapSymStr{
 // from https://aomediacodec.github.io/av1-spec/#symbols-and-abbreviated-terms
 const SELECT_SCREEN_CONTENT_TOOLS = 2
 
+// variable length unsigned integer
+// https://aomediacodec.github.io/av1-spec/#uvlc
+func uvlc(d *decode.D) uint64 {
+	leadingZeros := d.Unary(0)
+	if leadingZeros >= 32 {
+		return 1<<32 - 1
+	}
+	return d.U(int(leadingZeros)) + 1<<leadingZeros - 1
+}
+
 // TODO: ignore empty branch lint warnings
 //
 //nolint:staticcheck
@@ -190,10 +200,8 @@ func obuDecode(d *decode.D) any {
 	if hasSizeField {
 		obuSize = int64(d.FieldULEB128("size"))
 	} else {
+		// header and extension has already been read
 		obuSize = d.BitsLeft() / 8
-		if hasExtension {
-			obuSize--
-		}
 	}
 
 	d.FramedFn(obuSize*8, func(d *decode.D) {
@@ -213,9 +221,26 @@ func obuDecode(d *decode.D) any {
 				d.FieldU5("seq_level_idx0") // TODO: array as below?
 			} else {
 				timingInfoPresentFlag := d.FieldU1("timing_info_present_flag")
+				decoderModelInfoPresentFlag := uint64(0)
+				bufferDelayLength := 0
 				if timingInfoPresentFlag == 1 {
-					// TODO:
-					return
+					d.FieldStruct("timing_info", func(d *decode.D) {
+						d.FieldU32("num_units_in_display_tick")
+						d.FieldU32("time_scale")
+						equalPictureInterval := d.FieldU1("equal_picture_interval")
+						if equalPictureInterval == 1 {
+							d.FieldUintFn("num_ticks_per_picture_minus_1", uvlc)
+						}
+					})
+					decoderModelInfoPresentFlag = d.FieldU1("decoder_model_info_present_flag")
+					if decoderModelInfoPresentFlag == 1 {
+						d.FieldStruct("decoder_model_info", func(d *decode.D) {
+							bufferDelayLength = int(d.FieldU5("buffer_delay_length_minus_1")) + 1
+							d.FieldU32("num_units_in_decoding_tick")
+							d.FieldU5("buffer_removal_time_length_minus_1")
+							d.FieldU5("frame_presentation_time_length_minus_1")
+						})
+					}
 				}
 				initialDisplayDelayPresentFlag := d.FieldU1("initial_display_delay_present_flag")
 				operatingPointsCntMinus1 := d.FieldU5("operating_points_cnt_minus_1")
@@ -231,13 +256,24 @@ func obuDecode(d *decode.D) any {
 							} else {
 								// nop
 							}
-						})
-						if initialDisplayDelayPresentFlag == 1 {
-							initialDisplayDelayPresentForThisOp := d.FieldU1("seq_tier")
-							if initialDisplayDelayPresentForThisOp == 1 {
-								d.FieldU4("initial_display_delay_minus_1")
+
+							if decoderModelInfoPresentFlag == 1 {
+								decoderModelPresentForThisOp := d.FieldU1("decoder_model_present_for_this_op")
+								if decoderModelPresentForThisOp == 1 {
+									d.FieldStruct("operating_parameters_info", func(d *decode.D) {
+										d.FieldU("decoder_buffer_delay", bufferDelayLength)
+										d.FieldU("encoder_buffer_delay", bufferDelayLength)
+										d.FieldU1("low_delay_mode_flag")
+									})
+								}
 							}
-						}
+							if initialDisplayDelayPresentFlag == 1 {
+								initialDisplayDelayPresentForThisOp := d.FieldU1("initial_display_delay_present_for_this_op")
+								if initialDisplayDelayPresentForThisOp == 1 {
+									d.FieldU4("initial_display_delay_minus_1")
+								}
+							}
+						})
 					}
 				})
 
@@ -381,7 +417,11 @@ func obuDecode(d *decode.D) any {
 						d.FieldU2("chroma_sample_position")
 					}
 				}
-				d.FieldU1("separate_uv_delta_q")
+				if monoChrome == 1 {
+					d.FieldSynUint("separate_uv_delta_q", 0)
+				} else {
+					d.FieldU1("separate_uv_delta_q")
+				}
 			})
 			d.FieldU1("film_grain_params_present")
 		default:
