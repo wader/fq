@@ -1,0 +1,29 @@
+# ffmpeg -f lavfi -i sine=sample_rate=8000 -t 10ms -c:a pcm_s16le -bitexact -f aiff sowt.aifc
+$ fq dv sowt.aifc
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.{}: sowt.aifc (aiff) 0x0-0xe8 (232)
+0x00|46 4f 52 4d                                    |FORM            |  id: "FORM" 0x0-0x4 (4)
+0x00|            00 00 00 e0                        |    ....        |  size: 224 0x4-0x8 (4)
+0x00|                        41 49 46 43            |        AIFC    |  format: "AIFC" (valid) 0x8-0xc (4)
+    |                                               |                |  chunks[0:3]: 0xc-0xe8 (220)
+    |                                               |                |    [0]{}: chunk 0xc-0x18 (12)
+0x00|                                    46 56 45 52|            FVER|      id: "FVER" 0xc-0x10 (4)
+0x10|00 00 00 04                                    |....            |      size: 4 0x10-0x14 (4)
+0x10|            a2 80 51 40                        |    ..Q@        |      timestamp: "aifc_version_1" (0xa2805140) 0x14-0x18 (4)
+    |                                               |                |    [1]{}: chunk 0x18-0x38 (32)
+0x10|                        43 4f 4d 4d            |        COMM    |      id: "COMM" 0x18-0x1c (4)
+0x10|                                    00 00 00 18|            ....|      size: 24 0x1c-0x20 (4)
+0x20|00 01                                          |..              |      num_channels: 1 0x20-0x22 (2)
+0x20|      00 00 00 50                              |  ...P          |      num_sample_frames: 80 0x22-0x26 (4)
+0x20|                  00 10                        |      ..        |      sample_size: 16 0x26-0x28 (2)
+0x20|                        40 0b fa 00 00 00 00 00|        @.......|      sample_rate: 8000 0x28-0x32 (10)
+0x30|00 00                                          |..              |
+0x30|      73 6f 77 74                              |  sowt          |      compression_type: "sowt" 0x32-0x36 (4)
+0x30|                  00 00                        |      ..        |      compression_name: "" 0x36-0x38 (2)
+    |                                               |                |    [2]{}: chunk 0x38-0xe8 (176)
+0x30|                        53 53 4e 44            |        SSND    |      id: "SSND" 0x38-0x3c (4)
+0x30|                                    00 00 00 a8|            ....|      size: 168 0x3c-0x40 (4)
+0x40|00 00 00 00                                    |....            |      offset: 0 0x40-0x44 (4)
+0x40|            00 00 00 00                        |    ....        |      block_size: 0 0x44-0x48 (4)
+0x40|                        00 00 6b 05 32 0a c5 0d|        ..k.2...|      data: raw bits 0x48-0xe8 (160)
+0x50|b6 0f cd 0f 05 0e 94 0a e4 05 81 00 0f fb 33 f6|..............3.|
+*   |until 0xe7.7 (end) (160)                       |                |
