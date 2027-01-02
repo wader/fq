@@ -75,6 +75,11 @@ func (r *IOBitReadSeeker) ReadBits(p []byte, nBits int64) (n int64, err error) {
 }
 
 func (r *IOBitReadSeeker) SeekBits(bitOff int64, whence int) (int64, error) {
+	// ReadBitsAt moves rs, so use bitPos as the current position
+	if whence == io.SeekCurrent {
+		bitOff += r.bitPos
+		whence = io.SeekStart
+	}
 	seekBytesPos, err := r.rs.Seek(bitOff/8, whence)
 	if err != nil {
 		return 0, err

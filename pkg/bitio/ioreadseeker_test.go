@@ -163,3 +163,17 @@ func TestIOBitReadSeekerShortRead(t *testing.T) {
 		t.Errorf("got %b", got)
 	}
 }
+
+func TestIOBitReadSeekerSeekCurrent(t *testing.T) {
+	r := bitio.NewIOBitReadSeeker(bytes.NewReader(make([]byte, 8)))
+	p := make([]byte, 8)
+	if _, err := r.ReadBits(p, 3); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.ReadBitsAt(p, 16, 32); err != nil {
+		t.Fatal(err)
+	}
+	if pos, err := r.SeekBits(2, io.SeekCurrent); pos != 5 || err != nil {
+		t.Fatalf("got %d %v, want 5", pos, err)
+	}
+}

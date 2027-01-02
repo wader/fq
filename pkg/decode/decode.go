@@ -556,9 +556,6 @@ func (d *D) peekFindChunks(start int64, nBits int, seekBits int64, maxLen int64,
 		if rErr != nil && (rBits == 0 || !errors.Is(rErr, io.EOF)) {
 			if rBits == 0 && count == 0 {
 				// same error as a read at start
-				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
-					return -1, 0, true, err
-				}
 				return -1, 0, true, rErr
 			}
 			break
@@ -566,9 +563,6 @@ func (d *D) peekFindChunks(start int64, nBits int, seekBits int64, maxLen int64,
 		chunkStart := count
 		for p := int64(0); p < chunkBits && p+int64(nBits) <= rBits; p = count - chunkStart {
 			if maxLen > 0 && count >= maxLen {
-				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
-					return -1, 0, true, err
-				}
 				return -1, 0, true, nil
 			}
 			v := bitio.Read64(buf, p, int64(nBits))
@@ -576,10 +570,6 @@ func (d *D) peekFindChunks(start int64, nBits int, seekBits int64, maxLen int64,
 				v = bitio.ReverseBytes64(nBits, v)
 			}
 			if fn(v) {
-				// some readers change the position in ReadBitsAt
-				if _, err := d.bitBuf.SeekBits(start, io.SeekStart); err != nil {
-					return -1, 0, true, err
-				}
 				return count, v, true, nil
 			}
 			count += seekBits
