@@ -95,7 +95,7 @@ func LuaJITDecodeHeader(di *DumpInfo, d *decode.D) {
 	di.BigEndian = flags&0x1 > 0
 
 	if !di.Strip {
-		namelen := d.FieldU8("namelen")
+		namelen := d.FieldULEB128("namelen")
 		d.FieldUTF8("name", int(namelen))
 	}
 }
@@ -290,17 +290,27 @@ func LuaJITDecodeKNum(d *decode.D) any {
 	}
 }
 
-func LuaJITDecodeDebug(d *decode.D, debuglen uint64, numbc uint64) {
+func LuaJITDecodeDebug(d *decode.D, debuglen uint64, numbc uint64, numline uint64) {
+	// line numbers are relative to the first line and use the smallest size
+	// that fits the number of lines of the function
+	lineSize := uint64(4)
+	switch {
+	case numline < 1<<8:
+		lineSize = 1
+	case numline < 1<<16:
+		lineSize = 2
+	}
+
 	d.FieldStruct("debug", func(d *decode.D) {
 		d.FieldArray("lines", func(d *decode.D) {
 			for i := uint64(0); i < numbc; i++ {
-				d.FieldU8("value")
+				d.FieldU("value", int(lineSize)*8)
 			}
 		})
 
 		// TODO: find out more about how to decode these strings
 		d.FieldArray("annotations", func(d *decode.D) {
-			i := numbc
+			i := numbc * lineSize
 			for i < debuglen {
 				str := d.FieldUTF8Null("value")
 				i += uint64(len(str) + 1)
@@ -319,6 +329,7 @@ func LuaJITDecodeProto(di *DumpInfo, d *decode.D) {
 			var numkn uint64
 			var numbc uint64
 			var debuglen uint64
+			var numline uint64
 
 			d.FieldStruct("phead", func(d *decode.D) {
 				d.FieldU8("flags")
@@ -334,7 +345,7 @@ func LuaJITDecodeProto(di *DumpInfo, d *decode.D) {
 					debuglen = d.FieldULEB128("debuglen")
 					if debuglen > 0 {
 						d.FieldULEB128("firstline")
-						d.FieldULEB128("numline")
+						numline = d.FieldULEB128("numline")
 					}
 				}
 			})
@@ -367,7 +378,7 @@ func LuaJITDecodeProto(di *DumpInfo, d *decode.D) {
 
 			if !di.Strip {
 				d.LimitedFn(8*int64(debuglen), func(d *decode.D) {
-					LuaJITDecodeDebug(d, debuglen, numbc)
+					LuaJITDecodeDebug(d, debuglen, numbc, numline)
 				})
 			}
 		})
