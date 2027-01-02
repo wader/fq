@@ -1901,7 +1901,7 @@ $ fq -d wasm dv return-0.wasm
      |                                               |                |                  [1]{}: in 0x701-0x702 (1)
 0x700|   0f                                          | .              |                    opcode: "return" (0xf) 0x701-0x702 (1)
      |                                               |                |                  [2]{}: in 0x702-0x703 (1)
-0x700|      45                                       |  E             |                    opcode: "32.eqz" (0x45) 0x702-0x703 (1)
+0x700|      45                                       |  E             |                    opcode: "i32.eqz" (0x45) 0x702-0x703 (1)
      |                                               |                |                  [3]{}: in 0x703-0x704 (1)
 0x700|         0b                                    |   .            |                    opcode: "end" (0xb) 0x703-0x704 (1)
      |                                               |                |            [57]{}: code 0x704-0x714 (16)

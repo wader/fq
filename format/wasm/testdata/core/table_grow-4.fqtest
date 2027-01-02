@@ -153,7 +153,7 @@ $ fq -d wasm dv table_grow-4.wasm
     |                                               |                |                          [4]{}: instr 0x66-0x67 (1)
 0x60|                  d1                           |      .         |                            opcode: "ref.is_null" (0xd1) 0x66-0x67 (1)
     |                                               |                |                          [5]{}: instr 0x67-0x68 (1)
-0x60|                     45                        |       E        |                            opcode: "32.eqz" (0x45) 0x67-0x68 (1)
+0x60|                     45                        |       E        |                            opcode: "i32.eqz" (0x45) 0x67-0x68 (1)
     |                                               |                |                          [6]{}: instr 0x68-0x6a (2)
 0x60|                        0d                     |        .       |                            opcode: "br_if" (0xd) 0x68-0x69 (1)
 0x60|                           01                  |         .      |                            l: 1 (valid) 0x69-0x6a (1)

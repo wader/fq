@@ -1836,7 +1836,7 @@ $ fq -d wasm dv loop-0.wasm
 0x660|0d                                             |.               |                        n: 13 (valid) 0x660-0x661 (1)
 0x660|   0b                                          | .              |                    end: 0xb (valid) 0x661-0x662 (1)
      |                                               |                |                  [1]{}: in 0x662-0x663 (1)
-0x660|      45                                       |  E             |                    opcode: "32.eqz" (0x45) 0x662-0x663 (1)
+0x660|      45                                       |  E             |                    opcode: "i32.eqz" (0x45) 0x662-0x663 (1)
      |                                               |                |                  [2]{}: in 0x663-0x664 (1)
 0x660|         0b                                    |   .            |                    opcode: "end" (0xb) 0x663-0x664 (1)
      |                                               |                |            [35]{}: code 0x664-0x67c (24)

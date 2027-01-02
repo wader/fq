@@ -2446,7 +2446,7 @@ $ fq -d wasm dv br-0.wasm
 0x930|                        0c                     |        .       |                        opcode: "br" (0xc) 0x938-0x939 (1)
 0x930|                           00                  |         .      |                        l: 0 (valid) 0x939-0x93a (1)
      |                                               |                |                      [2]{}: instr 0x93a-0x93b (1)
-0x930|                              45               |          E     |                        opcode: "32.eqz" (0x45) 0x93a-0x93b (1)
+0x930|                              45               |          E     |                        opcode: "i32.eqz" (0x45) 0x93a-0x93b (1)
 0x930|                                 0b            |           .    |                    end: 0xb (valid) 0x93b-0x93c (1)
      |                                               |                |                  [1]{}: in 0x93c-0x93d (1)
 0x930|                                    0b         |            .   |                    opcode: "end" (0xb) 0x93c-0x93d (1)

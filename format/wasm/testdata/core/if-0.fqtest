@@ -2197,7 +2197,7 @@ $ fq -d wasm dv if-0.wasm
 0x740|                                          00   |              . |                        n: 0 (valid) 0x74e-0x74f (1)
 0x740|                                             0b|               .|                    end: 0xb (valid) 0x74f-0x750 (1)
      |                                               |                |                  [2]{}: in 0x750-0x751 (1)
-0x750|45                                             |E               |                    opcode: "32.eqz" (0x45) 0x750-0x751 (1)
+0x750|45                                             |E               |                    opcode: "i32.eqz" (0x45) 0x750-0x751 (1)
      |                                               |                |                  [3]{}: in 0x751-0x752 (1)
 0x750|   0b                                          | .              |                    opcode: "end" (0xb) 0x751-0x752 (1)
      |                                               |                |            [35]{}: code 0x752-0x77e (44)
