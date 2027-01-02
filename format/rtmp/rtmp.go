@@ -357,6 +357,9 @@ func rtmpDecode(d *decode.D) any {
 	type chunkStream struct {
 		messageSteams map[uint64]*message
 		prevHeader    messageHeader
+		// extended timestamp field of the last chunk that was not fmt 3, if it had one
+		hasExtendedTimestamp bool
+		extendedTimestamp    uint64
 	}
 
 	chunkStreams := map[uint64]*chunkStream{}
@@ -393,31 +396,34 @@ func rtmpDecode(d *decode.D) any {
 
 				var h messageHeader
 
+				fieldExtendedTimestamp := func(d *decode.D, timestamp uint64) uint64 {
+					cs.hasExtendedTimestamp = timestamp == timestampExtended
+					if cs.hasExtendedTimestamp {
+						timestamp = d.FieldU32("extended_timestamp")
+						cs.extendedTimestamp = timestamp
+					}
+					return timestamp
+				}
+
 				switch fmt {
 				case 0:
 					h.timestamp = d.FieldU24("timestamp", timestampUintDescription)
 					h.messageLength = d.FieldU24("message_length")
 					h.messageTypeID = d.FieldU8("message_type_id", rtmpMessageTypeIDNames)
 					h.messageStreamID = d.FieldU32LE("message_stream_id")
-					if h.timestamp == timestampExtended {
-						h.timestamp = d.FieldU32("extended_timestamp")
-					}
+					h.timestamp = fieldExtendedTimestamp(d, h.timestamp)
 				case 1:
 					h.timestampDelta = d.FieldU24("timestamp_delta", timestampUintDescription)
 					h.messageLength = d.FieldU24("message_length")
 					h.messageTypeID = d.FieldU8("message_type_id", rtmpMessageTypeIDNames)
-					if h.timestamp == timestampExtended {
-						h.timestampDelta = d.FieldU32("extended_timestamp")
-					}
+					h.timestampDelta = fieldExtendedTimestamp(d, h.timestampDelta)
 					h.timestamp = cs.prevHeader.timestamp
 					h.messageStreamID = cs.prevHeader.messageStreamID
 					d.FieldSynUint("message_stream_id", h.messageStreamID, scalar.UintDescription("previous"))
 
 				case 2:
 					h.timestampDelta = d.FieldU24("timestamp_delta", timestampUintDescription)
-					if h.timestamp == timestampExtended {
-						h.timestampDelta = d.FieldU32("extended_timestamp")
-					}
+					h.timestampDelta = fieldExtendedTimestamp(d, h.timestampDelta)
 					h.timestamp = cs.prevHeader.timestamp
 					h.messageLength = cs.prevHeader.messageLength
 					h.messageStreamID = cs.prevHeader.messageStreamID
@@ -426,6 +432,11 @@ func rtmpDecode(d *decode.D) any {
 					d.FieldSynUint("message_type_id", h.messageTypeID, scalar.UintDescription("previous"))
 					d.FieldSynUint("message_stream_id", h.messageStreamID, scalar.UintDescription("previous"))
 				case 3:
+					// the field is repeated if the previous chunk header had it, but
+					// some implementations leave it out
+					if cs.hasExtendedTimestamp && d.BitsLeft() >= 32 && d.PeekUintBits(32) == cs.extendedTimestamp {
+						d.FieldU32("extended_timestamp")
+					}
 					h.timestamp = cs.prevHeader.timestamp
 					h.timestampDelta = cs.prevHeader.timestampDelta
 					h.messageLength = cs.prevHeader.messageLength
@@ -436,11 +447,16 @@ func rtmpDecode(d *decode.D) any {
 					d.FieldSynUint("message_stream_id", h.messageStreamID, scalar.UintDescription("previous"))
 				}
 
-				h.timestamp += h.timestampDelta
+				m, ok := cs.messageSteams[h.messageStreamID]
+
+				// a fmt 3 chunk that continues a message has the same timestamp as
+				// the first chunk of the message
+				if fmt != 3 || !ok {
+					h.timestamp += h.timestampDelta
+				}
 
 				d.FieldSynUint("calculated_timestamp", h.timestamp)
 
-				m, ok := cs.messageSteams[h.messageStreamID]
 				if !ok {
 					m = &message{
 						l:   h.messageLength,
