@@ -19,6 +19,13 @@ func init() {
 		})
 }
 
+var renderIntentNames = scalar.UintMapSymStr{
+	0: "perceptual",
+	1: "relative_colorimetric",
+	2: "saturation",
+	3: "absolute_colorimetric",
+}
+
 func xyzType(_ int64, d *decode.D) {
 	d.FieldQ("x", 15, 16)
 	d.FieldQ("y", 15, 16)
@@ -158,11 +165,11 @@ func iccProfileDecode(d *decode.D) any {
 			d.FieldU32("flags")
 			d.FieldUTF8NullFixedLen("device_manufacturer", 4, scalar.ActualTrimSpace)
 			d.FieldUTF8NullFixedLen("device_model", 4, scalar.ActualTrimSpace)
-			d.FieldUTF8NullFixedLen("device_attribute", 8, scalar.ActualTrimSpace)
-			d.FieldUTF8NullFixedLen("render_intent", 4, scalar.ActualTrimSpace)
-			d.FieldUTF8NullFixedLen("xyz_illuminant", 12, scalar.ActualTrimSpace)
+			d.FieldU64("device_attribute", scalar.UintHex)
+			d.FieldU32("render_intent", renderIntentNames)
+			d.FieldStruct("xyz_illuminant", func(d *decode.D) { xyzType(0, d) })
 			d.FieldUTF8NullFixedLen("profile_creator_signature", 4, scalar.ActualTrimSpace)
-			d.FieldUTF8NullFixedLen("profile_id", 16, scalar.ActualTrimSpace)
+			d.FieldRawLen("profile_id", 16*8, scalar.RawHex)
 			d.FieldRawLen("reserved", 28*8, d.BitBufIsZero())
 		})
 

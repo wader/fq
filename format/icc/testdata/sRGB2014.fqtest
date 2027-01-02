@@ -22,11 +22,14 @@ $ fq -d icc_profile dv sRGB2014.icc
 0x020|                                    00 00 00 00|            ....|    flags: 0 0x2c-0x30 (4)
 0x030|00 00 00 00                                    |....            |    device_manufacturer: "" 0x30-0x34 (4)
 0x030|            00 00 00 00                        |    ....        |    device_model: "" 0x34-0x38 (4)
-0x030|                        00 00 00 01 00 00 00 00|        ........|    device_attribute: "" 0x38-0x40 (8)
-0x040|00 00 00 00                                    |....            |    render_intent: "" 0x40-0x44 (4)
-0x040|            00 00 f6 d6 00 01 00 00 00 00 d3 2d|    ...........-|    xyz_illuminant: "" 0x44-0x50 (12)
+0x030|                        00 00 00 01 00 00 00 00|        ........|    device_attribute: 0x100000000 0x38-0x40 (8)
+0x040|00 00 00 00                                    |....            |    render_intent: "perceptual" (0) 0x40-0x44 (4)
+     |                                               |                |    xyz_illuminant{}: 0x44-0x50 (12)
+0x040|            00 00 f6 d6                        |    ....        |      x: 0.964202880859375 0x44-0x48 (4)
+0x040|                        00 01 00 00            |        ....    |      y: 1 0x48-0x4c (4)
+0x040|                                    00 00 d3 2d|            ...-|      z: 0.8249053955078125 0x4c-0x50 (4)
 0x050|00 00 00 00                                    |....            |    profile_creator_signature: "" 0x50-0x54 (4)
-0x050|            3d 0e b2 de ae 93 97 be 9b 67 26 ce|    =........g&.|    profile_id: "=\x0e�ޮ����g&Ό\nC�" 0x54-0x64 (16)
+0x050|            3d 0e b2 de ae 93 97 be 9b 67 26 ce|    =........g&.|    profile_id: "3d0eb2deae9397be9b6726ce8c0a43ce" (raw bits) 0x54-0x64 (16)
 0x060|8c 0a 43 ce                                    |..C.            |
 0x060|            00 00 00 00 00 00 00 00 00 00 00 00|    ............|    reserved: raw bits (all zero) 0x64-0x80 (28)
 0x070|00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00|................|
