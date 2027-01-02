@@ -1,0 +1,2 @@
+$ fq -c -V -d stl '[.facets[] | {x: .vertices[0].x, attribute_byte_count, attribute: (.attribute // null)}]' attributes.stl
+[{"attribute":"AA","attribute_byte_count":2,"x":0},{"attribute":"B","attribute_byte_count":1,"x":1}]
