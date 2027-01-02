@@ -75,6 +75,9 @@ null> pow(2;53,60,64,70), 1e21, -1e18 | to_base(10,16)
 "0x3635c9adc5dea00000"
 "-1000000000000000000"
 "-0xde0b6b3a7640000"
+null> pow(2;32)+1, pow(2;53)-1 | to_base(16)
+"0x100000001"
+"0x1fffffffffffff"
 null> 1.7976931348623157e+308 | to_base(16; "") | length, .[:16]
 256
 "fffffffffffff800"

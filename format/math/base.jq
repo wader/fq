@@ -108,9 +108,12 @@ def to_base($base; prefix; $table):
   def _to_int:
     ( . as $n
     | . % (. + 1)
-    # is 0 for floats so large that adding 1 rounds back to the same number
-    # they are even so they can be halved without losing anything
-    | if . == 0 and $n >= 1 then ($n / 2 | _to_int) * 2 end
+    # is 0 for floats too large for % or + 1, halve those and add back the lowest bit
+    | if . == 0 and $n >= 1 then
+        ( ($n / 2 | floor) as $half
+        | ($half | _to_int) * 2 + ($n - $half * 2 | _to_int)
+        )
+      end
     );
   # integer division, both have to be int
   # inspired by https://github.com/itchyny/gojq/issues/63#issuecomment-765066351
