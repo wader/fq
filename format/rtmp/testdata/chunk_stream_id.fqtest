@@ -1,0 +1,13 @@
+# 3 byte form, id is third byte * 256 + second byte + 64
+$ fq -n '[[range(3073) | 0], 1, 1, 2, 0, 0, 0, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 16, 0] | tobytes | rtmp | .chunks[0] | dv'
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.chunks[0]{}: chunk 0xc01-0xc13 (18)
+0xc00|   01                                          | .              |  fmt: 0 0xc01-0xc01.2 (0.2)
+0xc00|   01                                          | .              |  chunk_stream_id_prefix: 1 0xc01.2-0xc02 (0.6)
+0xc00|      01 02                                    |  ..            |  chunk_stream_id: 577 0xc02-0xc04 (2)
+0xc00|            00 00 00                           |    ...         |  timestamp: 0 0xc04-0xc07 (3)
+0xc00|                     00 00 04                  |       ...      |  message_length: 4 0xc07-0xc0a (3)
+0xc00|                              01               |          .     |  message_type_id: "set_chunk_size" (1) 0xc0a-0xc0b (1)
+0xc00|                                 00 00 00 00   |           .... |  message_stream_id: 0 0xc0b-0xc0f (4)
+     |                                               |                |  calculated_timestamp: 0
+0xc00|                                             00|               .|  data: raw bits 0xc0f-0xc13 (4)
+0xc10|00 10 00|                                      |...|            |
