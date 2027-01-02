@@ -1,0 +1,12 @@
+# data after the last section
+$ fq -d bytes '[., "appended"] | tobytes | pe | .overlay | tovalue' mingw_i386.exe
+"appended"
+# last section is cut, tables in other sections still work
+$ fq -d bytes '.[0:-600] | pe | .sections[-1].data, [.import_table[].name] | tovalue' mingw_i386.exe
+null
+[
+  "KERNEL32.dll",
+  "USER32.dll",
+  "hello.dll",
+  null
+]

@@ -1,0 +1,50 @@
+# same as in documentation
+$ fq '[.import_table[] | select(.name) | {key: .name, value: [.functions[] | .name // .ordinal | values]}] | from_entries' lld_amd64.exe
+{
+  "imports.dll": [
+    "by_name",
+    7
+  ]
+}
+$ fq -r '.export_table.functions[] | [.ordinal, .name, .forwarder] | @tsv' mingw_amd64.dll
+7	answer	
+8	answer_alias	
+9	beep	KERNEL32.Beep
+10		
+$ fq '[.. | select(.key? and .type? == "text" and .value?) | {(.key): .value}] | add' mingw_amd64.exe
+{
+  "FileDescription": "fq test file",
+  "ProductVersion": "1.2"
+}
+$ fq -r '.. | .manifest? // empty | tovalue' mingw_amd64.exe
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"/>
+
+$ fq '.debug[].codeview | select(.) | {path, guid, age}' lld_amd64.exe
+{
+  "age": 1,
+  "guid": "6bd40419-8e7e-24d3-4c4c-44205044422e",
+  "path": "lld.pdb"
+}
+$ fq -d coff -r '.symbol_table[] | select(.storage_class == "external" and .section_number != "undefined") | .name | tovalue' lld_amd64.obj
+__delayLoadHelper2
+entry
+_tls_index
+_tls_used
+__security_cookie
+_load_config_used
+$ fq -d coff '.sections[] | select(.name == ".text") | .relocations[] | {virtual_address, symbol_table_index, type}' lld_amd64.obj
+{
+  "symbol_table_index": "__imp_by_name",
+  "type": "rel32",
+  "virtual_address": 11
+}
+{
+  "symbol_table_index": "__imp_by_ordinal",
+  "type": "rel32",
+  "virtual_address": 19
+}
+{
+  "symbol_table_index": "__imp_delayed",
+  "type": "rel32",
+  "virtual_address": 29
+}

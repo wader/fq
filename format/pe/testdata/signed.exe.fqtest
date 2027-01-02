@@ -1,0 +1,6 @@
+$ fq '.certificate_table | d(3)' signed.exe
+exitcode: 5
+stderr:
+error: signed.exe: cannot add: object ({"addrbase":16,"arg":[]," ...}) and number (3)
+$ fq -c '.certificate_table[0].data | tobytes | length' signed.exe
+1432

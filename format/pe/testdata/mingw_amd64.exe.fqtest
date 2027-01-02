@@ -1,0 +1,607 @@
+$ fq '.sections[-1], .symbol_table[0:8], .string_table, .resource_table | dv' mingw_amd64.exe
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.sections[9]{}: section 0x2f0-0x1a00 (5904)
+0x02f0|2f 37 30 00 00 00 00 00                        |/70.....        |  name: ".debug_line_str" ("/70") 0x2f0-0x2f8 (8)
+0x02f0|                        a6 00 00 00            |        ....    |  virtual_size: 166 0x2f8-0x2fc (4)
+0x02f0|                                    00 a0 00 00|            ....|  virtual_address: 0xa000 0x2fc-0x300 (4)
+0x0300|00 02 00 00                                    |....            |  size_of_raw_data: 512 0x300-0x304 (4)
+0x0300|            00 18 00 00                        |    ....        |  pointer_to_raw_data: 0x1800 0x304-0x308 (4)
+0x0300|                        00 00 00 00            |        ....    |  pointer_to_relocations: 0x0 0x308-0x30c (4)
+0x0300|                                    00 00 00 00|            ....|  pointer_to_line_numbers: 0x0 0x30c-0x310 (4)
+0x0310|00 00                                          |..              |  number_of_relocations: 0 0x310-0x312 (2)
+0x0310|      00 00                                    |  ..            |  number_of_line_numbers: 0 0x312-0x314 (2)
+      |                                               |                |  characteristics{}: 0x314-0x318 (4)
+0x0310|            40                                 |    @           |    cnt_uninitialized_data: false 0x314-0x314.1 (0.1)
+0x0310|            40                                 |    @           |    cnt_initialized_data: true 0x314.1-0x314.2 (0.1)
+0x0310|            40                                 |    @           |    cnt_code: false 0x314.2-0x314.3 (0.1)
+0x0310|            40                                 |    @           |    unused0: 0 0x314.3-0x314.4 (0.1)
+0x0310|            40                                 |    @           |    type_no_pad: false 0x314.4-0x314.5 (0.1)
+0x0310|            40                                 |    @           |    unused1: 0 0x314.5-0x315 (0.3)
+0x0310|               00                              |     .          |    gprel: false 0x315-0x315.1 (0.1)
+0x0310|               00                              |     .          |    no_defer_spec_exc: false 0x315.1-0x315.2 (0.1)
+0x0310|               00                              |     .          |    unused2: 0 0x315.2-0x315.3 (0.1)
+0x0310|               00                              |     .          |    lnk_comdat: false 0x315.3-0x315.4 (0.1)
+0x0310|               00                              |     .          |    lnk_remove: false 0x315.4-0x315.5 (0.1)
+0x0310|               00                              |     .          |    unused3: 0 0x315.5-0x315.6 (0.1)
+0x0310|               00                              |     .          |    lnk_info: false 0x315.6-0x315.7 (0.1)
+0x0310|               00                              |     .          |    lnk_other: false 0x315.7-0x316 (0.1)
+0x0310|                  00                           |      .         |    align: 0 0x316-0x316.4 (0.4)
+0x0310|                  00                           |      .         |    mem_preload: false 0x316.4-0x316.5 (0.1)
+0x0310|                  00                           |      .         |    mem_locked: false 0x316.5-0x316.6 (0.1)
+0x0310|                  00                           |      .         |    mem_purgeable: false 0x316.6-0x316.7 (0.1)
+0x0310|                  00                           |      .         |    unused4: 0 0x316.7-0x317 (0.1)
+0x0310|                     42                        |       B        |    mem_write: false 0x317-0x317.1 (0.1)
+0x0310|                     42                        |       B        |    mem_read: true 0x317.1-0x317.2 (0.1)
+0x0310|                     42                        |       B        |    mem_execute: false 0x317.2-0x317.3 (0.1)
+0x0310|                     42                        |       B        |    mem_shared: false 0x317.3-0x317.4 (0.1)
+0x0310|                     42                        |       B        |    mem_not_paged: false 0x317.4-0x317.5 (0.1)
+0x0310|                     42                        |       B        |    mem_not_cached: false 0x317.5-0x317.6 (0.1)
+0x0310|                     42                        |       B        |    mem_discardable: true 0x317.6-0x317.7 (0.1)
+0x0310|                     42                        |       B        |    lnk_nreloc_ovfl: false 0x317.7-0x318 (0.1)
+0x1800|68 65 6c 6c 6f 2e 63 00 2f 77 6f 72 6b 2f 72 65|hello.c./work/re|  data: raw bits 0x1800-0x1a00 (512)
+*     |until 0x19ff.7 (512)                           |                |
+[
+  {
+    "file_name": "hello.c",
+    "name": ".file",
+    "number_of_aux_symbols": 1,
+    "section_number": "debug",
+    "storage_class": "file",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 42
+  },
+  {
+    "aux_symbols": [
+      {
+        "pointer_to_line_number": 0,
+        "pointer_to_next_function": 0,
+        "tag_index": 0,
+        "total_size": 0,
+        "unused": "\u0000\u0000"
+      }
+    ],
+    "name": "entry",
+    "number_of_aux_symbols": 1,
+    "section_number": 1,
+    "storage_class": "external",
+    "type": {
+      "base_type": "null",
+      "complex_type": "function",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "name": "msg",
+    "number_of_aux_symbols": 0,
+    "section_number": 2,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "aux_symbols": [
+      {
+        "check_sum": 0,
+        "length": 84,
+        "number": 0,
+        "number_of_line_numbers": 0,
+        "number_of_relocations": 6,
+        "selection": 0,
+        "unused": "\u0000\u0000\u0000"
+      }
+    ],
+    "name": ".text",
+    "number_of_aux_symbols": 1,
+    "section_number": 1,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "aux_symbols": [
+      {
+        "check_sum": 0,
+        "length": 7,
+        "number": 0,
+        "number_of_line_numbers": 0,
+        "number_of_relocations": 0,
+        "selection": 0,
+        "unused": "\u0000\u0000\u0000"
+      }
+    ],
+    "name": ".rdata",
+    "number_of_aux_symbols": 1,
+    "section_number": 2,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "aux_symbols": [
+      {
+        "check_sum": 0,
+        "length": 64,
+        "number": 0,
+        "number_of_line_numbers": 0,
+        "number_of_relocations": 2,
+        "selection": 0,
+        "unused": "\u0000\u0000\u0000"
+      }
+    ],
+    "name": ".debug_frame",
+    "number_of_aux_symbols": 1,
+    "section_number": 9,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "aux_symbols": [
+      {
+        "check_sum": 0,
+        "length": 243,
+        "number": 0,
+        "number_of_line_numbers": 0,
+        "number_of_relocations": 6,
+        "selection": 0,
+        "unused": "\u0000\u0000\u0000"
+      }
+    ],
+    "name": ".debug_info",
+    "number_of_aux_symbols": 1,
+    "section_number": 6,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  },
+  {
+    "aux_symbols": [
+      {
+        "check_sum": 0,
+        "length": 97,
+        "number": 0,
+        "number_of_line_numbers": 0,
+        "number_of_relocations": 0,
+        "selection": 0,
+        "unused": "\u0000\u0000\u0000"
+      }
+    ],
+    "name": ".debug_abbrev",
+    "number_of_aux_symbols": 1,
+    "section_number": 7,
+    "storage_class": "static",
+    "type": {
+      "base_type": "null",
+      "complex_type": "null",
+      "unused": 0
+    },
+    "value": 0
+  }
+]
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.string_table{}: 0x2552-0x2a56 (1284)
+0x2550|      04 05 00 00                              |  ....          |  size: 1284 0x2552-0x2556 (4)
+      |                                               |                |  strings[0:70]: 0x2556-0x2a56 (1280)
+0x2550|                  2e 64 65 62 75 67 5f 61 72 61|      .debug_ara|    [0]: ".debug_aranges" string 0x2556-0x2565 (15)
+0x2560|6e 67 65 73 00                                 |nges.           |
+0x2560|               2e 64 65 62 75 67 5f 69 6e 66 6f|     .debug_info|    [1]: ".debug_info" string 0x2565-0x2571 (12)
+0x2570|00                                             |.               |
+0x2570|   2e 64 65 62 75 67 5f 61 62 62 72 65 76 00   | .debug_abbrev. |    [2]: ".debug_abbrev" string 0x2571-0x257f (14)
+0x2570|                                             2e|               .|    [3]: ".debug_line" string 0x257f-0x258b (12)
+0x2580|64 65 62 75 67 5f 6c 69 6e 65 00               |debug_line.     |
+0x2580|                                 2e 64 65 62 75|           .debu|    [4]: ".debug_frame" string 0x258b-0x2598 (13)
+0x2590|67 5f 66 72 61 6d 65 00                        |g_frame.        |
+0x2590|                        2e 64 65 62 75 67 5f 6c|        .debug_l|    [5]: ".debug_line_str" string 0x2598-0x25a8 (16)
+0x25a0|69 6e 65 5f 73 74 72 00                        |ine_str.        |
+0x25a0|                        2e 64 65 62 75 67 5f 66|        .debug_f|    [6]: ".debug_frame" string 0x25a8-0x25b5 (13)
+0x25b0|72 61 6d 65 00                                 |rame.           |
+0x25b0|               2e 64 65 62 75 67 5f 69 6e 66 6f|     .debug_info|    [7]: ".debug_info" string 0x25b5-0x25c1 (12)
+0x25c0|00                                             |.               |
+0x25c0|   2e 64 65 62 75 67 5f 61 62 62 72 65 76 00   | .debug_abbrev. |    [8]: ".debug_abbrev" string 0x25c1-0x25cf (14)
+0x25c0|                                             2e|               .|    [9]: ".debug_aranges" string 0x25cf-0x25de (15)
+0x25d0|64 65 62 75 67 5f 61 72 61 6e 67 65 73 00      |debug_aranges.  |
+0x25d0|                                          2e 64|              .d|    [10]: ".debug_line" string 0x25de-0x25ea (12)
+0x25e0|65 62 75 67 5f 6c 69 6e 65 00                  |ebug_line.      |
+0x25e0|                              2e 64 65 62 75 67|          .debug|    [11]: ".debug_line_str" string 0x25ea-0x25fa (16)
+0x25f0|5f 6c 69 6e 65 5f 73 74 72 00                  |_line_str.      |
+0x25f0|                              5f 5f 5f 52 55 4e|          ___RUN|    [12]: "___RUNTIME_PSEUDO_RELOC_LIST__" string 0x25fa-0x2619 (31)
+0x2600|54 49 4d 45 5f 50 53 45 55 44 4f 5f 52 45 4c 4f|TIME_PSEUDO_RELO|
+0x2610|43 5f 4c 49 53 54 5f 5f 00                     |C_LIST__.       |
+0x2610|                           5f 5f 69 6d 70 5f 47|         __imp_G|    [13]: "__imp_GetStdHandle" string 0x2619-0x262c (19)
+0x2620|65 74 53 74 64 48 61 6e 64 6c 65 00            |etStdHandle.    |
+0x2620|                                    5f 5f 6c 69|            __li|    [14]: "__lib64_libkernel32_a_iname" string 0x262c-0x2648 (28)
+0x2630|62 36 34 5f 6c 69 62 6b 65 72 6e 65 6c 33 32 5f|b64_libkernel32_|
+0x2640|61 5f 69 6e 61 6d 65 00                        |a_iname.        |
+0x2640|                        5f 5f 64 61 74 61 5f 73|        __data_s|    [15]: "__data_start__" string 0x2648-0x2657 (15)
+0x2650|74 61 72 74 5f 5f 00                           |tart__.         |
+0x2650|                     5f 5f 5f 44 54 4f 52 5f 4c|       ___DTOR_L|    [16]: "___DTOR_LIST__" string 0x2657-0x2666 (15)
+0x2660|49 53 54 5f 5f 00                              |IST__.          |
+0x2660|                  5f 5f 5f 74 6c 73 5f 73 74 61|      ___tls_sta|    [17]: "___tls_start__" string 0x2666-0x2675 (15)
+0x2670|72 74 5f 5f 00                                 |rt__.           |
+0x2670|               4d 65 73 73 61 67 65 42 6f 78 41|     MessageBoxA|    [18]: "MessageBoxA" string 0x2675-0x2681 (12)
+0x2680|00                                             |.               |
+0x2680|   5f 5f 69 6d 70 5f 4d 65 73 73 61 67 65 42 6f| __imp_MessageBo|    [19]: "__imp_MessageBoxA" string 0x2681-0x2693 (18)
+0x2690|78 41 00                                       |xA.             |
+0x2690|         5f 5f 72 74 5f 70 73 72 65 6c 6f 63 73|   __rt_psrelocs|    [20]: "__rt_psrelocs_start" string 0x2693-0x26a7 (20)
+0x26a0|5f 73 74 61 72 74 00                           |_start.         |
+0x26a0|                     5f 5f 64 6c 6c 5f 63 68 61|       __dll_cha|    [21]: "__dll_characteristics__" string 0x26a7-0x26bf (24)
+0x26b0|72 61 63 74 65 72 69 73 74 69 63 73 5f 5f 00   |racteristics__. |
+0x26b0|                                             5f|               _|    [22]: "__size_of_stack_commit__" string 0x26bf-0x26d8 (25)
+0x26c0|5f 73 69 7a 65 5f 6f 66 5f 73 74 61 63 6b 5f 63|_size_of_stack_c|
+0x26d0|6f 6d 6d 69 74 5f 5f 00                        |ommit__.        |
+0x26d0|                        5f 5f 73 69 7a 65 5f 6f|        __size_o|    [23]: "__size_of_stack_reserve__" string 0x26d8-0x26f2 (26)
+0x26e0|66 5f 73 74 61 63 6b 5f 72 65 73 65 72 76 65 5f|f_stack_reserve_|
+0x26f0|5f 00                                          |_.              |
+0x26f0|      5f 5f 6d 61 6a 6f 72 5f 73 75 62 73 79 73|  __major_subsys|    [24]: "__major_subsystem_version__" string 0x26f2-0x270e (28)
+0x2700|74 65 6d 5f 76 65 72 73 69 6f 6e 5f 5f 00      |tem_version__.  |
+0x2700|                                          5f 5f|              __|    [25]: "___crt_xl_start__" string 0x270e-0x2720 (18)
+0x2710|5f 63 72 74 5f 78 6c 5f 73 74 61 72 74 5f 5f 00|_crt_xl_start__.|
+0x2720|45 78 69 74 50 72 6f 63 65 73 73 00            |ExitProcess.    |    [26]: "ExitProcess" string 0x2720-0x272c (12)
+0x2720|                                    5f 5f 5f 63|            ___c|    [27]: "___crt_xi_start__" string 0x272c-0x273e (18)
+0x2730|72 74 5f 78 69 5f 73 74 61 72 74 5f 5f 00      |rt_xi_start__.  |
+0x2730|                                          5f 5f|              __|    [28]: "___crt_xi_end__" string 0x273e-0x274e (16)
+0x2740|5f 63 72 74 5f 78 69 5f 65 6e 64 5f 5f 00      |_crt_xi_end__.  |
+0x2740|                                          5f 5f|              __|    [29]: "__imp_ExitProcess" string 0x274e-0x2760 (18)
+0x2750|69 6d 70 5f 45 78 69 74 50 72 6f 63 65 73 73 00|imp_ExitProcess.|
+0x2760|5f 5f 62 73 73 5f 73 74 61 72 74 5f 5f 00      |__bss_start__.  |    [30]: "__bss_start__" string 0x2760-0x276e (14)
+0x2760|                                          5f 5f|              __|    [31]: "___RUNTIME_PSEUDO_RELOC_LIST_END__" string 0x276e-0x2791 (35)
+0x2770|5f 52 55 4e 54 49 4d 45 5f 50 53 45 55 44 4f 5f|_RUNTIME_PSEUDO_|
+*     |until 0x2790.7 (35)                            |                |
+0x2790|   5f 5f 73 69 7a 65 5f 6f 66 5f 68 65 61 70 5f| __size_of_heap_|    [32]: "__size_of_heap_commit__" string 0x2791-0x27a9 (24)
+0x27a0|63 6f 6d 6d 69 74 5f 5f 00                     |commit__.       |
+0x27a0|                           5f 5f 5f 63 72 74 5f|         ___crt_|    [33]: "___crt_xp_start__" string 0x27a9-0x27bb (18)
+0x27b0|78 70 5f 73 74 61 72 74 5f 5f 00               |xp_start__.     |
+0x27b0|                                 5f 5f 5f 63 72|           ___cr|    [34]: "___crt_xp_end__" string 0x27bb-0x27cb (16)
+0x27c0|74 5f 78 70 5f 65 6e 64 5f 5f 00               |t_xp_end__.     |
+0x27c0|                                 5f 5f 6d 69 6e|           __min|    [35]: "__minor_os_version__" string 0x27cb-0x27e0 (21)
+0x27d0|6f 72 5f 6f 73 5f 76 65 72 73 69 6f 6e 5f 5f 00|or_os_version__.|
+0x27e0|5f 5f 73 65 63 74 69 6f 6e 5f 61 6c 69 67 6e 6d|__section_alignm|    [36]: "__section_alignment__" string 0x27e0-0x27f6 (22)
+0x27f0|65 6e 74 5f 5f 00                              |ent__.          |
+0x27f0|                  5f 5f 6c 69 62 36 34 5f 6c 69|      __lib64_li|    [37]: "__lib64_libuser32_a_iname" string 0x27f6-0x2810 (26)
+0x2800|62 75 73 65 72 33 32 5f 61 5f 69 6e 61 6d 65 00|buser32_a_iname.|
+0x2810|68 65 6c 6c 6f 5f 64 6c 6c 5f 69 6e 61 6d 65 00|hello_dll_iname.|    [38]: "hello_dll_iname" string 0x2810-0x2820 (16)
+0x2820|5f 5f 49 41 54 5f 65 6e 64 5f 5f 00            |__IAT_end__.    |    [39]: "__IAT_end__" string 0x2820-0x282c (12)
+0x2820|                                    5f 5f 52 55|            __RU|    [40]: "__RUNTIME_PSEUDO_RELOC_LIST__" string 0x282c-0x284a (30)
+0x2830|4e 54 49 4d 45 5f 50 53 45 55 44 4f 5f 52 45 4c|NTIME_PSEUDO_REL|
+0x2840|4f 43 5f 4c 49 53 54 5f 5f 00                  |OC_LIST__.      |
+0x2840|                              5f 5f 64 61 74 61|          __data|    [41]: "__data_end__" string 0x284a-0x2857 (13)
+0x2850|5f 65 6e 64 5f 5f 00                           |_end__.         |
+0x2850|                     5f 5f 43 54 4f 52 5f 4c 49|       __CTOR_LI|    [42]: "__CTOR_LIST__" string 0x2857-0x2865 (14)
+0x2860|53 54 5f 5f 00                                 |ST__.           |
+0x2860|               5f 68 65 61 64 5f 6c 69 62 36 34|     _head_lib64|    [43]: "_head_lib64_libkernel32_a" string 0x2865-0x287f (26)
+0x2870|5f 6c 69 62 6b 65 72 6e 65 6c 33 32 5f 61 00   |_libkernel32_a. |
+0x2870|                                             5f|               _|    [44]: "__bss_end__" string 0x287f-0x288b (12)
+0x2880|5f 62 73 73 5f 65 6e 64 5f 5f 00               |_bss_end__.     |
+0x2880|                                 5f 5f 5f 63 72|           ___cr|    [45]: "___crt_xc_end__" string 0x288b-0x289b (16)
+0x2890|74 5f 78 63 5f 65 6e 64 5f 5f 00               |t_xc_end__.     |
+0x2890|                                 5f 5f 5f 63 72|           ___cr|    [46]: "___crt_xc_start__" string 0x289b-0x28ad (18)
+0x28a0|74 5f 78 63 5f 73 74 61 72 74 5f 5f 00         |t_xc_start__.   |
+0x28a0|                                       5f 5f 5f|             ___|    [47]: "___CTOR_LIST__" string 0x28ad-0x28bc (15)
+0x28b0|43 54 4f 52 5f 4c 49 53 54 5f 5f 00            |CTOR_LIST__.    |
+0x28b0|                                    5f 5f 72 74|            __rt|    [48]: "__rt_psrelocs_size" string 0x28bc-0x28cf (19)
+0x28c0|5f 70 73 72 65 6c 6f 63 73 5f 73 69 7a 65 00   |_psrelocs_size. |
+0x28c0|                                             5f|               _|    [49]: "__file_alignment__" string 0x28cf-0x28e2 (19)
+0x28d0|5f 66 69 6c 65 5f 61 6c 69 67 6e 6d 65 6e 74 5f|_file_alignment_|
+0x28e0|5f 00                                          |_.              |
+0x28e0|      57 72 69 74 65 46 69 6c 65 00            |  WriteFile.    |    [50]: "WriteFile" string 0x28e2-0x28ec (10)
+0x28e0|                                    5f 5f 6d 61|            __ma|    [51]: "__major_os_version__" string 0x28ec-0x2901 (21)
+0x28f0|6a 6f 72 5f 6f 73 5f 76 65 72 73 69 6f 6e 5f 5f|jor_os_version__|
+0x2900|00                                             |.               |
+0x2900|   5f 5f 49 41 54 5f 73 74 61 72 74 5f 5f 00   | __IAT_start__. |    [52]: "__IAT_start__" string 0x2901-0x290f (14)
+0x2900|                                             5f|               _|    [53]: "__DTOR_LIST__" string 0x290f-0x291d (14)
+0x2910|5f 44 54 4f 52 5f 4c 49 53 54 5f 5f 00         |_DTOR_LIST__.   |
+0x2910|                                       5f 5f 69|             __i|    [54]: "__imp_answer" string 0x291d-0x292a (13)
+0x2920|6d 70 5f 61 6e 73 77 65 72 00                  |mp_answer.      |
+0x2920|                              5f 5f 73 69 7a 65|          __size|    [55]: "__size_of_heap_reserve__" string 0x292a-0x2943 (25)
+0x2930|5f 6f 66 5f 68 65 61 70 5f 72 65 73 65 72 76 65|_of_heap_reserve|
+0x2940|5f 5f 00                                       |__.             |
+0x2940|         5f 5f 5f 63 72 74 5f 78 74 5f 73 74 61|   ___crt_xt_sta|    [56]: "___crt_xt_start__" string 0x2943-0x2955 (18)
+0x2950|72 74 5f 5f 00                                 |rt__.           |
+0x2950|               5f 5f 73 75 62 73 79 73 74 65 6d|     __subsystem|    [57]: "__subsystem__" string 0x2955-0x2963 (14)
+0x2960|5f 5f 00                                       |__.             |
+0x2960|         5f 5f 69 6d 70 5f 57 72 69 74 65 46 69|   __imp_WriteFi|    [58]: "__imp_WriteFile" string 0x2963-0x2973 (16)
+0x2970|6c 65 00                                       |le.             |
+0x2970|         5f 5f 5f 74 6c 73 5f 65 6e 64 5f 5f 00|   ___tls_end__.|    [59]: "___tls_end__" string 0x2973-0x2980 (13)
+0x2980|5f 68 65 61 64 5f 6c 69 62 36 34 5f 6c 69 62 75|_head_lib64_libu|    [60]: "_head_lib64_libuser32_a" string 0x2980-0x2998 (24)
+0x2990|73 65 72 33 32 5f 61 00                        |ser32_a.        |
+0x2990|                        5f 5f 6d 61 6a 6f 72 5f|        __major_|    [61]: "__major_image_version__" string 0x2998-0x29b0 (24)
+0x29a0|69 6d 61 67 65 5f 76 65 72 73 69 6f 6e 5f 5f 00|image_version__.|
+0x29b0|5f 5f 6c 6f 61 64 65 72 5f 66 6c 61 67 73 5f 5f|__loader_flags__|    [62]: "__loader_flags__" string 0x29b0-0x29c1 (17)
+0x29c0|00                                             |.               |
+0x29c0|   5f 5f 72 74 5f 70 73 72 65 6c 6f 63 73 5f 65| __rt_psrelocs_e|    [63]: "__rt_psrelocs_end" string 0x29c1-0x29d3 (18)
+0x29d0|6e 64 00                                       |nd.             |
+0x29d0|         5f 5f 6d 69 6e 6f 72 5f 73 75 62 73 79|   __minor_subsy|    [64]: "__minor_subsystem_version__" string 0x29d3-0x29ef (28)
+0x29e0|73 74 65 6d 5f 76 65 72 73 69 6f 6e 5f 5f 00   |stem_version__. |
+0x29e0|                                             5f|               _|    [65]: "__minor_image_version__" string 0x29ef-0x2a07 (24)
+0x29f0|5f 6d 69 6e 6f 72 5f 69 6d 61 67 65 5f 76 65 72|_minor_image_ver|
+0x2a00|73 69 6f 6e 5f 5f 00                           |sion__.         |
+0x2a00|                     47 65 74 53 74 64 48 61 6e|       GetStdHan|    [66]: "GetStdHandle" string 0x2a07-0x2a14 (13)
+0x2a10|64 6c 65 00                                    |dle.            |
+0x2a10|            5f 5f 52 55 4e 54 49 4d 45 5f 50 53|    __RUNTIME_PS|    [67]: "__RUNTIME_PSEUDO_RELOC_LIST_END__" string 0x2a14-0x2a36 (34)
+0x2a20|45 55 44 4f 5f 52 45 4c 4f 43 5f 4c 49 53 54 5f|EUDO_RELOC_LIST_|
+0x2a30|45 4e 44 5f 5f 00                              |END__.          |
+0x2a30|                  5f 5f 5f 63 72 74 5f 78 74 5f|      ___crt_xt_|    [68]: "___crt_xt_end__" string 0x2a36-0x2a46 (16)
+0x2a40|65 6e 64 5f 5f 00                              |end__.          |
+0x2a40|                  5f 68 65 61 64 5f 68 65 6c 6c|      _head_hell|    [69]: "_head_hello_dll" string 0x2a46-0x2a56 (16)
+0x2a50|6f 5f 64 6c 6c 00|                             |o_dll.|         |
+     |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.resource_table{}: 0xa00-0xd1b (795)
+0xa00|00 00 00 00                                    |....            |  characteristics: 0 0xa00-0xa04 (4)
+0xa00|            00 00 00 00                        |    ....        |  time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa04-0xa08 (4)
+0xa00|                        00 00                  |        ..      |  major_version: 0 0xa08-0xa0a (2)
+0xa00|                              00 00            |          ..    |  minor_version: 0 0xa0a-0xa0c (2)
+0xa00|                                    00 00      |            ..  |  number_of_name_entries: 0 0xa0c-0xa0e (2)
+0xa00|                                          04 00|              ..|  number_of_id_entries: 4 0xa0e-0xa10 (2)
+     |                                               |                |  entries[0:4]: 0xa10-0xd1b (779)
+     |                                               |                |    [0]{}: entry 0xa10-0xb76 (358)
+0xa10|06 00 00 00                                    |....            |      id: "string" (6) 0xa10-0xa14 (4)
+0xa10|            30 00 00 80                        |    0...        |      offset: 0x80000030 0xa14-0xa18 (4)
+     |                                               |                |      directory{}: 0xa30-0xb76 (326)
+0xa30|00 00 00 00                                    |....            |        characteristics: 0 0xa30-0xa34 (4)
+0xa30|            00 00 00 00                        |    ....        |        time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa34-0xa38 (4)
+0xa30|                        00 00                  |        ..      |        major_version: 0 0xa38-0xa3a (2)
+0xa30|                              00 00            |          ..    |        minor_version: 0 0xa3a-0xa3c (2)
+0xa30|                                    00 00      |            ..  |        number_of_name_entries: 0 0xa3c-0xa3e (2)
+0xa30|                                          01 00|              ..|        number_of_id_entries: 1 0xa3e-0xa40 (2)
+     |                                               |                |        entries[0:1]: 0xa40-0xb76 (310)
+     |                                               |                |          [0]{}: entry 0xa40-0xb76 (310)
+0xa40|01 00 00 00                                    |....            |            id: 1 0xa40-0xa44 (4)
+0xa40|            48 00 00 80                        |    H...        |            offset: 0x80000048 0xa44-0xa48 (4)
+     |                                               |                |            directory{}: 0xa48-0xb76 (302)
+0xa40|                        00 00 00 00            |        ....    |              characteristics: 0 0xa48-0xa4c (4)
+0xa40|                                    00 00 00 00|            ....|              time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa4c-0xa50 (4)
+0xa50|00 00                                          |..              |              major_version: 0 0xa50-0xa52 (2)
+0xa50|      00 00                                    |  ..            |              minor_version: 0 0xa52-0xa54 (2)
+0xa50|            00 00                              |    ..          |              number_of_name_entries: 0 0xa54-0xa56 (2)
+0xa50|                  01 00                        |      ..        |              number_of_id_entries: 1 0xa56-0xa58 (2)
+     |                                               |                |              entries[0:1]: 0xa58-0xb76 (286)
+     |                                               |                |                [0]{}: entry 0xa58-0xb76 (286)
+0xa50|                        09 04 00 00            |        ....    |                  id: 1033 0xa58-0xa5c (4)
+0xa50|                                    00 01 00 00|            ....|                  offset: 0x100 0xa5c-0xa60 (4)
+     |                                               |                |                  data_entry{}: 0xb00-0xb76 (118)
+0xb00|40 41 00 00                                    |@A..            |                    data_rva: 0x4140 0xb00-0xb04 (4)
+0xb00|            36 00 00 00                        |    6...        |                    size: 54 0xb04-0xb08 (4)
+0xb00|                        00 00 00 00            |        ....    |                    code_page: 0 0xb08-0xb0c (4)
+0xb00|                                    00 00 00 00|            ....|                    reserved: 0 0xb0c-0xb10 (4)
+     |                                               |                |                    strings[0:16]: 0xb40-0xb76 (54)
+0xb40|00 00                                          |..              |                      [0]: "" string 0xb40-0xb42 (2)
+0xb40|      05 00 66 00 69 00 72 00 73 00 74 00      |  ..f.i.r.s.t.  |                      [1]: "first" string 0xb42-0xb4e (12)
+0xb40|                                          06 00|              ..|                      [2]: "second" string 0xb4e-0xb5c (14)
+0xb50|73 00 65 00 63 00 6f 00 6e 00 64 00            |s.e.c.o.n.d.    |
+0xb50|                                    00 00      |            ..  |                      [3]: "" string 0xb5c-0xb5e (2)
+0xb50|                                          00 00|              ..|                      [4]: "" string 0xb5e-0xb60 (2)
+0xb60|00 00                                          |..              |                      [5]: "" string 0xb60-0xb62 (2)
+0xb60|      00 00                                    |  ..            |                      [6]: "" string 0xb62-0xb64 (2)
+0xb60|            00 00                              |    ..          |                      [7]: "" string 0xb64-0xb66 (2)
+0xb60|                  00 00                        |      ..        |                      [8]: "" string 0xb66-0xb68 (2)
+0xb60|                        00 00                  |        ..      |                      [9]: "" string 0xb68-0xb6a (2)
+0xb60|                              00 00            |          ..    |                      [10]: "" string 0xb6a-0xb6c (2)
+0xb60|                                    00 00      |            ..  |                      [11]: "" string 0xb6c-0xb6e (2)
+0xb60|                                          00 00|              ..|                      [12]: "" string 0xb6e-0xb70 (2)
+0xb70|00 00                                          |..              |                      [13]: "" string 0xb70-0xb72 (2)
+0xb70|      00 00                                    |  ..            |                      [14]: "" string 0xb72-0xb74 (2)
+0xb70|            00 00                              |    ..          |                      [15]: "" string 0xb74-0xb76 (2)
+     |                                               |                |    [1]{}: entry 0xa18-0xb7c (356)
+0xa10|                        0a 00 00 00            |        ....    |      id: "rcdata" (10) 0xa18-0xa1c (4)
+0xa10|                                    60 00 00 80|            `...|      offset: 0x80000060 0xa1c-0xa20 (4)
+     |                                               |                |      directory{}: 0xa60-0xb7c (284)
+0xa60|00 00 00 00                                    |....            |        characteristics: 0 0xa60-0xa64 (4)
+0xa60|            00 00 00 00                        |    ....        |        time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa64-0xa68 (4)
+0xa60|                        00 00                  |        ..      |        major_version: 0 0xa68-0xa6a (2)
+0xa60|                              00 00            |          ..    |        minor_version: 0 0xa6a-0xa6c (2)
+0xa60|                                    01 00      |            ..  |        number_of_name_entries: 1 0xa6c-0xa6e (2)
+0xa60|                                          00 00|              ..|        number_of_id_entries: 0 0xa6e-0xa70 (2)
+     |                                               |                |        entries[0:1]: 0xa70-0xb7c (268)
+     |                                               |                |          [0]{}: entry 0xa70-0xb7c (268)
+0xa70|f0 00 00 80                                    |....            |            name_offset: 0x800000f0 0xa70-0xa74 (4)
+0xa70|            78 00 00 80                        |    x...        |            offset: 0x80000078 0xa74-0xa78 (4)
+     |                                               |                |            directory{}: 0xa78-0xb7c (260)
+0xa70|                        00 00 00 00            |        ....    |              characteristics: 0 0xa78-0xa7c (4)
+0xa70|                                    00 00 00 00|            ....|              time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa7c-0xa80 (4)
+0xa80|00 00                                          |..              |              major_version: 0 0xa80-0xa82 (2)
+0xa80|      00 00                                    |  ..            |              minor_version: 0 0xa82-0xa84 (2)
+0xa80|            00 00                              |    ..          |              number_of_name_entries: 0 0xa84-0xa86 (2)
+0xa80|                  01 00                        |      ..        |              number_of_id_entries: 1 0xa86-0xa88 (2)
+     |                                               |                |              entries[0:1]: 0xa88-0xb7c (244)
+     |                                               |                |                [0]{}: entry 0xa88-0xb7c (244)
+0xa80|                        09 04 00 00            |        ....    |                  id: 1033 0xa88-0xa8c (4)
+0xa80|                                    10 01 00 00|            ....|                  offset: 0x110 0xa8c-0xa90 (4)
+     |                                               |                |                  data_entry{}: 0xb10-0xb7c (108)
+0xb10|78 41 00 00                                    |xA..            |                    data_rva: 0x4178 0xb10-0xb14 (4)
+0xb10|            04 00 00 00                        |    ....        |                    size: 4 0xb14-0xb18 (4)
+0xb10|                        00 00 00 00            |        ....    |                    code_page: 0 0xb18-0xb1c (4)
+0xb10|                                    00 00 00 00|            ....|                    reserved: 0 0xb1c-0xb20 (4)
+0xb70|                        64 61 74 61            |        data    |                    data: raw bits 0xb78-0xb7c (4)
+0xaf0|05 00 4e 00 41 00 4d 00 45 00 44 00            |..N.A.M.E.D.    |            name: "NAMED" 0xaf0-0xafc (12)
+     |                                               |                |    [2]{}: entry 0xa20-0xccc (684)
+0xa20|10 00 00 00                                    |....            |      id: "version" (16) 0xa20-0xa24 (4)
+0xa20|            90 00 00 80                        |    ....        |      offset: 0x80000090 0xa24-0xa28 (4)
+     |                                               |                |      directory{}: 0xa90-0xccc (572)
+0xa90|00 00 00 00                                    |....            |        characteristics: 0 0xa90-0xa94 (4)
+0xa90|            00 00 00 00                        |    ....        |        time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xa94-0xa98 (4)
+0xa90|                        00 00                  |        ..      |        major_version: 0 0xa98-0xa9a (2)
+0xa90|                              00 00            |          ..    |        minor_version: 0 0xa9a-0xa9c (2)
+0xa90|                                    00 00      |            ..  |        number_of_name_entries: 0 0xa9c-0xa9e (2)
+0xa90|                                          01 00|              ..|        number_of_id_entries: 1 0xa9e-0xaa0 (2)
+     |                                               |                |        entries[0:1]: 0xaa0-0xccc (556)
+     |                                               |                |          [0]{}: entry 0xaa0-0xccc (556)
+0xaa0|01 00 00 00                                    |....            |            id: 1 0xaa0-0xaa4 (4)
+0xaa0|            a8 00 00 80                        |    ....        |            offset: 0x800000a8 0xaa4-0xaa8 (4)
+     |                                               |                |            directory{}: 0xaa8-0xccc (548)
+0xaa0|                        00 00 00 00            |        ....    |              characteristics: 0 0xaa8-0xaac (4)
+0xaa0|                                    00 00 00 00|            ....|              time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xaac-0xab0 (4)
+0xab0|00 00                                          |..              |              major_version: 0 0xab0-0xab2 (2)
+0xab0|      00 00                                    |  ..            |              minor_version: 0 0xab2-0xab4 (2)
+0xab0|            00 00                              |    ..          |              number_of_name_entries: 0 0xab4-0xab6 (2)
+0xab0|                  01 00                        |      ..        |              number_of_id_entries: 1 0xab6-0xab8 (2)
+     |                                               |                |              entries[0:1]: 0xab8-0xccc (532)
+     |                                               |                |                [0]{}: entry 0xab8-0xccc (532)
+0xab0|                        09 04 00 00            |        ....    |                  id: 1033 0xab8-0xabc (4)
+0xab0|                                    20 01 00 00|             ...|                  offset: 0x120 0xabc-0xac0 (4)
+     |                                               |                |                  data_entry{}: 0xb20-0xccc (428)
+0xb20|80 41 00 00                                    |.A..            |                    data_rva: 0x4180 0xb20-0xb24 (4)
+0xb20|            4c 01 00 00                        |    L...        |                    size: 332 0xb24-0xb28 (4)
+0xb20|                        00 00 00 00            |        ....    |                    code_page: 0 0xb28-0xb2c (4)
+0xb20|                                    00 00 00 00|            ....|                    reserved: 0 0xb2c-0xb30 (4)
+     |                                               |                |                    version_info{}: 0xb80-0xccc (332)
+0xb80|4c 01                                          |L.              |                      length: 332 0xb80-0xb82 (2)
+0xb80|      34 00                                    |  4.            |                      value_length: 52 0xb82-0xb84 (2)
+0xb80|            00 00                              |    ..          |                      type: "binary" (0) 0xb84-0xb86 (2)
+0xb80|                  56 00 53 00 5f 00 56 00 45 00|      V.S._.V.E.|                      key: "VS_VERSION_INFO" 0xb86-0xba6 (32)
+0xb90|52 00 53 00 49 00 4f 00 4e 00 5f 00 49 00 4e 00|R.S.I.O.N._.I.N.|
+0xba0|46 00 4f 00 00 00                              |F.O...          |
+0xba0|                  00 00                        |      ..        |                      key_padding: raw bits 0xba6-0xba8 (2)
+     |                                               |                |                      value{}: 0xba8-0xbdc (52)
+0xba0|                        bd 04 ef fe            |        ....    |                        signature: 0xfeef04bd 0xba8-0xbac (4)
+0xba0|                                    00 00      |            ..  |                        struct_minor_version: 0 0xbac-0xbae (2)
+0xba0|                                          01 00|              ..|                        struct_major_version: 1 0xbae-0xbb0 (2)
+0xbb0|02 00 01 00 04 00 03 00                        |........        |                        file_version: "1.2.3.4" 0xbb0-0xbb8 (8)
+0xbb0|                        02 00 01 00 00 00 00 00|        ........|                        product_version: "1.2.0.0" 0xbb8-0xbc0 (8)
+0xbc0|00 00 00 00                                    |....            |                        file_flags_mask: 0x0 0xbc0-0xbc4 (4)
+     |                                               |                |                        file_flags{}: 0xbc4-0xbc8 (4)
+0xbc0|            00                                 |    .           |                          unused0: 0 0xbc4-0xbc4.1 (0.1)
+0xbc0|            00                                 |    .           |                          unused1: 0 0xbc4.1-0xbc4.2 (0.1)
+0xbc0|            00                                 |    .           |                          special_build: false 0xbc4.2-0xbc4.3 (0.1)
+0xbc0|            00                                 |    .           |                          info_inferred: false 0xbc4.3-0xbc4.4 (0.1)
+0xbc0|            00                                 |    .           |                          private_build: false 0xbc4.4-0xbc4.5 (0.1)
+0xbc0|            00                                 |    .           |                          patched: false 0xbc4.5-0xbc4.6 (0.1)
+0xbc0|            00                                 |    .           |                          prerelease: false 0xbc4.6-0xbc4.7 (0.1)
+0xbc0|            00                                 |    .           |                          debug: false 0xbc4.7-0xbc5 (0.1)
+0xbc0|               00                              |     .          |                          unused2: 0 0xbc5-0xbc5.1 (0.1)
+0xbc0|               00                              |     .          |                          unused3: 0 0xbc5.1-0xbc5.2 (0.1)
+0xbc0|               00                              |     .          |                          unused4: 0 0xbc5.2-0xbc5.3 (0.1)
+0xbc0|               00                              |     .          |                          unused5: 0 0xbc5.3-0xbc5.4 (0.1)
+0xbc0|               00                              |     .          |                          unused6: 0 0xbc5.4-0xbc5.5 (0.1)
+0xbc0|               00                              |     .          |                          unused7: 0 0xbc5.5-0xbc5.6 (0.1)
+0xbc0|               00                              |     .          |                          unused8: 0 0xbc5.6-0xbc5.7 (0.1)
+0xbc0|               00                              |     .          |                          unused9: 0 0xbc5.7-0xbc6 (0.1)
+0xbc0|                  00                           |      .         |                          unused10: 0 0xbc6-0xbc6.1 (0.1)
+0xbc0|                  00                           |      .         |                          unused11: 0 0xbc6.1-0xbc6.2 (0.1)
+0xbc0|                  00                           |      .         |                          unused12: 0 0xbc6.2-0xbc6.3 (0.1)
+0xbc0|                  00                           |      .         |                          unused13: 0 0xbc6.3-0xbc6.4 (0.1)
+0xbc0|                  00                           |      .         |                          unused14: 0 0xbc6.4-0xbc6.5 (0.1)
+0xbc0|                  00                           |      .         |                          unused15: 0 0xbc6.5-0xbc6.6 (0.1)
+0xbc0|                  00                           |      .         |                          unused16: 0 0xbc6.6-0xbc6.7 (0.1)
+0xbc0|                  00                           |      .         |                          unused17: 0 0xbc6.7-0xbc7 (0.1)
+0xbc0|                     00                        |       .        |                          unused18: 0 0xbc7-0xbc7.1 (0.1)
+0xbc0|                     00                        |       .        |                          unused19: 0 0xbc7.1-0xbc7.2 (0.1)
+0xbc0|                     00                        |       .        |                          unused20: 0 0xbc7.2-0xbc7.3 (0.1)
+0xbc0|                     00                        |       .        |                          unused21: 0 0xbc7.3-0xbc7.4 (0.1)
+0xbc0|                     00                        |       .        |                          unused22: 0 0xbc7.4-0xbc7.5 (0.1)
+0xbc0|                     00                        |       .        |                          unused23: 0 0xbc7.5-0xbc7.6 (0.1)
+0xbc0|                     00                        |       .        |                          unused24: 0 0xbc7.6-0xbc7.7 (0.1)
+0xbc0|                     00                        |       .        |                          unused25: 0 0xbc7.7-0xbc8 (0.1)
+0xbc0|                        04 00 04 00            |        ....    |                        file_os: "nt_windows32" (0x40004) 0xbc8-0xbcc (4)
+0xbc0|                                    01 00 00 00|            ....|                        file_type: "app" (1) 0xbcc-0xbd0 (4)
+0xbd0|00 00 00 00                                    |....            |                        file_subtype: 0 0xbd0-0xbd4 (4)
+0xbd0|            00 00 00 00                        |    ....        |                        file_date_high: 0 0xbd4-0xbd8 (4)
+0xbd0|                        00 00 00 00            |        ....    |                        file_date_low: 0 0xbd8-0xbdc (4)
+     |                                               |                |                      children[0:2]: 0xbdc-0xccc (240)
+     |                                               |                |                        [0]{}: block 0xbdc-0xc88 (172)
+0xbd0|                                    ac 00      |            ..  |                          length: 172 0xbdc-0xbde (2)
+0xbd0|                                          00 00|              ..|                          value_length: 0 0xbde-0xbe0 (2)
+0xbe0|01 00                                          |..              |                          type: "text" (1) 0xbe0-0xbe2 (2)
+0xbe0|      53 00 74 00 72 00 69 00 6e 00 67 00 46 00|  S.t.r.i.n.g.F.|                          key: "StringFileInfo" 0xbe2-0xc00 (30)
+0xbf0|69 00 6c 00 65 00 49 00 6e 00 66 00 6f 00 00 00|i.l.e.I.n.f.o...|
+     |                                               |                |                          children[0:1]: 0xc00-0xc88 (136)
+     |                                               |                |                            [0]{}: block 0xc00-0xc88 (136)
+0xc00|88 00                                          |..              |                              length: 136 0xc00-0xc02 (2)
+0xc00|      00 00                                    |  ..            |                              value_length: 0 0xc02-0xc04 (2)
+0xc00|            01 00                              |    ..          |                              type: "text" (1) 0xc04-0xc06 (2)
+0xc00|                  30 00 34 00 30 00 39 00 30 00|      0.4.0.9.0.|                              key: "040904B0" 0xc06-0xc18 (18)
+0xc10|34 00 42 00 30 00 00 00                        |4.B.0...        |
+     |                                               |                |                              children[0:2]: 0xc18-0xc88 (112)
+     |                                               |                |                                [0]{}: block 0xc18-0xc5a (66)
+0xc10|                        42 00                  |        B.      |                                  length: 66 0xc18-0xc1a (2)
+0xc10|                              0d 00            |          ..    |                                  value_length: 13 0xc1a-0xc1c (2)
+0xc10|                                    01 00      |            ..  |                                  type: "text" (1) 0xc1c-0xc1e (2)
+0xc10|                                          46 00|              F.|                                  key: "FileDescription" 0xc1e-0xc3e (32)
+0xc20|69 00 6c 00 65 00 44 00 65 00 73 00 63 00 72 00|i.l.e.D.e.s.c.r.|
+0xc30|69 00 70 00 74 00 69 00 6f 00 6e 00 00 00      |i.p.t.i.o.n...  |
+0xc30|                                          00 00|              ..|                                  key_padding: raw bits 0xc3e-0xc40 (2)
+0xc40|66 00 71 00 20 00 74 00 65 00 73 00 74 00 20 00|f.q. .t.e.s.t. .|                                  value: "fq test file" 0xc40-0xc5a (26)
+0xc50|66 00 69 00 6c 00 65 00 00 00                  |f.i.l.e...      |
+     |                                               |                |                                [1]{}: block 0xc5c-0xc88 (44)
+0xc50|                                    2c 00      |            ,.  |                                  length: 44 0xc5c-0xc5e (2)
+0xc50|                                          04 00|              ..|                                  value_length: 4 0xc5e-0xc60 (2)
+0xc60|01 00                                          |..              |                                  type: "text" (1) 0xc60-0xc62 (2)
+0xc60|      50 00 72 00 6f 00 64 00 75 00 63 00 74 00|  P.r.o.d.u.c.t.|                                  key: "ProductVersion" 0xc62-0xc80 (30)
+0xc70|56 00 65 00 72 00 73 00 69 00 6f 00 6e 00 00 00|V.e.r.s.i.o.n...|
+0xc80|31 00 2e 00 32 00 00 00                        |1...2...        |                                  value: "1.2" 0xc80-0xc88 (8)
+     |                                               |                |                        [1]{}: block 0xc88-0xccc (68)
+0xc80|                        44 00                  |        D.      |                          length: 68 0xc88-0xc8a (2)
+0xc80|                              00 00            |          ..    |                          value_length: 0 0xc8a-0xc8c (2)
+0xc80|                                    01 00      |            ..  |                          type: "text" (1) 0xc8c-0xc8e (2)
+0xc80|                                          56 00|              V.|                          key: "VarFileInfo" 0xc8e-0xca6 (24)
+0xc90|61 00 72 00 46 00 69 00 6c 00 65 00 49 00 6e 00|a.r.F.i.l.e.I.n.|
+0xca0|66 00 6f 00 00 00                              |f.o...          |
+0xca0|                  00 00                        |      ..        |                          key_padding: raw bits 0xca6-0xca8 (2)
+     |                                               |                |                          children[0:1]: 0xca8-0xccc (36)
+     |                                               |                |                            [0]{}: block 0xca8-0xccc (36)
+0xca0|                        24 00                  |        $.      |                              length: 36 0xca8-0xcaa (2)
+0xca0|                              04 00            |          ..    |                              value_length: 4 0xcaa-0xcac (2)
+0xca0|                                    00 00      |            ..  |                              type: "binary" (0) 0xcac-0xcae (2)
+0xca0|                                          54 00|              T.|                              key: "Translation" 0xcae-0xcc6 (24)
+0xcb0|72 00 61 00 6e 00 73 00 6c 00 61 00 74 00 69 00|r.a.n.s.l.a.t.i.|
+0xcc0|6f 00 6e 00 00 00                              |o.n...          |
+0xcc0|                  00 00                        |      ..        |                              key_padding: raw bits 0xcc6-0xcc8 (2)
+     |                                               |                |                              value[0:1]: 0xcc8-0xccc (4)
+     |                                               |                |                                [0]{}: translation 0xcc8-0xccc (4)
+0xcc0|                        09 04                  |        ..      |                                  language: 0x409 0xcc8-0xcca (2)
+0xcc0|                              b0 04            |          ..    |                                  code_page: 1200 0xcca-0xccc (2)
+     |                                               |                |    [3]{}: entry 0xa28-0xd1b (755)
+0xa20|                        18 00 00 00            |        ....    |      id: "manifest" (24) 0xa28-0xa2c (4)
+0xa20|                                    c0 00 00 80|            ....|      offset: 0x800000c0 0xa2c-0xa30 (4)
+     |                                               |                |      directory{}: 0xac0-0xd1b (603)
+0xac0|00 00 00 00                                    |....            |        characteristics: 0 0xac0-0xac4 (4)
+0xac0|            00 00 00 00                        |    ....        |        time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xac4-0xac8 (4)
+0xac0|                        00 00                  |        ..      |        major_version: 0 0xac8-0xaca (2)
+0xac0|                              00 00            |          ..    |        minor_version: 0 0xaca-0xacc (2)
+0xac0|                                    00 00      |            ..  |        number_of_name_entries: 0 0xacc-0xace (2)
+0xac0|                                          01 00|              ..|        number_of_id_entries: 1 0xace-0xad0 (2)
+     |                                               |                |        entries[0:1]: 0xad0-0xd1b (587)
+     |                                               |                |          [0]{}: entry 0xad0-0xd1b (587)
+0xad0|01 00 00 00                                    |....            |            id: 1 0xad0-0xad4 (4)
+0xad0|            d8 00 00 80                        |    ....        |            offset: 0x800000d8 0xad4-0xad8 (4)
+     |                                               |                |            directory{}: 0xad8-0xd1b (579)
+0xad0|                        00 00 00 00            |        ....    |              characteristics: 0 0xad8-0xadc (4)
+0xad0|                                    00 00 00 00|            ....|              time_date_stamp: 0 (1970-01-01T00:00:00Z) 0xadc-0xae0 (4)
+0xae0|00 00                                          |..              |              major_version: 0 0xae0-0xae2 (2)
+0xae0|      00 00                                    |  ..            |              minor_version: 0 0xae2-0xae4 (2)
+0xae0|            00 00                              |    ..          |              number_of_name_entries: 0 0xae4-0xae6 (2)
+0xae0|                  01 00                        |      ..        |              number_of_id_entries: 1 0xae6-0xae8 (2)
+     |                                               |                |              entries[0:1]: 0xae8-0xd1b (563)
+     |                                               |                |                [0]{}: entry 0xae8-0xd1b (563)
+0xae0|                        09 04 00 00            |        ....    |                  id: 1033 0xae8-0xaec (4)
+0xae0|                                    30 01 00 00|            0...|                  offset: 0x130 0xaec-0xaf0 (4)
+     |                                               |                |                  data_entry{}: 0xb30-0xd1b (491)
+0xb30|d0 42 00 00                                    |.B..            |                    data_rva: 0x42d0 0xb30-0xb34 (4)
+0xb30|            4b 00 00 00                        |    K...        |                    size: 75 0xb34-0xb38 (4)
+0xb30|                        00 00 00 00            |        ....    |                    code_page: 0 0xb38-0xb3c (4)
+0xb30|                                    00 00 00 00|            ....|                    reserved: 0 0xb3c-0xb40 (4)
+0xcd0|3c 61 73 73 65 6d 62 6c 79 20 78 6d 6c 6e 73 3d|<assembly xmlns=|                    manifest: "<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\"/>\n" 0xcd0-0xd1b (75)
+*    |until 0xd1a.7 (75)                             |                |
+$ fq -c '[.sections[].name]' mingw_amd64.exe
+[".text",".rdata",".idata",".rsrc",".debug_aranges",".debug_info",".debug_abbrev",".debug_line",".debug_frame",".debug_line_str"]
