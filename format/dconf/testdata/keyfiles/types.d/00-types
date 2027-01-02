@@ -1,0 +1,41 @@
+# One key per GVariant type, compiled with: dconf compile types.db keyfiles/types.d
+
+[org/example/basic]
+boolean-true=true
+boolean-false=false
+byte=byte 0xff
+int16=int16 -32768
+uint16=uint16 65535
+int32=-2147483648
+uint32=uint32 4294967295
+int64=int64 -9223372036854775808
+uint64=uint64 18446744073709551615
+handle=handle 7
+double=3.14159
+double-negative=-0.5
+string='hello world'
+string-empty=''
+string-unicode='räksmörgås ✓'
+object-path=objectpath '/org/example/Object'
+signature=signature 'a{sv}'
+
+[org/example/container]
+maybe-just=@mi just 5
+maybe-nothing=@ms nothing
+variant=<'inner'>
+variant-nested=<<uint16 3>>
+array-string=['a', 'bb', 'ccc']
+array-int32=[1, 2, 3]
+array-byte=@ay [0x01, 0x02, 0x03]
+array-empty=@as []
+array-double=[1.0, 2.5]
+array-boolean=[true, false, true]
+tuple=(1, 'two', true)
+tuple-nested=((1, 2), ('a', 'b'))
+dict-sv={'name': <'x'>, 'size': <uint32 10>}
+dict-ss={'k1': 'v1', 'k2': 'v2'}
+array-of-tuples=[(1, 'a'), (2, 'b')]
+array-of-arrays=[[1, 2], [3]]
+
+[org/example/deep/nested/path]
+key='deep'
