@@ -259,7 +259,7 @@ $ fq dv simple.luac
 0x150|65 69 6e 74                                    |eint            |
      |                                               |                |                value{}: 0x154-0x15a (6)
 0x150|            03                                 |    .           |                  type: "int" (3) 0x154-0x155 (1)
-0x150|               fd ff ff ff 0f                  |     .....      |                  value: 4294967293 0x155-0x15a (5)
+0x150|               fd ff ff ff 0f                  |     .....      |                  value: -3 0x155-0x15a (5)
      |                                               |                |        knum[0:0]:
      |                                               |                |        debug{}: 0x15a-0x182 (40)
      |                                               |                |          lines[0:14]: 0x15a-0x168 (14)
