@@ -1,0 +1,114 @@
+# two frames of different size
+# ffmpeg -f lavfi -i sine -t 100ms -ac 1 -c:a libopus -b:a 8k -frame_duration 40 -application lowdelay -fflags +bitexact -flags:a +bitexact two_frames.opus
+$ fq -d ogg '.streams[0].packets[2] | dv' two_frames.opus
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.streams[0].packets[2]{}: packet (opus_packet) 0x0-0x23 (35)
+    |                                               |                |  type: "audio"
+    |                                               |                |  toc{}: 0x0-0x1 (1)
+    |                                               |                |    config{}: 0x0-0x0.5 (0.5)
+0x00|9a                                             |.               |      config: 19 0x0-0x0.5 (0.5)
+    |                                               |                |      mode: "celt_only"
+    |                                               |                |      bandwidth: "nb"
+    |                                               |                |      frame_size: 20
+0x00|9a                                             |.               |    stereo: false 0x0.5-0x0.6 (0.1)
+    |                                               |                |    frames_per_packet{}: 0x0.6-0x1 (0.2)
+0x00|9a                                             |.               |      config: 2 0x0.6-0x1 (0.2)
+    |                                               |                |      frames: 2
+    |                                               |                |      mode: "2 frames, different size"
+    |                                               |                |  frame_lengths[0:1]: 0x1-0x2 (1)
+0x00|   11                                          | .              |    [0]: 17 frame_length 0x1-0x2 (1)
+    |                                               |                |  frames[0:2]: 0x2-0x23 (33)
+0x00|      b5 37 b2 a1 43 58 ea 3f 53 b3 f8 76 f9 87|  .7..CX.?S..v..|    [0]: raw bits frame 0x2-0x13 (17)
+0x10|d4 59 6c                                       |.Yl             |
+0x10|         b1 a1 e8 48 af 68 53 b6 4b 62 8b 85 08|   ...H.hS.Kb...|    [1]: raw bits frame 0x13-0x23 (16)
+0x20|39 21 ae|                                      |9!.|            |
+# three frames of different size
+# ffmpeg -f lavfi -i sine -t 100ms -ac 1 -c:a libopus -b:a 8k -frame_duration 60 -application lowdelay -fflags +bitexact -flags:a +bitexact vbr.opus
+$ fq -d ogg '.streams[0].packets[2] | dv' vbr.opus
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.streams[0].packets[2]{}: packet (opus_packet) 0x0-0x43 (67)
+    |                                               |                |  type: "audio"
+    |                                               |                |  toc{}: 0x0-0x1 (1)
+    |                                               |                |    config{}: 0x0-0x0.5 (0.5)
+0x00|9b                                             |.               |      config: 19 0x0-0x0.5 (0.5)
+    |                                               |                |      mode: "celt_only"
+    |                                               |                |      bandwidth: "nb"
+    |                                               |                |      frame_size: 20
+0x00|9b                                             |.               |    stereo: false 0x0.5-0x0.6 (0.1)
+    |                                               |                |    frames_per_packet{}: 0x0.6-0x1 (0.2)
+0x00|9b                                             |.               |      config: 3 0x0.6-0x1 (0.2)
+    |                                               |                |      frames: 0
+    |                                               |                |      mode: "arbitrary number of frames"
+0x00|   83                                          | .              |  vbr: true 0x1-0x1.1 (0.1)
+0x00|   83                                          | .              |  has_padding: false 0x1.1-0x1.2 (0.1)
+0x00|   83                                          | .              |  frame_count: 3 (valid) 0x1.2-0x2 (0.6)
+    |                                               |                |  frame_lengths[0:2]: 0x2-0x4 (2)
+0x00|      1b                                       |  .             |    [0]: 27 frame_length 0x2-0x3 (1)
+0x00|         12                                    |   .            |    [1]: 18 frame_length 0x3-0x4 (1)
+    |                                               |                |  frames[0:3]: 0x4-0x43 (63)
+0x00|            b5 37 b2 a1 43 58 21 1c c3 fa c4 b8|    .7..CX!.....|    [0]: raw bits frame 0x4-0x1f (27)
+0x10|ea 36 a0 11 69 83 e8 3a fc f7 72 02 0a 73 6c   |.6..i..:..r..sl |
+0x10|                                             b1|               .|    [1]: raw bits frame 0x1f-0x31 (18)
+0x20|a1 e8 48 e8 44 85 5a 26 ea 88 66 31 f6 5e d4 f1|..H.D.Z&..f1.^..|
+0x30|ae                                             |.               |
+0x30|   ac aa 13 b5 6b 28 76 ed 8f 6d c1 0d 1c d6 03| ....k(v..m.....|    [2]: raw bits frame 0x31-0x43 (18)
+0x40|f0 35 ae|                                      |.5.|            |
+# six frames of equal size and padding
+# ffmpeg -f lavfi -i sine -t 100ms -ac 1 -c:a libopus -b:a 8k -vbr off -frame_duration 120 -application lowdelay -fflags +bitexact -flags:a +bitexact cbr_padding.opus
+$ fq -d ogg '.streams[0].packets[2] | dv' cbr_padding.opus
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.streams[0].packets[2]{}: packet (opus_packet) 0x0-0x78 (120)
+    |                                               |                |  type: "audio"
+    |                                               |                |  toc{}: 0x0-0x1 (1)
+    |                                               |                |    config{}: 0x0-0x0.5 (0.5)
+0x00|9b                                             |.               |      config: 19 0x0-0x0.5 (0.5)
+    |                                               |                |      mode: "celt_only"
+    |                                               |                |      bandwidth: "nb"
+    |                                               |                |      frame_size: 20
+0x00|9b                                             |.               |    stereo: false 0x0.5-0x0.6 (0.1)
+    |                                               |                |    frames_per_packet{}: 0x0.6-0x1 (0.2)
+0x00|9b                                             |.               |      config: 3 0x0.6-0x1 (0.2)
+    |                                               |                |      frames: 0
+    |                                               |                |      mode: "arbitrary number of frames"
+0x00|   46                                          | F              |  vbr: false 0x1-0x1.1 (0.1)
+0x00|   46                                          | F              |  has_padding: true 0x1.1-0x1.2 (0.1)
+0x00|   46                                          | F              |  frame_count: 6 (valid) 0x1.2-0x2 (0.6)
+0x00|      0f                                       |  .             |  padding_length: 15 0x2-0x3 (1)
+    |                                               |                |  frames[0:6]: 0x3-0x69 (102)
+0x00|         b5 37 b2 a1 43 58 ea 3f 53 b3 f8 76 f9|   .7..CX.?S..v.|    [0]: raw bits frame 0x3-0x14 (17)
+0x10|87 d4 59 6c                                    |..Yl            |
+0x10|            af e9 1f 37 8f ef 09 6c 5c 1c 3c de|    ...7...l\.<.|    [1]: raw bits frame 0x14-0x25 (17)
+0x20|bd 80 70 11 ae                                 |..p..           |
+0x20|               b0 4e 81 1a 52 4c 69 5a 38 72 48|     .N..RLiZ8rH|    [2]: raw bits frame 0x25-0x36 (17)
+0x30|62 76 02 38 33 ae                              |bv.83.          |
+0x30|                  b0 4e 80 03 0f fd 9f 3f 61 db|      .N.....?a.|    [3]: raw bits frame 0x36-0x47 (17)
+0x40|8a ac 25 2e e2 31 ae                           |..%..1.         |
+0x40|                     ad 6d c2 97 0d 9a a3 3f fb|       .m.....?.|    [4]: raw bits frame 0x47-0x58 (17)
+0x50|4e e0 9b b1 0e 40 31 ae                        |N....@1.        |
+0x50|                        7e 7b ee dd 6c 02 09 fd|        ~{..l...|    [5]: raw bits frame 0x58-0x69 (17)
+0x60|09 90 63 02 a5 90 c0 f9 1f                     |..c......       |
+0x60|                           00 00 00 00 00 00 00|         .......|  padding: raw bits 0x69-0x78 (15)
+0x70|00 00 00 00 00 00 00 00|                       |........|       |
+# two frames of equal size
+$ fq -d ogg '.streams[0].packets[3] | dv' two_frames.opus
+    |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.streams[0].packets[3]{}: packet (opus_packet) 0x0-0x25 (37)
+    |                                               |                |  type: "audio"
+    |                                               |                |  toc{}: 0x0-0x1 (1)
+    |                                               |                |    config{}: 0x0-0x0.5 (0.5)
+0x00|99                                             |.               |      config: 19 0x0-0x0.5 (0.5)
+    |                                               |                |      mode: "celt_only"
+    |                                               |                |      bandwidth: "nb"
+    |                                               |                |      frame_size: 20
+0x00|99                                             |.               |    stereo: false 0x0.5-0x0.6 (0.1)
+    |                                               |                |    frames_per_packet{}: 0x0.6-0x1 (0.2)
+0x00|99                                             |.               |      config: 1 0x0.6-0x1 (0.2)
+    |                                               |                |      frames: 2
+    |                                               |                |      mode: "2 frames, equal size"
+    |                                               |                |  frames[0:2]: 0x1-0x25 (36)
+0x00|   ac aa 13 bc 16 78 be d8 5c 33 bc ac fd 9c 0e| .....x..\3.....|    [0]: raw bits frame 0x1-0x13 (18)
+0x10|78 75 ae                                       |xu.             |
+0x10|         b0 4e 7f 9f 19 fa 9b ec e2 cc ca 4c 4e|   .N.........LN|    [1]: raw bits frame 0x13-0x25 (18)
+0x20|29 52 4d f3 ae|                                |)RM..|          |
+# two frames of equal size but an odd number of bytes
+$ fq -n '"fd010203" | from_hex | opus_packet | ._error.error'
+"error at position 0x1: 3 bytes can't be divided into 2 frames of equal size"
+# padding longer than the packet
+$ fq -n '"ff41ff0101" | from_hex | opus_packet | ._error.error'
+"error at position 0x4: padding and frames are 255 bytes but only 1 are left"

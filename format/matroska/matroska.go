@@ -445,7 +445,10 @@ func matroskaDecode(d *decode.D) any {
 			}
 			t.formatInArg = format.AAC_Frame_In(mpegASCOut)
 		case "A_OPUS":
-			t.parentD.FieldFormatRange("value", t.codecPrivatePos, t.codecPrivateTagSize, &opusPacketFrameGroup, nil)
+			_, v := t.parentD.FieldFormatRange("value", t.codecPrivatePos, t.codecPrivateTagSize, &opusPacketFrameGroup, nil)
+			if opusPacketOut, ok := v.(format.Opus_Packet_Out); ok {
+				t.formatInArg = format.Opus_Packet_In(opusPacketOut)
+			}
 		case "A_FLAC":
 			t.parentD.RangeFn(t.codecPrivatePos, t.codecPrivateTagSize, func(d *decode.D) {
 				d.FieldStruct("value", func(d *decode.D) {

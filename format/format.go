@@ -308,6 +308,19 @@ type HEIF_In struct {
 	AllowTruncated bool `doc:"Allow box to be truncated"`
 }
 
+type Opus_Head_Out struct {
+	StreamCount int
+}
+
+// Opus_Packet_In is how the container of a packet says how many streams it has.
+type Opus_Packet_In struct {
+	StreamCount int
+}
+
+type Opus_Packet_Out struct {
+	StreamCount int // set for a head packet
+}
+
 type Ogg_Page_Out struct {
 	IsLastPage         bool
 	IsFirstPage        bool

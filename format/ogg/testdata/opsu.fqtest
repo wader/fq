@@ -30,7 +30,7 @@ $ fq -d ogg dv opus.ogg
   0x003|31 33 34 2e 31 30 30 20 6c 69 62 6f 70 75 73|  |134.100 libopus||
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [2]{}: packet (opus_packet) 0x0-0x12c (300)
        |                                               |                |          type: "audio"
-       |                                               |                |          toc{}: 0x0-0x12c (300)
+       |                                               |                |          toc{}: 0x0-0x1 (1)
        |                                               |                |            config{}: 0x0-0x0.5 (0.5)
   0x000|f8                                             |.               |              config: 31 0x0-0x0.5 (0.5)
        |                                               |                |              mode: "celt_only"
@@ -41,12 +41,13 @@ $ fq -d ogg dv opus.ogg
   0x000|f8                                             |.               |              config: 0 0x0.6-0x1 (0.2)
        |                                               |                |              frames: 1
        |                                               |                |              mode: "1 frame"
-  0x000|   b4 af ca aa e5 b5 b0 a6 1c b1 7a e9 fe 3a d0| ..........z..:.|            data: raw bits 0x1-0x12c (299)
+       |                                               |                |          frames[0:1]: 0x1-0x12c (299)
+  0x000|   b4 af ca aa e5 b5 b0 a6 1c b1 7a e9 fe 3a d0| ..........z..:.|            [0]: raw bits frame 0x1-0x12c (299)
   0x001|06 85 51 4c e9 29 01 cf 97 74 f4 80 4d 5b 0b 4a|..QL.)...t..M[.J|
   *    |until 0x12b.7 (end) (299)                      |                |
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [3]{}: packet (opus_packet) 0x0-0xa0 (160)
        |                                               |                |          type: "audio"
-       |                                               |                |          toc{}: 0x0-0xa0 (160)
+       |                                               |                |          toc{}: 0x0-0x1 (1)
        |                                               |                |            config{}: 0x0-0x0.5 (0.5)
   0x000|f8                                             |.               |              config: 31 0x0-0x0.5 (0.5)
        |                                               |                |              mode: "celt_only"
@@ -57,12 +58,13 @@ $ fq -d ogg dv opus.ogg
   0x000|f8                                             |.               |              config: 0 0x0.6-0x1 (0.2)
        |                                               |                |              frames: 1
        |                                               |                |              mode: "1 frame"
-  0x000|   b1 72 9a 6a 33 7d 6f 9d d8 6d d7 fb c5 f3 d9| .r.j3}o..m.....|            data: raw bits 0x1-0xa0 (159)
+       |                                               |                |          frames[0:1]: 0x1-0xa0 (159)
+  0x000|   b1 72 9a 6a 33 7d 6f 9d d8 6d d7 fb c5 f3 d9| .r.j3}o..m.....|            [0]: raw bits frame 0x1-0xa0 (159)
   0x001|31 eb 29 39 95 09 9a de b2 79 ef 2b 26 f1 ed fa|1.)9.....y.+&...|
   *    |until 0x9f.7 (end) (159)                       |                |
        |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|        [4]{}: packet (opus_packet) 0x0-0x13b (315)
        |                                               |                |          type: "audio"
-       |                                               |                |          toc{}: 0x0-0x13b (315)
+       |                                               |                |          toc{}: 0x0-0x1 (1)
        |                                               |                |            config{}: 0x0-0x0.5 (0.5)
   0x000|f8                                             |.               |              config: 31 0x0-0x0.5 (0.5)
        |                                               |                |              mode: "celt_only"
@@ -73,7 +75,8 @@ $ fq -d ogg dv opus.ogg
   0x000|f8                                             |.               |              config: 0 0x0.6-0x1 (0.2)
        |                                               |                |              frames: 1
        |                                               |                |              mode: "1 frame"
-  0x000|   b4 ef 60 f5 8c 7a 50 f2 b5 91 66 50 88 48 f2| ..`..zP...fP.H.|            data: raw bits 0x1-0x13b (314)
+       |                                               |                |          frames[0:1]: 0x1-0x13b (314)
+  0x000|   b4 ef 60 f5 8c 7a 50 f2 b5 91 66 50 88 48 f2| ..`..zP...fP.H.|            [0]: raw bits frame 0x1-0x13b (314)
   0x001|6c 1d f3 e0 c6 20 5d b4 bf b8 28 54 9a c2 be 26|l.... ]...(T...&|
   *    |until 0x13a.7 (end) (314)                      |                |
        |                                               |                |  pages[0:3]: 0x0-0x3b1 (945)

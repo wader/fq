@@ -56,6 +56,7 @@ type stream struct {
 	packetD        *decode.D
 	codec          streamCodec
 	flacStreamInfo format.FLAC_Stream_Info
+	opusPacketIn   format.Opus_Packet_In
 }
 
 func decodeOgg(d *decode.D) any {
@@ -126,8 +127,12 @@ func decodeOgg(d *decode.D) any {
 						}
 					case codecOpus:
 						// TODO: err
-						if _, _, err := s.packetD.TryFieldFormatBitBuf("packet", br, &opusPacketGroup, nil); err != nil {
+						_, v, err := s.packetD.TryFieldFormatBitBuf("packet", br, &opusPacketGroup, s.opusPacketIn)
+						if err != nil {
 							s.packetD.FieldRootBitBuf("packet", br)
+						}
+						if opusPacketOut, ok := v.(format.Opus_Packet_Out); ok {
+							s.opusPacketIn = format.Opus_Packet_In(opusPacketOut)
 						}
 					case codecFlac:
 						if len(s.packetBuf) == 0 {

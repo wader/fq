@@ -198,6 +198,10 @@ type dfLaBox struct {
 	formatInArg format.FLAC_Frame_In
 }
 
+type dOpsBox struct {
+	formatInArg format.Opus_Packet_In
+}
+
 type esdsBox struct {
 	formatInArg format.AAC_Frame_In
 	objectType  int
@@ -222,6 +226,9 @@ func stblFindFormatInArg(n *box) any {
 		return v.formatInArg
 	}
 	if v := findData[*dfLaBox](n, ">>dfLa"); v != nil {
+		return v.formatInArg
+	}
+	if v := findData[*dOpsBox](n, ">>dOps"); v != nil {
 		return v.formatInArg
 	}
 	if v := findData[*esdsBox](n, ">>esds"); v != nil {
@@ -373,7 +380,7 @@ func mp4Tracks(d *decode.D, mi format.MP4_In, traks, moofs []*box) {
 					case dataFormat == "fLaC":
 						d.FieldFormatLen(name, nBits, &mp4FLACFrameGroup, inArg)
 					case dataFormat == "Opus":
-						d.FieldFormatLen(name, nBits, &mp4OpusPacketFrameGroup, inArg)
+						d.FieldFormatOrRawLen(name, nBits, &mp4OpusPacketFrameGroup, inArg)
 					case dataFormat == "vp09":
 						d.FieldFormatLen(name, nBits, &mp4VP9FrameGroup, inArg)
 					case dataFormat == "avc1":

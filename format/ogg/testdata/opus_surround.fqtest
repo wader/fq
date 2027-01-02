@@ -1,0 +1,226 @@
+# ffmpeg -f lavfi -i sine -t 60ms -af "pan=5.1|c0=c0|c1=c0|c2=c0|c3=c0|c4=c0|c5=c0" -c:a libopus -b:a 24k -frame_duration 60 -mapping_family 1 opus_surround.ogg
+$ fq -d ogg '.streams[0].packets | dv' opus_surround.ogg
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|.streams[0].packets[0:4]: 0x37-0x37 (0)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|  [0]{}: packet (opus_packet) 0x0-0x1b (27)
+      |                                               |                |    type: "head"
+  0x00|4f 70 75 73 48 65 61 64                        |OpusHead        |    prefix: "OpusHead" 0x0-0x8 (8)
+  0x00|                        01                     |        .       |    version: 1 0x8-0x9 (1)
+  0x00|                           06                  |         .      |    channel_count: 6 0x9-0xa (1)
+  0x00|                              38 01            |          8.    |    pre_skip: 312 0xa-0xc (2)
+  0x00|                                    80 bb 00 00|            ....|    sample_rate: 48000 0xc-0x10 (4)
+  0x01|00 00                                          |..              |    output_gain: 0 (dB) 0x10-0x12 (2)
+  0x01|      01                                       |  .             |    map_family: "surround" (1) (1-8 channel surround) 0x12-0x13 (1)
+  0x01|         04                                    |   .            |    stream_count: 4 0x13-0x14 (1)
+  0x01|            02                                 |    .           |    coupled_count: 2 0x14-0x15 (1)
+      |                                               |                |    channel_mappings[0:6]: 0x15-0x1b (6)
+  0x01|               00                              |     .          |      [0]: 0 channel_mapping 0x15-0x16 (1)
+  0x01|                  04                           |      .         |      [1]: 4 channel_mapping 0x16-0x17 (1)
+  0x01|                     01                        |       .        |      [2]: 1 channel_mapping 0x17-0x18 (1)
+  0x01|                        02                     |        .       |      [3]: 2 channel_mapping 0x18-0x19 (1)
+  0x01|                           03                  |         .      |      [4]: 3 channel_mapping 0x19-0x1a (1)
+  0x01|                              05|              |          .|    |      [5]: 5 channel_mapping 0x1a-0x1b (1)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|  [1]{}: packet (opus_packet) 0x0-0x2e (46)
+      |                                               |                |    type: "tags"
+  0x00|4f 70 75 73 54 61 67 73                        |OpusTags        |    prefix: "OpusTags" 0x0-0x8 (8)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|    comment{}: (vorbis_comment) 0x8-0x2e (38)
+  0x00|                        06 00 00 00            |        ....    |      vendor_length: 6 0x8-0xc (4)
+  0x00|                                    66 66 6d 70|            ffmp|      vendor: "ffmpeg" 0xc-0x12 (6)
+  0x01|65 67                                          |eg              |
+  0x01|      01 00 00 00                              |  ....          |      user_comment_list_length: 1 0x12-0x16 (4)
+      |                                               |                |      user_comments[0:1]: 0x16-0x2e (24)
+      |                                               |                |        [0]{}: user_comment 0x16-0x2e (24)
+  0x01|                  14 00 00 00                  |      ....      |          length: 20 0x16-0x1a (4)
+  0x01|                              65 6e 63 6f 64 65|          encode|          comment: "encoder=Lavc libopus" 0x1a-0x2e (20)
+  0x02|72 3d 4c 61 76 63 20 6c 69 62 6f 70 75 73|     |r=Lavc libopus| |
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|  [2]{}: packet (opus_packet) 0x0-0xeb (235)
+      |                                               |                |    type: "audio"
+      |                                               |                |    streams[0:4]: 0x0-0xeb (235)
+      |                                               |                |      [0]{}: stream 0x0-0x5b (91)
+      |                                               |                |        toc{}: 0x0-0x1 (1)
+      |                                               |                |          config{}: 0x0-0x0.5 (0.5)
+  0x00|9f                                             |.               |            config: 19 0x0-0x0.5 (0.5)
+      |                                               |                |            mode: "celt_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 20
+  0x00|9f                                             |.               |          stereo: true 0x0.5-0x0.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0x0.6-0x1 (0.2)
+  0x00|9f                                             |.               |            config: 3 0x0.6-0x1 (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x00|   83                                          | .              |        vbr: true 0x1-0x1.1 (0.1)
+  0x00|   83                                          | .              |        has_padding: false 0x1.1-0x1.2 (0.1)
+  0x00|   83                                          | .              |        frame_count: 3 (valid) 0x1.2-0x2 (0.6)
+      |                                               |                |        frame_lengths[0:3]: 0x2-0x5 (3)
+  0x00|      1b                                       |  .             |          [0]: 27 frame_length 0x2-0x3 (1)
+  0x00|         1f                                    |   .            |          [1]: 31 frame_length 0x3-0x4 (1)
+  0x00|            1c                                 |    .           |          [2]: 28 frame_length 0x4-0x5 (1)
+      |                                               |                |        frames[0:3]: 0x5-0x5b (86)
+  0x00|               b4 98 c2 e6 ab 2c 7d fc 13 34 db|     .....,}..4.|          [0]: raw bits frame 0x5-0x20 (27)
+  0x01|93 cc 29 5d 3e 07 36 09 99 d1 1c 67 52 d8 19 6d|..)]>.6....gR..m|
+  0x02|b1 a0 71 82 ac 89 08 fb 7f fb 4f 7d 90 53 be aa|..q.......O}.S..|          [1]: raw bits frame 0x20-0x3f (31)
+  0x03|91 57 00 45 6e ac b0 f7 f1 48 1b e9 31 e7 ae   |.W.En....H..1.. |
+  0x03|                                             b0|               .|          [2]: raw bits frame 0x3f-0x5b (28)
+  0x04|2e c2 d7 d2 29 13 cf 15 da bf 34 f0 c2 1f 02 a4|....).....4.....|
+  0x05|b0 8a b3 f5 fa ab 77 95 58 7f ae               |......w.X..     |
+      |                                               |                |      [1]{}: stream 0x5b-0xb6 (91)
+      |                                               |                |        toc{}: 0x5b-0x5c (1)
+      |                                               |                |          config{}: 0x5b-0x5b.5 (0.5)
+  0x05|                                 9f            |           .    |            config: 19 0x5b-0x5b.5 (0.5)
+      |                                               |                |            mode: "celt_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 20
+  0x05|                                 9f            |           .    |          stereo: true 0x5b.5-0x5b.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0x5b.6-0x5c (0.2)
+  0x05|                                 9f            |           .    |            config: 3 0x5b.6-0x5c (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x05|                                    83         |            .   |        vbr: true 0x5c-0x5c.1 (0.1)
+  0x05|                                    83         |            .   |        has_padding: false 0x5c.1-0x5c.2 (0.1)
+  0x05|                                    83         |            .   |        frame_count: 3 (valid) 0x5c.2-0x5d (0.6)
+      |                                               |                |        frame_lengths[0:3]: 0x5d-0x60 (3)
+  0x05|                                       1b      |             .  |          [0]: 27 frame_length 0x5d-0x5e (1)
+  0x05|                                          1f   |              . |          [1]: 31 frame_length 0x5e-0x5f (1)
+  0x05|                                             1c|               .|          [2]: 28 frame_length 0x5f-0x60 (1)
+      |                                               |                |        frames[0:3]: 0x60-0xb6 (86)
+  0x06|b4 98 c2 e6 ab 2c 7d fc 13 34 db 93 cc 29 5d 3e|.....,}..4...)]>|          [0]: raw bits frame 0x60-0x7b (27)
+  0x07|07 36 09 99 d1 1c 67 52 d8 19 6d               |.6....gR..m     |
+  0x07|                                 b1 a0 71 82 ac|           ..q..|          [1]: raw bits frame 0x7b-0x9a (31)
+  0x08|89 08 fb 7f fb 4f 7d 90 53 be aa 91 57 00 45 6e|.....O}.S...W.En|
+  0x09|ac b0 f7 f1 48 1b e9 31 e7 ae                  |....H..1..      |
+  0x09|                              b0 2e c2 d7 d2 29|          .....)|          [2]: raw bits frame 0x9a-0xb6 (28)
+  0x0a|13 cf 15 da bf 34 f0 c2 1f 02 a4 b0 8a b3 f5 fa|.....4..........|
+  0x0b|ab 77 95 58 7f ae                              |.w.X..          |
+      |                                               |                |      [2]{}: stream 0xb6-0xe9 (51)
+      |                                               |                |        toc{}: 0xb6-0xb7 (1)
+      |                                               |                |          config{}: 0xb6-0xb6.5 (0.5)
+  0x0b|                  18                           |      .         |            config: 3 0xb6-0xb6.5 (0.5)
+      |                                               |                |            mode: "silk_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 60
+  0x0b|                  18                           |      .         |          stereo: false 0xb6.5-0xb6.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0xb6.6-0xb7 (0.2)
+  0x0b|                  18                           |      .         |            config: 0 0xb6.6-0xb7 (0.2)
+      |                                               |                |            frames: 1
+      |                                               |                |            mode: "1 frame"
+      |                                               |                |        frame_lengths[0:1]: 0xb7-0xb8 (1)
+  0x0b|                     31                        |       1        |          [0]: 49 frame_length 0xb7-0xb8 (1)
+      |                                               |                |        frames[0:1]: 0xb8-0xe9 (49)
+  0x0b|                        e0 cf c0 b4 07 3f 67 8b|        .....?g.|          [0]: raw bits frame 0xb8-0xe9 (49)
+  0x0c|20 6e 33 08 54 ae 58 92 0d 6c 2b 60 1d f7 1d 20| n3.T.X..l+`... |
+  *   |until 0xe8.7 (49)                              |                |
+      |                                               |                |      [3]{}: stream 0xe9-0xeb (2)
+      |                                               |                |        toc{}: 0xe9-0xea (1)
+      |                                               |                |          config{}: 0xe9-0xe9.5 (0.5)
+  0x0e|                           7b                  |         {      |            config: 15 0xe9-0xe9.5 (0.5)
+      |                                               |                |            mode: "hybrid"
+      |                                               |                |            bandwidth: "fb"
+      |                                               |                |            frame_size: 20
+  0x0e|                           7b                  |         {      |          stereo: false 0xe9.5-0xe9.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0xe9.6-0xea (0.2)
+  0x0e|                           7b                  |         {      |            config: 3 0xe9.6-0xea (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x0e|                              03|              |          .|    |        vbr: false 0xea-0xea.1 (0.1)
+  0x0e|                              03|              |          .|    |        has_padding: false 0xea.1-0xea.2 (0.1)
+  0x0e|                              03|              |          .|    |        frame_count: 3 (valid) 0xea.2-0xeb (0.6)
+      |                                               |                |        frames[0:3]: 0xeb-0xeb (0)
+      |                                               |                |          [0]: raw bits frame 0xeb-0xeb (0)
+      |                                               |                |          [1]: raw bits frame 0xeb-0xeb (0)
+      |                                               |                |          [2]: raw bits frame 0xeb-0xeb (0)
+      |00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f|0123456789abcdef|  [3]{}: packet (opus_packet) 0x0-0xda (218)
+      |                                               |                |    type: "audio"
+      |                                               |                |    streams[0:4]: 0x0-0xda (218)
+      |                                               |                |      [0]{}: stream 0x0-0x5a (90)
+      |                                               |                |        toc{}: 0x0-0x1 (1)
+      |                                               |                |          config{}: 0x0-0x0.5 (0.5)
+  0x00|9f                                             |.               |            config: 19 0x0-0x0.5 (0.5)
+      |                                               |                |            mode: "celt_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 20
+  0x00|9f                                             |.               |          stereo: true 0x0.5-0x0.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0x0.6-0x1 (0.2)
+  0x00|9f                                             |.               |            config: 3 0x0.6-0x1 (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x00|   83                                          | .              |        vbr: true 0x1-0x1.1 (0.1)
+  0x00|   83                                          | .              |        has_padding: false 0x1.1-0x1.2 (0.1)
+  0x00|   83                                          | .              |        frame_count: 3 (valid) 0x1.2-0x2 (0.6)
+      |                                               |                |        frame_lengths[0:3]: 0x2-0x5 (3)
+  0x00|      1a                                       |  .             |          [0]: 26 frame_length 0x2-0x3 (1)
+  0x00|         1d                                    |   .            |          [1]: 29 frame_length 0x3-0x4 (1)
+  0x00|            1e                                 |    .           |          [2]: 30 frame_length 0x4-0x5 (1)
+      |                                               |                |        frames[0:3]: 0x5-0x5a (85)
+  0x00|               7b 17 e5 dc cf e0 18 8e 64 86 1f|     {.......d..|          [0]: raw bits frame 0x5-0x1f (26)
+  0x01|ec b2 a8 40 ab 7b d3 6a 3f 47 b8 88 97 db 03   |...@.{.j?G..... |
+  0x01|                                             9f|               .|          [1]: raw bits frame 0x1f-0x3c (29)
+  0x02|f3 15 03 29 6b 7b 0a 05 7f da c3 cc a9 a0 b4 32|...)k{.........2|
+  0x03|a4 a7 25 14 4a f4 79 d0 49 c0 f0 d4            |..%.J.y.I...    |
+  0x03|                                    b4 fe 02 32|            ...2|          [2]: raw bits frame 0x3c-0x5a (30)
+  0x04|16 39 d4 2c 72 03 45 b5 f4 0e 5d 6e 3b 26 ff b1|.9.,r.E...]n;&..|
+  0x05|40 28 5c 72 a3 48 61 fe 7f 86                  |@(\r.Ha...      |
+      |                                               |                |      [1]{}: stream 0x5a-0xb4 (90)
+      |                                               |                |        toc{}: 0x5a-0x5b (1)
+      |                                               |                |          config{}: 0x5a-0x5a.5 (0.5)
+  0x05|                              9f               |          .     |            config: 19 0x5a-0x5a.5 (0.5)
+      |                                               |                |            mode: "celt_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 20
+  0x05|                              9f               |          .     |          stereo: true 0x5a.5-0x5a.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0x5a.6-0x5b (0.2)
+  0x05|                              9f               |          .     |            config: 3 0x5a.6-0x5b (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x05|                                 83            |           .    |        vbr: true 0x5b-0x5b.1 (0.1)
+  0x05|                                 83            |           .    |        has_padding: false 0x5b.1-0x5b.2 (0.1)
+  0x05|                                 83            |           .    |        frame_count: 3 (valid) 0x5b.2-0x5c (0.6)
+      |                                               |                |        frame_lengths[0:3]: 0x5c-0x5f (3)
+  0x05|                                    1a         |            .   |          [0]: 26 frame_length 0x5c-0x5d (1)
+  0x05|                                       1d      |             .  |          [1]: 29 frame_length 0x5d-0x5e (1)
+  0x05|                                          1e   |              . |          [2]: 30 frame_length 0x5e-0x5f (1)
+      |                                               |                |        frames[0:3]: 0x5f-0xb4 (85)
+  0x05|                                             7b|               {|          [0]: raw bits frame 0x5f-0x79 (26)
+  0x06|17 e5 dc cf e0 18 8e 64 86 1f ec b2 a8 40 ab 7b|.......d.....@.{|
+  0x07|d3 6a 3f 47 b8 88 97 db 03                     |.j?G.....       |
+  0x07|                           9f f3 15 03 29 6b 7b|         ....)k{|          [1]: raw bits frame 0x79-0x96 (29)
+  0x08|0a 05 7f da c3 cc a9 a0 b4 32 a4 a7 25 14 4a f4|.........2..%.J.|
+  0x09|79 d0 49 c0 f0 d4                              |y.I...          |
+  0x09|                  b4 fe 02 32 16 39 d4 2c 72 03|      ...2.9.,r.|          [2]: raw bits frame 0x96-0xb4 (30)
+  0x0a|45 b5 f4 0e 5d 6e 3b 26 ff b1 40 28 5c 72 a3 48|E...]n;&..@(\r.H|
+  0x0b|61 fe 7f 86                                    |a...            |
+      |                                               |                |      [2]{}: stream 0xb4-0xd8 (36)
+      |                                               |                |        toc{}: 0xb4-0xb5 (1)
+      |                                               |                |          config{}: 0xb4-0xb4.5 (0.5)
+  0x0b|            18                                 |    .           |            config: 3 0xb4-0xb4.5 (0.5)
+      |                                               |                |            mode: "silk_only"
+      |                                               |                |            bandwidth: "nb"
+      |                                               |                |            frame_size: 60
+  0x0b|            18                                 |    .           |          stereo: false 0xb4.5-0xb4.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0xb4.6-0xb5 (0.2)
+  0x0b|            18                                 |    .           |            config: 0 0xb4.6-0xb5 (0.2)
+      |                                               |                |            frames: 1
+      |                                               |                |            mode: "1 frame"
+      |                                               |                |        frame_lengths[0:1]: 0xb5-0xb6 (1)
+  0x0b|               22                              |     "          |          [0]: 34 frame_length 0xb5-0xb6 (1)
+      |                                               |                |        frames[0:1]: 0xb6-0xd8 (34)
+  0x0b|                  81 15 80 61 68 73 2b 10 aa c0|      ...ahs+...|          [0]: raw bits frame 0xb6-0xd8 (34)
+  0x0c|34 91 d6 68 56 d5 c2 41 68 fc c2 c0 7a 9d cf ef|4..hV..Ah...z...|
+  0x0d|d0 40 46 44 bf fd 35 80                        |.@FD..5.        |
+      |                                               |                |      [3]{}: stream 0xd8-0xda (2)
+      |                                               |                |        toc{}: 0xd8-0xd9 (1)
+      |                                               |                |          config{}: 0xd8-0xd8.5 (0.5)
+  0x0d|                        7b                     |        {       |            config: 15 0xd8-0xd8.5 (0.5)
+      |                                               |                |            mode: "hybrid"
+      |                                               |                |            bandwidth: "fb"
+      |                                               |                |            frame_size: 20
+  0x0d|                        7b                     |        {       |          stereo: false 0xd8.5-0xd8.6 (0.1)
+      |                                               |                |          frames_per_packet{}: 0xd8.6-0xd9 (0.2)
+  0x0d|                        7b                     |        {       |            config: 3 0xd8.6-0xd9 (0.2)
+      |                                               |                |            frames: 0
+      |                                               |                |            mode: "arbitrary number of frames"
+  0x0d|                           03|                 |         .|     |        vbr: false 0xd9-0xd9.1 (0.1)
+  0x0d|                           03|                 |         .|     |        has_padding: false 0xd9.1-0xd9.2 (0.1)
+  0x0d|                           03|                 |         .|     |        frame_count: 3 (valid) 0xd9.2-0xda (0.6)
+      |                                               |                |        frames[0:3]: 0xda-0xda (0)
+      |                                               |                |          [0]: raw bits frame 0xda-0xda (0)
+      |                                               |                |          [1]: raw bits frame 0xda-0xda (0)
+      |                                               |                |          [2]: raw bits frame 0xda-0xda (0)
