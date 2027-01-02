@@ -2297,7 +2297,7 @@ $ fq -d wasm dv br_if-0.wasm
 0x850|                                             0d|               .|                        opcode: "br_if" (0xd) 0x85f-0x860 (1)
 0x860|00                                             |.               |                        l: 0 (valid) 0x860-0x861 (1)
      |                                               |                |                      [3]{}: instr 0x861-0x862 (1)
-0x860|   45                                          | E              |                        opcode: "32.eqz" (0x45) 0x861-0x862 (1)
+0x860|   45                                          | E              |                        opcode: "i32.eqz" (0x45) 0x861-0x862 (1)
 0x860|      0b                                       |  .             |                    end: 0xb (valid) 0x862-0x863 (1)
      |                                               |                |                  [1]{}: in 0x863-0x864 (1)
 0x860|         0b                                    |   .            |                    opcode: "end" (0xb) 0x863-0x864 (1)

@@ -27430,7 +27430,7 @@ $ fq -d wasm dv br_table-0.wasm
       |                                               |                |                          x[0:0]:
 0x69e0|                                             00|               .|                        lN: 0 (valid) 0x69ef-0x69f0 (1)
       |                                               |                |                      [3]{}: instr 0x69f0-0x69f1 (1)
-0x69f0|45                                             |E               |                        opcode: "32.eqz" (0x45) 0x69f0-0x69f1 (1)
+0x69f0|45                                             |E               |                        opcode: "i32.eqz" (0x45) 0x69f0-0x69f1 (1)
 0x69f0|   0b                                          | .              |                    end: 0xb (valid) 0x69f1-0x69f2 (1)
       |                                               |                |                  [1]{}: in 0x69f2-0x69f3 (1)
 0x69f0|      0b                                       |  .             |                    opcode: "end" (0xb) 0x69f2-0x69f3 (1)

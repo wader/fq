@@ -1757,7 +1757,7 @@ $ fq -d wasm dv unreachable-0.wasm
      |                                               |                |                  [0]{}: in 0x6aa-0x6ab (1)
 0x6a0|                              00               |          .     |                    opcode: "unreachable" (0x0) 0x6aa-0x6ab (1)
      |                                               |                |                  [1]{}: in 0x6ab-0x6ac (1)
-0x6a0|                                 45            |           E    |                    opcode: "32.eqz" (0x45) 0x6ab-0x6ac (1)
+0x6a0|                                 45            |           E    |                    opcode: "i32.eqz" (0x45) 0x6ab-0x6ac (1)
      |                                               |                |                  [2]{}: in 0x6ac-0x6ad (1)
 0x6a0|                                    0b         |            .   |                    opcode: "end" (0xb) 0x6ac-0x6ad (1)
      |                                               |                |            [56]{}: code 0x6ad-0x6bb (14)

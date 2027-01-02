@@ -2331,7 +2331,7 @@ $ fq -d wasm dv call-0.wasm
 0x810|                        10                     |        .       |                        opcode: "call" (0x10) 0x818-0x819 (1)
 0x810|                           43                  |         C      |                        x: 67 (valid) 0x819-0x81a (1)
      |                                               |                |                      [2]{}: instr 0x81a-0x81b (1)
-0x810|                              45               |          E     |                        opcode: "32.eqz" (0x45) 0x81a-0x81b (1)
+0x810|                              45               |          E     |                        opcode: "i32.eqz" (0x45) 0x81a-0x81b (1)
 0x810|                                 0b            |           .    |                    end: 0xb (valid) 0x81b-0x81c (1)
      |                                               |                |                  [1]{}: in 0x81c-0x81d (1)
 0x810|                                    0b         |            .   |                    opcode: "end" (0xb) 0x81c-0x81d (1)

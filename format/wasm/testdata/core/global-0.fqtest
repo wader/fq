@@ -1626,7 +1626,7 @@ $ fq -d wasm dv global-0.wasm
 0x560|                     23                        |       #        |                    opcode: "global.get" (0x23) 0x567-0x568 (1)
 0x560|                        06                     |        .       |                    x: 6 (valid) 0x568-0x569 (1)
      |                                               |                |                  [1]{}: in 0x569-0x56a (1)
-0x560|                           45                  |         E      |                    opcode: "32.eqz" (0x45) 0x569-0x56a (1)
+0x560|                           45                  |         E      |                    opcode: "i32.eqz" (0x45) 0x569-0x56a (1)
      |                                               |                |                  [2]{}: in 0x56a-0x56b (1)
 0x560|                              0b               |          .     |                    opcode: "end" (0xb) 0x56a-0x56b (1)
      |                                               |                |            [48]{}: code 0x56b-0x573 (8)

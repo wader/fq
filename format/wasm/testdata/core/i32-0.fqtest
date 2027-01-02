@@ -643,7 +643,7 @@ $ fq -d wasm dv i32-0.wasm
 0x1b0|               20                              |                |                    opcode: "local.get" (0x20) 0x1b5-0x1b6 (1)
 0x1b0|                  00                           |      .         |                    x: 0 (valid) 0x1b6-0x1b7 (1)
      |                                               |                |                  [1]{}: in 0x1b7-0x1b8 (1)
-0x1b0|                     45                        |       E        |                    opcode: "32.eqz" (0x45) 0x1b7-0x1b8 (1)
+0x1b0|                     45                        |       E        |                    opcode: "i32.eqz" (0x45) 0x1b7-0x1b8 (1)
      |                                               |                |                  [2]{}: in 0x1b8-0x1b9 (1)
 0x1b0|                        0b                     |        .       |                    opcode: "end" (0xb) 0x1b8-0x1b9 (1)
      |                                               |                |            [21]{}: code 0x1b9-0x1c1 (8)

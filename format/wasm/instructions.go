@@ -121,7 +121,7 @@ var instrMap = instructionMap{
 	0x43: {mnemonic: "f32.const", f: decodeF32Const},
 	0x44: {mnemonic: "f64.const", f: decodeF64Const},
 
-	0x45: {mnemonic: "32.eqz"},
+	0x45: {mnemonic: "i32.eqz"},
 	0x46: {mnemonic: "i32.eq"},
 	0x47: {mnemonic: "i32.ne"},
 	0x48: {mnemonic: "i32.lt_s"},

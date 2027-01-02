@@ -1868,7 +1868,7 @@ $ fq -d wasm dv block-0.wasm
 0x670|                                             0d|               .|                        n: 13 (valid) 0x67f-0x680 (1)
 0x680|0b                                             |.               |                    end: 0xb (valid) 0x680-0x681 (1)
      |                                               |                |                  [1]{}: in 0x681-0x682 (1)
-0x680|   45                                          | E              |                    opcode: "32.eqz" (0x45) 0x681-0x682 (1)
+0x680|   45                                          | E              |                    opcode: "i32.eqz" (0x45) 0x681-0x682 (1)
      |                                               |                |                  [2]{}: in 0x682-0x683 (1)
 0x680|      0b                                       |  .             |                    opcode: "end" (0xb) 0x682-0x683 (1)
      |                                               |                |            [38]{}: code 0x683-0x69b (24)
