@@ -375,9 +375,9 @@ func rtmpDecode(d *decode.D) any {
 					d.FieldU6("chunk_stream_id_prefix")
 					chunkSteamID = d.FieldU8("chunk_stream_id", scalar.UintActualAdd(64))
 				case 1:
-					// 64-65599: 3 byte
+					// 64-65599: 3 byte, third byte is the most significant
 					d.FieldU6("chunk_stream_id_prefix")
-					chunkSteamID = d.FieldU16("chunk_stream_id", scalar.UintActualAdd(64))
+					chunkSteamID = d.FieldU16LE("chunk_stream_id", scalar.UintActualAdd(64))
 				default:
 					// 2-63: 1 byte
 					chunkSteamID = d.FieldU6("chunk_stream_id")
